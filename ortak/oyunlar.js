@@ -9,11 +9,11 @@
     {
       id: 'sudoku',
       ad: 'Çocuk Sudokusu',
-      aciklama: 'Hayvanlar, meyveler, şekiller ve rakamlarla eğlenceli bulmaca!',
+      aciklama: '30 bölümlü macera haritası! 4×4, 6×6 ve 9×9 süreli bulmacalar.',
       yol: './oyunlar/sudoku/index.html',
       yas: '4–8 Yaş',
-      zorlukSeviyesi: 2, // 1: Kolay, 2: Kademeli (4x4 & 6x6), 3: İleri
-      zorlukEtiketi: '4×4 • 6×6',
+      zorlukSeviyesi: 3,
+      zorlukEtiketi: '4×4 • 6×6 • 9×9',
       temaRengi: '#2EC4B6',
       temaZemin: '#E5FAF7',
       onizlemeSvg: `

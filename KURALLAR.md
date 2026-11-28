@@ -10,7 +10,7 @@ Bu belge, **Çocuk Oyun** eğitici oyun merkezinin temel tasarım, mimari, güve
   - `oyunlar/<oyun-adi>/index.html`
   - `oyunlar/<oyun-adi>/style.css`
   - `oyunlar/<oyun-adi>/game.js`
-- **Ortak Altyapı:** Tüm oyunların paylaştığı ses, yıldız/puan, konfeti, tam ekran, PWA kaydı, temel stiller ve oyun kataloğu `ortak/` klasöründe tutulur (`ortak/ortak.css`, `ortak/ses.js`, `ortak/yildiz.js`, `ortak/konfeti.js`, `ortak/ekran.js`, `ortak/pwa.js`, `ortak/oyunlar.js`).
+- **Ortak Altyapı:** Tüm oyunların paylaştığı ses, yıldız/puan, oyuncu ismi, konfeti, tam ekran, PWA kaydı, temel stiller ve oyun kataloğu `ortak/` klasöründe tutulur (`ortak/ortak.css`, `ortak/ses.js`, `ortak/yildiz.js`, `ortak/oyuncu.js`, `ortak/konfeti.js`, `ortak/ekran.js`, `ortak/pwa.js`, `ortak/oyunlar.js`).
 - **Tek Veri Kaynağı:** Ana menüdeki oyun kartları yalnızca `ortak/oyunlar.js` dosyasından okunur. Yeni oyun eklendiğinde buraya tek bir kayıt eklenmesi yeterlidir.
 
 ## 2. Sıfır Harici Dosya (Tam Çevrimdışı)
@@ -23,7 +23,7 @@ Bu belge, **Çocuk Oyun** eğitici oyun merkezinin temel tasarım, mimari, güve
 - **Evrensel Renk Paleti:** Cinsiyetten bağımsız, sıcak, canlı ama göz yormayan pastel ve dengeli kontrastlı renkler kullanılır (krem zemin, güneş sarısı, gökyüzü mavisi, nane yeşili, mercan ve lavanta vurgular).
 - **Okuma Gerektirmeyen Arayüz:** Büyük, anlaşılır ikonlar ve sezgisel görsel ipuçları önceliklidir; kısa Türkçe etiketler destekleyici olarak kullanılır.
 - **Dokunmatik Koruma:** Mobilde yanlışlıkla kaydırma, çift dokunuşla yakınlaştırma ve metin seçimi engellenir (`touch-action: manipulation`, `user-select: none`, `-webkit-user-select: none`, `-webkit-touch-callout: none`).
-- **Minimum Dokunma Alanı:** Tıklanabilir tüm butonlar, seçenekler ve oyun hücreleri en az **`56×56 px`** boyutundadır.
+- **Minimum Dokunma Alanı:** Tıklanabilir tüm butonlar, menü seçenekleri, harita düğümleri ve 4×4/6×6 oyun hücreleri en az **`56×56 px`** boyutundadır (yalnızca dar telefon ekranlarındaki 9×9 yoğun ızgara hücreleri taşmayı önlemek için ekrana orantılı ölçeklenir).
 
 ## 4. Pozitif Geri Bildirim
 - Yanlış veya çakışan hamlelerde sert hata ekranı, kırmızı çarpı korkutması veya rahatsız edici ses **kullanılmaz**.

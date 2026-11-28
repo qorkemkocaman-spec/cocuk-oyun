@@ -1,23 +1,138 @@
 /* ==========================================================================
-   Çocuk Oyun — Çocuk Sudokusu Oyun Motoru (oyunlar/sudoku/game.js)
-   - Algoritmik tek çözümlü (unique-solution) 4x4 ve 6x6 Sudoku üreteci
-   - 4 Evrensel Tema (Hayvanlar, Meyveler, Şekiller, Rakamlar) — %100 kod içi SVG
-   - Anlık çakışma görsel rehberi, Ampul ipucu, Konfeti ve Yıldız ödülü
+   Çocuk Oyun — Çocuk Sudokusu (oyunlar/sudoku/game.js)
+   - Oyun öncesi isim, tema ve dünya (4x4 / 6x6 / 9x9) seçimi
+   - 30 bölümlü Candy Crush Saga tarzı ilerlemeli macera haritası
+   - Bitmask MRV hızlandırmalı tek çözümlü 4x4, 6x6 ve 9x9 bulmaca üreteci
+   - 4 Evrensel Tema × 9 özel kod içi SVG sembol (36 adet SVG)
+   - Süreli oynanış + süre ve zorluğa göre 1–3 yıldız + isimli geri bildirimler
    ========================================================================== */
 (function () {
   'use strict';
 
-  /* ========================================================================
-     1. Zorluk Tanımları
-     ======================================================================== */
-  const ZORLUKLAR = {
-    baslangic: { id: 'baslangic', size: 4, boxRows: 2, boxCols: 2, empties: 5, stars: 1, ad: '4×4 Başlangıç' },
-    orta:      { id: 'orta',      size: 4, boxRows: 2, boxCols: 2, empties: 8, stars: 2, ad: '4×4 Orta' },
-    usta:      { id: 'usta',      size: 6, boxRows: 2, boxCols: 3, empties: 14, stars: 3, ad: '6×6 Usta' }
-  };
+  const PROGRESS_KEY = 'cocuk_oyun_sudoku_saga_v1';
+  const TEMA_KEY = 'cocuk_oyun_sudoku_tema_v1';
 
   /* ========================================================================
-     2. 4 Evrensel Tema ve 24 Özel SVG Sembol (Sıfır harici dosya)
+     1. 3 Dünya ve 30 İlerlemeli Bölüm (Candy Crush Saga Yapısı)
+     ======================================================================== */
+  const DUNYALAR = [
+    {
+      id: 'dunya-4',
+      sinif: 'dunya-cayir',
+      btnSinif: 'dunya-4',
+      ad: 'Güneşli Çayır',
+      kisaAd: 'Çayır',
+      boyutEtiket: '4×4',
+      size: 4,
+      boxRows: 2,
+      boxCols: 2,
+      ilkBolum: 1,
+      sonBolum: 10
+    },
+    {
+      id: 'dunya-6',
+      sinif: 'dunya-orman',
+      btnSinif: 'dunya-6',
+      ad: 'Gökkuşağı Ormanı',
+      kisaAd: 'Orman',
+      boyutEtiket: '6×6',
+      size: 6,
+      boxRows: 2,
+      boxCols: 3,
+      ilkBolum: 11,
+      sonBolum: 20
+    },
+    {
+      id: 'dunya-9',
+      sinif: 'dunya-yildiz',
+      btnSinif: 'dunya-9',
+      ad: 'Yıldız Dağı',
+      kisaAd: 'Yıldız',
+      boyutEtiket: '9×9',
+      size: 9,
+      boxRows: 3,
+      boxCols: 3,
+      ilkBolum: 21,
+      sonBolum: 30
+    }
+  ];
+
+  function bolumListesiOlustur() {
+    const liste = [];
+    // Dünya 1: 4x4 (Bölüm 1-10)
+    const bos4 = [4, 5, 5, 6, 6, 7, 7, 8, 9, 10];
+    const s3_4 = [45, 50, 55, 60, 65, 70, 75, 85, 95, 105];
+    const s2_4 = [90, 100, 110, 120, 130, 140, 150, 170, 190, 210];
+    for (let i = 0; i < 10; i++) {
+      liste.push({
+        no: i + 1,
+        dunyaId: 'dunya-4',
+        size: 4,
+        boxRows: 2,
+        boxCols: 2,
+        empties: bos4[i],
+        zorlukAd: i < 5 ? 'Başlangıç' : 'Orta',
+        hedef3: s3_4[i],
+        hedef2: s2_4[i]
+      });
+    }
+
+    // Dünya 2: 6x6 (Bölüm 11-20)
+    const bos6 = [10, 11, 12, 13, 14, 15, 16, 17, 18, 20];
+    const s3_6 = [120, 135, 150, 165, 180, 195, 210, 225, 240, 260];
+    const s2_6 = [220, 240, 270, 300, 330, 360, 390, 420, 450, 480];
+    for (let i = 0; i < 10; i++) {
+      liste.push({
+        no: 11 + i,
+        dunyaId: 'dunya-6',
+        size: 6,
+        boxRows: 2,
+        boxCols: 3,
+        empties: bos6[i],
+        zorlukAd: i < 5 ? 'Orta' : 'Usta',
+        hedef3: s3_6[i],
+        hedef2: s2_6[i]
+      });
+    }
+
+    // Dünya 3: 9x9 (Bölüm 21-30)
+    const bos9 = [22, 25, 28, 30, 33, 35, 38, 40, 43, 45];
+    const s3_9 = [300, 330, 360, 390, 420, 450, 480, 510, 540, 600];
+    const s2_9 = [540, 600, 660, 720, 780, 840, 900, 960, 1020, 1140];
+    for (let i = 0; i < 10; i++) {
+      liste.push({
+        no: 21 + i,
+        dunyaId: 'dunya-9',
+        size: 9,
+        boxRows: 3,
+        boxCols: 3,
+        empties: bos9[i],
+        zorlukAd: i < 5 ? 'İleri' : 'Şampiyon',
+        hedef3: s3_9[i],
+        hedef2: s2_9[i]
+      });
+    }
+    return liste;
+  }
+
+  const BOLUMLER = bolumListesiOlustur();
+
+  /* Kıvrımlı S-yolu düğüm koordinatları (% cinsinden, 10 düğüm) */
+  const SAGA_NOKTALAR = [
+    { x: 20, y: 12 },
+    { x: 52, y: 14 },
+    { x: 82, y: 20 },
+    { x: 64, y: 36 },
+    { x: 26, y: 39 },
+    { x: 18, y: 58 },
+    { x: 52, y: 60 },
+    { x: 82, y: 68 },
+    { x: 54, y: 84 },
+    { x: 22, y: 86 }
+  ];
+
+  /* ========================================================================
+     2. 4 Evrensel Tema × 9 Özel Kod İçi SVG Sembol (4x4, 6x6 ve 9x9 uyumlu)
      ======================================================================== */
   const TEMALAR = {
     hayvanlar: {
@@ -29,24 +144,15 @@
           ad: 'Aslan',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <g fill="#F28C18">
-              <circle cx="32" cy="11" r="8"/>
-              <circle cx="46" cy="16" r="8"/>
-              <circle cx="53" cy="30" r="8"/>
-              <circle cx="48" cy="45" r="8"/>
-              <circle cx="32" cy="52" r="8"/>
-              <circle cx="16" cy="45" r="8"/>
-              <circle cx="11" cy="30" r="8"/>
-              <circle cx="18" cy="16" r="8"/>
+              <circle cx="32" cy="11" r="8"/><circle cx="46" cy="16" r="8"/>
+              <circle cx="53" cy="30" r="8"/><circle cx="48" cy="45" r="8"/>
+              <circle cx="32" cy="52" r="8"/><circle cx="16" cy="45" r="8"/>
+              <circle cx="11" cy="30" r="8"/><circle cx="18" cy="16" r="8"/>
             </g>
-            <circle cx="18" cy="21" r="6" fill="#FFD166"/>
-            <circle cx="46" cy="21" r="6" fill="#FFD166"/>
-            <circle cx="18" cy="21" r="3" fill="#F4A261"/>
-            <circle cx="46" cy="21" r="3" fill="#F4A261"/>
+            <circle cx="18" cy="21" r="6" fill="#FFD166"/><circle cx="46" cy="21" r="6" fill="#FFD166"/>
             <circle cx="32" cy="33" r="18" fill="#FFD166"/>
-            <circle cx="25" cy="30" r="3" fill="#2B3044"/>
-            <circle cx="39" cy="30" r="3" fill="#2B3044"/>
-            <circle cx="24" cy="29" r="1.1" fill="#FFFFFF"/>
-            <circle cx="38" cy="29" r="1.1" fill="#FFFFFF"/>
+            <circle cx="25" cy="30" r="3" fill="#2B3044"/><circle cx="39" cy="30" r="3" fill="#2B3044"/>
+            <circle cx="24" cy="29" r="1.1" fill="#FFFFFF"/><circle cx="38" cy="29" r="1.1" fill="#FFFFFF"/>
             <ellipse cx="32" cy="37.5" rx="7" ry="5" fill="#FFF3C4"/>
             <path d="M29 35.5H35L32 39Z" fill="#C45D18"/>
             <path d="M28 41.5Q32 45 36 41.5" stroke="#2B3044" stroke-width="2.2" stroke-linecap="round"/>
@@ -56,15 +162,12 @@
         {
           ad: 'Panda',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="15" cy="17" r="9" fill="#2B3044"/>
-            <circle cx="49" cy="17" r="9" fill="#2B3044"/>
+            <circle cx="15" cy="17" r="9" fill="#2B3044"/><circle cx="49" cy="17" r="9" fill="#2B3044"/>
             <circle cx="32" cy="35" r="22" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.6"/>
             <ellipse cx="22.5" cy="33" rx="6.5" ry="7.8" transform="rotate(-14 22.5 33)" fill="#2B3044"/>
             <ellipse cx="41.5" cy="33" rx="6.5" ry="7.8" transform="rotate(14 41.5 33)" fill="#2B3044"/>
-            <circle cx="23.5" cy="32" r="2.5" fill="#FFFFFF"/>
-            <circle cx="40.5" cy="32" r="2.5" fill="#FFFFFF"/>
-            <circle cx="17" cy="42" r="3.6" fill="#FF9EB5" opacity="0.65"/>
-            <circle cx="47" cy="42" r="3.6" fill="#FF9EB5" opacity="0.65"/>
+            <circle cx="23.5" cy="32" r="2.5" fill="#FFFFFF"/><circle cx="40.5" cy="32" r="2.5" fill="#FFFFFF"/>
+            <circle cx="17" cy="42" r="3.6" fill="#FF9EB5" opacity="0.65"/><circle cx="47" cy="42" r="3.6" fill="#FF9EB5" opacity="0.65"/>
             <ellipse cx="32" cy="40.5" rx="4.2" ry="3" fill="#2B3044"/>
             <path d="M27.5 45.5Q32 49.5 36.5 45.5" stroke="#2B3044" stroke-width="2.4" stroke-linecap="round"/>
           </svg>`
@@ -73,18 +176,12 @@
         {
           ad: 'Kurbağa',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="20" cy="19" r="10.5" fill="#43C65E"/>
-            <circle cx="44" cy="19" r="10.5" fill="#43C65E"/>
+            <circle cx="20" cy="19" r="10.5" fill="#43C65E"/><circle cx="44" cy="19" r="10.5" fill="#43C65E"/>
             <ellipse cx="32" cy="38" rx="24" ry="18" fill="#43C65E"/>
             <ellipse cx="32" cy="44" rx="16" ry="9" fill="#A9F0B2"/>
-            <circle cx="20" cy="19" r="6.5" fill="#FFFFFF"/>
-            <circle cx="44" cy="19" r="6.5" fill="#FFFFFF"/>
-            <circle cx="20.5" cy="19.5" r="3.5" fill="#2B3044"/>
-            <circle cx="43.5" cy="19.5" r="3.5" fill="#2B3044"/>
-            <circle cx="19.3" cy="18.2" r="1.2" fill="#FFFFFF"/>
-            <circle cx="42.3" cy="18.2" r="1.2" fill="#FFFFFF"/>
-            <circle cx="16" cy="38" r="3.8" fill="#FF8FA3" opacity="0.6"/>
-            <circle cx="48" cy="38" r="3.8" fill="#FF8FA3" opacity="0.6"/>
+            <circle cx="20" cy="19" r="6.5" fill="#FFFFFF"/><circle cx="44" cy="19" r="6.5" fill="#FFFFFF"/>
+            <circle cx="20.5" cy="19.5" r="3.5" fill="#2B3044"/><circle cx="43.5" cy="19.5" r="3.5" fill="#2B3044"/>
+            <circle cx="16" cy="38" r="3.8" fill="#FF8FA3" opacity="0.6"/><circle cx="48" cy="38" r="3.8" fill="#FF8FA3" opacity="0.6"/>
             <path d="M20 39Q32 49 44 39" stroke="#1E5C2E" stroke-width="2.8" stroke-linecap="round"/>
           </svg>`
         },
@@ -92,17 +189,12 @@
         {
           ad: 'Tilki',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M12 10L26 22L10 30Z" fill="#F26A2E"/>
-            <path d="M52 10L38 22L54 30Z" fill="#F26A2E"/>
-            <path d="M14 14L22 22L13 26Z" fill="#FFE0C2"/>
-            <path d="M50 14L42 22L51 26Z" fill="#FFE0C2"/>
+            <path d="M12 10L26 22L10 30Z" fill="#F26A2E"/><path d="M52 10L38 22L54 30Z" fill="#F26A2E"/>
+            <path d="M14 14L22 22L13 26Z" fill="#FFE0C2"/><path d="M50 14L42 22L51 26Z" fill="#FFE0C2"/>
             <path d="M10 30C10 21 20 17 32 17C44 17 54 21 54 30C54 43 42 54 32 54C22 54 10 43 10 30Z" fill="#F26A2E"/>
             <path d="M11 34C18 33 25 38 32 53C21 53 12 44 11 34Z" fill="#FFF7EB"/>
             <path d="M53 34C46 33 39 38 32 53C43 53 52 44 53 34Z" fill="#FFF7EB"/>
-            <circle cx="23.5" cy="32" r="3.1" fill="#2B3044"/>
-            <circle cx="40.5" cy="32" r="3.1" fill="#2B3044"/>
-            <circle cx="22.5" cy="30.8" r="1.1" fill="#FFFFFF"/>
-            <circle cx="39.5" cy="30.8" r="1.1" fill="#FFFFFF"/>
+            <circle cx="23.5" cy="32" r="3.1" fill="#2B3044"/><circle cx="40.5" cy="32" r="3.1" fill="#2B3044"/>
             <circle cx="32" cy="44" r="3.6" fill="#2B3044"/>
           </svg>`
         },
@@ -115,10 +207,7 @@
             <ellipse cx="22.5" cy="19" rx="3.2" ry="9.5" transform="rotate(-10 22.5 19)" fill="#FFB3C6"/>
             <ellipse cx="41.5" cy="19" rx="3.2" ry="9.5" transform="rotate(10 41.5 19)" fill="#FFB3C6"/>
             <circle cx="32" cy="40" r="18.5" fill="#F6F3FF" stroke="#8A6CE8" stroke-width="2.4"/>
-            <circle cx="24.5" cy="38" r="3" fill="#2B3044"/>
-            <circle cx="39.5" cy="38" r="3" fill="#2B3044"/>
-            <circle cx="23.5" cy="37" r="1" fill="#FFFFFF"/>
-            <circle cx="38.5" cy="37" r="1" fill="#FFFFFF"/>
+            <circle cx="24.5" cy="38" r="3" fill="#2B3044"/><circle cx="39.5" cy="38" r="3" fill="#2B3044"/>
             <ellipse cx="32" cy="43.5" rx="3.6" ry="2.5" fill="#FF7AA2"/>
             <path d="M27.5 47.5Q32 51 36.5 47.5" stroke="#2B3044" stroke-width="2.1" stroke-linecap="round"/>
           </svg>`
@@ -127,17 +216,51 @@
         {
           ad: 'Baykuş',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M13 13L22 18L14 25Z" fill="#3D7BE6"/>
-            <path d="M51 13L42 18L50 25Z" fill="#3D7BE6"/>
+            <path d="M13 13L22 18L14 25Z" fill="#3D7BE6"/><path d="M51 13L42 18L50 25Z" fill="#3D7BE6"/>
             <ellipse cx="32" cy="36" rx="22" ry="22" fill="#4C8DFF"/>
             <ellipse cx="32" cy="46" rx="13" ry="10" fill="#D4E6FF"/>
             <circle cx="23" cy="30" r="9" fill="#FFFFFF" stroke="#2A5BB8" stroke-width="2"/>
             <circle cx="41" cy="30" r="9" fill="#FFFFFF" stroke="#2A5BB8" stroke-width="2"/>
-            <circle cx="24" cy="30" r="4.2" fill="#2B3044"/>
-            <circle cx="40" cy="30" r="4.2" fill="#2B3044"/>
-            <circle cx="22.8" cy="28.6" r="1.4" fill="#FFFFFF"/>
-            <circle cx="38.8" cy="28.6" r="1.4" fill="#FFFFFF"/>
+            <circle cx="24" cy="30" r="4.2" fill="#2B3044"/><circle cx="40" cy="30" r="4.2" fill="#2B3044"/>
             <path d="M28 36H36L32 43Z" fill="#FFB703" stroke="#D97E00" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>`
+        },
+        /* 7: Fil */
+        {
+          ad: 'Fil',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="13" cy="31" rx="10" ry="15" fill="#8EC5FC" stroke="#5B9AE0" stroke-width="2.2"/>
+            <ellipse cx="51" cy="31" rx="10" ry="15" fill="#8EC5FC" stroke="#5B9AE0" stroke-width="2.2"/>
+            <ellipse cx="14" cy="32" rx="5.5" ry="9" fill="#FFCAD4"/>
+            <ellipse cx="50" cy="32" rx="5.5" ry="9" fill="#FFCAD4"/>
+            <circle cx="32" cy="31" r="18" fill="#A6D2FF" stroke="#5B9AE0" stroke-width="2.2"/>
+            <circle cx="24.5" cy="27" r="3" fill="#2B3044"/><circle cx="39.5" cy="27" r="3" fill="#2B3044"/>
+            <path d="M28 34C28 45 30 54 37 54C40 54 41 51 39 49C36 47 36 42 36 34" fill="#8EC5FC" stroke="#5B9AE0" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`
+        },
+        /* 8: Arı */
+        {
+          ad: 'Arı',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="22" cy="18" rx="10" ry="7" transform="rotate(-25 22 18)" fill="#E0F7FF" stroke="#7CC6E8" stroke-width="2.2"/>
+            <ellipse cx="42" cy="18" rx="10" ry="7" transform="rotate(25 42 18)" fill="#E0F7FF" stroke="#7CC6E8" stroke-width="2.2"/>
+            <ellipse cx="32" cy="38" rx="20" ry="17" fill="#FFD93D" stroke="#D99B00" stroke-width="2.4"/>
+            <path d="M16 32H48M14 40H50M18 47H46" stroke="#2B3044" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="24" cy="30" r="2.8" fill="#2B3044"/><circle cx="40" cy="30" r="2.8" fill="#2B3044"/>
+            <circle cx="19" cy="34" r="3" fill="#FF8FA3" opacity="0.6"/><circle cx="45" cy="34" r="3" fill="#FF8FA3" opacity="0.6"/>
+          </svg>`
+        },
+        /* 9: Penguen */
+        {
+          ad: 'Penguen',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="35" rx="21" ry="23" fill="#33415C"/>
+            <ellipse cx="32" cy="40" rx="14.5" ry="16" fill="#FFFFFF"/>
+            <circle cx="24" cy="27" r="3.2" fill="#2B3044"/><circle cx="40" cy="27" r="3.2" fill="#2B3044"/>
+            <circle cx="23" cy="26" r="1.2" fill="#FFFFFF"/><circle cx="39" cy="26" r="1.2" fill="#FFFFFF"/>
+            <circle cx="18" cy="33" r="3.4" fill="#FF9EB5" opacity="0.7"/><circle cx="46" cy="33" r="3.4" fill="#FF9EB5" opacity="0.7"/>
+            <path d="M26 32H38L32 39Z" fill="#FF9F1C" stroke="#D97E00" stroke-width="1.6" stroke-linejoin="round"/>
+            <ellipse cx="23" cy="56" rx="5.5" ry="3" fill="#FF9F1C"/><ellipse cx="41" cy="56" rx="5.5" ry="3" fill="#FF9F1C"/>
           </svg>`
         }
       ]
@@ -163,7 +286,6 @@
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M46 11C49 28 38 46 15 48C12 48.2 10 46 11 43.5C24 38 35 27 39 11.5C39.6 9.5 45.4 9 46 11Z" fill="#FFD13B" stroke="#E09F00" stroke-width="2.4" stroke-linejoin="round"/>
             <path d="M42 12L44 7" stroke="#7A4B2A" stroke-width="3.4" stroke-linecap="round"/>
-            <path d="M12 45L10 47" stroke="#7A4B2A" stroke-width="3" stroke-linecap="round"/>
             <path d="M39 20C36 30 29 38 19 42" stroke="#FFF4B8" stroke-width="3" stroke-linecap="round"/>
           </svg>`
         },
@@ -174,12 +296,9 @@
             <path d="M32 55C21 52 13 40 14 27C15 19 22 16 32 16C42 16 49 19 50 27C51 40 43 52 32 55Z" fill="#FF4D6D"/>
             <path d="M18 19C22 13 28 16 32 10C36 16 42 13 46 19C41 21 36 20 32 23C28 20 23 21 18 19Z" fill="#2EC982" stroke="#1E9B61" stroke-width="1.6" stroke-linejoin="round"/>
             <g fill="#FFE66D">
-              <ellipse cx="24" cy="29" rx="1.8" ry="2.6"/>
-              <ellipse cx="32" cy="28" rx="1.8" ry="2.6"/>
-              <ellipse cx="40" cy="29" rx="1.8" ry="2.6"/>
-              <ellipse cx="27" cy="38" rx="1.8" ry="2.6"/>
-              <ellipse cx="37" cy="38" rx="1.8" ry="2.6"/>
-              <ellipse cx="32" cy="46" rx="1.8" ry="2.6"/>
+              <ellipse cx="24" cy="29" rx="1.8" ry="2.6"/><ellipse cx="32" cy="28" rx="1.8" ry="2.6"/>
+              <ellipse cx="40" cy="29" rx="1.8" ry="2.6"/><ellipse cx="27" cy="38" rx="1.8" ry="2.6"/>
+              <ellipse cx="37" cy="38" rx="1.8" ry="2.6"/><ellipse cx="32" cy="46" rx="1.8" ry="2.6"/>
             </g>
           </svg>`
         },
@@ -190,20 +309,8 @@
             <path d="M32 18V9" stroke="#7A4B2A" stroke-width="3.2" stroke-linecap="round"/>
             <path d="M32 12C37 8 44 10 45 15C40 17 35 16 32 12Z" fill="#2EC982"/>
             <g fill="#8A5CF6" stroke="#683BD4" stroke-width="1.6">
-              <circle cx="22" cy="25" r="7.2"/>
-              <circle cx="32" cy="24" r="7.2"/>
-              <circle cx="42" cy="25" r="7.2"/>
-              <circle cx="26" cy="35" r="7.2"/>
-              <circle cx="38" cy="35" r="7.2"/>
-              <circle cx="32" cy="46" r="7.2"/>
-            </g>
-            <g fill="#FFFFFF" opacity="0.35">
-              <circle cx="20" cy="23" r="2"/>
-              <circle cx="30" cy="22" r="2"/>
-              <circle cx="40" cy="23" r="2"/>
-              <circle cx="24" cy="33" r="2"/>
-              <circle cx="36" cy="33" r="2"/>
-              <circle cx="30" cy="44" r="2"/>
+              <circle cx="22" cy="25" r="7.2"/><circle cx="32" cy="24" r="7.2"/><circle cx="42" cy="25" r="7.2"/>
+              <circle cx="26" cy="35" r="7.2"/><circle cx="38" cy="35" r="7.2"/><circle cx="32" cy="46" r="7.2"/>
             </g>
           </svg>`
         },
@@ -215,10 +322,8 @@
             <circle cx="32" cy="36" r="20" fill="#FF921C"/>
             <circle cx="24" cy="28" r="5" fill="#FFBE6B" opacity="0.55"/>
             <g fill="#D96B00" opacity="0.5">
-              <circle cx="40" cy="30" r="1.6"/>
-              <circle cx="44" cy="38" r="1.6"/>
-              <circle cx="38" cy="45" r="1.6"/>
-              <circle cx="26" cy="44" r="1.6"/>
+              <circle cx="40" cy="30" r="1.6"/><circle cx="44" cy="38" r="1.6"/>
+              <circle cx="38" cy="45" r="1.6"/><circle cx="26" cy="44" r="1.6"/>
             </g>
           </svg>`
         },
@@ -230,12 +335,42 @@
             <path d="M12 22C12 37 21 47 32 47C43 47 52 37 52 22Z" fill="#E9F9EE"/>
             <path d="M15 22C15 34.5 22.5 43.5 32 43.5C41.5 43.5 49 34.5 49 22Z" fill="#FF5C6C"/>
             <g fill="#2B3044">
-              <ellipse cx="24" cy="29" rx="1.8" ry="3"/>
-              <ellipse cx="32" cy="33" rx="1.8" ry="3"/>
+              <ellipse cx="24" cy="29" rx="1.8" ry="3"/><ellipse cx="32" cy="33" rx="1.8" ry="3"/>
               <ellipse cx="40" cy="29" rx="1.8" ry="3"/>
-              <ellipse cx="28" cy="38" rx="1.6" ry="2.6"/>
-              <ellipse cx="36" cy="38" rx="1.6" ry="2.6"/>
             </g>
+          </svg>`
+        },
+        /* 7: Kiraz */
+        {
+          ad: 'Kiraz',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M21 38C22 24 30 16 36 11C38 20 42 29 44 38" stroke="#2BB673" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M36 12C43 9 49 12 49 17C44 19 39 17 36 12Z" fill="#2EC982"/>
+            <circle cx="21" cy="44" r="11" fill="#E63946" stroke="#B82532" stroke-width="2"/>
+            <circle cx="43" cy="45" r="11" fill="#FF4D6D" stroke="#D1314F" stroke-width="2"/>
+            <circle cx="17" cy="40" r="2.6" fill="#FFFFFF" opacity="0.5"/>
+            <circle cx="39" cy="41" r="2.6" fill="#FFFFFF" opacity="0.5"/>
+          </svg>`
+        },
+        /* 8: Armut */
+        {
+          ad: 'Armut',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 14V7" stroke="#7A4B2A" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M33 12C39 7 46 9 47 14C42 17 37 16 33 12Z" fill="#2BB673"/>
+            <path d="M32 15C26 15 23 22 21 29C17 35 15 41 17 48C19 54 25 57 32 57C39 57 45 54 47 48C49 41 47 35 43 29C41 22 38 15 32 15Z" fill="#A7D948" stroke="#79AB24" stroke-width="2.2"/>
+            <path d="M24 39C23 43 24 47 26 49" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          </svg>`
+        },
+        /* 9: Ananas */
+        {
+          ad: 'Ananas',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 7L27 22H37L32 7Z" fill="#2BB673"/>
+            <path d="M21 12L25 23H32L21 12Z" fill="#2EC982"/>
+            <path d="M43 12L39 23H32L43 12Z" fill="#2EC982"/>
+            <ellipse cx="32" cy="39" rx="16" ry="18" fill="#FFC933" stroke="#D99B00" stroke-width="2.4"/>
+            <path d="M21 31L43 47M21 47L43 31M25 25L45 40M19 39L39 53" stroke="#E09B00" stroke-width="2" opacity="0.7"/>
           </svg>`
         }
       ]
@@ -245,52 +380,63 @@
       id: 'sekiller',
       ad: 'Şekiller',
       semboller: [
-        /* 1: Yıldız */
         {
           ad: 'Yıldız',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M32 7L39.6 22.6L56.8 25L44.2 37L47.4 54L32 45.8L16.6 54L19.8 37L7.2 25L24.4 22.6L32 7Z" fill="#FFC933" stroke="#E09B00" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M32 14L36.5 23.5" stroke="#FFF6C4" stroke-width="3" stroke-linecap="round"/>
           </svg>`
         },
-        /* 2: Kalp */
         {
           ad: 'Kalp',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M32 54C32 54 10 40.5 10 24.5C10 16.5 16.2 11 23 11C27.5 11 30.6 13.6 32 16.8C33.4 13.6 36.5 11 41 11C47.8 11 54 16.5 54 24.5C54 40.5 32 54 32 54Z" fill="#FF5C77" stroke="#D93855" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M18 22C18 18.5 21 16.5 24 16.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
           </svg>`
         },
-        /* 3: Üçgen */
         {
           ad: 'Üçgen',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M32 10L54 50H10L32 10Z" fill="#2EC982" stroke="#1C9A60" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M32 20L42 39" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.35"/>
           </svg>`
         },
-        /* 4: Kare */
         {
           ad: 'Kare',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <rect x="11" y="11" width="42" height="42" rx="10" fill="#3D8BFF" stroke="#2266D1" stroke-width="3.2"/>
-            <path d="M19 20H32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
           </svg>`
         },
-        /* 5: Daire */
         {
           ad: 'Daire',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="32" r="22" fill="#FF921C" stroke="#D97000" stroke-width="3.2"/>
-            <path d="M21 21C24 17.5 29 16 34 16.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
           </svg>`
         },
-        /* 6: Altıgen */
         {
           ad: 'Altıgen',
           svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M32 8L53 20V44L32 56L11 44V20L32 8Z" fill="#8A6CE8" stroke="#6645C9" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M22 19L32 13.5L42 19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+          </svg>`
+        },
+        {
+          ad: 'Elmas',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 7L54 32L32 57L10 32L32 7Z" fill="#2EC4B6" stroke="#1B968B" stroke-width="3.2" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          ad: 'Ay',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M41 11C28 11 17 21 17 34C17 47 28 55 41 53C46 52 50 49 52 46C41 47 32 40 32 30C32 21 36 14 41 11Z" fill="#F4A261" stroke="#CC7835" stroke-width="3" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          ad: 'Çiçek',
+          svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <g fill="#F06595" stroke="#C94270" stroke-width="2.2">
+              <circle cx="32" cy="17" r="9"/><circle cx="47" cy="27" r="9"/>
+              <circle cx="41" cy="45" r="9"/><circle cx="23" cy="45" r="9"/>
+              <circle cx="17" cy="27" r="9"/>
+            </g>
+            <circle cx="32" cy="32" r="9" fill="#FFD166" stroke="#D99B00" stroke-width="2.2"/>
           </svg>`
         }
       ]
@@ -305,7 +451,10 @@
         { num: 3, fill: '#2EC982', stroke: '#1E9B61' },
         { num: 4, fill: '#FF9F1C', stroke: '#D97E00' },
         { num: 5, fill: '#8A6CE8', stroke: '#6949C9' },
-        { num: 6, fill: '#2EC4B6', stroke: '#1E998D' }
+        { num: 6, fill: '#2EC4B6', stroke: '#1E998D' },
+        { num: 7, fill: '#F06595', stroke: '#C7406E' },
+        { num: 8, fill: '#5C7CFA', stroke: '#3B5BDB' },
+        { num: 9, fill: '#94D82D', stroke: '#6EA819' }
       ].map((r) => ({
         ad: String(r.num),
         svg: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -317,7 +466,7 @@
   };
 
   /* ========================================================================
-     3. Tek Çözümlü Sudoku Bulmaca Üreteci (Backtracking + MRV)
+     3. Bitmask MRV Hızlandırmalı Tek Çözümlü Sudoku Üreteci (4x4, 6x6, 9x9)
      ======================================================================== */
   function karistir(dizi) {
     const a = dizi.slice();
@@ -330,90 +479,177 @@
     return a;
   }
 
-  function gecerliMi(grid, size, boxRows, boxCols, row, col, val) {
-    for (let c = 0; c < size; c++) {
-      if (grid[row][c] === val) return false;
-    }
+  function kutuIndex(r, c, boxRows, boxCols, boxesPerRow) {
+    return Math.floor(r / boxRows) * boxesPerRow + Math.floor(c / boxCols);
+  }
+
+  function cozumSay(grid, size, boxRows, boxCols, limit) {
+    const boxesPerRow = size / boxCols;
+    const fullMask = ((1 << size) - 1) << 1;
+    const rowMask = new Int32Array(size);
+    const colMask = new Int32Array(size);
+    const boxMask = new Int32Array(size);
+
     for (let r = 0; r < size; r++) {
-      if (grid[r][col] === val) return false;
-    }
-    const br = Math.floor(row / boxRows) * boxRows;
-    const bc = Math.floor(col / boxCols) * boxCols;
-    for (let r = br; r < br + boxRows; r++) {
-      for (let c = bc; c < bc + boxCols; c++) {
-        if (grid[r][c] === val) return false;
+      for (let c = 0; c < size; c++) {
+        const v = grid[r][c];
+        if (v !== 0) {
+          const bit = 1 << v;
+          const b = kutuIndex(r, c, boxRows, boxCols, boxesPerRow);
+          if ((rowMask[r] & bit) || (colMask[c] & bit) || (boxMask[b] & bit)) return 0;
+          rowMask[r] |= bit;
+          colMask[c] |= bit;
+          boxMask[b] |= bit;
+        }
       }
     }
-    return true;
+
+    function ara(kalanLimit) {
+      let bestR = -1;
+      let bestC = -1;
+      let bestAvail = 0;
+      let bestCount = 99;
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === 0) {
+            const b = kutuIndex(r, c, boxRows, boxCols, boxesPerRow);
+            const avail = fullMask & ~(rowMask[r] | colMask[c] | boxMask[b]);
+            if (avail === 0) return 0;
+            let cnt = 0;
+            let m = avail;
+            while (m) { m &= m - 1; cnt++; }
+            if (cnt < bestCount) {
+              bestCount = cnt;
+              bestR = r;
+              bestC = c;
+              bestAvail = avail;
+              if (cnt === 1) break;
+            }
+          }
+        }
+        if (bestCount === 1) break;
+      }
+
+      if (bestR === -1) return 1;
+
+      const b = kutuIndex(bestR, bestC, boxRows, boxCols, boxesPerRow);
+      let count = 0;
+      for (let v = 1; v <= size; v++) {
+        const bit = 1 << v;
+        if (bestAvail & bit) {
+          grid[bestR][bestC] = v;
+          rowMask[bestR] |= bit;
+          colMask[bestC] |= bit;
+          boxMask[b] |= bit;
+
+          count += ara(kalanLimit - count);
+
+          grid[bestR][bestC] = 0;
+          rowMask[bestR] &= ~bit;
+          colMask[bestC] &= ~bit;
+          boxMask[b] &= ~bit;
+
+          if (count >= kalanLimit) return count;
+        }
+      }
+      return count;
+    }
+
+    return ara(limit);
   }
 
   function tamTahtaUret(size, boxRows, boxCols) {
+    const boxesPerRow = size / boxCols;
+    const fullMask = ((1 << size) - 1) << 1;
     const grid = Array.from({ length: size }, () => Array(size).fill(0));
+    const rowMask = new Int32Array(size);
+    const colMask = new Int32Array(size);
+    const boxMask = new Int32Array(size);
     const sayilar = Array.from({ length: size }, (_, i) => i + 1);
 
-    function doldur(idx) {
-      if (idx === size * size) return true;
-      const r = Math.floor(idx / size);
-      const c = idx % size;
-      const adaylar = karistir(sayilar);
-      for (let i = 0; i < adaylar.length; i++) {
-        const val = adaylar[i];
-        if (gecerliMi(grid, size, boxRows, boxCols, r, c, val)) {
-          grid[r][c] = val;
-          if (doldur(idx + 1)) return true;
-          grid[r][c] = 0;
+    /* 9x9 için bağımsız çapraz 3x3 kutuları önceden doldurarak hızı maksimize et */
+    if (size === 9) {
+      for (let k = 0; k < 9; k += 3) {
+        const karisik = karistir(sayilar);
+        let idx = 0;
+        for (let r = k; r < k + 3; r++) {
+          for (let c = k; c < k + 3; c++) {
+            const v = karisik[idx++];
+            const bit = 1 << v;
+            const b = kutuIndex(r, c, 3, 3, 3);
+            grid[r][c] = v;
+            rowMask[r] |= bit;
+            colMask[c] |= bit;
+            boxMask[b] |= bit;
+          }
         }
+      }
+    }
+
+    function doldur() {
+      let bestR = -1;
+      let bestC = -1;
+      let bestAvail = 0;
+      let bestCount = 99;
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === 0) {
+            const b = kutuIndex(r, c, boxRows, boxCols, boxesPerRow);
+            const avail = fullMask & ~(rowMask[r] | colMask[c] | boxMask[b]);
+            if (avail === 0) return false;
+            let cnt = 0;
+            let m = avail;
+            while (m) { m &= m - 1; cnt++; }
+            if (cnt < bestCount) {
+              bestCount = cnt;
+              bestR = r;
+              bestC = c;
+              bestAvail = avail;
+              if (cnt === 1) break;
+            }
+          }
+        }
+        if (bestCount === 1) break;
+      }
+
+      if (bestR === -1) return true;
+
+      const adaylar = [];
+      for (let v = 1; v <= size; v++) {
+        if (bestAvail & (1 << v)) adaylar.push(v);
+      }
+      const sirali = karistir(adaylar);
+      const b = kutuIndex(bestR, bestC, boxRows, boxCols, boxesPerRow);
+
+      for (let i = 0; i < sirali.length; i++) {
+        const v = sirali[i];
+        const bit = 1 << v;
+        grid[bestR][bestC] = v;
+        rowMask[bestR] |= bit;
+        colMask[bestC] |= bit;
+        boxMask[b] |= bit;
+
+        if (doldur()) return true;
+
+        grid[bestR][bestC] = 0;
+        rowMask[bestR] &= ~bit;
+        colMask[bestC] &= ~bit;
+        boxMask[b] &= ~bit;
       }
       return false;
     }
 
-    doldur(0);
+    doldur();
     return grid;
   }
 
-  /* En az adaylı (MRV) hücre seçimiyle en fazla 'limit' adet çözüm sayar */
-  function cozumSay(grid, size, boxRows, boxCols, limit) {
-    let bestR = -1;
-    let bestC = -1;
-    let bestCandidates = null;
+  function bulmacaUret(bolum) {
+    const { size, boxRows, boxCols, empties } = bolum;
+    let enIyi = null;
 
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (grid[r][c] === 0) {
-          const candidates = [];
-          for (let val = 1; val <= size; val++) {
-            if (gecerliMi(grid, size, boxRows, boxCols, r, c, val)) {
-              candidates.push(val);
-            }
-          }
-          if (candidates.length === 0) return 0;
-          if (!bestCandidates || candidates.length < bestCandidates.length) {
-            bestR = r;
-            bestC = c;
-            bestCandidates = candidates;
-            if (candidates.length === 1) break;
-          }
-        }
-      }
-      if (bestCandidates && bestCandidates.length === 1) break;
-    }
-
-    if (bestR === -1) return 1;
-
-    let count = 0;
-    for (let i = 0; i < bestCandidates.length; i++) {
-      grid[bestR][bestC] = bestCandidates[i];
-      count += cozumSay(grid, size, boxRows, boxCols, limit - count);
-      grid[bestR][bestC] = 0;
-      if (count >= limit) return count;
-    }
-    return count;
-  }
-
-  function bulmacaUret(zorluk) {
-    const { size, boxRows, boxCols, empties } = zorluk;
-
-    for (let deneme = 0; deneme < 8; deneme++) {
+    for (let deneme = 0; deneme < 4; deneme++) {
       const cozum = tamTahtaUret(size, boxRows, boxCols);
       const bulmaca = cozum.map((row) => row.slice());
       const hucreler = karistir(Array.from({ length: size * size }, (_, i) => i));
@@ -434,61 +670,117 @@
         }
       }
 
+      enIyi = { cozum, bulmaca };
       if (silinen >= empties - 1) {
-        return { cozum, bulmaca };
+        return enIyi;
       }
     }
-
-    /* Güvenli yedek (son denemeyi döndür) */
-    const cozum = tamTahtaUret(size, boxRows, boxCols);
-    const bulmaca = cozum.map((row) => row.slice());
-    const hucreler = karistir(Array.from({ length: size * size }, (_, i) => i));
-    let silinen = 0;
-    for (let i = 0; i < hucreler.length && silinen < empties; i++) {
-      const r = Math.floor(hucreler[i] / size);
-      const c = hucreler[i] % size;
-      const yedek = bulmaca[r][c];
-      bulmaca[r][c] = 0;
-      const kopya = bulmaca.map((row) => row.slice());
-      if (cozumSay(kopya, size, boxRows, boxCols, 2) === 1) {
-        silinen += 1;
-      } else {
-        bulmaca[r][c] = yedek;
-      }
-    }
-    return { cozum, bulmaca };
+    return enIyi;
   }
 
   /* ========================================================================
-     4. Oyun Durumu ve DOM Referansları
+     4. İlerleme (localStorage) ve Durum Yönetimi
      ======================================================================== */
+  function okuIlerleme() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return { yildizlar: {}, enIyiSure: {} };
+      const p = JSON.parse(raw);
+      return {
+        yildizlar: p.yildizlar && typeof p.yildizlar === 'object' ? p.yildizlar : {},
+        enIyiSure: p.enIyiSure && typeof p.enIyiSure === 'object' ? p.enIyiSure : {}
+      };
+    } catch (_) {
+      return { yildizlar: {}, enIyiSure: {} };
+    }
+  }
+
+  function yazIlerleme(veri) {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(veri));
+    } catch (_) {}
+  }
+
+  function okuTema() {
+    try {
+      const t = localStorage.getItem(TEMA_KEY);
+      return t && TEMALAR[t] ? t : 'hayvanlar';
+    } catch (_) {
+      return 'hayvanlar';
+    }
+  }
+
+  function kaydetTema(temaId) {
+    try {
+      localStorage.setItem(TEMA_KEY, temaId);
+    } catch (_) {}
+  }
+
   const durum = {
-    zorlukId: 'baslangic',
-    temaId: 'hayvanlar',
+    ekran: 'harita', // 'harita' | 'oyun'
+    dunyaId: 'dunya-4',
+    temaId: okuTema(),
+    ilerleme: okuIlerleme(),
+    aktifBolum: BOLUMLER[0],
     cozum: [],
     baslangic: [],
     tahta: [],
-    secili: null, // { r, c } veya null
+    secili: null,
     tamamlandi: false,
-    cakismaZamanlayici: null
+    cakismaZamanlayici: null,
+    gecenSaniye: 0,
+    sureZamanlayici: null,
+    dogruSeri: 0
   };
 
-  const dom = {
-    tahta: null,
-    tepsi: null,
-    temaSecici: null,
-    zorlukSecici: null,
-    btnSilgi: null,
-    btnIpucu: null,
-    btnYeni: null,
-    zaferKatman: null,
-    zaferYildizlar: null,
-    zaferAlt: null,
-    btnZaferYeni: null
-  };
+  const dom = {};
 
-  function aktifZorluk() {
-    return ZORLUKLAR[durum.zorlukId] || ZORLUKLAR.baslangic;
+  function oyuncuHitap() {
+    return window.CocukOyuncu ? window.CocukOyuncu.hitap() : 'Şampiyon';
+  }
+
+  function sureBicimle(sn) {
+    const toplam = Math.max(0, Math.floor(sn));
+    const dk = Math.floor(toplam / 60);
+    const s = toplam % 60;
+    return `${String(dk).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function sureyeGoreYildiz(bolum, sn) {
+    if (sn <= bolum.hedef3) return 3;
+    if (sn <= bolum.hedef2) return 2;
+    return 1;
+  }
+
+  function bolumYildizi(bolumNo) {
+    return Number(durum.ilerleme.yildizlar[bolumNo]) || 0;
+  }
+
+  function bolumAcikMi(bolumNo) {
+    const bolum = BOLUMLER.find((b) => b.no === bolumNo);
+    if (!bolum) return false;
+    const dunya = DUNYALAR.find((d) => d.id === bolum.dunyaId);
+    if (!dunya) return false;
+    if (bolumNo === dunya.ilkBolum) return true;
+    return bolumYildizi(bolumNo - 1) > 0;
+  }
+
+  function dunyadaSiradakiBolum(dunyaId) {
+    const dunya = DUNYALAR.find((d) => d.id === dunyaId) || DUNYALAR[0];
+    for (let no = dunya.ilkBolum; no <= dunya.sonBolum; no++) {
+      if (bolumAcikMi(no) && bolumYildizi(no) === 0) return no;
+    }
+    return dunya.sonBolum;
+  }
+
+  function dunyaYildizToplami(dunyaId) {
+    const dunya = DUNYALAR.find((d) => d.id === dunyaId);
+    if (!dunya) return 0;
+    let t = 0;
+    for (let no = dunya.ilkBolum; no <= dunya.sonBolum; no++) {
+      t += bolumYildizi(no);
+    }
+    return t;
   }
 
   function aktifTema() {
@@ -497,13 +789,227 @@
 
   function sembolVerisi(val) {
     if (!val || val < 1) return null;
-    const tema = aktifTema();
-    return tema.semboller[val - 1] || null;
+    return aktifTema().semboller[val - 1] || null;
   }
 
+  /* ========================================================================
+     5. Ekran Geçişleri ve Zamanlayıcı
+     ======================================================================== */
+  function zamanlayiciDurdur() {
+    if (durum.sureZamanlayici) {
+      clearInterval(durum.sureZamanlayici);
+      durum.sureZamanlayici = null;
+    }
+  }
+
+  function sureGuncelleGorunum() {
+    if (dom.sureMetin) {
+      dom.sureMetin.textContent = sureBicimle(durum.gecenSaniye);
+    }
+    if (dom.canliYildizlar && durum.aktifBolum) {
+      const y = sureyeGoreYildiz(durum.aktifBolum, durum.gecenSaniye);
+      let html = '';
+      for (let i = 1; i <= 3; i++) {
+        html += `<span class="${i <= y ? 'cy-aktif' : 'cy-sonuk'}">★</span>`;
+      }
+      dom.canliYildizlar.innerHTML = html;
+    }
+  }
+
+  function zamanlayiciBaslat() {
+    zamanlayiciDurdur();
+    durum.gecenSaniye = 0;
+    sureGuncelleGorunum();
+    durum.sureZamanlayici = setInterval(() => {
+      if (durum.tamamlandi || durum.ekran !== 'oyun') return;
+      durum.gecenSaniye += 1;
+      sureGuncelleGorunum();
+    }, 1000);
+  }
+
+  function geriBildirimYaz(metin, ton) {
+    if (!dom.geriBildirimBalon || !dom.geriBildirimMetin) return;
+    dom.geriBildirimMetin.textContent = metin;
+    dom.geriBildirimBalon.classList.remove('ton-olumlu', 'ton-uyari');
+    if (ton === 'olumlu') dom.geriBildirimBalon.classList.add('ton-olumlu');
+    if (ton === 'uyari') dom.geriBildirimBalon.classList.add('ton-uyari');
+  }
+
+  function haritaEkraniniGoster() {
+    zamanlayiciDurdur();
+    cakismalariTemizle();
+    zaferEkraniGizle();
+
+    durum.ekran = 'harita';
+    dom.ekranOyun.classList.add('gizli');
+    dom.ekranHarita.classList.remove('gizli');
+
+    dunyaSeciciCiz();
+    sagaHaritaCiz();
+    selamGuncelle();
+  }
+
+  function oyunEkraniniGoster() {
+    durum.ekran = 'oyun';
+    dom.ekranHarita.classList.add('gizli');
+    dom.ekranOyun.classList.remove('gizli');
+    oyunSesButonuSenkronizeEt();
+  }
+
+  /* ========================================================================
+     6. Ekran 1: Kurulum ve Candy Crush Saga Haritası Çizimi
+     ======================================================================== */
+  function selamGuncelle() {
+    if (!dom.haritaSelam) return;
+    const isim = window.CocukOyuncu ? window.CocukOyuncu.isim() : '';
+    dom.haritaSelam.textContent = isim ? `Hoş geldin, ${isim}!` : 'Oyuncu Adın';
+  }
+
+  function temaSeciciCiz() {
+    if (!dom.temaSecici) return;
+    dom.temaSecici.innerHTML = '';
+
+    Object.values(TEMALAR).forEach((tema) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tema-btn' + (tema.id === durum.temaId ? ' aktif' : '');
+      btn.dataset.tema = tema.id;
+      btn.setAttribute('aria-pressed', String(tema.id === durum.temaId));
+      btn.setAttribute('aria-label', `${tema.ad} teması`);
+      btn.innerHTML = `
+        ${tema.semboller[0].svg}
+        <span class="tema-btn-etiket">${tema.ad}</span>
+      `;
+      btn.addEventListener('click', () => {
+        durum.temaId = tema.id;
+        kaydetTema(tema.id);
+        if (window.CocukSes) window.CocukSes.tikla();
+        temaSeciciCiz();
+      });
+      dom.temaSecici.appendChild(btn);
+    });
+  }
+
+  function dunyaSeciciCiz() {
+    if (!dom.dunyaSecici) return;
+    dom.dunyaSecici.innerHTML = '';
+
+    DUNYALAR.forEach((dunya) => {
+      const aktif = dunya.id === durum.dunyaId;
+      const yildiz = dunyaYildizToplami(dunya.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `dunya-btn ${dunya.btnSinif}${aktif ? ' aktif' : ''}`;
+      btn.dataset.dunya = dunya.id;
+      btn.setAttribute('aria-pressed', String(aktif));
+      btn.setAttribute('aria-label', `${dunya.ad} (${dunya.boyutEtiket})`);
+      btn.innerHTML = `
+        <span class="dunya-btn-boyut">${dunya.boyutEtiket}</span>
+        <span class="dunya-btn-ad">${dunya.kisaAd}</span>
+        <span class="dunya-btn-yildiz">★ ${yildiz}/30</span>
+      `;
+      btn.addEventListener('click', () => {
+        if (durum.dunyaId === dunya.id) return;
+        durum.dunyaId = dunya.id;
+        if (window.CocukSes) window.CocukSes.tikla();
+        haritaUyariGizle();
+        dunyaSeciciCiz();
+        sagaHaritaCiz();
+      });
+      dom.dunyaSecici.appendChild(btn);
+    });
+  }
+
+  function haritaUyariGoster(mesaj) {
+    if (!dom.haritaUyari) return;
+    dom.haritaUyari.textContent = mesaj;
+    dom.haritaUyari.classList.remove('gizli');
+  }
+
+  function haritaUyariGizle() {
+    if (!dom.haritaUyari) return;
+    dom.haritaUyari.classList.add('gizli');
+  }
+
+  function sagaHaritaCiz() {
+    const dunya = DUNYALAR.find((d) => d.id === durum.dunyaId) || DUNYALAR[0];
+    const siradakiNo = dunyadaSiradakiBolum(dunya.id);
+    const dunyaYildiz = dunyaYildizToplami(dunya.id);
+
+    dom.haritaSahne.className = `harita-sahne ${dunya.sinif}`;
+    dom.haritaDunyaBaslik.textContent = `${dunya.ad} • ${dunya.boyutEtiket}`;
+    dom.haritaDunyaAlt.textContent = `Bölüm ${dunya.ilkBolum}–${dunya.sonBolum} • Süreye göre 1–3 yıldız kazan!`;
+    dom.haritaDunyaYildiz.textContent = `★ ${dunyaYildiz} / 30`;
+    dom.siradakiBolumYazi.textContent = `Bölüm ${siradakiNo} Oyna`;
+
+    /* Kıvrımlı SVG yolunu çiz */
+    const W = 360;
+    const H = 540;
+    const pts = SAGA_NOKTALAR.map((p) => ({ x: (p.x / 100) * W, y: (p.y / 100) * H }));
+    let dPath = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i++) {
+      const prev = pts[i - 1];
+      const curr = pts[i];
+      const mx = (prev.x + curr.x) / 2;
+      const my = (prev.y + curr.y) / 2;
+      dPath += ` Q ${prev.x} ${my} ${mx} ${my} T ${curr.x} ${curr.y}`;
+    }
+
+    dom.sagaYolSvg.innerHTML = `
+      <path d="${dPath}" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${dPath}" fill="none" stroke="#E2B972" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 14"/>
+    `;
+
+    /* 10 bölüm düğümünü yerleştir */
+    dom.sagaDugumler.innerHTML = '';
+    for (let i = 0; i < 10; i++) {
+      const no = dunya.ilkBolum + i;
+      const pt = SAGA_NOKTALAR[i];
+      const acik = bolumAcikMi(no);
+      const yildiz = bolumYildizi(no);
+      const siradakiMi = no === siradakiNo && yildiz === 0;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'saga-dugum ' + (yildiz > 0 ? 'tamamlandi' : (siradakiMi ? 'siradaki' : (acik ? 'siradaki' : 'kilitli')));
+      btn.style.left = `${pt.x}%`;
+      btn.style.top = `${pt.y}%`;
+      btn.dataset.bolum = String(no);
+      btn.setAttribute('aria-label', acik ? `Bölüm ${no} (${yildiz} yıldız)` : `Bölüm ${no} kilitli`);
+
+      if (acik) {
+        let yildizHtml = '<span class="saga-dugum-yildiz" aria-hidden="true">';
+        for (let s = 1; s <= 3; s++) {
+          yildizHtml += `<span class="${s <= yildiz ? 'y-dolu' : 'y-bos'}">★</span>`;
+        }
+        yildizHtml += '</span>';
+        btn.innerHTML = `<span class="saga-dugum-no">${no}</span>${yildizHtml}`;
+        btn.addEventListener('click', () => {
+          if (window.CocukSes) window.CocukSes.tikla();
+          bolumBaslat(no);
+        });
+      } else {
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="10" rx="3" fill="#8B93A3" stroke="#5E677A" stroke-width="2"/>
+            <path d="M8.5 10V7.5C8.5 5.6 10 4 12 4C14 4 15.5 5.6 15.5 7.5V10" stroke="#5E677A" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `;
+        btn.addEventListener('click', () => {
+          if (window.CocukSes) window.CocukSes.nazikUyari();
+          haritaUyariGoster(`Önce Bölüm ${no - 1}'i tamamla, ${oyuncuHitap()}!`);
+        });
+      }
+
+      dom.sagaDugumler.appendChild(btn);
+    }
+  }
+
+  /* ========================================================================
+     7. Ekran 2: Oyun Tahtası, Çakışma, İpucu ve Zafer
+     ======================================================================== */
   function hucreElementi(r, c) {
-    if (!dom.tahta) return null;
-    return dom.tahta.querySelector(`.hucre[data-row="${r}"][data-col="${c}"]`);
+    return dom.tahta ? dom.tahta.querySelector(`.hucre[data-row="${r}"][data-col="${c}"]`) : null;
   }
 
   function cakismalariTemizle() {
@@ -522,54 +1028,6 @@
     });
   }
 
-  /* ========================================================================
-     5. Arayüz Çizim Fonksiyonları
-     ======================================================================== */
-  function temaButonlariniCiz() {
-    if (!dom.temaSecici) return;
-    dom.temaSecici.innerHTML = '';
-
-    Object.values(TEMALAR).forEach((tema) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tema-btn' + (tema.id === durum.temaId ? ' aktif' : '');
-      btn.dataset.tema = tema.id;
-      btn.setAttribute('aria-pressed', String(tema.id === durum.temaId));
-      btn.setAttribute('aria-label', `${tema.ad} teması`);
-      btn.innerHTML = `
-        ${tema.semboller[0].svg}
-        <span class="tema-btn-etiket">${tema.ad}</span>
-      `;
-      btn.addEventListener('click', () => {
-        if (durum.temaId === tema.id) return;
-        durum.temaId = tema.id;
-        if (window.CocukSes) window.CocukSes.tikla();
-        temaButonlariniGuncelle();
-        tahtaSembolleriniGuncelle();
-        tepsiCiz();
-      });
-      dom.temaSecici.appendChild(btn);
-    });
-  }
-
-  function temaButonlariniGuncelle() {
-    if (!dom.temaSecici) return;
-    dom.temaSecici.querySelectorAll('.tema-btn').forEach((btn) => {
-      const seciliMi = btn.dataset.tema === durum.temaId;
-      btn.classList.toggle('aktif', seciliMi);
-      btn.setAttribute('aria-pressed', String(seciliMi));
-    });
-  }
-
-  function zorlukButonlariniGuncelle() {
-    if (!dom.zorlukSecici) return;
-    dom.zorlukSecici.querySelectorAll('.zorluk-btn').forEach((btn) => {
-      const seciliMi = btn.dataset.zorluk === durum.zorlukId;
-      btn.classList.toggle('aktif', seciliMi);
-      btn.setAttribute('aria-pressed', String(seciliMi));
-    });
-  }
-
   function guncelleHucreIcerik(el, r, c) {
     const val = durum.tahta[r][c];
     const sabit = durum.baslangic[r][c] !== 0;
@@ -580,17 +1038,13 @@
     el.classList.toggle('kullanici', !sabit && val !== 0);
     el.dataset.val = String(val);
 
-    const konumEtiketi = `Satır ${r + 1}, Sütun ${c + 1}`;
-    if (sembol) {
-      el.setAttribute('aria-label', `${konumEtiketi}: ${sembol.ad}${sabit ? ' (sabit)' : ''}`);
-    } else {
-      el.setAttribute('aria-label', `${konumEtiketi}: boş`);
-    }
+    const konum = `Satır ${r + 1}, Sütun ${c + 1}`;
+    el.setAttribute('aria-label', sembol ? `${konum}: ${sembol.ad}${sabit ? ' (sabit)' : ''}` : `${konum}: boş`);
   }
 
   function secimGorunumunuGuncelle() {
     if (!dom.tahta) return;
-    const { boxRows, boxCols } = aktifZorluk();
+    const { boxRows, boxCols } = durum.aktifBolum;
     const sel = durum.secili;
     const selBox = sel ? Math.floor(sel.r / boxRows) * 10 + Math.floor(sel.c / boxCols) : -1;
 
@@ -609,9 +1063,7 @@
   }
 
   function tahtayiCiz() {
-    if (!dom.tahta) return;
-    const { size, boxRows, boxCols } = aktifZorluk();
-
+    const { size, boxRows, boxCols } = durum.aktifBolum;
     dom.tahta.className = `sudoku-tahta mod-${size}`;
     dom.tahta.innerHTML = '';
 
@@ -643,24 +1095,12 @@
         dom.tahta.appendChild(kutu);
       }
     }
-
     secimGorunumunuGuncelle();
   }
 
-  function tahtaSembolleriniGuncelle() {
-    if (!dom.tahta) return;
-    dom.tahta.querySelectorAll('.hucre').forEach((el) => {
-      const r = Number(el.dataset.row);
-      const c = Number(el.dataset.col);
-      guncelleHucreIcerik(el, r, c);
-    });
-  }
-
   function tepsiCiz() {
-    if (!dom.tepsi) return;
-    const { size } = aktifZorluk();
+    const { size } = durum.aktifBolum;
     const tema = aktifTema();
-
     dom.tepsi.className = `sembol-tepsi adet-${size}`;
     dom.tepsi.innerHTML = '';
 
@@ -677,11 +1117,20 @@
     }
   }
 
-  /* ========================================================================
-     6. Oynanış, Çakışma Rehberi, İpucu ve Oyun Sonu
-     ======================================================================== */
+  function hedefBilgiCiz() {
+    const b = durum.aktifBolum;
+    if (!dom.hedefBilgi) return;
+    dom.hedefBilgi.innerHTML = `
+      <span><strong>★★★</strong> ≤ ${sureBicimle(b.hedef3)}</span>
+      <span>•</span>
+      <span><strong>★★</strong> ≤ ${sureBicimle(b.hedef2)}</span>
+      <span>•</span>
+      <span><strong>★</strong> Tamamla</span>
+    `;
+  }
+
   function cakisanHucreleriBul(r, c, val) {
-    const { size, boxRows, boxCols } = aktifZorluk();
+    const { size, boxRows, boxCols } = durum.aktifBolum;
     const cakisanlar = [];
     const eklendi = new Set();
 
@@ -709,16 +1158,22 @@
     return cakisanlar;
   }
 
+  function kalanBosSayisi() {
+    const { size } = durum.aktifBolum;
+    let bos = 0;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (durum.tahta[r][c] === 0) bos++;
+      }
+    }
+    return bos;
+  }
+
   function hucreyeTiklandi(r, c) {
     if (durum.tamamlandi) return;
     cakismalariTemizle();
+    if (durum.baslangic[r][c] !== 0) return;
 
-    /* Sabit hücreler kilitlidir */
-    if (durum.baslangic[r][c] !== 0) {
-      return;
-    }
-
-    /* Kullanıcının koyduğu ve zaten seçili olan hücreye tekrar dokununca temizle */
     if (durum.secili && durum.secili.r === r && durum.secili.c === c && durum.tahta[r][c] !== 0) {
       durum.tahta[r][c] = 0;
       const el = hucreElementi(r, c);
@@ -733,8 +1188,7 @@
   }
 
   function bosHucreleriDavetEt() {
-    if (!dom.tahta) return;
-    const { size } = aktifZorluk();
+    const { size } = durum.aktifBolum;
     for (let r = 0; r < size; r++) {
       for (let c = 0; c < size; c++) {
         if (durum.tahta[r][c] === 0) {
@@ -749,12 +1203,22 @@
     }
   }
 
+  const OLUMLU_MESAJLAR = [
+    (ad) => `Harika hamle, ${ad}!`,
+    (ad) => `Süpersin ${ad}, devam et!`,
+    (ad) => `Çok iyi gidiyorsun, ${ad}!`,
+    (ad) => `Aferin sana, ${ad}!`
+  ];
+
   function semboleTiklandi(val) {
     if (durum.tamamlandi) return;
     cakismalariTemizle();
 
+    const ad = oyuncuHitap();
+
     if (!durum.secili) {
       if (window.CocukSes) window.CocukSes.tikla();
+      geriBildirimYaz(`Önce boş bir kutuya dokun, ${ad}!`, '');
       bosHucreleriDavetEt();
       return;
     }
@@ -762,7 +1226,6 @@
     const { r, c } = durum.secili;
     if (durum.baslangic[r][c] !== 0) return;
 
-    /* Aynı sembole tekrar basılırsa temizle */
     if (durum.tahta[r][c] === val) {
       durum.tahta[r][c] = 0;
       const el = hucreElementi(r, c);
@@ -771,13 +1234,14 @@
       return;
     }
 
-    /* Anlık çakışma kontrolü */
     const cakisanlar = cakisanHucreleriBul(r, c, val);
     if (cakisanlar.length > 0) {
+      durum.dogruSeri = 0;
       if (window.CocukSes) window.CocukSes.nazikUyari();
+      const sembol = sembolVerisi(val);
+      geriBildirimYaz(`Dikkat ${ad}, ${sembol ? sembol.ad : 'bu sembol'} burada zaten var!`, 'uyari');
 
       const hedefEl = hucreElementi(r, c);
-      const sembol = sembolVerisi(val);
       if (hedefEl && sembol) {
         hedefEl.innerHTML = sembol.svg;
         hedefEl.classList.remove('cakisma-titreme');
@@ -800,8 +1264,8 @@
       return;
     }
 
-    /* Geçerli yerleştirme */
     durum.tahta[r][c] = val;
+    durum.dogruSeri += 1;
     const el = hucreElementi(r, c);
     if (el) {
       guncelleHucreIcerik(el, r, c);
@@ -811,18 +1275,25 @@
     }
 
     if (window.CocukSes) window.CocukSes.yerlestir();
+
+    const kalan = kalanBosSayisi();
+    if (kalan > 0 && kalan <= 2) {
+      geriBildirimYaz(`Az kaldı ${ad}, son ${kalan} kutu!`, 'olumlu');
+    } else if (kalan > 0) {
+      const msgFn = OLUMLU_MESAJLAR[durum.dogruSeri % OLUMLU_MESAJLAR.length];
+      geriBildirimYaz(msgFn(ad), 'olumlu');
+    }
+
     tamamlanmaKontrolEt();
   }
 
   function silgiyeTiklandi() {
     if (durum.tamamlandi) return;
     cakismalariTemizle();
-
     if (!durum.secili) {
       if (window.CocukSes) window.CocukSes.tikla();
       return;
     }
-
     const { r, c } = durum.secili;
     if (durum.baslangic[r][c] !== 0) return;
 
@@ -838,26 +1309,21 @@
     if (durum.tamamlandi) return;
     cakismalariTemizle();
 
-    const { size } = aktifZorluk();
+    const { size } = durum.aktifBolum;
     let hedef = null;
 
-    /* Önce seçili boş hücreyi tercih et */
     if (durum.secili && durum.baslangic[durum.secili.r][durum.secili.c] === 0 && durum.tahta[durum.secili.r][durum.secili.c] === 0) {
       hedef = { r: durum.secili.r, c: durum.secili.c };
     } else {
-      /* Yoksa rastgele bir boş (veya çözümden farklı) hücre seç */
       const boslar = [];
       for (let r = 0; r < size; r++) {
         for (let c = 0; c < size; c++) {
-          if (durum.tahta[r][c] === 0) {
-            boslar.push({ r, c });
-          }
+          if (durum.tahta[r][c] === 0) boslar.push({ r, c });
         }
       }
       if (boslar.length > 0) {
         hedef = boslar[Math.floor(Math.random() * boslar.length)];
       } else {
-        /* Tüm hücreler dolu ama henüz tamamlanmadıysa hatalı bir kullanıcı hücresini düzelt */
         for (let r = 0; r < size; r++) {
           for (let c = 0; c < size; c++) {
             if (durum.baslangic[r][c] === 0 && durum.tahta[r][c] !== durum.cozum[r][c]) {
@@ -873,8 +1339,7 @@
     if (!hedef) return;
 
     const { r, c } = hedef;
-    const dogruDeger = durum.cozum[r][c];
-    durum.tahta[r][c] = dogruDeger;
+    durum.tahta[r][c] = durum.cozum[r][c];
     durum.secili = { r, c };
 
     const el = hucreElementi(r, c);
@@ -887,36 +1352,37 @@
     }
 
     secimGorunumunuGuncelle();
+    geriBildirimYaz(`İşte küçük bir ipucu, ${oyuncuHitap()}!`, 'olumlu');
     if (window.CocukSes) window.CocukSes.ipucu();
     tamamlanmaKontrolEt();
   }
 
   function tahtaGecerliTamamlandiMi() {
-    const { size, boxRows, boxCols } = aktifZorluk();
+    const { size, boxRows, boxCols } = durum.aktifBolum;
     for (let r = 0; r < size; r++) {
-      const satirSet = new Set();
+      const s = new Set();
       for (let c = 0; c < size; c++) {
         const v = durum.tahta[r][c];
-        if (v < 1 || v > size || satirSet.has(v)) return false;
-        satirSet.add(v);
+        if (v < 1 || v > size || s.has(v)) return false;
+        s.add(v);
       }
     }
     for (let c = 0; c < size; c++) {
-      const sutunSet = new Set();
+      const s = new Set();
       for (let r = 0; r < size; r++) {
         const v = durum.tahta[r][c];
-        if (sutunSet.has(v)) return false;
-        sutunSet.add(v);
+        if (s.has(v)) return false;
+        s.add(v);
       }
     }
     for (let br = 0; br < size; br += boxRows) {
       for (let bc = 0; bc < size; bc += boxCols) {
-        const kutuSet = new Set();
+        const s = new Set();
         for (let r = br; r < br + boxRows; r++) {
           for (let c = bc; c < bc + boxCols; c++) {
             const v = durum.tahta[r][c];
-            if (kutuSet.has(v)) return false;
-            kutuSet.add(v);
+            if (s.has(v)) return false;
+            s.add(v);
           }
         }
       }
@@ -929,80 +1395,119 @@
 
     durum.tamamlandi = true;
     durum.secili = null;
+    zamanlayiciDurdur();
     secimGorunumunuGuncelle();
 
-    const zorluk = aktifZorluk();
-    const kazanilan = zorluk.stars;
+    const bolum = durum.aktifBolum;
+    const kazanilan = sureyeGoreYildiz(bolum, durum.gecenSaniye);
+    const onceki = bolumYildizi(bolum.no);
+    const fark = Math.max(0, kazanilan - onceki);
 
-    if (window.CocukYildiz) {
-      window.CocukYildiz.ekle(kazanilan, 'sudoku');
+    if (kazanilan > onceki) {
+      durum.ilerleme.yildizlar[bolum.no] = kazanilan;
     }
-    if (window.CocukSes) {
-      window.CocukSes.kazandin();
+    const oncekiSure = durum.ilerleme.enIyiSure[bolum.no];
+    if (!Number.isFinite(oncekiSure) || durum.gecenSaniye < oncekiSure) {
+      durum.ilerleme.enIyiSure[bolum.no] = durum.gecenSaniye;
     }
-    if (window.CocukKonfeti) {
-      window.CocukKonfeti.patlat(110);
-    }
+    yazIlerleme(durum.ilerleme);
 
-    zaferEkraniGoster(kazanilan);
+    if (window.CocukYildiz && fark > 0) {
+      window.CocukYildiz.ekle(fark, 'sudoku');
+    }
+    if (window.CocukSes) window.CocukSes.kazandin();
+    if (window.CocukKonfeti) window.CocukKonfeti.patlat(120);
+
+    zaferEkraniGoster(bolum, kazanilan, durum.gecenSaniye);
   }
 
-  function zaferEkraniGoster(yildizAdet) {
-    if (!dom.zaferKatman) return;
+  function zaferEkraniGoster(bolum, kazanilan, gecenSn) {
+    const ad = oyuncuHitap();
+    let yildizHtml = '';
+    for (let i = 1; i <= 3; i++) {
+      const dolu = i <= kazanilan;
+      yildizHtml += `
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 3L25.1 13.7L36.8 15.2L28.2 23.3L30.4 35L20 29.3L9.6 35L11.8 23.3L3.2 15.2L14.9 13.7L20 3Z"
+            fill="${dolu ? '#FFC933' : '#EFE8DA'}"
+            stroke="${dolu ? '#D69B00' : '#D2C7B0'}"
+            stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>`;
+    }
+    dom.zaferYildizlar.innerHTML = yildizHtml;
 
-    if (dom.zaferYildizlar) {
-      let yildizHtml = '';
-      for (let i = 0; i < yildizAdet; i++) {
-        yildizHtml += `
-          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <path d="M20 3L25.1 13.7L36.8 15.2L28.2 23.3L30.4 35L20 29.3L9.6 35L11.8 23.3L3.2 15.2L14.9 13.7L20 3Z" fill="#FFC933" stroke="#D69B00" stroke-width="2.4" stroke-linejoin="round"/>
-          </svg>`;
-      }
-      dom.zaferYildizlar.innerHTML = yildizHtml;
+    if (kazanilan === 3) {
+      dom.zaferBaslik.textContent = `Şampiyonsun, ${ad}!`;
+    } else if (kazanilan === 2) {
+      dom.zaferBaslik.textContent = `Harikasın, ${ad}!`;
+    } else {
+      dom.zaferBaslik.textContent = `Aferin, ${ad}!`;
     }
 
-    if (dom.zaferAlt) {
-      dom.zaferAlt.textContent = `+${yildizAdet} Yıldız Kazandın!`;
+    dom.zaferSureOzet.textContent = `⏱ ${sureBicimle(gecenSn)} • Bölüm ${bolum.no} (${bolum.size}×${bolum.size})`;
+
+    if (kazanilan === 3) {
+      dom.zaferAlt.textContent = `Muhteşem hız! 3 Yıldız kazandın!`;
+    } else if (kazanilan === 2) {
+      dom.zaferAlt.textContent = `2 Yıldız! ${sureBicimle(bolum.hedef3)} altı 3 Yıldız verir.`;
+    } else {
+      dom.zaferAlt.textContent = `1 Yıldız! ${sureBicimle(bolum.hedef2)} altı 2 Yıldız verir.`;
+    }
+
+    const sonrakiBolum = BOLUMLER.find((b) => b.no === bolum.no + 1 && b.dunyaId === bolum.dunyaId);
+    if (sonrakiBolum) {
+      dom.btnZaferSonraki.classList.remove('gizli');
+      dom.btnZaferSonraki.dataset.sonraki = String(sonrakiBolum.no);
+    } else {
+      dom.btnZaferSonraki.classList.add('gizli');
     }
 
     dom.zaferKatman.classList.remove('gizli');
   }
 
   function zaferEkraniGizle() {
-    if (dom.zaferKatman) {
-      dom.zaferKatman.classList.add('gizli');
-    }
+    if (dom.zaferKatman) dom.zaferKatman.classList.add('gizli');
   }
 
-  /* ========================================================================
-     7. Yeni Oyun Başlatma ve Başlangıç Bağlantıları
-     ======================================================================== */
-  function yeniOyunBaslat(zorlukId) {
+  function bolumBaslat(bolumNo) {
+    const bolum = BOLUMLER.find((b) => b.no === bolumNo) || BOLUMLER[0];
+    durum.aktifBolum = bolum;
+    durum.dunyaId = bolum.dunyaId;
+
     cakismalariTemizle();
     zaferEkraniGizle();
 
-    if (zorlukId && ZORLUKLAR[zorlukId]) {
-      durum.zorlukId = zorlukId;
-    }
-
-    const zorluk = aktifZorluk();
-    const { cozum, bulmaca } = bulmacaUret(zorluk);
-
+    const { cozum, bulmaca } = bulmacaUret(bolum);
     durum.cozum = cozum;
-    durum.baslangic = bulmaca.map((row) => row.slice());
-    durum.tahta = bulmaca.map((row) => row.slice());
+    durum.baslangic = bulmaca.map((r) => r.slice());
+    durum.tahta = bulmaca.map((r) => r.slice());
     durum.secili = null;
     durum.tamamlandi = false;
+    durum.dogruSeri = 0;
 
-    zorlukButonlariniGuncelle();
+    dom.oyunBolumRozet.innerHTML = `Bölüm ${bolum.no}<span class="bolum-boyut"> • ${bolum.size}×${bolum.size}</span>`;
+    hedefBilgiCiz();
     tahtayiCiz();
     tepsiCiz();
+
+    oyunEkraniniGoster();
+    geriBildirimYaz(`Hadi ${oyuncuHitap()}, Bölüm ${bolum.no} başladı!`, 'olumlu');
+    zamanlayiciBaslat();
+  }
+
+  /* Oyun ekranındaki ses butonunu ana ses butonuyla senkron tut */
+  function oyunSesButonuSenkronizeEt() {
+    const anaSes = document.getElementById('btn-ses');
+    const oyunSes = dom.btnSesOyun;
+    if (!anaSes || !oyunSes) return;
+    oyunSes.innerHTML = anaSes.innerHTML;
+    oyunSes.classList.toggle('ses-kapali', anaSes.classList.contains('ses-kapali'));
+    oyunSes.setAttribute('aria-pressed', anaSes.getAttribute('aria-pressed') || 'true');
   }
 
   function klavyeDinle(e) {
-    if (durum.tamamlandi) return;
-    const { size } = aktifZorluk();
-
+    if (durum.ekran !== 'oyun' || durum.tamamlandi) return;
+    const { size } = durum.aktifBolum;
     if (e.key >= '1' && e.key <= String(size)) {
       semboleTiklandi(Number(e.key));
     } else if (e.key === 'Backspace' || e.key === 'Delete') {
@@ -1010,63 +1515,126 @@
     }
   }
 
+  /* ========================================================================
+     8. Başlangıç Bağlantıları
+     ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
+    dom.ekranHarita = document.getElementById('ekran-harita');
+    dom.ekranOyun = document.getElementById('ekran-oyun');
+    dom.haritaSelam = document.getElementById('harita-selam');
+    dom.isimInput = document.getElementById('sudoku-isim-input');
+    dom.temaSecici = document.getElementById('tema-secici');
+    dom.dunyaSecici = document.getElementById('dunya-secici');
+    dom.btnSiradaki = document.getElementById('btn-siradaki-bolum');
+    dom.siradakiBolumYazi = document.getElementById('siradaki-bolum-yazi');
+    dom.haritaSahne = document.getElementById('harita-sahne');
+    dom.haritaDunyaBaslik = document.getElementById('harita-dunya-baslik');
+    dom.haritaDunyaAlt = document.getElementById('harita-dunya-alt');
+    dom.haritaDunyaYildiz = document.getElementById('harita-dunya-yildiz');
+    dom.haritaUyari = document.getElementById('harita-uyari');
+    dom.sagaYolSvg = document.getElementById('saga-yol-svg');
+    dom.sagaDugumler = document.getElementById('saga-dugumler');
+
+    dom.btnHaritayaDon = document.getElementById('btn-haritaya-don');
+    dom.oyunBolumRozet = document.getElementById('oyun-bolum-rozet');
+    dom.sureMetin = document.getElementById('sure-metin');
+    dom.canliYildizlar = document.getElementById('canli-yildizlar');
+    dom.btnSesOyun = document.getElementById('btn-ses-oyun');
+    dom.geriBildirimBalon = document.getElementById('geri-bildirim-balon');
+    dom.geriBildirimMetin = document.getElementById('geri-bildirim-metin');
+    dom.hedefBilgi = document.getElementById('hedef-bilgi');
     dom.tahta = document.getElementById('sudoku-tahta');
     dom.tepsi = document.getElementById('sembol-tepsi');
-    dom.temaSecici = document.getElementById('tema-secici');
-    dom.zorlukSecici = document.getElementById('zorluk-secici');
     dom.btnSilgi = document.getElementById('btn-silgi');
     dom.btnIpucu = document.getElementById('btn-ipucu');
     dom.btnYeni = document.getElementById('btn-yeni-oyun');
+
     dom.zaferKatman = document.getElementById('zafer-katman');
     dom.zaferYildizlar = document.getElementById('zafer-yildizlar');
+    dom.zaferBaslik = document.getElementById('zafer-baslik');
+    dom.zaferSureOzet = document.getElementById('zafer-sure-ozet');
     dom.zaferAlt = document.getElementById('zafer-alt');
-    dom.btnZaferYeni = document.getElementById('btn-zafer-yeni');
+    dom.btnZaferSonraki = document.getElementById('btn-zafer-sonraki');
+    dom.btnZaferTekrar = document.getElementById('btn-zafer-tekrar');
+    dom.btnZaferHarita = document.getElementById('btn-zafer-harita');
 
     if (window.CocukEkran) window.CocukEkran.baslat();
     if (window.CocukPWA) window.CocukPWA.kaydet('../../sw.js');
 
-    temaButonlariniCiz();
-
-    if (dom.zorlukSecici) {
-      dom.zorlukSecici.querySelectorAll('.zorluk-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (window.CocukSes) window.CocukSes.tikla();
-          yeniOyunBaslat(btn.dataset.zorluk);
-        });
+    /* Oyuncu ismi bağla */
+    if (dom.isimInput && window.CocukOyuncu) {
+      dom.isimInput.value = window.CocukOyuncu.isim();
+      selamGuncelle();
+      dom.isimInput.addEventListener('input', () => {
+        window.CocukOyuncu.kaydet(dom.isimInput.value);
+        selamGuncelle();
       });
     }
 
-    if (dom.btnSilgi) dom.btnSilgi.addEventListener('click', silgiyeTiklandi);
-    if (dom.btnIpucu) dom.btnIpucu.addEventListener('click', ipucunaTiklandi);
-    if (dom.btnYeni) {
-      dom.btnYeni.addEventListener('click', () => {
-        if (window.CocukSes) window.CocukSes.tikla();
-        yeniOyunBaslat();
+    /* Oyun içi ses butonu */
+    if (dom.btnSesOyun) {
+      oyunSesButonuSenkronizeEt();
+      dom.btnSesOyun.addEventListener('click', () => {
+        const anaSes = document.getElementById('btn-ses');
+        if (anaSes) anaSes.click();
+        oyunSesButonuSenkronizeEt();
       });
     }
-    if (dom.btnZaferYeni) {
-      dom.btnZaferYeni.addEventListener('click', () => {
-        if (window.CocukSes) window.CocukSes.tikla();
-        yeniOyunBaslat();
-      });
-    }
+
+    dom.btnSiradaki.addEventListener('click', () => {
+      if (window.CocukSes) window.CocukSes.tikla();
+      bolumBaslat(dunyadaSiradakiBolum(durum.dunyaId));
+    });
+
+    dom.btnHaritayaDon.addEventListener('click', () => {
+      if (window.CocukSes) window.CocukSes.tikla();
+      haritaEkraniniGoster();
+    });
+
+    dom.btnSilgi.addEventListener('click', silgiyeTiklandi);
+    dom.btnIpucu.addEventListener('click', ipucunaTiklandi);
+    dom.btnYeni.addEventListener('click', () => {
+      if (window.CocukSes) window.CocukSes.tikla();
+      bolumBaslat(durum.aktifBolum.no);
+    });
+
+    dom.btnZaferSonraki.addEventListener('click', () => {
+      if (window.CocukSes) window.CocukSes.tikla();
+      const sonraki = Number(dom.btnZaferSonraki.dataset.sonraki);
+      if (sonraki) bolumBaslat(sonraki);
+    });
+    dom.btnZaferTekrar.addEventListener('click', () => {
+      if (window.CocukSes) window.CocukSes.tikla();
+      bolumBaslat(durum.aktifBolum.no);
+    });
+    dom.btnZaferHarita.addEventListener('click', () => {
+      if (window.CocukSes) window.CocukSes.tikla();
+      haritaEkraniniGoster();
+    });
 
     document.addEventListener('keydown', klavyeDinle);
 
-    yeniOyunBaslat('baslangic');
+    temaSeciciCiz();
+    haritaEkraniniGoster();
   });
 
-  /* Otomatik test ve hata ayıklama için salt okunur yardımcı erişim */
+  /* Otomatik test için salt okunur yardımcı erişim */
   window.CocukSudoku = {
     durum: () => ({
-      zorlukId: durum.zorlukId,
+      ekran: durum.ekran,
+      dunyaId: durum.dunyaId,
       temaId: durum.temaId,
+      bolumNo: durum.aktifBolum ? durum.aktifBolum.no : 0,
+      size: durum.aktifBolum ? durum.aktifBolum.size : 0,
       tamamlandi: durum.tamamlandi,
+      gecenSaniye: durum.gecenSaniye,
       tahta: durum.tahta.map((r) => r.slice()),
       cozum: durum.cozum.map((r) => r.slice()),
       baslangic: durum.baslangic.map((r) => r.slice())
     }),
-    cozumSay
+    bolumBaslat,
+    cozumSay,
+    sureyeGoreYildiz,
+    BOLUMLER
   };
 })();

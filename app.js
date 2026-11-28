@@ -68,9 +68,29 @@
     });
   }
 
+  function isimAlaniniBagla() {
+    const input = document.getElementById('ana-isim-input');
+    const baslik = document.getElementById('ana-baslik');
+    if (!input || !baslik || !window.CocukOyuncu) return;
+
+    function guncelleBaslik(isim) {
+      baslik.textContent = isim ? `Merhaba, ${isim}!` : 'Hadi Oynayalım!';
+    }
+
+    const kayitli = window.CocukOyuncu.isim();
+    input.value = kayitli;
+    guncelleBaslik(kayitli);
+
+    input.addEventListener('input', () => {
+      const temiz = window.CocukOyuncu.kaydet(input.value);
+      guncelleBaslik(temiz);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     if (window.CocukEkran) window.CocukEkran.baslat();
     if (window.CocukPWA) window.CocukPWA.kaydet('./sw.js');
+    isimAlaniniBagla();
     oyunKartlariniCiz();
   });
 })();

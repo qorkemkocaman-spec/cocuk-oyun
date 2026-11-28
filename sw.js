@@ -1,5 +1,5 @@
 /* Çocuk Oyun — Network-First Service Worker */
-const CACHE_NAME = 'cocuk-oyun-v1';
+const CACHE_NAME = 'cocuk-oyun-v2';
 
 const PRECACHE_URLS = [
   './',
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   './ortak/ortak.css',
   './ortak/ses.js',
   './ortak/yildiz.js',
+  './ortak/oyuncu.js',
   './ortak/konfeti.js',
   './ortak/ekran.js',
   './ortak/pwa.js',

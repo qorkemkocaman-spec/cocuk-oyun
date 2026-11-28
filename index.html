@@ -96,6 +96,18 @@
           <h1 id="ana-baslik">Hadi Oynayalım!</h1>
           <p class="karsilama-alt">Bir oyun seç, eğlenerek yıldız topla.</p>
         </div>
+        <div class="isim-kutu">
+          <label for="ana-isim-input" class="sr-only">Oyuncu adı</label>
+          <input
+            type="text"
+            id="ana-isim-input"
+            class="isim-input"
+            maxlength="20"
+            autocomplete="off"
+            placeholder="Adın ne?"
+            aria-label="Oyuncu adı"
+          >
+        </div>
       </section>
 
       <section class="oyun-bolumu" aria-label="Oyun listesi">
@@ -111,6 +123,7 @@
 
   <script src="ortak/ses.js"></script>
   <script src="ortak/yildiz.js"></script>
+  <script src="ortak/oyuncu.js"></script>
   <script src="ortak/ekran.js"></script>
   <script src="ortak/oyunlar.js"></script>
   <script src="ortak/pwa.js"></script>

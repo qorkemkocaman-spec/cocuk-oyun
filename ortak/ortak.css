@@ -118,9 +118,17 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible {
   outline: 4px solid var(--sky);
   outline-offset: 3px;
+}
+
+input[type="text"] {
+  font-family: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
 }
 
 /* ==========================================================================
