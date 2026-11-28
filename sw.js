@@ -1,5 +1,5 @@
 /* Çocuk Oyun — Network-First Service Worker */
-const CACHE_NAME = 'cocuk-oyun-v5';
+const CACHE_NAME = 'cocuk-oyun-v6';
 
 const PRECACHE_URLS = [
   './',

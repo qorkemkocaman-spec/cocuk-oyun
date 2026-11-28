@@ -1,12 +1,12 @@
 # Çocuk Oyun — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-11-28
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v5 güncellemesiyle robotik tarayıcı sesi tamamen kaldırıldı; **Halp** tüm oyunun tek kalıcı ana karakteri ve yardımcısı yapıldı ve **70 adet doğal Türkçe erkek çocuk ses kaydı (`sesler/halp/*.mp3`)** çevrimdışı olarak oyuna gömüldü.
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v6 güncellemesiyle Halp'in 70 ses kaydının tamamı (`sesler/halp/*.mp3`, ~1.9 MB) daha hızlı, enerjik, neşeli ve gerçek çocuk dublajı tonunda yenilendi.
 
 ---
 
 ## Tamamlanan Bileşenler
-- [x] **Halp Doğal Erkek Çocuk Sesi (`sesler/halp/` — 70 MP3, ~2.6 MB):**
+- [x] **Halp Canlı Çocuk Dublajı Sesi (`sesler/halp/` — 70 MP3, ~1.9 MB, `sw.js` v6):**
   - 16 oyun içi yardım, övgü, çakışma uyarısı, ipucu ve 1–3 yıldız kutlama klibi.
   - 30 gerçek dünya bilgisi seslendirmesi (`bilgi_*.mp3`).
   - 12 aktif hatırlama sorusu seslendirmesi (`soru_*.mp3`).
