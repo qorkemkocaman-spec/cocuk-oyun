@@ -122,6 +122,10 @@
       if (global.CocukOdul && typeof global.CocukOdul.bagla === 'function') {
         global.CocukOdul.bagla();
       }
+
+      if (global.CocukBilgi && typeof global.CocukBilgi.bagla === 'function') {
+        global.CocukBilgi.bagla();
+      }
     }
   };
 

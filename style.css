@@ -408,27 +408,91 @@
   white-space: nowrap;
 }
 
+.halp-maskot-btn {
+  position: relative;
+  width: 84px;
+  height: 90px;
+  min-width: 72px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #FFF7DF 0%, #FFE8B3 100%);
+  border: 2.5px solid #F2C44E;
+  box-shadow: 0 4px 0 #DFAC3E;
+  padding: 2px;
+}
+
+.halp-maskot-btn span#ana-halp-slot {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.halp-isim-rozet {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #FF9F1C;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 5px rgba(217, 126, 0, 0.3);
+}
+
+.bilgi-vitrin-kart {
+  background: linear-gradient(180deg, #EBFBF7 0%, #D9F7EF 100%);
+  border-color: #6CD8C8;
+  box-shadow: 0 5px 0 #3AB5A5, 0 8px 18px rgba(46, 196, 182, 0.14);
+}
+
+.bilgi-vitrin-kart .odul-vitrin-yazi strong {
+  color: #12665E;
+}
+
+.bilgi-vitrin-kart .odul-vitrin-yazi span {
+  color: #2B7E76;
+}
+
+.bilgi-vitrin-sayac {
+  border-color: #6CD8C8;
+  color: #12665E;
+}
+
 /* Tablet ve Masaüstü */
 @media (min-width: 768px) {
   .vitrin {
-    padding: 8px 20px 14px;
-    gap: 16px;
+    padding: 4px 20px 8px;
+    gap: 14px;
   }
 
   .karsilama {
-    padding: 14px 20px;
+    padding: 10px 18px;
   }
 
   .karsilama-maskot {
-    width: 68px;
-    height: 68px;
+    width: 76px;
+    height: 82px;
+  }
+
+  .oyun-kart-onizleme svg {
+    max-height: 175px;
+  }
+
+  .alt-bilgi {
+    padding: 8px 16px 12px;
   }
 
   .oyun-bolumu {
     display: grid;
-    grid-template-columns: minmax(300px, 340px) minmax(300px, 340px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
-    gap: 20px;
+    gap: 18px;
   }
 
   .oyun-izgara {
@@ -439,14 +503,14 @@
     flex-direction: column;
     justify-content: center;
     text-align: center;
-    padding: 24px 20px;
+    padding: 20px 16px;
     border-radius: var(--radius-lg);
-    gap: 14px;
+    gap: 12px;
   }
 
   .odul-vitrin-ikon {
-    width: 108px;
-    height: 108px;
+    width: 112px;
+    height: 112px;
   }
 
   .odul-vitrin-yazi {
@@ -454,10 +518,10 @@
   }
 
   .odul-vitrin-yazi strong {
-    font-size: 1.38rem;
+    font-size: 1.32rem;
   }
 
   .odul-vitrin-yazi span {
-    font-size: 0.96rem;
+    font-size: 0.92rem;
   }
 }

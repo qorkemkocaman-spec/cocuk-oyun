@@ -834,7 +834,13 @@
   function maskotGuncelle() {
     if (!dom.balonMaskot) return;
     const arkadas = window.CocukOdul ? window.CocukOdul.seciliArkadas() : null;
-    dom.balonMaskot.innerHTML = arkadas ? arkadas.svg : VARSAYILAN_MASKOT_SVG;
+    if (arkadas) {
+      dom.balonMaskot.innerHTML = arkadas.svg;
+    } else if (window.CocukHalp) {
+      dom.balonMaskot.innerHTML = window.CocukHalp.yuzSvg('mutlu');
+    } else {
+      dom.balonMaskot.innerHTML = VARSAYILAN_MASKOT_SVG;
+    }
   }
 
   function geriBildirimYaz(metin, ton, sesli) {
@@ -1494,11 +1500,26 @@
       dom.btnZaferSonraki.classList.add('gizli');
     }
 
+    let sonBilgi = null;
+    if (window.CocukBilgi && dom.zaferBilgiMetin) {
+      const katTercih = (durum.temaId === 'hayvanlar' || durum.temaId === 'meyveler') ? durum.temaId : null;
+      sonBilgi = window.CocukBilgi.yeniBilgi(katTercih);
+      if (dom.zaferHalpAvatar && window.CocukHalp) {
+        dom.zaferHalpAvatar.innerHTML = window.CocukHalp.yuzSvg('sevinc');
+      }
+      if (dom.zaferBilgiBaslik) {
+        dom.zaferBilgiBaslik.textContent = `Halp'ten Bilgi: ${sonBilgi.baslik}`;
+      }
+      dom.zaferBilgiMetin.textContent = sonBilgi.metin;
+      durum.sonZaferBilgiMetin = `Biliyor musun ${ad}? ${sonBilgi.metin}`;
+    }
+
     dom.zaferKatman.classList.remove('gizli');
 
     if (window.CocukSes && typeof window.CocukSes.konus === 'function') {
+      const bilgiCumle = sonBilgi ? ` Biliyor musun? ${sonBilgi.metin}` : '';
       setTimeout(() => {
-        window.CocukSes.konus(`${kutlamaBaslik} Bölüm ${bolum.no} tamamlandı, ${kazanilan} yıldız kazandın!`);
+        window.CocukSes.konus(`${kutlamaBaslik} Bölüm ${bolum.no} tamamlandı, ${kazanilan} yıldız kazandın!${bilgiCumle}`);
       }, 450);
     }
   }
@@ -1594,9 +1615,22 @@
     dom.zaferBaslik = document.getElementById('zafer-baslik');
     dom.zaferSureOzet = document.getElementById('zafer-sure-ozet');
     dom.zaferAlt = document.getElementById('zafer-alt');
+    dom.zaferHalpAvatar = document.getElementById('zafer-halp-avatar');
+    dom.zaferBilgiBaslik = document.getElementById('zafer-bilgi-baslik');
+    dom.zaferBilgiMetin = document.getElementById('zafer-bilgi-metin');
+    dom.btnZaferBilgiDinle = document.getElementById('btn-zafer-bilgi-dinle');
     dom.btnZaferSonraki = document.getElementById('btn-zafer-sonraki');
     dom.btnZaferTekrar = document.getElementById('btn-zafer-tekrar');
     dom.btnZaferHarita = document.getElementById('btn-zafer-harita');
+
+    if (dom.btnZaferBilgiDinle) {
+      dom.btnZaferBilgiDinle.addEventListener('click', () => {
+        if (window.CocukSes && durum.sonZaferBilgiMetin) {
+          window.CocukSes.tikla();
+          window.CocukSes.konus(durum.sonZaferBilgiMetin);
+        }
+      });
+    }
 
     if (window.CocukEkran) window.CocukEkran.baslat();
     if (window.CocukPWA) window.CocukPWA.kaydet('../../sw.js');

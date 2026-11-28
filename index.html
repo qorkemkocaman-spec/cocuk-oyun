@@ -68,33 +68,13 @@
     <!-- Ana Vitrin -->
     <main class="vitrin">
       <section class="karsilama" aria-labelledby="ana-baslik">
-        <div class="karsilama-maskot" aria-hidden="true">
-          <svg viewBox="0 0 112 112" fill="none">
-            <!-- Sevimli gülen güneş/oyun arkadaşı -->
-            <circle cx="56" cy="56" r="48" fill="#FFF1C9"/>
-            <g stroke="#FFB703" stroke-width="6" stroke-linecap="round">
-              <line x1="56" y1="7" x2="56" y2="17"/>
-              <line x1="56" y1="95" x2="56" y2="105"/>
-              <line x1="7" y1="56" x2="17" y2="56"/>
-              <line x1="95" y1="56" x2="105" y2="56"/>
-              <line x1="21" y1="21" x2="28" y2="28"/>
-              <line x1="84" y1="84" x2="91" y2="91"/>
-              <line x1="91" y1="21" x2="84" y2="28"/>
-              <line x1="28" y1="84" x2="21" y2="91"/>
-            </g>
-            <circle cx="56" cy="56" r="32" fill="#FFC933" stroke="#FF9F1C" stroke-width="4"/>
-            <circle cx="45" cy="51" r="4.2" fill="#2B3044"/>
-            <circle cx="67" cy="51" r="4.2" fill="#2B3044"/>
-            <circle cx="43.5" cy="49.5" r="1.5" fill="#FFFFFF"/>
-            <circle cx="65.5" cy="49.5" r="1.5" fill="#FFFFFF"/>
-            <circle cx="37" cy="59" r="5" fill="#FF8FA3" opacity="0.55"/>
-            <circle cx="75" cy="59" r="5" fill="#FF8FA3" opacity="0.55"/>
-            <path d="M44 62 Q56 74 68 62" stroke="#2B3044" stroke-width="4" stroke-linecap="round" fill="none"/>
-          </svg>
-        </div>
+        <button type="button" id="btn-halp-selam" class="karsilama-maskot halp-maskot-btn" aria-label="Halp ile konuş">
+          <span id="ana-halp-slot"></span>
+          <span class="halp-isim-rozet">Halp</span>
+        </button>
         <div class="karsilama-metin">
-          <h1 id="ana-baslik">Hadi Oynayalım!</h1>
-          <p class="karsilama-alt">Bir oyun seç, yıldız topla ve mitoloji kartları aç!</p>
+          <h1 id="ana-baslik">Merhaba, ben Halp!</h1>
+          <p class="karsilama-alt">Birlikte oynayalım, yeni bilgiler öğrenip mitoloji kartları toplayalım!</p>
         </div>
         <div class="isim-kutu">
           <label for="ana-isim-input" class="sr-only">Oyuncu adı</label>
@@ -110,8 +90,18 @@
         </div>
       </section>
 
-      <section class="oyun-bolumu" aria-label="Oyunlar ve Ödüller">
+      <section class="oyun-bolumu" aria-label="Oyunlar, Bilgi ve Ödüller">
         <div id="oyun-izgara" class="oyun-izgara"></div>
+
+        <button type="button" id="btn-halp-bilgi" class="odul-vitrin-kart bilgi-vitrin-kart" data-bilgi-btn="bilgi" aria-label="Halp ile Öğren bilgi ve soru köşesini aç">
+          <span class="odul-vitrin-ikon" id="bilgi-kart-halp-ikon" aria-hidden="true"></span>
+          <span class="odul-vitrin-yazi">
+            <strong>Halp ile Öğren!</strong>
+            <span>Doğa, hayvanlar, uzay ve Türkiye hakkında sesli bilgiler ve bonus sorular!</span>
+          </span>
+          <span class="odul-vitrin-sayac bilgi-vitrin-sayac" data-bilgi-sayac>0/30</span>
+        </button>
+
         <button type="button" id="btn-oduller" class="odul-vitrin-kart odul-btn" data-odul-btn aria-label="Türk Mitolojisi Kart Albümünü aç">
           <span class="odul-vitrin-ikon" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none">
@@ -131,14 +121,16 @@
 
     <!-- Alt Bilgi -->
     <footer class="alt-bilgi">
-      <p>Çocuk Oyun • Reklamsız ve Çevrimdışı Eğitici Oyunlar</p>
+      <p>Çocuk Oyun • Halp ile Reklamsız ve Çevrimdışı Eğitici Oyunlar</p>
     </footer>
   </div>
 
   <script src="ortak/ses.js"></script>
   <script src="ortak/yildiz.js"></script>
   <script src="ortak/oyuncu.js"></script>
+  <script src="ortak/halp.js"></script>
   <script src="ortak/konfeti.js"></script>
+  <script src="ortak/bilgi.js"></script>
   <script src="ortak/oduller.js"></script>
   <script src="ortak/ekran.js"></script>
   <script src="ortak/oyunlar.js"></script>

@@ -215,13 +215,23 @@
     </div>
   </div>
 
-  <!-- Oyun Sonu Kutlama Ekranı (1–3 Yıldız, Süre, Kart Sandığı ve Sonraki Bölüm) -->
+  <!-- Oyun Sonu Kutlama Ekranı (1–3 Yıldız, Süre, Halp'in Bilgisi, Kart Sandığı ve Sonraki Bölüm) -->
   <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
     <div class="zafer-kart">
       <div id="zafer-yildizlar" class="zafer-yildizlar" aria-hidden="true"></div>
       <h2 id="zafer-baslik">Harikasın!</h2>
       <p id="zafer-sure-ozet" class="zafer-sure-ozet">⏱ 00:00</p>
       <p id="zafer-alt" class="zafer-alt">3 Yıldız Kazandın!</p>
+
+      <div id="zafer-bilgi-kutu" class="zafer-bilgi-kutu">
+        <span id="zafer-halp-avatar" class="zafer-halp-avatar" aria-hidden="true"></span>
+        <div class="zafer-bilgi-yazi">
+          <strong id="zafer-bilgi-baslik">Halp'in Bilgisi 💡</strong>
+          <p id="zafer-bilgi-metin"></p>
+        </div>
+        <button type="button" id="btn-zafer-bilgi-dinle" class="ikon-btn kare zafer-dinle-btn" aria-label="Bilgiyi tekrar dinle">🔊</button>
+      </div>
+
       <div class="zafer-butonlar">
         <button type="button" id="btn-zafer-sonraki" class="ikon-btn renkli-turkuaz zafer-btn zafer-btn-ana">
           <span>Sonraki Bölüm ▶</span>
@@ -243,7 +253,9 @@
   <script src="../../ortak/ses.js"></script>
   <script src="../../ortak/yildiz.js"></script>
   <script src="../../ortak/oyuncu.js"></script>
+  <script src="../../ortak/halp.js"></script>
   <script src="../../ortak/konfeti.js"></script>
+  <script src="../../ortak/bilgi.js"></script>
   <script src="../../ortak/oduller.js"></script>
   <script src="../../ortak/ekran.js"></script>
   <script src="../../ortak/pwa.js"></script>

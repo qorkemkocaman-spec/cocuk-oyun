@@ -74,7 +74,7 @@
     if (!input || !baslik || !window.CocukOyuncu) return;
 
     function guncelleBaslik(isim) {
-      baslik.textContent = isim ? `Merhaba, ${isim}!` : 'Hadi Oynayalım!';
+      baslik.textContent = isim ? `Merhaba ${isim}, ben Halp!` : 'Merhaba, ben Halp!';
     }
 
     const kayitli = window.CocukOyuncu.isim();
@@ -87,9 +87,36 @@
     });
   }
 
+  function halpBagla() {
+    if (!window.CocukHalp) return;
+    const anaSlot = document.getElementById('ana-halp-slot');
+    if (anaSlot) anaSlot.innerHTML = window.CocukHalp.tamSvg('mutlu');
+
+    const bilgiIkon = document.getElementById('bilgi-kart-halp-ikon');
+    if (bilgiIkon) bilgiIkon.innerHTML = window.CocukHalp.tamSvg('sevinc');
+
+    const halpBtn = document.getElementById('btn-halp-selam');
+    if (halpBtn) {
+      halpBtn.addEventListener('click', () => {
+        const ad = window.CocukOyuncu ? window.CocukOyuncu.hitap() : 'Şampiyon';
+        if (anaSlot) {
+          anaSlot.innerHTML = window.CocukHalp.tamSvg('sevinc');
+          setTimeout(() => {
+            anaSlot.innerHTML = window.CocukHalp.tamSvg('mutlu');
+          }, 1800);
+        }
+        if (window.CocukSes) {
+          window.CocukSes.tikla();
+          window.CocukSes.konus(`Merhaba ${ad}! Ben Halp! Birlikte oyun oynayalım ve harika yeni bilgiler öğrenelim!`);
+        }
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     if (window.CocukEkran) window.CocukEkran.baslat();
     if (window.CocukPWA) window.CocukPWA.kaydet('./sw.js');
+    halpBagla();
     isimAlaniniBagla();
     oyunKartlariniCiz();
   });
