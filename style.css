@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Çocuk Oyun — Ana Menü Stilleri (style.css)
+   ========================================================================== */
+
+.sayfa-kabuk {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Marka Bloğu */
+.marka-blok {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marka-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #D97E00, 0 8px 16px rgba(255, 159, 28, 0.22);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.marka-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.marka-yazi {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+/* Ana Vitrin */
+.vitrin {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Karşılama Alanı */
+.karsilama {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-warm);
+  box-shadow: var(--shadow-toy), var(--shadow-soft);
+}
+
+.karsilama-maskot {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  animation: nazikSalinim 4.2s ease-in-out infinite;
+}
+
+.karsilama-maskot svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes nazikSalinim {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+
+.karsilama-metin h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.karsilama-alt {
+  margin: 4px 0 0;
+  font-size: clamp(0.98rem, 2vw, 1.15rem);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* Oyun Kartları Izgarası */
+.oyun-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.oyun-kart {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--border-warm);
+  box-shadow: 0 7px 0 var(--border-warm), var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.oyun-kart:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+  box-shadow: 0 10px 0 #BEEAE5, var(--shadow-float);
+}
+
+.oyun-kart:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--border-warm);
+}
+
+.oyun-kart-onizleme {
+  position: relative;
+  padding: 14px 14px 0;
+}
+
+.oyun-kart-onizleme svg {
+  width: 100%;
+  max-height: 200px;
+  height: auto;
+  border-radius: 20px;
+}
+
+.oyun-kart-yildiz {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #F2C44E;
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #7A4B00;
+  box-shadow: 0 3px 8px rgba(43, 48, 68, 0.08);
+}
+
+.oyun-kart-yildiz svg {
+  width: 20px;
+  height: 20px;
+}
+
+.oyun-kart-govde {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.oyun-kart-baslik {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+}
+
+.oyun-kart-rozetler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.rozet-yas {
+  background: var(--sky-light);
+  color: var(--sky-dark);
+}
+
+.rozet-zorluk {
+  background: var(--sun-light);
+  color: #9A5B00;
+}
+
+.zorluk-noktalar {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.zorluk-nokta {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E8D5B5;
+}
+
+.zorluk-nokta.dolu {
+  background: var(--sun);
+}
+
+.oyun-kart-aciklama {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.oyun-oyna-btn {
+  margin-top: auto;
+  min-height: var(--min-touch);
+  width: 100%;
+  border-radius: 18px;
+  background: var(--teal);
+  border: 2px solid var(--teal-dark);
+  box-shadow: 0 5px 0 var(--teal-dark);
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.oyun-oyna-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Alt Bilgi */
+.alt-bilgi {
+  width: 100%;
+  text-align: center;
+  padding: 16px 16px 22px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.alt-bilgi p {
+  margin: 0;
+}
+
+/* Küçük telefon ekranları (390px vb.) */
+@media (max-width: 480px) {
+  .ust-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .marka-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .marka-yazi {
+    font-size: 1.12rem;
+  }
+
+  .yildiz-sayac {
+    padding: 0 12px 0 9px;
+    font-size: 1.1rem;
+  }
+
+  .vitrin {
+    padding: 8px 12px 20px;
+    gap: 16px;
+  }
+
+  .karsilama {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .karsilama-maskot {
+    width: 66px;
+    height: 66px;
+  }
+
+  .oyun-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet ve Masaüstü */
+@media (min-width: 768px) {
+  .vitrin {
+    padding: 8px 20px 18px;
+    gap: 18px;
+  }
+
+  .karsilama {
+    padding: 14px 20px;
+  }
+
+  .karsilama-maskot {
+    width: 72px;
+    height: 72px;
+  }
+
+  .oyun-izgara {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 340px));
+  }
+}

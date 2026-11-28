@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Çocuk Sudokusu — Çocuk Oyun</title>
+  <meta name="description" content="4-8 yaş çocuklar için hayvanlar, meyveler, şekiller ve rakamlarla eğlenceli, reklamsız Çocuk Sudokusu.">
+  <meta name="theme-color" content="#FF9F1C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Çocuk Oyun — Reklamsız Eğitici Oyunlar">
+  <meta property="og:description" content="Hayvanlar, meyveler, şekiller ve rakamlarla 4x4 ve 6x6 Çocuk Sudokusu.">
+  <meta property="og:image" content="../../og-image.svg">
+
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../../icon.svg">
+  <link rel="apple-touch-icon" href="../../icon.svg">
+  <link rel="stylesheet" href="../../ortak/ortak.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sudoku-kabuk">
+    <!-- Üst Bar -->
+    <header class="ust-bar" aria-label="Oyun üst menüsü">
+      <div class="ust-bar-sol">
+        <a href="../../index.html" id="btn-ana-menu" class="ikon-btn" aria-label="Ana Menü">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M5 15.5L16 6L27 15.5" stroke="#2B3044" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.5 14V25.5C8.5 26.3 9.2 27 10 27H22C22.8 27 23.5 26.3 23.5 25.5V14" fill="#FFE6B3" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/>
+            <rect x="13.5" y="18.5" width="5" height="8.5" rx="1.5" fill="#FF9F1C"/>
+          </svg>
+          <span class="btn-etiket">Ana Menü</span>
+        </a>
+        <h1 class="oyun-baslik">Çocuk Sudokusu</h1>
+      </div>
+
+      <div class="ust-bar-sag">
+        <div class="yildiz-sayac" data-yildiz-rozet aria-label="Toplam kazanılan yıldız">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L19.8 11.1L28.7 12.2L22.1 18.4L23.8 27.2L16 22.8L8.2 27.2L9.9 18.4L3.3 12.2L12.2 11.1L16 3Z" fill="#FFC933" stroke="#D69B00" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span data-yildiz-sayi>0</span>
+        </div>
+        <button type="button" id="btn-ses" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+        <button type="button" id="btn-tam-ekran" class="ikon-btn kare" aria-label="Tam ekran"></button>
+      </div>
+    </header>
+
+    <!-- Ana Oyun Alanı -->
+    <main class="sudoku-alan">
+      <!-- Sol / Merkez: Oyun Tahtası -->
+      <section class="tahta-bolumu" aria-label="Sudoku tahtası">
+        <div id="sudoku-tahta" class="sudoku-tahta mod-4" role="grid" aria-label="Sudoku bulmacası"></div>
+      </section>
+
+      <!-- Sağ / Alt Kontrol ve Sembol Paneli -->
+      <aside class="kontrol-paneli" aria-label="Oyun kontrolleri">
+        <!-- Zorluk Seçici -->
+        <div class="kontrol-grup" role="group" aria-label="Zorluk seçimi">
+          <div id="zorluk-secici" class="zorluk-secici">
+            <button type="button" class="secim-btn zorluk-btn aktif" data-zorluk="baslangic" aria-pressed="true" aria-label="4x4 Başlangıç">
+              <span class="zorluk-yildiz" aria-hidden="true">★</span>
+              <span class="zorluk-yazi">4×4 Başlangıç</span>
+            </button>
+            <button type="button" class="secim-btn zorluk-btn" data-zorluk="orta" aria-pressed="false" aria-label="4x4 Orta">
+              <span class="zorluk-yildiz" aria-hidden="true">★★</span>
+              <span class="zorluk-yazi">4×4 Orta</span>
+            </button>
+            <button type="button" class="secim-btn zorluk-btn" data-zorluk="usta" aria-pressed="false" aria-label="6x6 Usta">
+              <span class="zorluk-yildiz" aria-hidden="true">★★★</span>
+              <span class="zorluk-yazi">6×6 Usta</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tema Seçici -->
+        <div class="kontrol-grup" role="group" aria-label="Tema seçimi">
+          <div id="tema-secici" class="tema-secici"></div>
+        </div>
+
+        <!-- Sembol Tepsisi -->
+        <div class="kontrol-grup tepsi-grup" role="group" aria-label="Sembol tepsisi">
+          <div id="sembol-tepsi" class="sembol-tepsi adet-4"></div>
+        </div>
+
+        <!-- Yardımcı Aksiyonlar -->
+        <div class="kontrol-grup aksiyon-grup" role="group" aria-label="Yardımcı butonlar">
+          <button type="button" id="btn-silgi" class="ikon-btn aksiyon-btn btn-silgi" aria-label="Seçili hücreyi temizle">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M18.5 6.5L26 14L15 25H8.5L5.5 22L18.5 6.5Z" fill="#FF9EB5" stroke="#2B3044" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M12.5 13L20 20.5" stroke="#2B3044" stroke-width="2.2"/>
+              <path d="M15 25H27" stroke="#2B3044" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span>Sil</span>
+          </button>
+
+          <button type="button" id="btn-ipucu" class="ikon-btn aksiyon-btn btn-ipucu" aria-label="İpucu göster">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 4C11 4 7.5 7.7 7.5 12.2C7.5 15.1 9 17.5 11.2 19.1C11.9 19.6 12.3 20.4 12.4 21.3H19.6C19.7 20.4 20.1 19.6 20.8 19.1C23 17.5 24.5 15.1 24.5 12.2C24.5 7.7 21 4 16 4Z" fill="#FFD166" stroke="#2B3044" stroke-width="2.3" stroke-linejoin="round"/>
+              <rect x="12.5" y="21.5" width="7" height="3.2" rx="1.4" fill="#D4DBE6" stroke="#2B3044" stroke-width="2"/>
+              <path d="M13.5 27.2H18.5" stroke="#2B3044" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M16 1V2.5M4.5 12H3M29 12H27.5M7 5.5L8.2 6.7M25 5.5L23.8 6.7" stroke="#FF9F1C" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span>İpucu</span>
+          </button>
+
+          <button type="button" id="btn-yeni-oyun" class="ikon-btn aksiyon-btn btn-yeni" aria-label="Yeni bulmaca başlat">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M25.5 14A9.5 9.5 0 1 0 23.4 22" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M26 7.5V14.5H19" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Yeni</span>
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Oyun Sonu Kutlama Ekranı -->
+  <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
+    <div class="zafer-kart">
+      <div id="zafer-yildizlar" class="zafer-yildizlar" aria-hidden="true"></div>
+      <h2 id="zafer-baslik">Harikasın!</h2>
+      <p id="zafer-alt" class="zafer-alt">+1 Yıldız Kazandın!</p>
+      <div class="zafer-butonlar">
+        <button type="button" id="btn-zafer-yeni" class="ikon-btn renkli-turkuaz zafer-btn">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M22.5 12.5A8.5 8.5 0 1 0 20.6 19.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M23 6.5V13H16.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Yeni Oyun</span>
+        </button>
+        <a href="../../index.html" id="btn-zafer-menu" class="ikon-btn renkli-turuncu zafer-btn">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4.5 13.5L14 5.5L23.5 13.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.5 12.5V22.5H20.5V12.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+          </svg>
+          <span>Ana Menü</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../ortak/ses.js"></script>
+  <script src="../../ortak/yildiz.js"></script>
+  <script src="../../ortak/konfeti.js"></script>
+  <script src="../../ortak/ekran.js"></script>
+  <script src="../../ortak/pwa.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

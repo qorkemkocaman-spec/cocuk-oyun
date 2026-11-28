@@ -1,0 +1,712 @@
+/* ==========================================================================
+   Çocuk Oyun — Çocuk Sudokusu Stilleri (oyunlar/sudoku/style.css)
+   Telefon (390x844), Tablet (1024x768) ve Masaüstü (1280x800) taşmasız uyumlu
+   ========================================================================== */
+
+.sudoku-kabuk {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.oyun-baslik {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+/* Ana Oyun Yerleşimi (Mobil öncelikli dikey düzen) */
+.sudoku-alan {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.tahta-bolumu {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  order: 2;
+}
+
+.kontrol-paneli {
+  width: 100%;
+  max-width: 382px;
+  display: contents; /* Mobilde zorluk & tema üstte, tepsi & aksiyonlar tahtanın altında akabilsin */
+}
+
+.kontrol-grup {
+  width: 100%;
+  max-width: 382px;
+}
+
+/* Mobilde mantıksal sıralama: Zorluk -> Tema -> Tahta -> Sembol Tepsisi -> Aksiyonlar */
+.kontrol-grup:nth-child(1) { order: 0; }
+.kontrol-grup:nth-child(2) { order: 1; }
+.tepsi-grup { order: 3; }
+.aksiyon-grup { order: 4; }
+
+/* ==========================================================================
+   Zorluk Seçici (Minimum 56px yükseklik)
+   ========================================================================== */
+.zorluk-secici {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.secim-btn {
+  min-height: var(--min-touch);
+  min-width: var(--min-touch);
+  padding: 4px 6px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-warm);
+  box-shadow: 0 4px 0 var(--border-warm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.secim-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-warm);
+}
+
+.zorluk-yildiz {
+  font-size: 0.92rem;
+  line-height: 1;
+  color: var(--star-dark);
+  letter-spacing: 1px;
+}
+
+.zorluk-yazi {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.zorluk-btn.aktif {
+  background: var(--teal-light);
+  border-color: var(--teal);
+  box-shadow: 0 4px 0 var(--teal-dark);
+}
+
+.zorluk-btn.aktif .zorluk-yildiz {
+  color: var(--sun);
+}
+
+.zorluk-btn.aktif .zorluk-yazi {
+  color: #136B63;
+}
+
+/* ==========================================================================
+   Tema Seçici (4 Evrensel Tema — Minimum 56x56 px)
+   ========================================================================== */
+.tema-secici {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tema-btn {
+  min-height: var(--min-touch);
+  min-width: var(--min-touch);
+  padding: 4px 4px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-warm);
+  box-shadow: 0 4px 0 var(--border-warm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tema-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-warm);
+}
+
+.tema-btn svg {
+  width: 30px;
+  height: 30px;
+}
+
+.tema-btn-etiket {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  line-height: 1;
+}
+
+.tema-btn.aktif {
+  background: var(--sun-light);
+  border-color: var(--sun);
+  box-shadow: 0 4px 0 var(--sun-dark);
+}
+
+.tema-btn.aktif .tema-btn-etiket {
+  color: #8C4E00;
+}
+
+/* ==========================================================================
+   Sudoku Tahtası (Alt kutu blokları ile kristal netlik)
+   ========================================================================== */
+.sudoku-tahta {
+  background: #DFD2BD;
+  border: 2px solid #CBBBA0;
+  border-radius: 22px;
+  padding: 4px;
+  box-shadow: 0 6px 0 #CBBBA0, 0 12px 24px rgba(43, 48, 68, 0.1);
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 382px;
+}
+
+/* 4x4: 2x2 alt kutu */
+.sudoku-tahta.mod-4 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 356px;
+  padding: 6px;
+  gap: 8px;
+}
+
+/* 6x6: 2 sütun x 3 satır alt kutu (her alt kutu 2 satır x 3 sütun) */
+.sudoku-tahta.mod-6 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 382px;
+  padding: 4px;
+  gap: 6px;
+}
+
+.alt-kutu {
+  border-radius: 15px;
+  padding: 3px;
+  display: grid;
+  gap: 3px;
+  background: #F9F4EA;
+}
+
+.alt-kutu.ton-b {
+  background: #EAF6F4;
+}
+
+.mod-4 .alt-kutu {
+  grid-template-columns: repeat(2, 1fr);
+  padding: 5px;
+  gap: 5px;
+}
+
+.mod-6 .alt-kutu {
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2px;
+  gap: 2px;
+}
+
+/* Sudoku Hücreleri (Her koşulda minimum 56x56 px) */
+.hucre {
+  position: relative;
+  width: 100%;
+  min-width: 56px;
+  min-height: 56px;
+  aspect-ratio: 1 / 1;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 2.5px solid #E8DEC9;
+  box-shadow: inset 0 -2px 0 rgba(43, 48, 68, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mod-4 .hucre {
+  border-radius: 16px;
+  padding: 7px;
+}
+
+.hucre svg {
+  width: 100%;
+  height: 100%;
+  max-width: 64px;
+  max-height: 64px;
+}
+
+/* Sabit (kilitli) başlangıç hücreleri */
+.hucre.sabit {
+  background: #F2EAD9;
+  border-color: #DFD2B8;
+  cursor: default;
+}
+
+.hucre.sabit::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C7B89C;
+  opacity: 0.75;
+}
+
+/* Kullanıcının doldurduğu hücre */
+.hucre.kullanici {
+  background: #FFFFFF;
+  border-color: #9EE3DC;
+}
+
+/* Seçili hücre (parlak çerçeve) */
+.hucre.secili {
+  background: #FFF9E6;
+  border-color: var(--sun);
+  border-width: 3.5px;
+  box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.28);
+  z-index: 2;
+  transform: scale(1.03);
+}
+
+/* İlgili satır / sütun / alt kutu hafif görsel rehberi */
+.hucre.ilgili:not(.secili):not(.sabit) {
+  background: #FFFDF6;
+  border-color: #F4DCA8;
+}
+
+.hucre.ilgili.sabit:not(.secili) {
+  background: #ECE2CE;
+}
+
+/* Boş hücre seçilmeden sembole basılırsa nazik davet */
+.hucre.davet {
+  animation: hucreDavet 0.55s ease;
+}
+
+@keyframes hucreDavet {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 159, 28, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 159, 28, 0.45); border-color: var(--sun); }
+}
+
+/* Yeni sembol yerleşim animasyonu */
+.hucre.yerles-pop svg {
+  animation: yerlesPop 0.34s cubic-bezier(0.22, 1.45, 0.36, 1);
+}
+
+@keyframes yerlesPop {
+  0% { transform: scale(0.4); opacity: 0.3; }
+  65% { transform: scale(1.16); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* İpucu ışıltısı */
+.hucre.ipucu-parla {
+  background: #FFF5CC !important;
+  border-color: var(--star-dark) !important;
+  box-shadow: 0 0 0 4px rgba(255, 201, 51, 0.5) !important;
+  z-index: 3;
+}
+
+.hucre.ipucu-parla svg {
+  animation: ipucuPop 0.65s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+@keyframes ipucuPop {
+  0% { transform: scale(0.2) rotate(-14deg); opacity: 0; }
+  60% { transform: scale(1.22) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* Çakışma: mevcut sembol zıplayıp parlayarak yol gösterir */
+.hucre.cakisma-kaynak {
+  background: #FFF1CC !important;
+  border-color: var(--sun) !important;
+  box-shadow: 0 0 0 5px rgba(255, 159, 28, 0.55) !important;
+  z-index: 4;
+  animation: cakismaZipla 0.65s ease-in-out 2;
+}
+
+@keyframes cakismaZipla {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-7px) scale(1.1); }
+  70% { transform: translateY(0) scale(0.98); }
+}
+
+/* Çakışma: yeni konulan sembol yumuşakça titreşir */
+.hucre.cakisma-titreme {
+  background: #FFF0EE !important;
+  border-color: #FF8E8E !important;
+  box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.3) !important;
+  z-index: 3;
+  animation: nazikTitreme 0.45s ease-in-out 2;
+}
+
+@keyframes nazikTitreme {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-3deg); }
+  45% { transform: translateX(5px) rotate(3deg); }
+  70% { transform: translateX(-3px) rotate(-1.5deg); }
+  85% { transform: translateX(3px) rotate(1.5deg); }
+}
+
+/* ==========================================================================
+   Sembol Tepsisi (Minimum 56x56 px)
+   ========================================================================== */
+.sembol-tepsi {
+  display: grid;
+  gap: 6px;
+  justify-content: center;
+}
+
+.sembol-tepsi.adet-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.sembol-tepsi.adet-6 {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.sembol-btn {
+  min-width: 56px;
+  min-height: 58px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--border-warm);
+  box-shadow: 0 4px 0 var(--border-warm), 0 6px 12px rgba(43, 48, 68, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sembol-btn:hover {
+  border-color: var(--teal);
+  background: #F6FFFE;
+}
+
+.sembol-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-warm);
+}
+
+.sembol-btn svg {
+  width: 42px;
+  height: 42px;
+}
+
+.adet-6 .sembol-btn {
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.adet-6 .sembol-btn svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* ==========================================================================
+   Yardımcı Aksiyon Butonları (Silgi, İpucu, Yeni Oyun)
+   ========================================================================== */
+.aksiyon-grup {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.aksiyon-btn {
+  width: 100%;
+  min-height: var(--min-touch);
+  padding: 0 10px;
+  font-size: 0.96rem;
+}
+
+.btn-ipucu {
+  background: var(--sun-light);
+  border-color: #F4C45D;
+  box-shadow: 0 4px 0 #DFAC3E;
+  color: #7A4B00;
+}
+
+.btn-ipucu:hover {
+  background: #FFE9B3;
+}
+
+.btn-silgi {
+  background: #FFF3F6;
+  border-color: #F3C4CE;
+  box-shadow: 0 4px 0 #DFACB8;
+  color: #7E3042;
+}
+
+.btn-silgi:hover {
+  background: #FFE6EC;
+}
+
+.btn-yeni {
+  background: var(--sky-light);
+  border-color: #B8D4FF;
+  box-shadow: 0 4px 0 #95BCFA;
+  color: #1D4E9E;
+}
+
+.btn-yeni:hover {
+  background: #DCEBFF;
+}
+
+/* ==========================================================================
+   Zafer (Oyun Sonu) Katmanı
+   ========================================================================== */
+.zafer-katman {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 48, 68, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: fadeIn 0.25s ease;
+}
+
+.zafer-katman.gizli {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.zafer-kart {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-surface);
+  border: 4px solid #F7C948;
+  border-radius: 30px;
+  box-shadow: 0 10px 0 #DFAC3E, 0 24px 48px rgba(43, 48, 68, 0.25);
+  padding: 28px 24px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: kartAcil 0.36s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes kartAcil {
+  from { transform: scale(0.75) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.zafer-yildizlar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.zafer-yildizlar svg {
+  width: 56px;
+  height: 56px;
+  animation: yildizDans 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+.zafer-yildizlar svg:nth-child(2) { animation-delay: 0.12s; width: 68px; height: 68px; }
+.zafer-yildizlar svg:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes yildizDans {
+  0% { transform: scale(0) rotate(-35deg); opacity: 0; }
+  70% { transform: scale(1.2) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.zafer-kart h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+}
+
+.zafer-alt {
+  margin: 0 0 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--sun-light);
+  color: #8C4E00;
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+
+.zafer-butonlar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.zafer-btn {
+  min-height: 60px;
+  font-size: 1.05rem;
+  padding: 0 12px;
+}
+
+/* ==========================================================================
+   Küçük Telefon İyileştirmeleri (390px genişlik)
+   ========================================================================== */
+@media (max-width: 520px) {
+  .ust-bar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .oyun-baslik {
+    display: none;
+  }
+
+  .btn-etiket {
+    font-size: 0.92rem;
+  }
+
+  .yildiz-sayac {
+    padding: 0 12px 0 9px;
+    font-size: 1.1rem;
+  }
+
+  .sudoku-alan {
+    padding: 2px 4px 10px;
+    gap: 7px;
+  }
+}
+
+/* ==========================================================================
+   Tablet (1024x768) ve Masaüstü (1280x800) İki Sütunlu Rahat Düzen
+   ========================================================================== */
+@media (min-width: 880px) {
+  .ust-bar {
+    padding: 12px 24px;
+  }
+
+  .oyun-baslik {
+    font-size: 1.5rem;
+    margin-left: 6px;
+  }
+
+  .sudoku-alan {
+    padding: 10px 24px 20px;
+    display: grid;
+    grid-template-columns: minmax(420px, 490px) minmax(360px, 410px);
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .tahta-bolumu {
+    order: 0;
+  }
+
+  .kontrol-paneli {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: none;
+    background: rgba(255, 255, 255, 0.72);
+    border: 2px solid var(--border-warm);
+    border-radius: 28px;
+    padding: 18px;
+    box-shadow: var(--shadow-toy), var(--shadow-soft);
+  }
+
+  .kontrol-grup {
+    max-width: none;
+    order: initial !important;
+  }
+
+  .sudoku-tahta.mod-4 {
+    max-width: 450px;
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .sudoku-tahta.mod-6 {
+    max-width: 486px;
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .mod-4 .alt-kutu {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .mod-6 .alt-kutu {
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .mod-6 .hucre {
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .zorluk-yazi {
+    font-size: 0.78rem;
+  }
+
+  .tema-btn svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tema-btn-etiket {
+    font-size: 0.76rem;
+  }
+
+  .sembol-tepsi.adet-4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .sembol-tepsi.adet-6 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .sembol-btn {
+    min-height: 76px;
+    border-radius: 18px;
+  }
+
+  .sembol-btn svg,
+  .adet-6 .sembol-btn svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .aksiyon-btn {
+    min-height: 58px;
+    font-size: 1rem;
+  }
+}
