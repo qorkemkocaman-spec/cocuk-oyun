@@ -407,11 +407,10 @@
 
     KARTLAR.forEach((kart) => {
       const acik = durum.aciklar.includes(kart.id);
-      const arkadasMi = durum.arkadas === kart.id;
       const alinabilir = !acik && bakiye >= kart.fiyat;
 
       const cardDiv = document.createElement('div');
-      cardDiv.className = `mitoloji-kart${acik ? ' acik' : ' kilitli'}${alinabilir ? ' alinabilir' : ''}${arkadasMi ? ' secili-arkadas' : ''}`;
+      cardDiv.className = `mitoloji-kart${acik ? ' acik' : ' kilitli'}${alinabilir ? ' alinabilir' : ''}`;
       cardDiv.dataset.kartId = kart.id;
       cardDiv.style.setProperty('--kart-zemin', kart.zemin);
       cardDiv.style.setProperty('--kart-cerceve', kart.cerceve);
@@ -421,35 +420,15 @@
           <div class="mk-gorsel">${kart.svg}</div>
           <div class="mk-ad">${kart.ad}</div>
           <div class="mk-alt">${kart.altBaslik}</div>
-          <div class="mk-butonlar">
-            <button type="button" class="mk-btn mk-dinle" aria-label="${kart.ad} hikâyesini dinle">🔊 Dinle</button>
-            <button type="button" class="mk-btn mk-arkadas${arkadasMi ? ' aktif' : ''}" aria-label="${kart.ad} arkadaşım olsun">
-              ${arkadasMi ? '★ Seçili' : 'Arkadaşım'}
-            </button>
-          </div>
+          <button type="button" class="mk-btn mk-dinle mk-dinle-tam" aria-label="${kart.ad} hikâyesini Halp'ten dinle">🔊 Halp'ten Dinle</button>
         `;
 
         cardDiv.querySelector('.mk-dinle').addEventListener('click', () => {
           odulMesajGoster(`${kart.ad}: ${kart.hikaye}`);
           if (global.CocukSes) {
             global.CocukSes.tikla();
-            global.CocukSes.konus(`${kart.ad}. ${kart.hikaye}`);
+            global.CocukSes.halpKonus(`kart_${kart.id}`);
           }
-        });
-
-        cardDiv.querySelector('.mk-arkadas').addEventListener('click', () => {
-          const guncel = okuDurum();
-          guncel.arkadas = guncel.arkadas === kart.id ? null : kart.id;
-          yazDurum(guncel);
-          if (global.CocukSes) {
-            global.CocukSes.yerlestir();
-            if (guncel.arkadas) {
-              global.CocukSes.konus(`Harika seçim ${ad}! Artık ${kart.ad} senin oyun arkadaşın!`);
-            }
-          }
-          odulMesajGoster(guncel.arkadas ? `${kart.ad} artık oyun arkadaşın, ${ad}!` : 'Oyun arkadaşı varsayılana döndü.');
-          kartlariCiz();
-          butonRozetleriniGuncelle();
         });
       } else {
         cardDiv.innerHTML = `
@@ -471,7 +450,7 @@
             odulMesajGoster(msg);
             if (global.CocukSes) {
               global.CocukSes.nazikUyari();
-              global.CocukSes.konus(msg);
+              global.CocukSes.halpKonus('kart_yetersiz');
             }
             return;
           }
@@ -479,14 +458,12 @@
           if (global.CocukYildiz.harca(kart.fiyat)) {
             const guncel = okuDurum();
             if (!guncel.aciklar.includes(kart.id)) guncel.aciklar.push(kart.id);
-            if (!guncel.arkadas) guncel.arkadas = kart.id;
             yazDurum(guncel);
 
-            const kutlama = `Tebrikler ${ad}! ${kart.ad} kartını açtın! ${kart.hikaye}`;
-            odulMesajGoster(`${kart.ad} açıldı! ${kart.hikaye}`);
+            odulMesajGoster(`Harika ${ad}! ${kart.ad} açıldı: ${kart.hikaye}`);
             if (global.CocukSes) {
               global.CocukSes.odulAc();
-              setTimeout(() => global.CocukSes.konus(kutlama), 350);
+              setTimeout(() => global.CocukSes.halpKonus(`kart_${kart.id}`), 420);
             }
             if (global.CocukKonfeti) global.CocukKonfeti.patlat(90);
 

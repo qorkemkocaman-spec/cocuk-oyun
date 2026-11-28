@@ -323,13 +323,12 @@
       </div>
     `;
 
-    const konusMetin = `Biliyor musun ${ad}? ${aktifBilgi.metin}`;
-    if (global.CocukSes) global.CocukSes.konus(konusMetin);
+    if (global.CocukSes) global.CocukSes.halpKonus(`bilgi_${aktifBilgi.id}`);
 
     icerik.querySelector('#btn-bilgi-dinle').addEventListener('click', () => {
       if (global.CocukSes) {
         global.CocukSes.tikla();
-        global.CocukSes.konus(konusMetin);
+        global.CocukSes.halpKonus(`bilgi_${aktifBilgi.id}`);
       }
     });
     icerik.querySelector('#btn-bilgi-sonraki').addEventListener('click', () => {
@@ -374,13 +373,12 @@
       </div>
     `;
 
-    const okuMetin = `Hadi ${ad}! ${aktifSoru.soru} Seçenekler: ${aktifSoru.secenekler.join(', ')}.`;
-    if (global.CocukSes) global.CocukSes.konus(okuMetin);
+    if (global.CocukSes) global.CocukSes.halpKonus(`soru_${aktifSoru.bilgiId}`);
 
     icerik.querySelector('#btn-quiz-oku').addEventListener('click', () => {
       if (global.CocukSes) {
         global.CocukSes.tikla();
-        global.CocukSes.konus(okuMetin);
+        global.CocukSes.halpKonus(`soru_${aktifSoru.bilgiId}`);
       }
     });
 
@@ -420,7 +418,7 @@
           sonucEl.className = 'quiz-sonuc dogru';
           if (global.CocukSes) {
             global.CocukSes.kazandin();
-            setTimeout(() => global.CocukSes.konus(kutlama), 350);
+            setTimeout(() => global.CocukSes.halpKonus('quiz_dogru'), 380);
           }
           if (global.CocukKonfeti) global.CocukKonfeti.patlat(70);
         } else {
@@ -430,7 +428,7 @@
           sonucEl.className = 'quiz-sonuc tekrar';
           if (global.CocukSes) {
             global.CocukSes.nazikUyari();
-            global.CocukSes.konus(tesvik);
+            global.CocukSes.halpKonus('quiz_tekrar');
           }
         }
       });

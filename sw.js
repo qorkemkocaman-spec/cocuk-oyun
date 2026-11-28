@@ -1,5 +1,5 @@
 /* Çocuk Oyun — Network-First Service Worker */
-const CACHE_NAME = 'cocuk-oyun-v4';
+const CACHE_NAME = 'cocuk-oyun-v5';
 
 const PRECACHE_URLS = [
   './',
@@ -22,7 +22,23 @@ const PRECACHE_URLS = [
   './ortak/oyunlar.js',
   './oyunlar/sudoku/index.html',
   './oyunlar/sudoku/style.css',
-  './oyunlar/sudoku/game.js'
+  './oyunlar/sudoku/game.js',
+  './sesler/halp/merhaba.mp3',
+  './sesler/halp/basla.mp3',
+  './sesler/halp/bos_sec.mp3',
+  './sesler/halp/cakisma.mp3',
+  './sesler/halp/ipucu.mp3',
+  './sesler/halp/harika_1.mp3',
+  './sesler/halp/harika_2.mp3',
+  './sesler/halp/harika_3.mp3',
+  './sesler/halp/az_kaldi.mp3',
+  './sesler/halp/kilitli.mp3',
+  './sesler/halp/zafer_1.mp3',
+  './sesler/halp/zafer_2.mp3',
+  './sesler/halp/zafer_3.mp3',
+  './sesler/halp/kart_yetersiz.mp3',
+  './sesler/halp/quiz_dogru.mp3',
+  './sesler/halp/quiz_tekrar.mp3'
 ];
 
 self.addEventListener('install', (event) => {

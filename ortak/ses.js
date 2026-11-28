@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Çocuk Oyun — Web Audio API Ses ve Türkçe Sesli Geri Bildirim (ortak/ses.js)
-   Harici MP3/WAV olmadan efektleri sentezler ve tarayıcının yerel Türkçe
-   konuşma motoru (Web Speech API) ile çocuklara sesli rehberlik eder.
+   Çocuk Oyun — Ses Motoru ve Halp'in Doğal Çocuk Sesi (ortak/ses.js)
+   - Oyun efektleri: Web Audio API ile kod içi sentez
+   - Halp konuşmaları: Yerel, çevrimdışı, robotik olmayan erkek çocuk MP3 klipleri
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const STORAGE_KEY = 'cocuk_oyun_ses_acik';
   let audioCtx = null;
-  let seciliTurkceSes = null;
+  let aktifAudio = null;
+  let siraToken = 0;
 
   function loadEnabled() {
     try {
@@ -21,29 +22,27 @@
 
   let enabled = loadEnabled();
 
-  function turkceSesBul() {
+  /* Script konumundan sesler/halp/ klasörünün göreli yolunu otomatik bul */
+  function halpKlasorYolu() {
     try {
-      if (!('speechSynthesis' in global) || !global.speechSynthesis) return null;
-      const voices = global.speechSynthesis.getVoices() || [];
-      const trVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('tr'));
-      if (trVoices.length === 0) return null;
-      /* Sıcak ve akıcı yerel Türkçe ses tercih et */
-      return trVoices.find((v) => /yelda|emel|filiz|google|natural|female/i.test(v.name)) || trVoices[0];
-    } catch (_) {
-      return null;
-    }
+      const scripts = document.querySelectorAll('script[src]');
+      for (let i = 0; i < scripts.length; i++) {
+        const src = scripts[i].getAttribute('src') || '';
+        const idx = src.indexOf('ortak/ses.js');
+        if (idx !== -1) {
+          return src.slice(0, idx) + 'sesler/halp/';
+        }
+      }
+    } catch (_) {}
+    return './sesler/halp/';
   }
 
-  try {
-    if ('speechSynthesis' in global && global.speechSynthesis) {
-      seciliTurkceSes = turkceSesBul();
-      if (typeof global.speechSynthesis.addEventListener === 'function') {
-        global.speechSynthesis.addEventListener('voiceschanged', () => {
-          seciliTurkceSes = turkceSesBul();
-        });
-      }
-    }
-  } catch (_) {}
+  const HALP_DIR = halpKlasorYolu();
+  const audioCache = {};
+
+  function klipUrl(klipId) {
+    return `${HALP_DIR}${klipId}.mp3`;
+  }
 
   function getContext() {
     if (!enabled) return null;
@@ -87,17 +86,43 @@
     osc.stop(now + duration + 0.02);
   }
 
+  function calTekKlip(klipId, onEnd) {
+    if (!enabled || !klipId) return;
+    try {
+      const url = klipUrl(klipId);
+      let audio = audioCache[klipId];
+      if (!audio) {
+        audio = new Audio(url);
+        audio.preload = 'auto';
+        audioCache[klipId] = audio;
+      }
+      audio.pause();
+      audio.currentTime = 0;
+      audio.onended = typeof onEnd === 'function' ? onEnd : null;
+      audio.onerror = null;
+      aktifAudio = audio;
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   const CocukSes = {
     acikMi() {
       return enabled;
     },
 
     sustur() {
-      try {
-        if ('speechSynthesis' in global && global.speechSynthesis) {
-          global.speechSynthesis.cancel();
-        }
-      } catch (_) {}
+      siraToken += 1;
+      if (aktifAudio) {
+        try {
+          aktifAudio.onended = null;
+          aktifAudio.pause();
+          aktifAudio.currentTime = 0;
+        } catch (_) {}
+        aktifAudio = null;
+      }
     },
 
     ayarla(yeniDurum) {
@@ -117,32 +142,39 @@
       return this.ayarla(!enabled);
     },
 
-    /* Çocuk dostu Türkçe sesli geri bildirim (okuma bilmeyen 4–8 yaş için) */
-    konus(metin, secenekler) {
-      if (!enabled || !metin) return;
-      try {
-        if (!('speechSynthesis' in global) || !global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') {
+    /* Halp'in doğal, robotik olmayan erkek çocuk sesiyle tek klip çal */
+    halpKonus(klipId) {
+      if (!enabled || !klipId) return;
+      this.sustur();
+      calTekKlip(klipId, null);
+    },
+
+    /* Halp birden fazla klibi art arda doğal akışla söylesin (ör. zafer + günün bilgisi) */
+    halpSiraliKonus(klipListesi) {
+      if (!enabled || !Array.isArray(klipListesi) || klipListesi.length === 0) return;
+      this.sustur();
+      const myToken = siraToken;
+      let idx = 0;
+
+      function siradaki() {
+        if (!enabled || myToken !== siraToken || idx >= klipListesi.length) return;
+        const id = klipListesi[idx++];
+        if (!id) {
+          siradaki();
           return;
         }
-        const opts = secenekler || {};
-        if (!opts.kuyruk) {
-          global.speechSynthesis.cancel();
-        }
-        const utterance = new global.SpeechSynthesisUtterance(String(metin));
-        utterance.lang = 'tr-TR';
-        utterance.rate = typeof opts.hiz === 'number' ? opts.hiz : 0.96;
-        utterance.pitch = typeof opts.ton === 'number' ? opts.ton : 1.12;
-        utterance.volume = 1;
+        calTekKlip(id, () => {
+          if (myToken === siraToken && idx < klipListesi.length) {
+            setTimeout(siradaki, 260);
+          }
+        });
+      }
 
-        if (!seciliTurkceSes) {
-          seciliTurkceSes = turkceSesBul();
-        }
-        if (seciliTurkceSes) {
-          utterance.voice = seciliTurkceSes;
-        }
-        global.speechSynthesis.speak(utterance);
-      } catch (_) {}
+      siradaki();
     },
+
+    /* Geriye dönük uyumluluk için */
+    konus() {},
 
     /* Yumuşak ahşap dokunma sesi */
     tikla() {

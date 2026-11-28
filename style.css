@@ -99,12 +99,12 @@
   width: 74px;
   height: 74px;
   flex-shrink: 0;
-  animation: nazikSalinim 4.2s ease-in-out infinite;
 }
 
 .karsilama-maskot svg {
   width: 100%;
   height: 100%;
+  animation: nazikSalinim 4.2s ease-in-out infinite;
 }
 
 @keyframes nazikSalinim {

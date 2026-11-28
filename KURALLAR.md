@@ -13,10 +13,10 @@ Bu belge, **Çocuk Oyun** eğitici oyun merkezinin temel tasarım, mimari, güve
 - **Ortak Altyapı:** Tüm oyunların paylaştığı ses (efekt + Türkçe sesli geri bildirim), yıldız/puan, oyuncu ismi, resmi maskot **Halp**, bilgi/soru modülü, Türk mitolojisi ödül kartları, konfeti, tam ekran, PWA kaydı, temel stiller ve oyun kataloğu `ortak/` klasöründe tutulur (`ortak/ortak.css`, `ortak/ses.js`, `ortak/yildiz.js`, `ortak/oyuncu.js`, `ortak/halp.js`, `ortak/bilgi.js`, `ortak/oduller.js`, `ortak/konfeti.js`, `ortak/ekran.js`, `ortak/pwa.js`, `ortak/oyunlar.js`).
 - **Tek Veri Kaynağı:** Ana menüdeki oyun kartları yalnızca `ortak/oyunlar.js` dosyasından okunur. Yeni oyun eklendiğinde buraya tek bir kayıt eklenmesi yeterlidir.
 
-## 2. Sıfır Harici Dosya (Tam Çevrimdışı)
+## 2. Sıfır Harici Bağlantı (Tam Çevrimdışı)
 - Harici resim URL'si, harici font (Google Fonts vb.), harici CDN kütüphanesi veya harici ses/MP3 bağlantısı **kesinlikle kullanılmaz**.
 - Tüm karakterler, logolar, ikonlar, şekiller ve önizlemeler kod içi temiz **SVG** veya **Canvas** ile çizilir.
-- Tüm ses efektleri ve kutlama melodileri doğrudan **Web Audio API** ile sentezlenir.
+- Oyun ses efektleri **Web Audio API** ile sentezlenir; ana karakter **Halp**'in doğal erkek çocuk seslendirmeleri ise depo içi yerel çevrimdışı MP3 klipleri olarak `sesler/halp/` klasöründe tutulur.
 - Tipografi için yalnızca yerel sistem yuvarlak/okunaklı font ailesi kullanılır.
 
 ## 3. Kapsayıcı Çocuk Dostu UX (4–8 Yaş)

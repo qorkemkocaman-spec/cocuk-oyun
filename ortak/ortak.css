@@ -529,6 +529,14 @@ input[type="text"] {
   color: #1D4E9E;
 }
 
+.mk-btn.mk-dinle-tam {
+  margin-top: auto;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+}
+
 .mk-btn.mk-arkadas.aktif {
   background: var(--sun);
   border-color: var(--sun-dark);

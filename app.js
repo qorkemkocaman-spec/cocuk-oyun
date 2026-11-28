@@ -107,7 +107,7 @@
         }
         if (window.CocukSes) {
           window.CocukSes.tikla();
-          window.CocukSes.konus(`Merhaba ${ad}! Ben Halp! Birlikte oyun oynayalım ve harika yeni bilgiler öğrenelim!`);
+          window.CocukSes.halpKonus('merhaba');
         }
       });
     }

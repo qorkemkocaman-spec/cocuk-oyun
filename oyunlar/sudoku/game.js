@@ -1026,7 +1026,7 @@
           const msg = `Önce Bölüm ${no - 1}'i tamamla, ${oyuncuHitap()}!`;
           if (window.CocukSes) {
             window.CocukSes.nazikUyari();
-            window.CocukSes.konus(msg);
+            window.CocukSes.halpKonus('kilitli');
           }
           haritaUyariGoster(msg);
         });
@@ -1254,7 +1254,7 @@
 
     if (!durum.secili) {
       if (window.CocukSes) window.CocukSes.tikla();
-      geriBildirimYaz(`Önce boş bir kutuya dokun, ${ad}!`, '', true);
+      geriBildirimYaz(`Önce boş bir kutuya dokun, ${ad}!`, '', 'bos_sec');
       bosHucreleriDavetEt();
       return;
     }
@@ -1275,7 +1275,7 @@
       durum.dogruSeri = 0;
       if (window.CocukSes) window.CocukSes.nazikUyari();
       const sembol = sembolVerisi(val);
-      geriBildirimYaz(`Dikkat ${ad}, ${sembol ? sembol.ad : 'bu sembol'} burada zaten var!`, 'uyari', true);
+      geriBildirimYaz(`Dikkat ${ad}, ${sembol ? sembol.ad : 'bu sembol'} burada zaten var!`, 'uyari', 'cakisma');
 
       const hedefEl = hucreElementi(r, c);
       if (hedefEl && sembol) {
@@ -1314,12 +1314,12 @@
 
     const kalan = kalanBosSayisi();
     if (kalan > 0 && kalan <= 2) {
-      geriBildirimYaz(`Az kaldı ${ad}, son ${kalan} kutu!`, 'olumlu', true);
+      geriBildirimYaz(`Az kaldı ${ad}, son ${kalan} kutu!`, 'olumlu', 'az_kaldi');
     } else if (kalan > 0) {
       const msgFn = OLUMLU_MESAJLAR[durum.dogruSeri % OLUMLU_MESAJLAR.length];
-      /* Her 2 doğru hamlede bir sesli motive et ki çocuk bunalmasın */
       const sesliOlsun = durum.dogruSeri === 1 || durum.dogruSeri % 2 === 0;
-      geriBildirimYaz(msgFn(ad), 'olumlu', sesliOlsun);
+      const ovguKlip = sesliOlsun ? `harika_${((durum.dogruSeri - 1) % 3) + 1}` : null;
+      geriBildirimYaz(msgFn(ad), 'olumlu', ovguKlip);
     }
 
     tamamlanmaKontrolEt();
@@ -1390,7 +1390,7 @@
     }
 
     secimGorunumunuGuncelle();
-    geriBildirimYaz(`İşte küçük bir ipucu, ${oyuncuHitap()}!`, 'olumlu', true);
+    geriBildirimYaz(`İşte benden küçük bir ipucu, ${oyuncuHitap()}!`, 'olumlu', 'ipucu');
     if (window.CocukSes) window.CocukSes.ipucu();
     tamamlanmaKontrolEt();
   }
@@ -1505,22 +1505,23 @@
       const katTercih = (durum.temaId === 'hayvanlar' || durum.temaId === 'meyveler') ? durum.temaId : null;
       sonBilgi = window.CocukBilgi.yeniBilgi(katTercih);
       if (dom.zaferHalpAvatar && window.CocukHalp) {
-        dom.zaferHalpAvatar.innerHTML = window.CocukHalp.yuzSvg('sevinc');
+        dom.zaferHalpAvatar.innerHTML = window.CocukHalp.tamSvg('sevinc');
       }
       if (dom.zaferBilgiBaslik) {
         dom.zaferBilgiBaslik.textContent = `Halp'ten Bilgi: ${sonBilgi.baslik}`;
       }
       dom.zaferBilgiMetin.textContent = sonBilgi.metin;
-      durum.sonZaferBilgiMetin = `Biliyor musun ${ad}? ${sonBilgi.metin}`;
+      durum.sonZaferBilgiKlip = `bilgi_${sonBilgi.id}`;
     }
 
     dom.zaferKatman.classList.remove('gizli');
 
-    if (window.CocukSes && typeof window.CocukSes.konus === 'function') {
-      const bilgiCumle = sonBilgi ? ` Biliyor musun? ${sonBilgi.metin}` : '';
+    if (window.CocukSes && typeof window.CocukSes.halpSiraliKonus === 'function') {
+      const klipler = [`zafer_${kazanilan}`];
+      if (sonBilgi) klipler.push(`bilgi_${sonBilgi.id}`);
       setTimeout(() => {
-        window.CocukSes.konus(`${kutlamaBaslik} Bölüm ${bolum.no} tamamlandı, ${kazanilan} yıldız kazandın!${bilgiCumle}`);
-      }, 450);
+        window.CocukSes.halpSiraliKonus(klipler);
+      }, 500);
     }
   }
 
@@ -1550,7 +1551,7 @@
     tepsiCiz();
 
     oyunEkraniniGoster();
-    geriBildirimYaz(`Hadi ${oyuncuHitap()}, Bölüm ${bolum.no} başladı!`, 'olumlu', true);
+    geriBildirimYaz(`Hadi ${oyuncuHitap()}, Bölüm ${bolum.no} başladı!`, 'olumlu', 'basla');
     zamanlayiciBaslat();
   }
 
@@ -1625,18 +1626,15 @@
 
     if (dom.btnZaferBilgiDinle) {
       dom.btnZaferBilgiDinle.addEventListener('click', () => {
-        if (window.CocukSes && durum.sonZaferBilgiMetin) {
+        if (window.CocukSes && durum.sonZaferBilgiKlip) {
           window.CocukSes.tikla();
-          window.CocukSes.konus(durum.sonZaferBilgiMetin);
+          window.CocukSes.halpKonus(durum.sonZaferBilgiKlip);
         }
       });
     }
 
     if (window.CocukEkran) window.CocukEkran.baslat();
     if (window.CocukPWA) window.CocukPWA.kaydet('../../sw.js');
-    if (window.CocukOdul && typeof window.CocukOdul.dinle === 'function') {
-      window.CocukOdul.dinle(maskotGuncelle);
-    }
 
     /* Oyuncu ismi bağla */
     if (dom.isimInput && window.CocukOyuncu) {
