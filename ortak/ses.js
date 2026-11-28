@@ -1,12 +1,14 @@
 /* ==========================================================================
-   Çocuk Oyun — Web Audio API Ses Motoru (ortak/ses.js)
-   Harici MP3/WAV olmadan tüm çocuk dostu sesleri sentezler.
+   Çocuk Oyun — Web Audio API Ses ve Türkçe Sesli Geri Bildirim (ortak/ses.js)
+   Harici MP3/WAV olmadan efektleri sentezler ve tarayıcının yerel Türkçe
+   konuşma motoru (Web Speech API) ile çocuklara sesli rehberlik eder.
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const STORAGE_KEY = 'cocuk_oyun_ses_acik';
   let audioCtx = null;
+  let seciliTurkceSes = null;
 
   function loadEnabled() {
     try {
@@ -18,6 +20,30 @@
   }
 
   let enabled = loadEnabled();
+
+  function turkceSesBul() {
+    try {
+      if (!('speechSynthesis' in global) || !global.speechSynthesis) return null;
+      const voices = global.speechSynthesis.getVoices() || [];
+      const trVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('tr'));
+      if (trVoices.length === 0) return null;
+      /* Sıcak ve akıcı yerel Türkçe ses tercih et */
+      return trVoices.find((v) => /yelda|emel|filiz|google|natural|female/i.test(v.name)) || trVoices[0];
+    } catch (_) {
+      return null;
+    }
+  }
+
+  try {
+    if ('speechSynthesis' in global && global.speechSynthesis) {
+      seciliTurkceSes = turkceSesBul();
+      if (typeof global.speechSynthesis.addEventListener === 'function') {
+        global.speechSynthesis.addEventListener('voiceschanged', () => {
+          seciliTurkceSes = turkceSesBul();
+        });
+      }
+    }
+  } catch (_) {}
 
   function getContext() {
     if (!enabled) return null;
@@ -66,6 +92,14 @@
       return enabled;
     },
 
+    sustur() {
+      try {
+        if ('speechSynthesis' in global && global.speechSynthesis) {
+          global.speechSynthesis.cancel();
+        }
+      } catch (_) {}
+    },
+
     ayarla(yeniDurum) {
       enabled = Boolean(yeniDurum);
       try {
@@ -73,12 +107,41 @@
       } catch (_) {}
       if (enabled) {
         this.tikla();
+      } else {
+        this.sustur();
       }
       return enabled;
     },
 
     degistir() {
       return this.ayarla(!enabled);
+    },
+
+    /* Çocuk dostu Türkçe sesli geri bildirim (okuma bilmeyen 4–8 yaş için) */
+    konus(metin, secenekler) {
+      if (!enabled || !metin) return;
+      try {
+        if (!('speechSynthesis' in global) || !global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') {
+          return;
+        }
+        const opts = secenekler || {};
+        if (!opts.kuyruk) {
+          global.speechSynthesis.cancel();
+        }
+        const utterance = new global.SpeechSynthesisUtterance(String(metin));
+        utterance.lang = 'tr-TR';
+        utterance.rate = typeof opts.hiz === 'number' ? opts.hiz : 0.96;
+        utterance.pitch = typeof opts.ton === 'number' ? opts.ton : 1.12;
+        utterance.volume = 1;
+
+        if (!seciliTurkceSes) {
+          seciliTurkceSes = turkceSesBul();
+        }
+        if (seciliTurkceSes) {
+          utterance.voice = seciliTurkceSes;
+        }
+        global.speechSynthesis.speak(utterance);
+      } catch (_) {}
     },
 
     /* Yumuşak ahşap dokunma sesi */
@@ -97,7 +160,7 @@
       playTone(480, 0, 0.11, 'sine', 0.12, 280);
     },
 
-    /* Sert olmayan, nazik uyarı sesi (çakışma anında) */
+    /* Sert olmayan, nazik uyarı sesi */
     nazikUyari() {
       playTone(330, 0, 0.13, 'sine', 0.14, 290);
       playTone(270, 0.12, 0.16, 'sine', 0.12, 240);
@@ -110,15 +173,23 @@
       playTone(783.99, 0.18, 0.22, 'triangle', 0.15);
     },
 
+    /* Kart açma ışıltılı melodi */
+    odulAc() {
+      playTone(587.33, 0, 0.12, 'triangle', 0.16);
+      playTone(739.99, 0.10, 0.12, 'triangle', 0.16);
+      playTone(880.00, 0.20, 0.16, 'triangle', 0.17);
+      playTone(1174.66, 0.34, 0.35, 'sine', 0.18);
+    },
+
     /* Oyun tamamlama neşeli kutlama melodisi */
     kazandin() {
       const notes = [
-        { f: 523.25, t: 0.00, d: 0.16 }, // C5
-        { f: 659.25, t: 0.13, d: 0.16 }, // E5
-        { f: 783.99, t: 0.26, d: 0.16 }, // G5
-        { f: 1046.50, t: 0.40, d: 0.36 }, // C6
-        { f: 880.00, t: 0.62, d: 0.15 }, // A5
-        { f: 1046.50, t: 0.76, d: 0.48 } // C6
+        { f: 523.25, t: 0.00, d: 0.16 },
+        { f: 659.25, t: 0.13, d: 0.16 },
+        { f: 783.99, t: 0.26, d: 0.16 },
+        { f: 1046.50, t: 0.40, d: 0.36 },
+        { f: 880.00, t: 0.62, d: 0.15 },
+        { f: 1046.50, t: 0.76, d: 0.48 }
       ];
       notes.forEach((n) => {
         playTone(n.f, n.t, n.d, 'triangle', 0.17);

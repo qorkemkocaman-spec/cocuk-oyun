@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Çocuk Oyun — Yıldız ve İlerleme Yönetimi (ortak/yildiz.js)
-   Tüm ödüller yalnızca cihaz içinde localStorage alanında saklanır.
+   Çocuk Oyun — Yıldız Bakiyesi ve İlerleme Yönetimi (ortak/yildiz.js)
+   Toplam kazanılan yıldızları ve kart açmak için harcanabilir yıldız bakiyesini
+   yalnızca cihaz içinde localStorage alanında saklar.
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -11,14 +12,17 @@
   function okuVeri() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { toplam: 0, oyunlar: {} };
+      if (!raw) return { toplam: 0, harcanan: 0, oyunlar: {} };
       const parsed = JSON.parse(raw);
+      const toplam = Number.isFinite(parsed.toplam) ? Math.max(0, Math.floor(parsed.toplam)) : 0;
+      const harcanan = Number.isFinite(parsed.harcanan) ? Math.max(0, Math.min(toplam, Math.floor(parsed.harcanan))) : 0;
       return {
-        toplam: Number.isFinite(parsed.toplam) ? Math.max(0, Math.floor(parsed.toplam)) : 0,
+        toplam,
+        harcanan,
         oyunlar: parsed.oyunlar && typeof parsed.oyunlar === 'object' ? parsed.oyunlar : {}
       };
     } catch (_) {
-      return { toplam: 0, oyunlar: {} };
+      return { toplam: 0, harcanan: 0, oyunlar: {} };
     }
   }
 
@@ -28,10 +32,11 @@
     } catch (_) {}
   }
 
-  function bildir(toplam, eklenen) {
+  function bildir(veri, degisim) {
+    const bakiye = Math.max(0, veri.toplam - veri.harcanan);
     listeners.forEach((fn) => {
       try {
-        fn(toplam, eklenen);
+        fn(bakiye, degisim, veri.toplam);
       } catch (_) {}
     });
   }
@@ -39,6 +44,11 @@
   const CocukYildiz = {
     toplam() {
       return okuVeri().toplam;
+    },
+
+    bakiye() {
+      const v = okuVeri();
+      return Math.max(0, v.toplam - v.harcanan);
     },
 
     oyunYildizi(oyunId) {
@@ -54,8 +64,19 @@
         veri.oyunlar[oyunId] = (Number(veri.oyunlar[oyunId]) || 0) + eklenen;
       }
       yazVeri(veri);
-      bildir(veri.toplam, eklenen);
-      return veri.toplam;
+      bildir(veri, eklenen);
+      return Math.max(0, veri.toplam - veri.harcanan);
+    },
+
+    harca(miktar) {
+      const tutar = Math.max(1, Math.floor(Number(miktar) || 0));
+      const veri = okuVeri();
+      const bakiye = Math.max(0, veri.toplam - veri.harcanan);
+      if (bakiye < tutar) return false;
+      veri.harcanan += tutar;
+      yazVeri(veri);
+      bildir(veri, -tutar);
+      return true;
     },
 
     dinle(fn) {

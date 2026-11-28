@@ -226,11 +226,19 @@
   box-shadow: 0 4px 0 var(--lavender-dark);
 }
 
-.siradaki-btn {
+.kurulum-aksiyonlar {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+}
+
+.siradaki-btn,
+.kurulum-odul-btn {
   width: 100%;
   min-height: 58px;
-  font-size: 1.12rem;
+  font-size: 1.02rem;
   border-radius: 18px;
+  padding: 0 10px;
 }
 
 /* Candy Crush Saga Sahnesi */
@@ -317,11 +325,22 @@
   display: none;
 }
 
-/* Kıvrımlı Saga Yolu ve 10 Bölüm Düğümü */
+/* Kaydırılabilir 20 Bölümlü Kıvrımlı Saga Yolu */
+.saga-yol-kaydir {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 20px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
 .saga-yol-sarici {
   position: relative;
   width: 100%;
-  height: 440px;
+  height: 980px;
 }
 
 .saga-yol-svg {
@@ -1098,8 +1117,8 @@
     gap: 10px;
   }
 
-  .saga-yol-sarici {
-    height: 410px;
+  .saga-yol-kaydir {
+    height: 390px;
   }
 
   .sudoku-alan {
@@ -1137,13 +1156,13 @@
   }
 
   .harita-sahne {
-    padding: 18px 22px;
+    padding: 16px 20px;
   }
 
-  .saga-yol-sarici {
+  .saga-yol-kaydir {
     flex: 1;
-    min-height: 480px;
-    height: auto;
+    height: 510px;
+    max-height: calc(100vh - 210px);
   }
 
   /* Ekran 2: Tahta solda, semboller ve hedefler sağda */

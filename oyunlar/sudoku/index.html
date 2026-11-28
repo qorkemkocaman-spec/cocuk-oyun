@@ -84,29 +84,43 @@
             <div id="dunya-secici" class="dunya-secici" role="group" aria-label="Dünya ve boyut seçimi"></div>
           </div>
 
-          <button type="button" id="btn-siradaki-bolum" class="ikon-btn renkli-turkuaz siradaki-btn">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7 5L19 12L7 19V5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-            </svg>
-            <span id="siradaki-bolum-yazi">Bölüm 1 Oyna</span>
-          </button>
+          <div class="kurulum-aksiyonlar">
+            <button type="button" id="btn-siradaki-bolum" class="ikon-btn renkli-turkuaz siradaki-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 5L19 12L7 19V5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span id="siradaki-bolum-yazi">Bölüm 1 Oyna</span>
+            </button>
+
+            <button type="button" id="btn-oduller-harita" class="ikon-btn odul-btn kurulum-odul-btn" data-odul-btn aria-label="Türk Mitolojisi Kart Albümü">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="4" y="7" width="16" height="20" rx="4" fill="#FFD166" stroke="#4D3096" stroke-width="2.2"/>
+                <rect x="11" y="4" width="16" height="20" rx="4" fill="#BFA6F7" stroke="#4D3096" stroke-width="2.2"/>
+                <path d="M19 9L20.6 12.6L24.5 13L21.5 15.6L22.4 19.4L19 17.4L15.6 19.4L16.5 15.6L13.5 13L17.4 12.6L19 9Z" fill="#FFF4B8"/>
+              </svg>
+              <span>Kartlar</span>
+              <span data-odul-sayac>0/12</span>
+            </button>
+          </div>
         </section>
 
-        <!-- Sağ / Alt: Candy Crush Saga Tarzı Kıvrımlı Bölüm Haritası -->
+        <!-- Sağ / Alt: Candy Crush Saga Tarzı 20 Bölümlü Kıvrımlı Harita -->
         <section id="harita-sahne" class="harita-sahne dunya-cayir" aria-label="Bölüm ilerleme haritası">
           <div class="harita-ust">
             <div>
               <h2 id="harita-dunya-baslik" class="harita-dunya-baslik">Güneşli Çayır • 4×4</h2>
-              <p id="harita-dunya-alt" class="harita-dunya-alt">Bölüm seç ve yıldızları topla!</p>
+              <p id="harita-dunya-alt" class="harita-dunya-alt">Bölüm 1–20 • Süreye göre 1–3 yıldız kazan!</p>
             </div>
-            <div id="harita-dunya-yildiz" class="dunya-yildiz-ozet">★ 0 / 30</div>
+            <div id="harita-dunya-yildiz" class="dunya-yildiz-ozet">★ 0 / 60</div>
           </div>
 
           <div id="harita-uyari" class="harita-uyari gizli" role="status" aria-live="polite"></div>
 
-          <div id="saga-yol-sarici" class="saga-yol-sarici">
-            <svg id="saga-yol-svg" class="saga-yol-svg" viewBox="0 0 360 540" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <div id="saga-dugumler" class="saga-dugumler"></div>
+          <div id="saga-yol-kaydir" class="saga-yol-kaydir">
+            <div id="saga-yol-sarici" class="saga-yol-sarici">
+              <svg id="saga-yol-svg" class="saga-yol-svg" viewBox="0 0 360 980" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="saga-dugumler" class="saga-dugumler"></div>
+            </div>
           </div>
         </section>
       </main>
@@ -141,10 +155,10 @@
         </div>
       </header>
 
-      <!-- Kişiselleştirilmiş İsimli Geri Bildirim Balonu -->
+      <!-- Kişiselleştirilmiş İsimli & Sesli Geri Bildirim Balonu -->
       <div class="geri-bildirim-sarici">
         <div id="geri-bildirim-balon" class="geri-bildirim-balon" role="status" aria-live="polite">
-          <span class="balon-maskot" aria-hidden="true">
+          <span id="balon-maskot" class="balon-maskot" aria-hidden="true">
             <svg viewBox="0 0 36 36" fill="none">
               <circle cx="18" cy="18" r="15" fill="#FFC933" stroke="#FF9F1C" stroke-width="2.4"/>
               <circle cx="13" cy="16" r="2.2" fill="#2B3044"/>
@@ -201,7 +215,7 @@
     </div>
   </div>
 
-  <!-- Oyun Sonu Kutlama Ekranı (1–3 Yıldız, Süre ve Sonraki Bölüm) -->
+  <!-- Oyun Sonu Kutlama Ekranı (1–3 Yıldız, Süre, Kart Sandığı ve Sonraki Bölüm) -->
   <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
     <div class="zafer-kart">
       <div id="zafer-yildizlar" class="zafer-yildizlar" aria-hidden="true"></div>
@@ -211,6 +225,10 @@
       <div class="zafer-butonlar">
         <button type="button" id="btn-zafer-sonraki" class="ikon-btn renkli-turkuaz zafer-btn zafer-btn-ana">
           <span>Sonraki Bölüm ▶</span>
+        </button>
+        <button type="button" id="btn-zafer-kartlar" class="ikon-btn odul-btn zafer-btn zafer-btn-ana" data-odul-btn>
+          <span>Mitoloji Kartları</span>
+          <span data-odul-sayac>0/12</span>
         </button>
         <button type="button" id="btn-zafer-tekrar" class="ikon-btn zafer-btn">
           <span>Tekrar</span>
@@ -226,6 +244,7 @@
   <script src="../../ortak/yildiz.js"></script>
   <script src="../../ortak/oyuncu.js"></script>
   <script src="../../ortak/konfeti.js"></script>
+  <script src="../../ortak/oduller.js"></script>
   <script src="../../ortak/ekran.js"></script>
   <script src="../../ortak/pwa.js"></script>
   <script src="game.js"></script>

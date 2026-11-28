@@ -1,10 +1,10 @@
 /* ==========================================================================
    Çocuk Oyun — Çocuk Sudokusu (oyunlar/sudoku/game.js)
    - Oyun öncesi isim, tema ve dünya (4x4 / 6x6 / 9x9) seçimi
-   - 30 bölümlü Candy Crush Saga tarzı ilerlemeli macera haritası
+   - 60 bölümlü (her dünyada 20 bölüm) Candy Crush Saga tarzı macera haritası
    - Bitmask MRV hızlandırmalı tek çözümlü 4x4, 6x6 ve 9x9 bulmaca üreteci
    - 4 Evrensel Tema × 9 özel kod içi SVG sembol (36 adet SVG)
-   - Süreli oynanış + süre ve zorluğa göre 1–3 yıldız + isimli geri bildirimler
+   - Süreli oynanış + 1–3 yıldız + yazılı ve sesli (Türkçe) isimli geri bildirim
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,7 +13,7 @@
   const TEMA_KEY = 'cocuk_oyun_sudoku_tema_v1';
 
   /* ========================================================================
-     1. 3 Dünya ve 30 İlerlemeli Bölüm (Candy Crush Saga Yapısı)
+     1. 3 Dünya ve 60 İlerlemeli Bölüm (Her Dünyada 20 Bölüm)
      ======================================================================== */
   const DUNYALAR = [
     {
@@ -27,7 +27,7 @@
       boxRows: 2,
       boxCols: 2,
       ilkBolum: 1,
-      sonBolum: 10
+      sonBolum: 20
     },
     {
       id: 'dunya-6',
@@ -39,8 +39,8 @@
       size: 6,
       boxRows: 2,
       boxCols: 3,
-      ilkBolum: 11,
-      sonBolum: 20
+      ilkBolum: 21,
+      sonBolum: 40
     },
     {
       id: 'dunya-9',
@@ -52,64 +52,62 @@
       size: 9,
       boxRows: 3,
       boxCols: 3,
-      ilkBolum: 21,
-      sonBolum: 30
+      ilkBolum: 41,
+      sonBolum: 60
     }
   ];
 
   function bolumListesiOlustur() {
     const liste = [];
-    // Dünya 1: 4x4 (Bölüm 1-10)
-    const bos4 = [4, 5, 5, 6, 6, 7, 7, 8, 9, 10];
-    const s3_4 = [45, 50, 55, 60, 65, 70, 75, 85, 95, 105];
-    const s2_4 = [90, 100, 110, 120, 130, 140, 150, 170, 190, 210];
-    for (let i = 0; i < 10; i++) {
+
+    // Dünya 1: 4x4 (Bölüm 1-20)
+    const bos4 = [4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 11];
+    for (let i = 0; i < 20; i++) {
+      const h3 = 45 + i * 4;
       liste.push({
-        no: i + 1,
+        no: 1 + i,
         dunyaId: 'dunya-4',
         size: 4,
         boxRows: 2,
         boxCols: 2,
         empties: bos4[i],
-        zorlukAd: i < 5 ? 'Başlangıç' : 'Orta',
-        hedef3: s3_4[i],
-        hedef2: s2_4[i]
+        zorlukAd: i < 10 ? 'Başlangıç' : 'Orta',
+        hedef3: h3,
+        hedef2: h3 * 2
       });
     }
 
-    // Dünya 2: 6x6 (Bölüm 11-20)
-    const bos6 = [10, 11, 12, 13, 14, 15, 16, 17, 18, 20];
-    const s3_6 = [120, 135, 150, 165, 180, 195, 210, 225, 240, 260];
-    const s2_6 = [220, 240, 270, 300, 330, 360, 390, 420, 450, 480];
-    for (let i = 0; i < 10; i++) {
+    // Dünya 2: 6x6 (Bölüm 21-40)
+    const bos6 = [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18, 19, 20, 21, 22];
+    for (let i = 0; i < 20; i++) {
+      const h3 = 120 + i * 8;
       liste.push({
-        no: 11 + i,
+        no: 21 + i,
         dunyaId: 'dunya-6',
         size: 6,
         boxRows: 2,
         boxCols: 3,
         empties: bos6[i],
-        zorlukAd: i < 5 ? 'Orta' : 'Usta',
-        hedef3: s3_6[i],
-        hedef2: s2_6[i]
+        zorlukAd: i < 10 ? 'Orta' : 'Usta',
+        hedef3: h3,
+        hedef2: Math.round(h3 * 1.85)
       });
     }
 
-    // Dünya 3: 9x9 (Bölüm 21-30)
-    const bos9 = [22, 25, 28, 30, 33, 35, 38, 40, 43, 45];
-    const s3_9 = [300, 330, 360, 390, 420, 450, 480, 510, 540, 600];
-    const s2_9 = [540, 600, 660, 720, 780, 840, 900, 960, 1020, 1140];
-    for (let i = 0; i < 10; i++) {
+    // Dünya 3: 9x9 (Bölüm 41-60)
+    const bos9 = [20, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37, 39, 40, 41, 43, 44, 45, 46, 48];
+    for (let i = 0; i < 20; i++) {
+      const h3 = 280 + i * 20;
       liste.push({
-        no: 21 + i,
+        no: 41 + i,
         dunyaId: 'dunya-9',
         size: 9,
         boxRows: 3,
         boxCols: 3,
         empties: bos9[i],
-        zorlukAd: i < 5 ? 'İleri' : 'Şampiyon',
-        hedef3: s3_9[i],
-        hedef2: s2_9[i]
+        zorlukAd: i < 10 ? 'İleri' : 'Şampiyon',
+        hedef3: h3,
+        hedef2: Math.round(h3 * 1.8)
       });
     }
     return liste;
@@ -117,18 +115,16 @@
 
   const BOLUMLER = bolumListesiOlustur();
 
-  /* Kıvrımlı S-yolu düğüm koordinatları (% cinsinden, 10 düğüm) */
+  /* 20 düğümlü kıvrımlı S-yolu koordinatları (% cinsinden) */
   const SAGA_NOKTALAR = [
-    { x: 20, y: 12 },
-    { x: 52, y: 14 },
-    { x: 82, y: 20 },
-    { x: 64, y: 36 },
-    { x: 26, y: 39 },
-    { x: 18, y: 58 },
-    { x: 52, y: 60 },
-    { x: 82, y: 68 },
-    { x: 54, y: 84 },
-    { x: 22, y: 86 }
+    { x: 20, y: 5.5 },  { x: 52, y: 7.0 },  { x: 82, y: 10.5 },
+    { x: 64, y: 16.5 }, { x: 24, y: 18.5 },
+    { x: 18, y: 26.0 }, { x: 52, y: 27.5 }, { x: 82, y: 31.5 },
+    { x: 64, y: 37.5 }, { x: 24, y: 39.5 },
+    { x: 18, y: 47.0 }, { x: 52, y: 48.5 }, { x: 82, y: 52.5 },
+    { x: 64, y: 58.5 }, { x: 24, y: 60.5 },
+    { x: 18, y: 68.0 }, { x: 52, y: 69.5 }, { x: 82, y: 73.5 },
+    { x: 56, y: 82.0 }, { x: 24, y: 90.0 }
   ];
 
   /* ========================================================================
@@ -827,18 +823,38 @@
     }, 1000);
   }
 
-  function geriBildirimYaz(metin, ton) {
+  const VARSAYILAN_MASKOT_SVG = `
+    <svg viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="15" fill="#FFC933" stroke="#FF9F1C" stroke-width="2.4"/>
+      <circle cx="13" cy="16" r="2.2" fill="#2B3044"/>
+      <circle cx="23" cy="16" r="2.2" fill="#2B3044"/>
+      <path d="M12.5 21.5Q18 26.5 23.5 21.5" stroke="#2B3044" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>`;
+
+  function maskotGuncelle() {
+    if (!dom.balonMaskot) return;
+    const arkadas = window.CocukOdul ? window.CocukOdul.seciliArkadas() : null;
+    dom.balonMaskot.innerHTML = arkadas ? arkadas.svg : VARSAYILAN_MASKOT_SVG;
+  }
+
+  function geriBildirimYaz(metin, ton, sesli) {
     if (!dom.geriBildirimBalon || !dom.geriBildirimMetin) return;
     dom.geriBildirimMetin.textContent = metin;
     dom.geriBildirimBalon.classList.remove('ton-olumlu', 'ton-uyari');
     if (ton === 'olumlu') dom.geriBildirimBalon.classList.add('ton-olumlu');
     if (ton === 'uyari') dom.geriBildirimBalon.classList.add('ton-uyari');
+    if (sesli && window.CocukSes && typeof window.CocukSes.konus === 'function') {
+      window.CocukSes.konus(metin);
+    }
   }
 
   function haritaEkraniniGoster() {
     zamanlayiciDurdur();
     cakismalariTemizle();
     zaferEkraniGizle();
+    if (window.CocukSes && typeof window.CocukSes.sustur === 'function') {
+      window.CocukSes.sustur();
+    }
 
     durum.ekran = 'harita';
     dom.ekranOyun.classList.add('gizli');
@@ -854,6 +870,7 @@
     dom.ekranHarita.classList.add('gizli');
     dom.ekranOyun.classList.remove('gizli');
     oyunSesButonuSenkronizeEt();
+    maskotGuncelle();
   }
 
   /* ========================================================================
@@ -906,7 +923,7 @@
       btn.innerHTML = `
         <span class="dunya-btn-boyut">${dunya.boyutEtiket}</span>
         <span class="dunya-btn-ad">${dunya.kisaAd}</span>
-        <span class="dunya-btn-yildiz">★ ${yildiz}/30</span>
+        <span class="dunya-btn-yildiz">★ ${yildiz}/60</span>
       `;
       btn.addEventListener('click', () => {
         if (durum.dunyaId === dunya.id) return;
@@ -939,12 +956,12 @@
     dom.haritaSahne.className = `harita-sahne ${dunya.sinif}`;
     dom.haritaDunyaBaslik.textContent = `${dunya.ad} • ${dunya.boyutEtiket}`;
     dom.haritaDunyaAlt.textContent = `Bölüm ${dunya.ilkBolum}–${dunya.sonBolum} • Süreye göre 1–3 yıldız kazan!`;
-    dom.haritaDunyaYildiz.textContent = `★ ${dunyaYildiz} / 30`;
+    dom.haritaDunyaYildiz.textContent = `★ ${dunyaYildiz} / 60`;
     dom.siradakiBolumYazi.textContent = `Bölüm ${siradakiNo} Oyna`;
 
-    /* Kıvrımlı SVG yolunu çiz */
+    /* 20 düğümlü kıvrımlı SVG yolunu çiz */
     const W = 360;
-    const H = 540;
+    const H = 980;
     const pts = SAGA_NOKTALAR.map((p) => ({ x: (p.x / 100) * W, y: (p.y / 100) * H }));
     let dPath = `M ${pts[0].x} ${pts[0].y}`;
     for (let i = 1; i < pts.length; i++) {
@@ -960,9 +977,11 @@
       <path d="${dPath}" fill="none" stroke="#E2B972" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 14"/>
     `;
 
-    /* 10 bölüm düğümünü yerleştir */
+    /* 20 bölüm düğümünü yerleştir */
     dom.sagaDugumler.innerHTML = '';
-    for (let i = 0; i < 10; i++) {
+    let aktifDugumEl = null;
+
+    for (let i = 0; i < 20; i++) {
       const no = dunya.ilkBolum + i;
       const pt = SAGA_NOKTALAR[i];
       const acik = bolumAcikMi(no);
@@ -976,6 +995,8 @@
       btn.style.top = `${pt.y}%`;
       btn.dataset.bolum = String(no);
       btn.setAttribute('aria-label', acik ? `Bölüm ${no} (${yildiz} yıldız)` : `Bölüm ${no} kilitli`);
+
+      if (no === siradakiNo) aktifDugumEl = btn;
 
       if (acik) {
         let yildizHtml = '<span class="saga-dugum-yildiz" aria-hidden="true">';
@@ -996,12 +1017,21 @@
           </svg>
         `;
         btn.addEventListener('click', () => {
-          if (window.CocukSes) window.CocukSes.nazikUyari();
-          haritaUyariGoster(`Önce Bölüm ${no - 1}'i tamamla, ${oyuncuHitap()}!`);
+          const msg = `Önce Bölüm ${no - 1}'i tamamla, ${oyuncuHitap()}!`;
+          if (window.CocukSes) {
+            window.CocukSes.nazikUyari();
+            window.CocukSes.konus(msg);
+          }
+          haritaUyariGoster(msg);
         });
       }
 
       dom.sagaDugumler.appendChild(btn);
+    }
+
+    if (dom.sagaYolKaydir && aktifDugumEl) {
+      const targetY = Math.max(0, aktifDugumEl.offsetTop - dom.sagaYolKaydir.clientHeight * 0.35);
+      dom.sagaYolKaydir.scrollTop = targetY;
     }
   }
 
@@ -1218,7 +1248,7 @@
 
     if (!durum.secili) {
       if (window.CocukSes) window.CocukSes.tikla();
-      geriBildirimYaz(`Önce boş bir kutuya dokun, ${ad}!`, '');
+      geriBildirimYaz(`Önce boş bir kutuya dokun, ${ad}!`, '', true);
       bosHucreleriDavetEt();
       return;
     }
@@ -1239,7 +1269,7 @@
       durum.dogruSeri = 0;
       if (window.CocukSes) window.CocukSes.nazikUyari();
       const sembol = sembolVerisi(val);
-      geriBildirimYaz(`Dikkat ${ad}, ${sembol ? sembol.ad : 'bu sembol'} burada zaten var!`, 'uyari');
+      geriBildirimYaz(`Dikkat ${ad}, ${sembol ? sembol.ad : 'bu sembol'} burada zaten var!`, 'uyari', true);
 
       const hedefEl = hucreElementi(r, c);
       if (hedefEl && sembol) {
@@ -1278,10 +1308,12 @@
 
     const kalan = kalanBosSayisi();
     if (kalan > 0 && kalan <= 2) {
-      geriBildirimYaz(`Az kaldı ${ad}, son ${kalan} kutu!`, 'olumlu');
+      geriBildirimYaz(`Az kaldı ${ad}, son ${kalan} kutu!`, 'olumlu', true);
     } else if (kalan > 0) {
       const msgFn = OLUMLU_MESAJLAR[durum.dogruSeri % OLUMLU_MESAJLAR.length];
-      geriBildirimYaz(msgFn(ad), 'olumlu');
+      /* Her 2 doğru hamlede bir sesli motive et ki çocuk bunalmasın */
+      const sesliOlsun = durum.dogruSeri === 1 || durum.dogruSeri % 2 === 0;
+      geriBildirimYaz(msgFn(ad), 'olumlu', sesliOlsun);
     }
 
     tamamlanmaKontrolEt();
@@ -1352,7 +1384,7 @@
     }
 
     secimGorunumunuGuncelle();
-    geriBildirimYaz(`İşte küçük bir ipucu, ${oyuncuHitap()}!`, 'olumlu');
+    geriBildirimYaz(`İşte küçük bir ipucu, ${oyuncuHitap()}!`, 'olumlu', true);
     if (window.CocukSes) window.CocukSes.ipucu();
     tamamlanmaKontrolEt();
   }
@@ -1436,13 +1468,13 @@
     }
     dom.zaferYildizlar.innerHTML = yildizHtml;
 
+    let kutlamaBaslik = `Aferin, ${ad}!`;
     if (kazanilan === 3) {
-      dom.zaferBaslik.textContent = `Şampiyonsun, ${ad}!`;
+      kutlamaBaslik = `Şampiyonsun, ${ad}!`;
     } else if (kazanilan === 2) {
-      dom.zaferBaslik.textContent = `Harikasın, ${ad}!`;
-    } else {
-      dom.zaferBaslik.textContent = `Aferin, ${ad}!`;
+      kutlamaBaslik = `Harikasın, ${ad}!`;
     }
+    dom.zaferBaslik.textContent = kutlamaBaslik;
 
     dom.zaferSureOzet.textContent = `⏱ ${sureBicimle(gecenSn)} • Bölüm ${bolum.no} (${bolum.size}×${bolum.size})`;
 
@@ -1463,6 +1495,12 @@
     }
 
     dom.zaferKatman.classList.remove('gizli');
+
+    if (window.CocukSes && typeof window.CocukSes.konus === 'function') {
+      setTimeout(() => {
+        window.CocukSes.konus(`${kutlamaBaslik} Bölüm ${bolum.no} tamamlandı, ${kazanilan} yıldız kazandın!`);
+      }, 450);
+    }
   }
 
   function zaferEkraniGizle() {
@@ -1491,7 +1529,7 @@
     tepsiCiz();
 
     oyunEkraniniGoster();
-    geriBildirimYaz(`Hadi ${oyuncuHitap()}, Bölüm ${bolum.no} başladı!`, 'olumlu');
+    geriBildirimYaz(`Hadi ${oyuncuHitap()}, Bölüm ${bolum.no} başladı!`, 'olumlu', true);
     zamanlayiciBaslat();
   }
 
@@ -1532,6 +1570,7 @@
     dom.haritaDunyaAlt = document.getElementById('harita-dunya-alt');
     dom.haritaDunyaYildiz = document.getElementById('harita-dunya-yildiz');
     dom.haritaUyari = document.getElementById('harita-uyari');
+    dom.sagaYolKaydir = document.getElementById('saga-yol-kaydir');
     dom.sagaYolSvg = document.getElementById('saga-yol-svg');
     dom.sagaDugumler = document.getElementById('saga-dugumler');
 
@@ -1541,6 +1580,7 @@
     dom.canliYildizlar = document.getElementById('canli-yildizlar');
     dom.btnSesOyun = document.getElementById('btn-ses-oyun');
     dom.geriBildirimBalon = document.getElementById('geri-bildirim-balon');
+    dom.balonMaskot = document.getElementById('balon-maskot');
     dom.geriBildirimMetin = document.getElementById('geri-bildirim-metin');
     dom.hedefBilgi = document.getElementById('hedef-bilgi');
     dom.tahta = document.getElementById('sudoku-tahta');
@@ -1560,6 +1600,9 @@
 
     if (window.CocukEkran) window.CocukEkran.baslat();
     if (window.CocukPWA) window.CocukPWA.kaydet('../../sw.js');
+    if (window.CocukOdul && typeof window.CocukOdul.dinle === 'function') {
+      window.CocukOdul.dinle(maskotGuncelle);
+    }
 
     /* Oyuncu ismi bağla */
     if (dom.isimInput && window.CocukOyuncu) {

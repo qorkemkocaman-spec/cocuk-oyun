@@ -9,7 +9,7 @@
     {
       id: 'sudoku',
       ad: 'Çocuk Sudokusu',
-      aciklama: '30 bölümlü macera haritası! 4×4, 6×6 ve 9×9 süreli bulmacalar.',
+      aciklama: '60 bölümlü macera haritası! 4×4, 6×6 ve 9×9 süreli bulmacalar.',
       yol: './oyunlar/sudoku/index.html',
       yas: '4–8 Yaş',
       zorlukSeviyesi: 3,

@@ -339,11 +339,80 @@
   }
 }
 
+/* Oyun ve Ödül Vitrini */
+.oyun-bolumu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.odul-vitrin-kart {
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 18px;
+  border-radius: 24px;
+  border: 3px solid #BFA6F7;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.odul-vitrin-kart:hover {
+  transform: translateY(-2px);
+}
+
+.odul-vitrin-kart:active {
+  transform: translateY(2px);
+}
+
+.odul-vitrin-ikon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.odul-vitrin-ikon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.odul-vitrin-yazi {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.odul-vitrin-yazi strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #45288C;
+}
+
+.odul-vitrin-yazi span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #6349A6;
+}
+
+.odul-vitrin-sayac {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 2px solid #BFA6F7;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #4D3096;
+  white-space: nowrap;
+}
+
 /* Tablet ve Masaüstü */
 @media (min-width: 768px) {
   .vitrin {
-    padding: 8px 20px 18px;
-    gap: 18px;
+    padding: 8px 20px 14px;
+    gap: 16px;
   }
 
   .karsilama {
@@ -351,11 +420,44 @@
   }
 
   .karsilama-maskot {
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
+  }
+
+  .oyun-bolumu {
+    display: grid;
+    grid-template-columns: minmax(300px, 340px) minmax(300px, 340px);
+    align-items: stretch;
+    gap: 20px;
   }
 
   .oyun-izgara {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 340px));
+    display: contents;
+  }
+
+  .odul-vitrin-kart {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 20px;
+    border-radius: var(--radius-lg);
+    gap: 14px;
+  }
+
+  .odul-vitrin-ikon {
+    width: 108px;
+    height: 108px;
+  }
+
+  .odul-vitrin-yazi {
+    flex: 0;
+  }
+
+  .odul-vitrin-yazi strong {
+    font-size: 1.38rem;
+  }
+
+  .odul-vitrin-yazi span {
+    font-size: 0.96rem;
   }
 }

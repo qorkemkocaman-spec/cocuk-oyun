@@ -10,7 +10,7 @@ Bu belge, **Çocuk Oyun** eğitici oyun merkezinin temel tasarım, mimari, güve
   - `oyunlar/<oyun-adi>/index.html`
   - `oyunlar/<oyun-adi>/style.css`
   - `oyunlar/<oyun-adi>/game.js`
-- **Ortak Altyapı:** Tüm oyunların paylaştığı ses, yıldız/puan, oyuncu ismi, konfeti, tam ekran, PWA kaydı, temel stiller ve oyun kataloğu `ortak/` klasöründe tutulur (`ortak/ortak.css`, `ortak/ses.js`, `ortak/yildiz.js`, `ortak/oyuncu.js`, `ortak/konfeti.js`, `ortak/ekran.js`, `ortak/pwa.js`, `ortak/oyunlar.js`).
+- **Ortak Altyapı:** Tüm oyunların paylaştığı ses (efekt + Türkçe sesli geri bildirim), yıldız/puan, oyuncu ismi, Türk mitolojisi ödül kartları, konfeti, tam ekran, PWA kaydı, temel stiller ve oyun kataloğu `ortak/` klasöründe tutulur (`ortak/ortak.css`, `ortak/ses.js`, `ortak/yildiz.js`, `ortak/oyuncu.js`, `ortak/oduller.js`, `ortak/konfeti.js`, `ortak/ekran.js`, `ortak/pwa.js`, `ortak/oyunlar.js`).
 - **Tek Veri Kaynağı:** Ana menüdeki oyun kartları yalnızca `ortak/oyunlar.js` dosyasından okunur. Yeni oyun eklendiğinde buraya tek bir kayıt eklenmesi yeterlidir.
 
 ## 2. Sıfır Harici Dosya (Tam Çevrimdışı)

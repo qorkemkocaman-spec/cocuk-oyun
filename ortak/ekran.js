@@ -110,10 +110,17 @@
       }
 
       if (global.CocukYildiz) {
-        guncelleYildiz(global.CocukYildiz.toplam(), false);
-        global.CocukYildiz.dinle((toplam, eklenen) => {
-          guncelleYildiz(toplam, eklenen > 0);
+        const bakiye = typeof global.CocukYildiz.bakiye === 'function'
+          ? global.CocukYildiz.bakiye()
+          : global.CocukYildiz.toplam();
+        guncelleYildiz(bakiye, false);
+        global.CocukYildiz.dinle((yeniBakiye, degisim) => {
+          guncelleYildiz(yeniBakiye, degisim > 0);
         });
+      }
+
+      if (global.CocukOdul && typeof global.CocukOdul.bagla === 'function') {
+        global.CocukOdul.bagla();
       }
     }
   };
