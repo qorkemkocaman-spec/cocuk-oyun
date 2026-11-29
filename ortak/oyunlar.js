@@ -53,6 +53,47 @@
           <text x="152" y="124" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="24" font-weight="900" fill="#FF9F1C">?</text>
         </svg>
       `
+    },
+    {
+      id: 'hafiza',
+      ad: 'Hafıza ve Bilgi',
+      aciklama: '60 bölümlü kart eşleştirme! Her eşleşmede Halp sesli bilgi anlatır.',
+      yol: './oyunlar/hafiza/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: '2–10 Çift • Sesli Bilgi',
+      temaRengi: '#7B61FF',
+      temaZemin: '#F1ECFF',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Hafıza ve Bilgi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#F1ECFF"/>
+          <circle cx="28" cy="142" r="28" fill="#DFD4FF" opacity="0.7"/>
+          <circle cx="212" cy="24" r="24" fill="#FFE6B3" opacity="0.7"/>
+
+          <!-- Sol kart: Açık Ahtapot kartı -->
+          <g transform="translate(28, 24) rotate(-6 42 54)">
+            <rect x="0" y="0" width="84" height="108" rx="18" fill="#FFFFFF" stroke="#2EC982" stroke-width="4.5"/>
+            <circle cx="42" cy="46" r="22" fill="#B185FF" stroke="#683CC9" stroke-width="2.6"/>
+            <circle cx="35" cy="44" r="3.4" fill="#2B3044"/><circle cx="49" cy="44" r="3.4" fill="#2B3044"/>
+            <path d="M37 52Q42 57 47 52" stroke="#2B3044" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M26 70C25 63 32 62 33 67M37 73C37 66 43 65 44 71M49 71C50 65 56 66 56 73" stroke="#9B6BFF" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="68" cy="16" r="10" fill="#2EC982"/>
+            <path d="M64 16L67 19L73 13" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Sağ kart: Kapalı yıldızlı kart -->
+          <g transform="translate(126, 30) rotate(6 42 54)">
+            <rect x="0" y="0" width="84" height="108" rx="18" fill="#7B61FF" stroke="#FFFFFF" stroke-width="4.5"/>
+            <rect x="9" y="9" width="66" height="90" rx="12" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5" opacity="0.5"/>
+            <path d="M42 32L47.5 44.5L61 46L51 55L53.5 68L42 61.5L30.5 68L33 55L23 46L36.5 44.5L42 32Z" fill="#FFD95E" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Orta üst: Bilgi ampulü rozeti -->
+          <circle cx="120" cy="30" r="16" fill="#FFD166" stroke="#FFFFFF" stroke-width="3.5"/>
+          <path d="M120 20C116.5 20 114 22.7 114 25.8C114 28 115.2 29.7 116.8 30.8V33H123.2V30.8C124.8 29.7 126 28 126 25.8C126 22.7 123.5 20 120 20Z" fill="#FFFDF5" stroke="#B87200" stroke-width="1.8"/>
+          <path d="M117.5 36H122.5" stroke="#B87200" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `
     }
   ];
 })(window);
