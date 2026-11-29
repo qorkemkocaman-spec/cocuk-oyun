@@ -162,15 +162,15 @@
   color: #0D5B8F;
 }
 
-/* Dünya Seçici */
+/* Dünya Seçici (4 Dünya — 2×2 ferah ızgara) */
 .dunya-secici {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 7px;
 }
 
 .dunya-btn {
-  min-height: 64px;
+  min-height: 62px;
   min-width: var(--min-touch);
   padding: 6px 6px;
   border-radius: 16px;
@@ -238,6 +238,12 @@
   box-shadow: 0 4px 0 #C85D1A;
 }
 
+.dunya-btn.aktif.dunya-4 {
+  background: #F2ECFF;
+  border-color: #7B61FF;
+  box-shadow: 0 4px 0 #553BC9;
+}
+
 .kurulum-aksiyonlar {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -283,6 +289,11 @@
 .harita-sahne.dunya-tren {
   background: linear-gradient(180deg, #FFF1E6 0%, #FFF8EC 52%, #F1ECFF 100%);
   border-color: #FFC69E;
+}
+
+.harita-sahne.dunya-oku {
+  background: linear-gradient(180deg, #F1ECFF 0%, #F8F5FF 52%, #FFF5E6 100%);
+  border-color: #C7B8FF;
 }
 
 .harita-ust {
@@ -347,7 +358,7 @@
   position: relative;
   width: 100%;
   max-width: 440px;
-  height: 980px;
+  height: 1440px;
   margin: 0 auto;
 }
 
@@ -1316,6 +1327,81 @@
 
 .zafer-btn-ana {
   grid-column: span 2;
+}
+
+/* Dünya 4: Okuma Ustası (Kelimeyi Oku & Doğru Resmi Bul) */
+.kelime-resim-btn.gizli {
+  display: none;
+}
+
+.oku-kelime-kart {
+  width: 100%;
+  max-width: 480px;
+  padding: 18px 16px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #FBF8FF 0%, #F1ECFF 100%);
+  border: 3px solid #BFA6F7;
+  box-shadow: 0 6px 0 #9D80E6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.oku-kelime-satir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.oku-bitisik-yazi {
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #2B3044;
+  line-height: 1.15;
+}
+
+.oku-hece-parca {
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  border: 2.5px solid transparent;
+}
+
+.oku-hece-parca.h-renk-0 { background: #FFEFE8; border-color: #FF7B54; color: #9C2E0E; }
+.oku-hece-parca.h-renk-1 { background: #E8F6FF; border-color: #20A4F3; color: #0B5587; }
+.oku-hece-parca.h-renk-2 { background: #E7FAF0; border-color: #2EC982; color: #0F6E42; }
+.oku-hece-parca.h-renk-3 { background: #FFF4D6; border-color: #F4B400; color: #7D4600; }
+
+.oku-ipucu-not {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #5B439E;
+}
+
+.secenek-btn.resim-secenek {
+  min-height: 108px;
+  padding: 10px 8px;
+}
+
+.secenek-resim-svg {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secenek-resim-svg svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 4px rgba(43, 48, 68, 0.1));
 }
 
 /* ==========================================================================

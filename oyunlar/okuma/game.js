@@ -12,7 +12,7 @@
 
   const PROGRESS_KEY = 'cocuk_oyun_okuma_ilerleme_v1';
   const BICIM_KEY = 'cocuk_oyun_okuma_bicim_v1';
-  const TOPLAM_BOLUM = 60;
+  const TOPLAM_BOLUM = 120;
   const DUNYA_ACMA_HEDEF = 5;
 
   const UNLULER = ['A', 'E', 'I', 'İ', 'O', 'Ö', 'U', 'Ü'];
@@ -39,7 +39,7 @@
   ];
 
   /* ==========================================================================
-     3 DÜNYA (60 BÖLÜM)
+     4 DÜNYA (120 BÖLÜM — HER DÜNYA 30 BÖLÜM)
      ========================================================================== */
   const DUNYALAR = [
     {
@@ -47,10 +47,10 @@
       no: 1,
       kisaAd: 'Alkışla',
       tamAd: 'Alkışla Hecele • Hece Sayma',
-      aciklama: 'Bölüm 1–20 • Dinle, alkışla ve kelimenin kaç hece olduğunu bul!',
+      aciklama: 'Bölüm 1–30 • Dinle, alkışla ve kelimenin kaç hece olduğunu bul!',
       sinif: 'dunya-hece',
       baslangic: 1,
-      bitis: 20,
+      bitis: 30,
       yolRenk: '#4DB8F5',
       sesYonerge: 'okuma_hece_say'
     },
@@ -59,10 +59,10 @@
       no: 2,
       kisaAd: 'İlk Ses',
       tamAd: 'İlk Sesi Bul • Harf Avı',
-      aciklama: 'Bölüm 21–40 • Kelime hangi sesle başlıyor? Dinle ve harfi seç!',
+      aciklama: 'Bölüm 31–60 • Kelime hangi sesle başlıyor? Dinle ve harfi seç!',
       sinif: 'dunya-ses',
-      baslangic: 21,
-      bitis: 40,
+      baslangic: 31,
+      bitis: 60,
       yolRenk: '#3ED693',
       sesYonerge: 'okuma_ilk_ses'
     },
@@ -71,12 +71,24 @@
       no: 3,
       kisaAd: 'Hece Treni',
       tamAd: 'Hece Treni • Kelime Kur',
-      aciklama: 'Bölüm 41–60 • Heceleri vagonlara yerleştir, kelimeyi oku!',
+      aciklama: 'Bölüm 61–90 • Heceleri vagonlara yerleştir, kelimeyi kur!',
       sinif: 'dunya-tren',
-      baslangic: 41,
-      bitis: 60,
+      baslangic: 61,
+      bitis: 90,
       yolRenk: '#FF9E5E',
       sesYonerge: 'okuma_hece_kur'
+    },
+    {
+      id: 'oku',
+      no: 4,
+      kisaAd: 'Oku & Bul',
+      tamAd: 'Okuma Ustası • Oku ve Bul',
+      aciklama: 'Bölüm 91–120 • Kelimeyi kendi başına oku, doğru resmi seç!',
+      sinif: 'dunya-oku',
+      baslangic: 91,
+      bitis: 120,
+      yolRenk: '#9B7BFF',
+      sesYonerge: 'okuma_oku_bul'
     }
   ];
 
@@ -235,6 +247,158 @@
     {
       id: 'bilgisayar', ad: 'BİLGİSAYAR', heceler: ['BİL', 'Gİ', 'SA', 'YAR'], bas: 'B', sesId: 'kelime_bilgisayar',
       svg: `<svg viewBox="0 0 80 80" fill="none"><rect x="14" y="16" width="52" height="36" rx="6" fill="#4D96FF" stroke="#2B3044" stroke-width="3"/><rect x="20" y="22" width="40" height="24" rx="3" fill="#E8F6FF"/><circle cx="34" cy="32" r="2.6" fill="#2B3044"/><circle cx="46" cy="32" r="2.6" fill="#2B3044"/><path d="M35 38Q40 42 45 38" stroke="#2B3044" stroke-width="2.2" stroke-linecap="round"/><path d="M8 54H72L67 64H13L8 54Z" fill="#CBD5E1" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><rect x="33" y="57" width="14" height="3.5" rx="1.5" fill="#64748B"/></svg>`
+    },
+
+    /* --- +6 YENİ 1 HECELİ (Toplam 12) --- */
+    {
+      id: 'at', ad: 'AT', heceler: ['AT'], bas: 'A', sesId: 'kelime_at',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M22 26L18 12L30 20Z" fill="#C67D3B" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 24L58 12L44 18Z" fill="#C67D3B" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/><path d="M28 18C38 14 48 16 54 24L60 44C62 54 55 64 42 64C29 64 20 56 20 44L24 24Z" fill="#C67D3B" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M36 16C34 26 37 32 42 30C44 24 44 19 42 15Z" fill="#5C3518"/><ellipse cx="42" cy="52" rx="16" ry="11" fill="#F2C89B" stroke="#2B3044" stroke-width="2.4"/><circle cx="32" cy="36" r="3" fill="#2B3044"/><circle cx="48" cy="36" r="3" fill="#2B3044"/><circle cx="36" cy="50" r="2.2" fill="#6B3D1A"/><circle cx="48" cy="50" r="2.2" fill="#6B3D1A"/></svg>`
+    },
+    {
+      id: 'gul', ad: 'GÜL', heceler: ['GÜL'], bas: 'G', sesId: 'kelime_gul',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 44V70" stroke="#2EC982" stroke-width="4.5" stroke-linecap="round"/><path d="M40 58C30 56 26 51 26 47C33 47 38 51 40 58Z" fill="#2EC982" stroke="#2B3044" stroke-width="2.2"/><path d="M40 54C50 52 54 47 54 43C47 43 42 47 40 54Z" fill="#2EC982" stroke="#2B3044" stroke-width="2.2"/><circle cx="40" cy="30" r="18" fill="#FF4D6D" stroke="#2B3044" stroke-width="3"/><path d="M32 26C35 20 45 20 48 26C50 32 44 38 38 36C34 35 34 29 39 28C42 27 44 30 42 32" stroke="#9E1938" stroke-width="2.6" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'nar', ad: 'NAR', heceler: ['NAR'], bas: 'N', sesId: 'kelime_nar',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M32 22L30 12L37 18L40 11L43 18L50 12L48 22Z" fill="#D93848" stroke="#2B3044" stroke-width="2.4" stroke-linejoin="round"/><circle cx="40" cy="45" r="23" fill="#E63946" stroke="#2B3044" stroke-width="3"/><circle cx="33" cy="40" r="3" fill="#FF9EB5"/><circle cx="44" cy="37" r="3" fill="#FF9EB5"/><circle cx="38" cy="49" r="3" fill="#FF9EB5"/><circle cx="49" cy="48" r="3" fill="#FF9EB5"/><ellipse cx="28" cy="36" rx="3.5" ry="7" transform="rotate(-22 28 36)" fill="#FFFFFF" opacity="0.35"/></svg>`
+    },
+    {
+      id: 'tas', ad: 'TAŞ', heceler: ['TAŞ'], bas: 'T', sesId: 'kelime_tas',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M14 54C12 40 20 26 35 23C50 20 65 28 68 44C70 55 62 63 45 63C27 63 15 62 14 54Z" fill="#94A3B8" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M26 34C32 29 42 28 48 31" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="48" r="2.5" fill="#64748B"/><circle cx="48" cy="50" r="3" fill="#64748B"/><circle cx="54" cy="40" r="2" fill="#64748B"/></svg>`
+    },
+    {
+      id: 'sut', ad: 'SÜT', heceler: ['SÜT'], bas: 'S', sesId: 'kelime_sut',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M24 26L30 14H50L56 26V66C56 68 54 70 52 70H28C26 70 24 68 24 66V26Z" fill="#FFFFFF" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M24 26H56" stroke="#2B3044" stroke-width="2.6"/><rect x="27" y="34" width="26" height="24" rx="4" fill="#70D6FF"/><circle cx="40" cy="46" r="7" fill="#FFFFFF"/><rect x="30" y="10" width="20" height="5" rx="2" fill="#4D96FF" stroke="#2B3044" stroke-width="2.2"/></svg>`
+    },
+    {
+      id: 'mum', ad: 'MUM', heceler: ['MUM'], bas: 'M', sesId: 'kelime_mum',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 10C46 18 48 24 40 30C32 24 34 18 40 10Z" fill="#FF9F1C" stroke="#2B3044" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 17C43 21 43 25 40 28C37 25 37 21 40 17Z" fill="#FFE66D"/><path d="M40 29V34" stroke="#2B3044" stroke-width="2.6" stroke-linecap="round"/><rect x="28" y="34" width="24" height="34" rx="5" fill="#FFF3D6" stroke="#2B3044" stroke-width="3"/><path d="M28 44C34 48 39 40 45 45C48 48 50 45 52 44" stroke="#FF85A1" stroke-width="3.5" stroke-linecap="round"/><rect x="20" y="64" width="40" height="6" rx="3" fill="#4D96FF" stroke="#2B3044" stroke-width="2.5"/></svg>`
+    },
+
+    /* --- +12 YENİ 2 HECELİ (Toplam 27) --- */
+    {
+      id: 'kopek', ad: 'KÖPEK', heceler: ['KÖ', 'PEK'], bas: 'K', sesId: 'kelime_kopek',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><ellipse cx="18" cy="42" rx="9" ry="18" transform="rotate(14 18 42)" fill="#A46434" stroke="#2B3044" stroke-width="2.8"/><ellipse cx="62" cy="42" rx="9" ry="18" transform="rotate(-14 62 42)" fill="#A46434" stroke="#2B3044" stroke-width="2.8"/><circle cx="40" cy="40" r="22" fill="#E09F5A" stroke="#2B3044" stroke-width="3"/><ellipse cx="40" cy="49" rx="12" ry="9" fill="#FFF1D6"/><circle cx="32" cy="36" r="3.2" fill="#2B3044"/><circle cx="48" cy="36" r="3.2" fill="#2B3044"/><ellipse cx="40" cy="46" rx="5" ry="3.6" fill="#2B3044"/><path d="M35 53Q40 58 45 53" stroke="#2B3044" stroke-width="2.4" stroke-linecap="round"/><path d="M38 56C38 61 42 61 42 56" fill="#FF6B8B"/></svg>`
+    },
+    {
+      id: 'tavsan', ad: 'TAVŞAN', heceler: ['TAV', 'ŞAN'], bas: 'T', sesId: 'kelime_tavsan',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><ellipse cx="30" cy="22" rx="7" ry="17" transform="rotate(-8 30 22)" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.8"/><ellipse cx="50" cy="22" rx="7" ry="17" transform="rotate(8 50 22)" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.8"/><ellipse cx="30" cy="23" rx="3.5" ry="11" transform="rotate(-8 30 23)" fill="#FFB8C6"/><ellipse cx="50" cy="23" rx="3.5" ry="11" transform="rotate(8 50 23)" fill="#FFB8C6"/><circle cx="40" cy="48" r="20" fill="#FFFFFF" stroke="#2B3044" stroke-width="3"/><circle cx="33" cy="45" r="3" fill="#2B3044"/><circle cx="47" cy="45" r="3" fill="#2B3044"/><path d="M37 51H43L40 54Z" fill="#FF6B8B"/><path d="M35 57Q40 60 45 57" stroke="#2B3044" stroke-width="2.2" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'baykus', ad: 'BAYKUŞ', heceler: ['BAY', 'KUŞ'], bas: 'B', sesId: 'kelime_baykus',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M22 24L18 12L32 19Z" fill="#8B5E3C" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/><path d="M58 24L62 12L48 19Z" fill="#8B5E3C" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="40" cy="44" rx="23" ry="25" fill="#9E6B43" stroke="#2B3044" stroke-width="3"/><ellipse cx="40" cy="54" rx="14" ry="12" fill="#F2D7B6"/><circle cx="31" cy="34" r="9" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.5"/><circle cx="49" cy="34" r="9" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.5"/><circle cx="31" cy="34" r="4" fill="#2B3044"/><circle cx="49" cy="34" r="4" fill="#2B3044"/><path d="M36 40H44L40 47Z" fill="#FF9F1C" stroke="#2B3044" stroke-width="2" stroke-linejoin="round"/></svg>`
+    },
+    {
+      id: 'yildiz', ad: 'YILDIZ', heceler: ['YIL', 'DIZ'], bas: 'Y', sesId: 'kelime_yildiz',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 10L48.5 29L69 31.5L53.5 45.5L58 66L40 55.5L22 66L26.5 45.5L11 31.5L31.5 29L40 10Z" fill="#FFD166" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="39" r="2.8" fill="#2B3044"/><circle cx="46" cy="39" r="2.8" fill="#2B3044"/><path d="M35 46Q40 50 45 46" stroke="#2B3044" stroke-width="2.4" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'havuc', ad: 'HAVUÇ', heceler: ['HA', 'VUÇ'], bas: 'H', sesId: 'kelime_havuc',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M48 24C52 14 58 10 62 12C62 18 57 22 52 26" fill="#2EC982" stroke="#2B3044" stroke-width="2.2"/><path d="M52 28C60 22 68 22 69 27C64 31 57 32 52 30" fill="#2EC982" stroke="#2B3044" stroke-width="2.2"/><path d="M54 27C60 33 57 42 46 52L20 68C16 70 12 66 14 62L30 36C40 25 49 22 54 27Z" fill="#FF7B29" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M36 37L43 44M28 47L34 53" stroke="#D95300" stroke-width="2.6" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'karpuz', ad: 'KARPUZ', heceler: ['KAR', 'PUZ'], bas: 'K', sesId: 'kelime_karpuz',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M10 34C10 54 23 66 40 66C57 66 70 54 70 34H10Z" fill="#2EC982" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M16 34C16 49 27 59 40 59C53 59 64 49 64 34H16Z" fill="#FF595E" stroke="#2B3044" stroke-width="2.4"/><circle cx="30" cy="43" r="2.3" fill="#2B3044"/><circle cx="40" cy="47" r="2.3" fill="#2B3044"/><circle cx="50" cy="43" r="2.3" fill="#2B3044"/><circle cx="35" cy="52" r="2.2" fill="#2B3044"/><circle cx="46" cy="52" r="2.2" fill="#2B3044"/></svg>`
+    },
+    {
+      id: 'kalem', ad: 'KALEM', heceler: ['KA', 'LEM'], bas: 'K', sesId: 'kelime_kalem',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><g transform="rotate(38 40 40)"><rect x="31" y="14" width="18" height="42" rx="3" fill="#FFD166" stroke="#2B3044" stroke-width="3"/><rect x="31" y="10" width="18" height="9" rx="3" fill="#FF85A1" stroke="#2B3044" stroke-width="2.6"/><rect x="31" y="18" width="18" height="5" fill="#CBD5E1" stroke="#2B3044" stroke-width="2.2"/><path d="M31 56H49L40 72Z" fill="#FDE6C4" stroke="#2B3044" stroke-width="2.8" stroke-linejoin="round"/><path d="M37 66H43L40 72Z" fill="#2B3044"/></g></svg>`
+    },
+    {
+      id: 'kitap', ad: 'KİTAP', heceler: ['Kİ', 'TAP'], bas: 'K', sesId: 'kelime_kitap',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M10 22C20 18 32 19 40 25C48 19 60 18 70 22V60C60 56 48 57 40 63C32 57 20 56 10 60V22Z" fill="#FFFDF7" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M40 25V63" stroke="#2B3044" stroke-width="3"/><path d="M18 32H33M18 40H33M18 48H30M47 32H62M47 40H62M47 48H58" stroke="#4D96FF" stroke-width="3" stroke-linecap="round"/><path d="M10 60L14 65H66L70 60" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'canta', ad: 'ÇANTA', heceler: ['ÇAN', 'TA'], bas: 'Ç', sesId: 'kelime_canta',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M30 22C30 13 50 13 50 22" stroke="#2B3044" stroke-width="3.5" stroke-linecap="round"/><rect x="18" y="22" width="44" height="46" rx="14" fill="#FF6B6B" stroke="#2B3044" stroke-width="3"/><path d="M18 38C28 45 52 45 62 38" stroke="#2B3044" stroke-width="2.6"/><rect x="26" y="46" width="28" height="15" rx="6" fill="#FFD166" stroke="#2B3044" stroke-width="2.4"/><path d="M33 52H47" stroke="#2B3044" stroke-width="2.5" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'roket', ad: 'ROKET', heceler: ['RO', 'KET'], bas: 'R', sesId: 'kelime_roket',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M34 58L40 72L46 58Z" fill="#FF9F1C" stroke="#2B3044" stroke-width="2.2"/><path d="M26 44L14 56L26 56Z" fill="#FF595E" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/><path d="M54 44L66 56L54 56Z" fill="#FF595E" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/><path d="M40 10C51 18 56 32 54 58H26C24 32 29 18 40 10Z" fill="#FFFFFF" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M31 21H49L40 10Z" fill="#FF595E" stroke="#2B3044" stroke-width="2.4" stroke-linejoin="round"/><circle cx="40" cy="36" r="8" fill="#70D6FF" stroke="#2B3044" stroke-width="2.6"/></svg>`
+    },
+    {
+      id: 'limon', ad: 'LİMON', heceler: ['Lİ', 'MON'], bas: 'L', sesId: 'kelime_limon',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M16 48C14 34 25 22 40 20C54 18 65 28 65 40C65 54 52 63 36 63C23 63 17 56 16 48Z" fill="#FFE652" stroke="#2B3044" stroke-width="3"/><circle cx="15" cy="46" r="4" fill="#FFE652" stroke="#2B3044" stroke-width="2.4"/><circle cx="65" cy="36" r="4" fill="#FFE652" stroke="#2B3044" stroke-width="2.4"/><path d="M40 20C44 12 52 11 56 16C50 21 44 22 40 20Z" fill="#2EC982" stroke="#2B3044" stroke-width="2.2"/><ellipse cx="32" cy="34" rx="5" ry="3" transform="rotate(-20 32 34)" fill="#FFFFFF" opacity="0.55"/></svg>`
+    },
+    {
+      id: 'sapka', ad: 'ŞAPKA', heceler: ['ŞAP', 'KA'], bas: 'Ş', sesId: 'kelime_sapka',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M18 48C18 28 28 20 40 20C52 20 62 28 62 48Z" fill="#4D96FF" stroke="#2B3044" stroke-width="3"/><rect x="18" y="42" width="44" height="8" fill="#FFD166" stroke="#2B3044" stroke-width="2.4"/><ellipse cx="40" cy="52" rx="32" ry="9" fill="#2088D6" stroke="#2B3044" stroke-width="3"/><circle cx="40" cy="18" r="5" fill="#FF6B6B" stroke="#2B3044" stroke-width="2.2"/></svg>`
+    },
+
+    /* --- +12 YENİ 3 HECELİ (Toplam 21) --- */
+    {
+      id: 'bisiklet', ad: 'BİSİKLET', heceler: ['Bİ', 'SİK', 'LET'], bas: 'B', sesId: 'kelime_bisiklet',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="20" cy="54" r="13" fill="#E8F6FF" stroke="#2B3044" stroke-width="3.2"/><circle cx="60" cy="54" r="13" fill="#E8F6FF" stroke="#2B3044" stroke-width="3.2"/><circle cx="20" cy="54" r="3" fill="#2B3044"/><circle cx="60" cy="54" r="3" fill="#2B3044"/><path d="M20 54L36 34H54L60 54M36 34L42 54H20M54 34L50 24H58M31 28H40" stroke="#FF595E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      id: 'dondurma', ad: 'DONDURMA', heceler: ['DON', 'DUR', 'MA'], bas: 'D', sesId: 'kelime_dondurma',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M26 40H54L40 72Z" fill="#F4A261" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M32 48L46 56M35 58L44 62" stroke="#C87533" stroke-width="2.2" stroke-linecap="round"/><circle cx="30" cy="34" r="11" fill="#FF85A1" stroke="#2B3044" stroke-width="2.6"/><circle cx="50" cy="34" r="11" fill="#98F5C4" stroke="#2B3044" stroke-width="2.6"/><circle cx="40" cy="24" r="12" fill="#FFF3B0" stroke="#2B3044" stroke-width="2.6"/><circle cx="40" cy="11" r="4" fill="#FF4D6D" stroke="#2B3044" stroke-width="2"/></svg>`
+    },
+    {
+      id: 'semsiye', ad: 'ŞEMSİYE', heceler: ['ŞEM', 'Sİ', 'YE'], bas: 'Ş', sesId: 'kelime_semsiye',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 12V62C40 67 34 69 30 65" stroke="#2B3044" stroke-width="3.4" stroke-linecap="round"/><path d="M10 42C10 23 23 14 40 14C57 14 70 23 70 42C63 37 56 37 50 42C44 37 36 37 30 42C24 37 17 37 10 42Z" fill="#FF6B6B" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M40 14C34 22 31 32 30 42M40 14C46 22 49 32 50 42" stroke="#FFD166" stroke-width="3"/></svg>`
+    },
+    {
+      id: 'domates', ad: 'DOMATES', heceler: ['DO', 'MA', 'TES'], bas: 'D', sesId: 'kelime_domates',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="46" r="23" fill="#FF4D4D" stroke="#2B3044" stroke-width="3"/><path d="M40 24L32 16L38 25L27 25L37 29L40 34L43 29L53 25L42 25L48 16L40 24Z" fill="#2EC982" stroke="#2B3044" stroke-width="2" stroke-linejoin="round"/><ellipse cx="28" cy="40" rx="4" ry="7" transform="rotate(-18 28 40)" fill="#FFFFFF" opacity="0.4"/></svg>`
+    },
+    {
+      id: 'patates', ad: 'PATATES', heceler: ['PA', 'TA', 'TES'], bas: 'P', sesId: 'kelime_patates',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><ellipse cx="40" cy="43" rx="26" ry="20" transform="rotate(-14 40 43)" fill="#D8A366" stroke="#2B3044" stroke-width="3"/><circle cx="29" cy="38" r="2.2" fill="#8D5A2B"/><circle cx="44" cy="34" r="2.6" fill="#8D5A2B"/><circle cx="52" cy="46" r="2.2" fill="#8D5A2B"/><circle cx="36" cy="50" r="2.4" fill="#8D5A2B"/><ellipse cx="32" cy="32" rx="6" ry="3" transform="rotate(-22 32 32)" fill="#F3D5AE" opacity="0.65"/></svg>`
+    },
+    {
+      id: 'karinca', ad: 'KARINCA', heceler: ['KA', 'RIN', 'CA'], bas: 'K', sesId: 'kelime_karinca',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M24 52L18 64M38 52L34 64M44 52L48 64M54 50L62 62" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round"/><circle cx="22" cy="44" r="11" fill="#8B3A2B" stroke="#2B3044" stroke-width="2.8"/><circle cx="40" cy="44" r="9" fill="#A64636" stroke="#2B3044" stroke-width="2.8"/><circle cx="56" cy="40" r="11" fill="#8B3A2B" stroke="#2B3044" stroke-width="2.8"/><path d="M58 29C62 20 67 18 70 20M53 29C54 20 58 17 61 18" stroke="#2B3044" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="38" r="2.4" fill="#FFFFFF"/><circle cx="60.5" cy="38" r="1.2" fill="#2B3044"/></svg>`
+    },
+    {
+      id: 'otobus', ad: 'OTOBÜS', heceler: ['O', 'TO', 'BÜS'], bas: 'O', sesId: 'kelime_otobus',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><rect x="10" y="22" width="60" height="36" rx="9" fill="#FFD166" stroke="#2B3044" stroke-width="3"/><rect x="16" y="28" width="12" height="12" rx="3" fill="#9EE2FF" stroke="#2B3044" stroke-width="2.2"/><rect x="32" y="28" width="12" height="12" rx="3" fill="#9EE2FF" stroke="#2B3044" stroke-width="2.2"/><rect x="48" y="28" width="16" height="12" rx="3" fill="#9EE2FF" stroke="#2B3044" stroke-width="2.2"/><rect x="10" y="45" width="60" height="5" fill="#FF8C42"/><circle cx="24" cy="59" r="8" fill="#2B3044"/><circle cx="24" cy="59" r="3.5" fill="#E2E8F0"/><circle cx="56" cy="59" r="8" fill="#2B3044"/><circle cx="56" cy="59" r="3.5" fill="#E2E8F0"/></svg>`
+    },
+    {
+      id: 'ananas', ad: 'ANANAS', heceler: ['A', 'NA', 'NAS'], bas: 'A', sesId: 'kelime_ananas',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 10L34 26H46L40 10Z" fill="#2EC982" stroke="#2B3044" stroke-width="2.2" stroke-linejoin="round"/><path d="M27 16L35 28H45L53 16L40 24Z" fill="#22A86B" stroke="#2B3044" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="40" cy="48" rx="18" ry="22" fill="#FFB703" stroke="#2B3044" stroke-width="3"/><path d="M26 38L52 58M26 52L46 66M34 30L56 47M54 38L28 58M54 52L34 66" stroke="#C77C00" stroke-width="2.2" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'yumurta', ad: 'YUMURTA', heceler: ['YU', 'MUR', 'TA'], bas: 'Y', sesId: 'kelime_yumurta',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 12C54 12 62 32 62 47C62 61 52 69 40 69C28 69 18 61 18 47C18 32 26 12 40 12Z" fill="#FFF4E0" stroke="#2B3044" stroke-width="3"/><ellipse cx="32" cy="34" rx="4.5" ry="9" transform="rotate(-16 32 34)" fill="#FFFFFF" opacity="0.8"/><circle cx="34" cy="45" r="2.6" fill="#2B3044"/><circle cx="46" cy="45" r="2.6" fill="#2B3044"/><path d="M35 53Q40 57 45 53" stroke="#2B3044" stroke-width="2.3" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'sandalye', ad: 'SANDALYE', heceler: ['SAN', 'DAL', 'YE'], bas: 'S', sesId: 'kelime_sandalye',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><rect x="24" y="14" width="32" height="24" rx="6" fill="#FF8C42" stroke="#2B3044" stroke-width="3"/><rect x="20" y="42" width="40" height="9" rx="4" fill="#FFD166" stroke="#2B3044" stroke-width="3"/><path d="M26 38V42M54 38V42M24 51V69M56 51V69M24 60H56" stroke="#2B3044" stroke-width="3.6" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'pencere', ad: 'PENCERE', heceler: ['PEN', 'CE', 'RE'], bas: 'P', sesId: 'kelime_pencere',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><rect x="14" y="14" width="52" height="52" rx="7" fill="#9EE2FF" stroke="#2B3044" stroke-width="3.2"/><circle cx="27" cy="27" r="6" fill="#FFD166"/><path d="M46 34H60C62 34 62 29 58 29C57 26 52 25 50 28C46 28 45 34 46 34Z" fill="#FFFFFF"/><path d="M40 14V66M14 40H66" stroke="#B5651D" stroke-width="4.5"/><rect x="10" y="64" width="60" height="7" rx="3" fill="#B5651D" stroke="#2B3044" stroke-width="2.4"/></svg>`
+    },
+    {
+      id: 'ayicik', ad: 'AYICIK', heceler: ['A', 'YI', 'CIK'], bas: 'A', sesId: 'kelime_ayicik',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="22" cy="22" r="10" fill="#B97A4B" stroke="#2B3044" stroke-width="2.8"/><circle cx="58" cy="22" r="10" fill="#B97A4B" stroke="#2B3044" stroke-width="2.8"/><circle cx="22" cy="22" r="5" fill="#F2C89B"/><circle cx="58" cy="22" r="5" fill="#F2C89B"/><circle cx="40" cy="44" r="24" fill="#C98A5B" stroke="#2B3044" stroke-width="3"/><ellipse cx="40" cy="51" rx="12" ry="9" fill="#F7DEC0"/><circle cx="32" cy="39" r="3.2" fill="#2B3044"/><circle cx="48" cy="39" r="3.2" fill="#2B3044"/><ellipse cx="40" cy="48" rx="4.5" ry="3.2" fill="#2B3044"/><path d="M35 55Q40 59 45 55" stroke="#2B3044" stroke-width="2.3" stroke-linecap="round"/></svg>`
+    },
+
+    /* --- +6 YENİ 4 HECELİ (Toplam 12) --- */
+    {
+      id: 'televizyon', ad: 'TELEVİZYON', heceler: ['TE', 'LE', 'VİZ', 'YON'], bas: 'T', sesId: 'kelime_televizyon',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M28 12L38 22M52 12L42 22" stroke="#2B3044" stroke-width="3" stroke-linecap="round"/><rect x="10" y="22" width="60" height="42" rx="10" fill="#7B61FF" stroke="#2B3044" stroke-width="3"/><rect x="17" y="29" width="38" height="28" rx="5" fill="#E8F6FF" stroke="#2B3044" stroke-width="2.4"/><path d="M31 37L43 43L31 49V37Z" fill="#FF6B6B"/><circle cx="62" cy="36" r="3.5" fill="#FFD166"/><circle cx="62" cy="46" r="3.5" fill="#2EC982"/><path d="M24 64L20 70M56 64L60 70" stroke="#2B3044" stroke-width="3.4" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'gokkusagi', ad: 'GÖKKUŞAĞI', heceler: ['GÖK', 'KU', 'ŞA', 'ĞI'], bas: 'G', sesId: 'kelime_gokkusagi',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M12 56A28 28 0 0 1 68 56" stroke="#FF595E" stroke-width="6" stroke-linecap="round"/><path d="M18 56A22 22 0 0 1 62 56" stroke="#FFD166" stroke-width="6" stroke-linecap="round"/><path d="M24 56A16 16 0 0 1 56 56" stroke="#2EC982" stroke-width="6" stroke-linecap="round"/><path d="M30 56A10 10 0 0 1 50 56" stroke="#4D96FF" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="58" r="9" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.4"/><circle cx="64" cy="58" r="9" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.4"/></svg>`
+    },
+    {
+      id: 'denizalti', ad: 'DENİZALTI', heceler: ['DE', 'NİZ', 'AL', 'TI'], bas: 'D', sesId: 'kelime_denizalti',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 26V14H48" stroke="#2B3044" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="24" width="16" height="14" rx="4" fill="#FFD166" stroke="#2B3044" stroke-width="2.8"/><ellipse cx="42" cy="48" rx="26" ry="15" fill="#FFCA3A" stroke="#2B3044" stroke-width="3"/><path d="M16 48H8M8 41V55" stroke="#FF595E" stroke-width="3.6" stroke-linecap="round"/><circle cx="33" cy="48" r="5" fill="#9EE2FF" stroke="#2B3044" stroke-width="2.4"/><circle cx="48" cy="48" r="5" fill="#9EE2FF" stroke="#2B3044" stroke-width="2.4"/></svg>`
+    },
+    {
+      id: 'kurabiye', ad: 'KURABİYE', heceler: ['KU', 'RA', 'Bİ', 'YE'], bas: 'K', sesId: 'kelime_kurabiye',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="27" fill="#E3A869" stroke="#2B3044" stroke-width="3"/><circle cx="30" cy="28" r="4" fill="#5C3518"/><circle cx="49" cy="26" r="3.5" fill="#5C3518"/><circle cx="26" cy="45" r="3.8" fill="#5C3518"/><circle cx="42" cy="42" r="4.5" fill="#5C3518"/><circle cx="55" cy="46" r="3.8" fill="#5C3518"/><circle cx="36" cy="56" r="3.5" fill="#5C3518"/></svg>`
+    },
+    {
+      id: 'limonata', ad: 'LİMONATA', heceler: ['Lİ', 'MO', 'NA', 'TA'], bas: 'L', sesId: 'kelime_limonata',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M46 12L42 32" stroke="#FF595E" stroke-width="4" stroke-linecap="round"/><path d="M46 12L56 10" stroke="#FF595E" stroke-width="4" stroke-linecap="round"/><circle cx="54" cy="26" r="9" fill="#FFE652" stroke="#2B3044" stroke-width="2.4"/><path d="M22 26H54L49 68H27L22 26Z" fill="#FFFDF7" stroke="#2B3044" stroke-width="3" stroke-linejoin="round"/><path d="M24 36H52L48 65H28L24 36Z" fill="#FFE66D"/><rect x="30" y="42" width="8" height="8" rx="2" fill="#FFFFFF" opacity="0.75"/><rect x="40" y="50" width="7" height="7" rx="2" fill="#FFFFFF" opacity="0.75"/></svg>`
+    },
+    {
+      id: 'agackakan', ad: 'AĞAÇKAKAN', heceler: ['A', 'ĞAÇ', 'KA', 'KAN'], bas: 'A', sesId: 'kelime_agackakan',
+      svg: `<svg viewBox="0 0 80 80" fill="none"><rect x="52" y="10" width="16" height="60" rx="4" fill="#A46434" stroke="#2B3044" stroke-width="2.8"/><path d="M39 28L54 31L39 35Z" fill="#FFD166" stroke="#2B3044" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="32" cy="44" rx="12" ry="17" fill="#2B3044" stroke="#1A1E2B" stroke-width="2.6"/><ellipse cx="35" cy="46" rx="6" ry="11" fill="#FFFFFF"/><circle cx="34" cy="26" r="10" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.6"/><path d="M24 22C28 12 39 12 42 20H24Z" fill="#FF4D4D" stroke="#2B3044" stroke-width="2.2"/><circle cx="37" cy="25" r="2.2" fill="#2B3044"/></svg>`
     }
   ];
 
@@ -254,15 +418,16 @@
 
   /* Çeldirici hece havuzu (Türkçe doğal heceler) */
   const YEDEK_HECELER = [
-    'MA', 'LA', 'KA', 'BA', 'RA', 'TA', 'PA', 'SA', 'DA', 'NA', 'GA', 'FA', 'ZA',
-    'KE', 'LE', 'BE', 'TE', 'SE', 'GE', 'ME', 'NE', 'RE',
-    'Lİ', 'Mİ', 'Dİ', 'Çİ', 'Pİ', 'Bİ', 'Gİ', 'Tİ',
-    'KU', 'BU', 'MU', 'SU', 'TU', 'KO', 'LO', 'TO', 'BO', 'PO',
-    'LIK', 'LEK', 'DEK', 'NEK', 'BEK', 'ÇAK', 'KUL', 'LUT', 'LAN', 'KAL', 'ZOR'
+    'MA', 'LA', 'KA', 'BA', 'RA', 'TA', 'PA', 'SA', 'DA', 'NA', 'GA', 'FA', 'ZA', 'CA', 'YA',
+    'KE', 'LE', 'BE', 'TE', 'SE', 'GE', 'ME', 'NE', 'RE', 'YE', 'CE',
+    'Lİ', 'Mİ', 'Dİ', 'Çİ', 'Pİ', 'Bİ', 'Gİ', 'Tİ', 'Sİ', 'Nİ',
+    'KU', 'BU', 'MU', 'SU', 'TU', 'KO', 'LO', 'TO', 'BO', 'PO', 'MO', 'RO', 'DO',
+    'LIK', 'LEK', 'DEK', 'NEK', 'BEK', 'ÇAK', 'KUL', 'LUT', 'LAN', 'KAL', 'ZOR',
+    'LEM', 'TAP', 'MON', 'KET', 'TES', 'PEK', 'ŞAN', 'KUŞ', 'PUZ', 'VUÇ', 'BÜS', 'LET'
   ];
 
   const YEDEK_UNLULER = ['A', 'E', 'İ', 'O', 'Ö', 'U', 'Ü'];
-  const YEDEK_HARFLER = ['A', 'B', 'Ç', 'D', 'E', 'F', 'G', 'H', 'İ', 'K', 'M', 'O', 'Ö', 'P', 'S', 'T', 'U', 'Ü', 'Z'];
+  const YEDEK_HARFLER = ['A', 'B', 'Ç', 'D', 'E', 'F', 'G', 'H', 'İ', 'K', 'L', 'M', 'N', 'O', 'Ö', 'P', 'R', 'S', 'Ş', 'T', 'U', 'Ü', 'Y', 'Z'];
 
   /* ==========================================================================
      YARDIMCI FONKSİYONLAR & DURUM
@@ -309,11 +474,29 @@
   function ilerlemeYukle() {
     try {
       const raw = localStorage.getItem(PROGRESS_KEY);
-      if (!raw) return { bolumler: {} };
+      if (!raw) return { bolumler: {}, v120: true };
       const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === 'object' && parsed.bolumler ? parsed : { bolumler: {} };
+      if (!parsed || typeof parsed !== 'object' || !parsed.bolumler) {
+        return { bolumler: {}, v120: true };
+      }
+      // Eski 60 bölümlü (20/20/20) kaydı 120 bölümlü (30/30/30/30) numaralara güvenle taşı
+      if (!parsed.v120) {
+        const yeniBolumler = {};
+        Object.keys(parsed.bolumler).forEach((k) => {
+          const no = parseInt(k, 10);
+          if (!Number.isFinite(no)) return;
+          let yeniNo = no;
+          if (no >= 21 && no <= 40) yeniNo = no + 10;      // Dünya 2: 31..50
+          else if (no >= 41 && no <= 60) yeniNo = no + 20; // Dünya 3: 61..80
+          yeniBolumler[String(yeniNo)] = parsed.bolumler[k];
+        });
+        const guncel = { bolumler: yeniBolumler, v120: true };
+        ilerlemeKaydet(guncel);
+        return guncel;
+      }
+      return parsed;
     } catch (_) {
-      return { bolumler: {} };
+      return { bolumler: {}, v120: true };
     }
   }
 
@@ -338,7 +521,7 @@
   }
 
   /* ==========================================================================
-     60 BÖLÜM KONFİGÜRASYONU + 5 BÖLÜMLE SONRAKİ DÜNYAYI AÇMA KURALI
+     120 BÖLÜM KONFİGÜRASYONU + 5 BÖLÜMLE SONRAKİ DÜNYAYI AÇMA KURALI
      ========================================================================== */
   function dunyaGetir(dunyaId) {
     return DUNYALAR.find((d) => d.id === dunyaId) || DUNYALAR[0];
@@ -411,11 +594,11 @@
 
   function bolumKonfig(bolumNo) {
     const dunya = dunyaBolumden(bolumNo);
-    const localIdx = bolumNo - dunya.baslangic + 1; // 1..20
+    const localIdx = bolumNo - dunya.baslangic + 1; // 1..30
 
     if (dunya.id === 'hece') {
-      const soruSayisi = localIdx <= 6 ? 4 : (localIdx <= 14 ? 5 : 6);
-      const maxHece = localIdx <= 7 ? 2 : (localIdx <= 14 ? 3 : 4);
+      const soruSayisi = localIdx <= 8 ? 4 : (localIdx <= 20 ? 5 : 6);
+      const maxHece = localIdx <= 10 ? 2 : (localIdx <= 20 ? 3 : 4);
       const secenekSayisi = maxHece <= 3 ? 3 : 4;
       return {
         bolumNo,
@@ -431,9 +614,9 @@
     }
 
     if (dunya.id === 'ses') {
-      const soruSayisi = localIdx <= 6 ? 4 : (localIdx <= 14 ? 5 : 6);
-      const sadeceUnlu = localIdx <= 8;
-      const secenekSayisi = localIdx <= 8 ? 3 : 4;
+      const soruSayisi = localIdx <= 8 ? 4 : (localIdx <= 20 ? 5 : 6);
+      const sadeceUnlu = localIdx <= 10;
+      const secenekSayisi = localIdx <= 10 ? 3 : 4;
       return {
         bolumNo,
         dunya,
@@ -447,21 +630,40 @@
       };
     }
 
-    // Dünya 3: Hece Treni
-    const eksikMod = localIdx <= 10;
-    const soruSayisi = localIdx <= 6 ? 4 : (localIdx <= 14 ? 5 : 5);
-    const maxHece = localIdx <= 5 ? 2 : (localIdx <= 15 ? 3 : 4);
-    const ekstraCeldirici = !eksikMod && localIdx >= 16;
+    if (dunya.id === 'tren') {
+      const eksikMod = localIdx <= 15;
+      const soruSayisi = localIdx <= 8 ? 4 : (localIdx <= 22 ? 5 : 6);
+      const maxHece = localIdx <= 8 ? 2 : (localIdx <= 22 ? 3 : 4);
+      const ekstraCeldirici = !eksikMod && localIdx >= 23;
+      return {
+        bolumNo,
+        dunya,
+        tip: eksikMod ? 'tren_eksik' : 'tren_kur',
+        soruSayisi,
+        maxHece,
+        ekstraCeldirici,
+        ucYildizSn: soruSayisi * 20,
+        ikiYildizSn: soruSayisi * 36,
+        etiket: eksikMod ? 'Eksik Hece' : 'Hece Kur'
+      };
+    }
+
+    // Dünya 4: Okuma Ustası (Kelimeyi Oku & Doğru Resmi Bul)
+    const heceliGoster = localIdx <= 15;
+    const soruSayisi = localIdx <= 8 ? 4 : (localIdx <= 20 ? 5 : 6);
+    const maxHece = localIdx <= 8 ? 2 : (localIdx <= 20 ? 3 : 4);
+    const secenekSayisi = localIdx <= 10 ? 3 : 4;
     return {
       bolumNo,
       dunya,
-      tip: eksikMod ? 'tren_eksik' : 'tren_kur',
+      tip: 'oku_bul',
+      heceliGoster,
       soruSayisi,
       maxHece,
-      ekstraCeldirici,
-      ucYildizSn: soruSayisi * 20,
-      ikiYildizSn: soruSayisi * 36,
-      etiket: eksikMod ? 'Eksik Hece' : 'Hece Kur'
+      secenekSayisi,
+      ucYildizSn: soruSayisi * 18,
+      ikiYildizSn: soruSayisi * 32,
+      etiket: heceliGoster ? 'Heceli Oku' : 'Tam Oku'
     };
   }
 
@@ -471,7 +673,7 @@
   function bolumSorulariniUret(konfig) {
     let havuz = [];
 
-    if (konfig.tip === 'hece_say') {
+    if (konfig.tip === 'hece_say' || konfig.tip === 'oku_bul') {
       havuz = KELIMELER.filter((k) => k.heceler.length <= konfig.maxHece);
     } else if (konfig.tip === 'ilk_ses') {
       havuz = konfig.sadeceUnlu
@@ -524,6 +726,19 @@
           eksikIdx,
           dogru: dogruHece,
           secenekler: karistir([dogruHece].concat(celdiriciler))
+        };
+      }
+
+      if (konfig.tip === 'oku_bul') {
+        const celdiriciler = karistir(
+          KELIMELER.filter((k) => k.id !== kelime.id)
+        ).slice(0, konfig.secenekSayisi - 1);
+        return {
+          tip: 'oku_bul',
+          heceliGoster: konfig.heceliGoster,
+          kelime,
+          dogru: kelime.id,
+          secenekler: karistir([kelime].concat(celdiriciler))
         };
       }
 
@@ -740,6 +955,7 @@
       const onceki = oncekiDunyaGetir(d.id);
       const ilerlemeSayisi = onceki ? Math.min(DUNYA_ACMA_HEDEF, dunyaTamamlananSayisi(onceki.id)) : DUNYA_ACMA_HEDEF;
       const yildiz = dunyaYildizToplam(d.id);
+      const maxYildiz = (d.bitis - d.baslangic + 1) * 3;
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -747,7 +963,7 @@
       btn.innerHTML = `
         <span class="dunya-btn-boyut">${d.kisaAd}</span>
         <span class="dunya-btn-ad">Bölüm ${d.baslangic}–${d.bitis}</span>
-        <span class="dunya-btn-yildiz">${acik ? `★ ${yildiz}/60` : `🔒 ${ilerlemeSayisi}/${DUNYA_ACMA_HEDEF}`}</span>
+        <span class="dunya-btn-yildiz">${acik ? `★ ${yildiz}/${maxYildiz}` : `🔒 ${ilerlemeSayisi}/${DUNYA_ACMA_HEDEF}`}</span>
       `;
       btn.addEventListener('click', () => {
         if (window.CocukSes) window.CocukSes.tikla();
@@ -766,6 +982,9 @@
     const onceki = oncekiDunyaGetir(dunya.id);
     const tamamSay = onceki ? dunyaTamamlananSayisi(onceki.id) : DUNYA_ACMA_HEDEF;
     const siradaki = dunyadaSiradakiBolum(dunya.id);
+    const bolumAdet = dunya.bitis - dunya.baslangic + 1;
+    const maxYildiz = bolumAdet * 3;
+    const haritaYukseklik = 1440;
 
     el.haritaSahne.className = `harita-sahne ${dunya.sinif}`;
     el.haritaDunyaBaslik.textContent = dunya.tamAd;
@@ -773,7 +992,7 @@
       ? dunya.aciklama
       : `Açmak için ${onceki.kisaAd} dünyasından ${Math.max(0, DUNYA_ACMA_HEDEF - tamamSay)} bölüm daha tamamla! (${tamamSay}/${DUNYA_ACMA_HEDEF})`;
     el.haritaDunyaYildiz.textContent = acik
-      ? `★ ${dunyaYildizToplam(dunya.id)} / 60`
+      ? `★ ${dunyaYildizToplam(dunya.id)} / ${maxYildiz}`
       : `🔒 ${Math.min(DUNYA_ACMA_HEDEF, tamamSay)} / ${DUNYA_ACMA_HEDEF}`;
 
     el.siradakiYazi.textContent = acik
@@ -781,9 +1000,9 @@
       : `🔒 ${onceki.kisaAd}: ${Math.min(DUNYA_ACMA_HEDEF, tamamSay)}/${DUNYA_ACMA_HEDEF}`;
 
     const noktalar = [];
-    for (let i = 0; i < 20; i++) {
-      const y = 940 - i * 47;
-      const dalga = Math.sin(i * 0.85) * 104;
+    for (let i = 0; i < bolumAdet; i++) {
+      const y = (haritaYukseklik - 45) - i * 46.5;
+      const dalga = Math.sin(i * 0.82) * 104;
       const x = 180 + dalga;
       noktalar.push({ x, y, bolumNo: dunya.baslangic + i });
     }
@@ -796,6 +1015,7 @@
       pathD += ` C ${prev.x} ${midY}, ${cur.x} ${midY}, ${cur.x} ${cur.y}`;
     }
 
+    el.sagaSvg.setAttribute('viewBox', `0 0 360 ${haritaYukseklik}`);
     el.sagaSvg.innerHTML = `
       <path d="${pathD}" fill="none" stroke="rgba(255,255,255,0.86)" stroke-width="24" stroke-linecap="round"/>
       <path d="${pathD}" fill="none" stroke="${dunya.yolRenk}" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 14" opacity="0.82"/>
@@ -810,7 +1030,7 @@
       btn.type = 'button';
       btn.className = 'saga-dugum ' + (yildiz > 0 ? 'tamam' : (bAcik ? 'acik' : 'kilitli'));
       btn.style.left = `${(p.x / 360) * 100}%`;
-      btn.style.top = `${(p.y / 980) * 100}%`;
+      btn.style.top = `${(p.y / haritaYukseklik) * 100}%`;
       btn.setAttribute('aria-label', `Bölüm ${p.bolumNo}`);
 
       if (bAcik) {
@@ -856,7 +1076,7 @@
     const hedefNokta = noktalar.find((n) => n.bolumNo === siradaki) || noktalar[0];
     requestAnimationFrame(() => {
       if (el.sagaKaydir && hedefNokta) {
-        const oran = hedefNokta.y / 980;
+        const oran = hedefNokta.y / haritaYukseklik;
         const hedefTop = Math.max(0, oran * el.sagaKaydir.scrollHeight - el.sagaKaydir.clientHeight * 0.55);
         el.sagaKaydir.scrollTop = hedefTop;
       }
@@ -962,6 +1182,7 @@
 
     turNoktalariniCiz();
     el.kelimeSvgAlan.innerHTML = kelime.svg;
+    el.btnKelimeResim.classList.toggle('gizli', soru.tip === 'oku_bul');
     el.heceGosterim.classList.add('gizli');
     el.heceGosterim.innerHTML = '';
     el.kelimeEtkilesim.innerHTML = '';
@@ -997,6 +1218,16 @@
         'mutlu'
       );
       cizTrenEksikAlani(soru);
+    } else if (soru.tip === 'oku_bul') {
+      el.soruBaslik.textContent = 'Kelimeyi oku ve doğru resmi bul!';
+      balonGuncelle(
+        ilkSoruMu
+          ? 'Kelimeyi kendi başına oku! Takılırsan Dinle butonuna basabilirsin.'
+          : 'Harika okuyorsun! Şimdi bu kelimenin resmini bul!',
+        '',
+        'mutlu'
+      );
+      cizOkuBulAlani(soru);
     } else {
       el.soruBaslik.textContent = 'Heceleri sırayla vagonlara yerleştir!';
       balonGuncelle(
@@ -1009,11 +1240,13 @@
       cizTrenKurAlani(soru);
     }
 
-    // Halp kelimeyi otomatik seslendirsin
-    const sesGecikme = setTimeout(() => {
-      kelimeSeslendir(kelime);
-    }, ilkSoruMu ? 320 : 220);
-    state.ipucuTimeoutlar.push(sesGecikme);
+    // Dünya 1-3'te Halp kelimeyi otomatik seslendirsin; Dünya 4'te çocuk önce kendi okusun
+    if (soru.tip !== 'oku_bul') {
+      const sesGecikme = setTimeout(() => {
+        kelimeSeslendir(kelime);
+      }, ilkSoruMu ? 320 : 220);
+      state.ipucuTimeoutlar.push(sesGecikme);
+    }
   }
 
   /* --- DÜNYA 1: ALKIŞLA HECELE (HECE SAYMA) --- */
@@ -1269,6 +1502,69 @@
     });
   }
 
+  /* --- DÜNYA 4: OKUMA USTASI (KELİMEYİ OKU & DOĞRU RESMİ BUL) --- */
+  function cizOkuBulAlani(soru) {
+    const kart = document.createElement('div');
+    kart.className = 'oku-kelime-kart';
+    kart.id = 'oku-kelime-kart';
+
+    const satir = document.createElement('div');
+    satir.className = 'oku-kelime-satir';
+
+    if (soru.heceliGoster && soru.kelime.heceler.length > 1) {
+      soru.kelime.heceler.forEach((h, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement('span');
+          sep.className = 'hece-ayirac';
+          sep.textContent = '•';
+          satir.appendChild(sep);
+        }
+        const parca = document.createElement('span');
+        parca.className = `oku-hece-parca h-renk-${idx % 4}`;
+        parca.textContent = state.bicim === 'karma'
+          ? (idx === 0 ? bicimleKelime(h, 'karma') : trKucuk(h))
+          : bicimleMetin(h, state.bicim);
+        satir.appendChild(parca);
+      });
+    } else {
+      const yazi = document.createElement('span');
+      yazi.className = 'oku-bitisik-yazi';
+      yazi.textContent = bicimleKelime(soru.kelime.ad, state.bicim);
+      satir.appendChild(yazi);
+    }
+
+    const not = document.createElement('span');
+    not.className = 'oku-ipucu-not';
+    not.textContent = '📖 Önce kendin oku • İstersen alttan Dinle!';
+
+    kart.appendChild(satir);
+    kart.appendChild(not);
+    el.kelimeEtkilesim.appendChild(kart);
+
+    el.secenekIzgara.className = 'secenek-izgara' + (soru.secenekler.length === 4 ? ' dortlu' : '');
+    soru.secenekler.forEach((aday) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'secenek-btn resim-secenek';
+      btn.dataset.deger = aday.id;
+      btn.setAttribute('aria-label', aday.ad);
+      btn.innerHTML = `<span class="secenek-resim-svg">${aday.svg}</span>`;
+
+      btn.addEventListener('click', () => {
+        if (state.gecisKilitli) return;
+        if (aday.id === soru.dogru) {
+          btn.classList.add('dogru');
+          kelimeSeslendir(soru.kelime);
+          dogruCevapIsle(soru, `Harika okudun! Bu "${bicimleKelime(soru.kelime.ad, state.bicim)}"!`);
+        } else {
+          yanlisCevapIsle(btn, 'Bir kez daha dikkatlice okuyalım, istersen Dinle butonuna basabilirsin!');
+        }
+      });
+
+      el.secenekIzgara.appendChild(btn);
+    });
+  }
+
   /* ==========================================================================
      DOĞRU / YANLIŞ CEVAP VE İPUCU İŞLEMLERİ
      ========================================================================== */
@@ -1354,6 +1650,14 @@
       return;
     }
 
+    if (soru.tip === 'oku_bul') {
+      balonGuncelle(`İşte ipucu! Dinle: "${soru.kelime.heceler.join(' - ')}"! Parlayan resme bak!`, 'ipucu', 'mutlu');
+      kelimeSeslendir(soru.kelime);
+      const hedef = el.secenekIzgara.querySelector(`[data-deger="${soru.dogru}"]`);
+      if (hedef) hedef.classList.add('ipucu-parla');
+      return;
+    }
+
     // tren_kur
     const siradakiHece = soru.kelime.heceler[soru.yerlestirilen.length];
     balonGuncelle(`İşte ipucu! Sıradaki hece "${bicimleMetin(siradakiHece, state.bicim)}"!`, 'ipucu', 'mutlu');
@@ -1376,6 +1680,7 @@
 
     const oncekiW2 = dunyaAcikMi('ses');
     const oncekiW3 = dunyaAcikMi('tren');
+    const oncekiW4 = dunyaAcikMi('oku');
 
     const kayitlar = state.ilerleme.bolumler;
     const eski = kayitlar[String(bolumNo)] || { yildiz: 0, enIyiSn: 0 };
@@ -1393,7 +1698,10 @@
 
     const yeniW2 = !oncekiW2 && dunyaAcikMi('ses');
     const yeniW3 = !oncekiW3 && dunyaAcikMi('tren');
-    const yeniAcilanDunya = yeniW2 ? dunyaGetir('ses') : (yeniW3 ? dunyaGetir('tren') : null);
+    const yeniW4 = !oncekiW4 && dunyaAcikMi('oku');
+    const yeniAcilanDunya = yeniW2
+      ? dunyaGetir('ses')
+      : (yeniW3 ? dunyaGetir('tren') : (yeniW4 ? dunyaGetir('oku') : null));
 
     let yildizHtml = '';
     for (let i = 1; i <= 3; i++) {

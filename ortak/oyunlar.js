@@ -145,11 +145,11 @@
     {
       id: 'okuma',
       ad: 'Hece ve Harf Bahçesi',
-      aciklama: 'İlkokula hazırlık! 60 bölümlü sesli hece sayma, ilk ses bulma ve hece treni.',
+      aciklama: 'İlkokula hazırlık! 120 bölüm, 72 sesli kelime: hece sayma, ilk ses, tren ve okuma.',
       yol: './oyunlar/okuma/index.html',
       yas: '4–8 Yaş',
       zorlukSeviyesi: 2,
-      zorlukEtiketi: 'Hece • İlk Ses • Tren',
+      zorlukEtiketi: '120 Bölüm • 72 Kelime',
       temaRengi: '#20A4F3',
       temaZemin: '#E8F6FF',
       onizlemeSvg: `
