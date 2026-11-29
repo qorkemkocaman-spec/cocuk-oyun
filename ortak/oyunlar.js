@@ -94,6 +94,53 @@
           <path d="M117.5 36H122.5" stroke="#B87200" stroke-width="2" stroke-linecap="round"/>
         </svg>
       `
+    },
+    {
+      id: 'matematik',
+      ad: 'Matematik ve Örüntü',
+      aciklama: '60 bölümlü görsel sayma, örüntü tamamlama, toplama ve çıkarma macerası!',
+      yol: './oyunlar/matematik/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: 'Sayma • Örüntü • + / −',
+      temaRengi: '#FF7B54',
+      temaZemin: '#FFF1EB',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Matematik ve Örüntü önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#FFF2EB"/>
+          <circle cx="28" cy="28" r="24" fill="#FFD8C2" opacity="0.65"/>
+          <circle cx="212" cy="142" r="28" fill="#FFE6B3" opacity="0.7"/>
+
+          <!-- Sol elma grubu (2 elma) -->
+          <rect x="18" y="34" width="76" height="68" rx="18" fill="#FFFFFF" stroke="#FF9F7A" stroke-width="3.5"/>
+          <circle cx="40" cy="70" r="14" fill="#FF595E"/><path d="M40 56C44 51 49 52 50 56C46 58 43 58 40 56Z" fill="#2EC982"/>
+          <circle cx="72" cy="70" r="14" fill="#FF595E"/><path d="M72 56C76 51 81 52 82 56C78 58 75 58 72 56Z" fill="#2EC982"/>
+
+          <!-- Artı işareti -->
+          <circle cx="114" cy="68" r="15" fill="#FFD166" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M114 61V75M107 68H121" stroke="#9C5200" stroke-width="3.4" stroke-linecap="round"/>
+
+          <!-- Sağ elma grubu (1 elma) -->
+          <rect x="134" y="34" width="50" height="68" rx="18" fill="#FFFFFF" stroke="#FF9F7A" stroke-width="3.5"/>
+          <circle cx="159" cy="70" r="14" fill="#FF595E"/><path d="M159 56C163 51 168 52 169 56C165 58 162 58 159 56Z" fill="#2EC982"/>
+
+          <!-- Eşittir 3 rozeti -->
+          <rect x="192" y="42" width="34" height="52" rx="14" fill="#2EC982" stroke="#FFFFFF" stroke-width="3"/>
+          <text x="209" y="77" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="26" font-weight="900" fill="#FFFFFF">3</text>
+
+          <!-- Alt mini örüntü şeridi -->
+          <g transform="translate(36, 114)">
+            <rect x="0" y="0" width="36" height="36" rx="10" fill="#FFFFFF" stroke="#E5D9C8" stroke-width="2.5"/>
+            <circle cx="18" cy="18" r="10" fill="#FF6B6B"/>
+            <rect x="44" y="0" width="36" height="36" rx="10" fill="#FFFFFF" stroke="#E5D9C8" stroke-width="2.5"/>
+            <path d="M62 8L72 28H52Z" fill="#4D96FF"/>
+            <rect x="88" y="0" width="36" height="36" rx="10" fill="#FFFFFF" stroke="#E5D9C8" stroke-width="2.5"/>
+            <circle cx="106" cy="18" r="10" fill="#FF6B6B"/>
+            <rect x="132" y="0" width="36" height="36" rx="10" fill="#FFF4D6" stroke="#FF9F1C" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <text x="150" y="25" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="19" font-weight="900" fill="#E07A00">?</text>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);

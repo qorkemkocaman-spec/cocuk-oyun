@@ -26,20 +26,9 @@
       kart.id = `kart-${oyun.id}`;
       kart.setAttribute('aria-label', `${oyun.ad} oyununu aç (${oyun.yas})`);
 
-      const oyunYildiz = window.CocukYildiz ? window.CocukYildiz.oyunYildizi(oyun.id) : 0;
-      const yildizRozet = oyunYildiz > 0
-        ? `<span class="oyun-kart-yildiz" aria-label="Bu oyundan kazanılan yıldız: ${oyunYildiz}">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 2L14.9 8.1L21.6 9L16.7 13.7L17.9 20.4L12 17.1L6.1 20.4L7.3 13.7L2.4 9L9.1 8.1L12 2Z" fill="#FFC933" stroke="#D69B00" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
-            ${oyunYildiz}
-          </span>`
-        : '';
-
       kart.innerHTML = `
         <div class="oyun-kart-onizleme">
           ${oyun.onizlemeSvg}
-          ${yildizRozet}
         </div>
         <div class="oyun-kart-govde">
           <h2 class="oyun-kart-baslik">${oyun.ad}</h2>
