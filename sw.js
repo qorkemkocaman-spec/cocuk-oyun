@@ -1,5 +1,5 @@
 /* Çocuk Oyun — Network-First Service Worker */
-const CACHE_NAME = 'cocuk-oyun-v12';
+const CACHE_NAME = 'cocuk-oyun-v13';
 
 const PRECACHE_URLS = [
   './',
@@ -29,6 +29,9 @@ const PRECACHE_URLS = [
   './oyunlar/matematik/index.html',
   './oyunlar/matematik/style.css',
   './oyunlar/matematik/game.js',
+  './oyunlar/okuma/index.html',
+  './oyunlar/okuma/style.css',
+  './oyunlar/okuma/game.js',
   './sesler/halp/merhaba.mp3',
   './sesler/halp/basla.mp3',
   './sesler/halp/bos_sec.mp3',

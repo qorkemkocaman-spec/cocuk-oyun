@@ -141,6 +141,57 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'okuma',
+      ad: 'Hece ve Harf Bahçesi',
+      aciklama: 'İlkokula hazırlık! 60 bölümlü sesli hece sayma, ilk ses bulma ve hece treni.',
+      yol: './oyunlar/okuma/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: 'Hece • İlk Ses • Tren',
+      temaRengi: '#20A4F3',
+      temaZemin: '#E8F6FF',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Hece ve Harf Bahçesi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#E8F6FF"/>
+          <circle cx="28" cy="26" r="24" fill="#CBEAFF" opacity="0.75"/>
+          <circle cx="212" cy="144" r="28" fill="#FFE6B3" opacity="0.7"/>
+
+          <!-- Üstte Elma görseli ve ses dalgası -->
+          <rect x="84" y="14" width="72" height="66" rx="18" fill="#FFFFFF" stroke="#8CD0FB" stroke-width="3.5"/>
+          <circle cx="120" cy="50" r="17" fill="#FF595E" stroke="#2B3044" stroke-width="2.4"/>
+          <path d="M120 33C120 27 123 24 126 23" stroke="#7F4F24" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M122 29C126 24 132 24 134 29C129 32 125 32 122 29Z" fill="#2EC982" stroke="#2B3044" stroke-width="1.8"/>
+          <circle cx="176" cy="36" r="15" fill="#20A4F3" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M170 33V39H174L179 43V29L174 33H170Z" fill="#FFFFFF"/>
+          <path d="M182 32C184 34 184 38 182 40" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Alt kısımda sevimli Hece Treni (EL + MA) -->
+          <g transform="translate(20, 92)">
+            <!-- Mini Lokomotif -->
+            <rect x="26" y="4" width="7" height="12" rx="2" fill="#FF6B6B" stroke="#2B3044" stroke-width="2"/>
+            <rect x="4" y="10" width="18" height="24" rx="4" fill="#20A4F3" stroke="#2B3044" stroke-width="2.2"/>
+            <rect x="8" y="14" width="10" height="8" rx="2" fill="#FFF4C2"/>
+            <rect x="18" y="16" width="24" height="18" rx="5" fill="#FF8C42" stroke="#2B3044" stroke-width="2.2"/>
+            <circle cx="14" cy="38" r="6" fill="#2B3044"/><circle cx="14" cy="38" r="2.5" fill="#FFD166"/>
+            <circle cx="34" cy="38" r="6" fill="#2B3044"/><circle cx="34" cy="38" r="2.5" fill="#FFD166"/>
+
+            <!-- Vagon 1: EL -->
+            <rect x="52" y="10" width="64" height="32" rx="10" fill="#FFEFE8" stroke="#FF7B54" stroke-width="3"/>
+            <text x="84" y="32" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="19" font-weight="900" fill="#9C2E0E">EL</text>
+            <circle cx="66" cy="44" r="5" fill="#2B3044"/><circle cx="102" cy="44" r="5" fill="#2B3044"/>
+
+            <!-- Vagon 2: MA -->
+            <rect x="126" y="10" width="66" height="32" rx="10" fill="#E7FAF0" stroke="#2EC982" stroke-width="3"/>
+            <text x="159" y="32" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="19" font-weight="900" fill="#0F6E42">MA</text>
+            <circle cx="140" cy="44" r="5" fill="#2B3044"/><circle cx="178" cy="44" r="5" fill="#2B3044"/>
+
+            <!-- Ray -->
+            <line x1="2" y1="53" x2="198" y2="53" stroke="#B09B82" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);
