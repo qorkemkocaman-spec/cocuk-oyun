@@ -748,21 +748,45 @@
     return 1;
   }
 
+  const DUNYA_ACMA_HEDEF = 5;
+
   function bolumYildizi(bolumNo) {
     return Number(durum.ilerleme.yildizlar[bolumNo]) || 0;
+  }
+
+  function dunyaTamamlananSayisi(dunyaId) {
+    const dunya = DUNYALAR.find((d) => d.id === dunyaId);
+    if (!dunya) return 0;
+    let say = 0;
+    for (let no = dunya.ilkBolum; no <= dunya.sonBolum; no++) {
+      if (bolumYildizi(no) > 0) say += 1;
+    }
+    return say;
+  }
+
+  function oncekiDunyaGetir(dunyaId) {
+    const idx = DUNYALAR.findIndex((d) => d.id === dunyaId);
+    return idx > 0 ? DUNYALAR[idx - 1] : null;
+  }
+
+  function dunyaAcikMi(dunyaId) {
+    const onceki = oncekiDunyaGetir(dunyaId);
+    if (!onceki) return true;
+    return dunyaTamamlananSayisi(onceki.id) >= DUNYA_ACMA_HEDEF || dunyaTamamlananSayisi(dunyaId) > 0;
   }
 
   function bolumAcikMi(bolumNo) {
     const bolum = BOLUMLER.find((b) => b.no === bolumNo);
     if (!bolum) return false;
     const dunya = DUNYALAR.find((d) => d.id === bolum.dunyaId);
-    if (!dunya) return false;
+    if (!dunya || !dunyaAcikMi(dunya.id)) return false;
     if (bolumNo === dunya.ilkBolum) return true;
     return bolumYildizi(bolumNo - 1) > 0;
   }
 
   function dunyadaSiradakiBolum(dunyaId) {
     const dunya = DUNYALAR.find((d) => d.id === dunyaId) || DUNYALAR[0];
+    if (!dunyaAcikMi(dunya.id)) return null;
     for (let no = dunya.ilkBolum; no <= dunya.sonBolum; no++) {
       if (bolumAcikMi(no) && bolumYildizi(no) === 0) return no;
     }
@@ -833,10 +857,7 @@
 
   function maskotGuncelle() {
     if (!dom.balonMaskot) return;
-    const arkadas = window.CocukOdul ? window.CocukOdul.seciliArkadas() : null;
-    if (arkadas) {
-      dom.balonMaskot.innerHTML = arkadas.svg;
-    } else if (window.CocukHalp) {
+    if (window.CocukHalp) {
       dom.balonMaskot.innerHTML = window.CocukHalp.yuzSvg('mutlu');
     } else {
       dom.balonMaskot.innerHTML = VARSAYILAN_MASKOT_SVG;
@@ -919,17 +940,20 @@
 
     DUNYALAR.forEach((dunya) => {
       const aktif = dunya.id === durum.dunyaId;
+      const acik = dunyaAcikMi(dunya.id);
+      const onceki = oncekiDunyaGetir(dunya.id);
+      const oncekiSay = onceki ? Math.min(DUNYA_ACMA_HEDEF, dunyaTamamlananSayisi(onceki.id)) : DUNYA_ACMA_HEDEF;
       const yildiz = dunyaYildizToplami(dunya.id);
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `dunya-btn ${dunya.btnSinif}${aktif ? ' aktif' : ''}`;
+      btn.className = `dunya-btn ${dunya.btnSinif}${aktif ? ' aktif' : ''}${!acik ? ' kilitli-dunya' : ''}`;
       btn.dataset.dunya = dunya.id;
       btn.setAttribute('aria-pressed', String(aktif));
       btn.setAttribute('aria-label', `${dunya.ad} (${dunya.boyutEtiket})`);
       btn.innerHTML = `
         <span class="dunya-btn-boyut">${dunya.boyutEtiket}</span>
         <span class="dunya-btn-ad">${dunya.kisaAd}</span>
-        <span class="dunya-btn-yildiz">★ ${yildiz}/60</span>
+        <span class="dunya-btn-yildiz">${acik ? `★ ${yildiz}/60` : `🔒 ${oncekiSay}/${DUNYA_ACMA_HEDEF}`}</span>
       `;
       btn.addEventListener('click', () => {
         if (durum.dunyaId === dunya.id) return;
@@ -956,14 +980,23 @@
 
   function sagaHaritaCiz() {
     const dunya = DUNYALAR.find((d) => d.id === durum.dunyaId) || DUNYALAR[0];
+    const acikDunya = dunyaAcikMi(dunya.id);
+    const oncekiDunya = oncekiDunyaGetir(dunya.id);
     const siradakiNo = dunyadaSiradakiBolum(dunya.id);
     const dunyaYildiz = dunyaYildizToplami(dunya.id);
 
     dom.haritaSahne.className = `harita-sahne ${dunya.sinif}`;
     dom.haritaDunyaBaslik.textContent = `${dunya.ad} • ${dunya.boyutEtiket}`;
-    dom.haritaDunyaAlt.textContent = `Bölüm ${dunya.ilkBolum}–${dunya.sonBolum} • Süreye göre 1–3 yıldız kazan!`;
+    if (!acikDunya && oncekiDunya) {
+      const tamam = dunyaTamamlananSayisi(oncekiDunya.id);
+      const kalan = Math.max(1, DUNYA_ACMA_HEDEF - tamam);
+      dom.haritaDunyaAlt.textContent = `Açmak için ${oncekiDunya.ad} dünyasında ${kalan} bölüm daha tamamla (${tamam}/${DUNYA_ACMA_HEDEF})`;
+      dom.siradakiBolumYazi.textContent = `🔒 ${kalan} Bölüm Sonra Açılır`;
+    } else {
+      dom.haritaDunyaAlt.textContent = `Bölüm ${dunya.ilkBolum}–${dunya.sonBolum} • Süreye göre 1–3 yıldız kazan!`;
+      dom.siradakiBolumYazi.textContent = `Bölüm ${siradakiNo} Oyna`;
+    }
     dom.haritaDunyaYildiz.textContent = `★ ${dunyaYildiz} / 60`;
-    dom.siradakiBolumYazi.textContent = `Bölüm ${siradakiNo} Oyna`;
 
     /* 20 düğümlü kıvrımlı SVG yolunu çiz */
     const W = 360;
@@ -992,7 +1025,7 @@
       const pt = SAGA_NOKTALAR[i];
       const acik = bolumAcikMi(no);
       const yildiz = bolumYildizi(no);
-      const siradakiMi = no === siradakiNo && yildiz === 0;
+      const siradakiMi = acik && no === siradakiNo && yildiz === 0;
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1023,7 +1056,12 @@
           </svg>
         `;
         btn.addEventListener('click', () => {
-          const msg = `Önce Bölüm ${no - 1}'i tamamla, ${oyuncuHitap()}!`;
+          let msg = `Önce Bölüm ${no - 1}'i tamamla, ${oyuncuHitap()}!`;
+          if (!acikDunya && oncekiDunya) {
+            const tamam = dunyaTamamlananSayisi(oncekiDunya.id);
+            const kalan = Math.max(1, DUNYA_ACMA_HEDEF - tamam);
+            msg = `${dunya.ad} için ${oncekiDunya.ad} dünyasında ${kalan} bölüm daha tamamla (${tamam}/${DUNYA_ACMA_HEDEF}), ${oyuncuHitap()}!`;
+          }
           if (window.CocukSes) {
             window.CocukSes.nazikUyari();
             window.CocukSes.halpKonus('kilitli');
@@ -1437,6 +1475,7 @@
     secimGorunumunuGuncelle();
 
     const bolum = durum.aktifBolum;
+    const oncekiTamam = dunyaTamamlananSayisi(bolum.dunyaId);
     const kazanilan = sureyeGoreYildiz(bolum, durum.gecenSaniye);
     const onceki = bolumYildizi(bolum.no);
     const fark = Math.max(0, kazanilan - onceki);
@@ -1450,16 +1489,23 @@
     }
     yazIlerleme(durum.ilerleme);
 
+    const yeniTamam = dunyaTamamlananSayisi(bolum.dunyaId);
+    const dunyaIdx = DUNYALAR.findIndex((d) => d.id === bolum.dunyaId);
+    const yeniAcilanDunya =
+      oncekiTamam < DUNYA_ACMA_HEDEF && yeniTamam >= DUNYA_ACMA_HEDEF && DUNYALAR[dunyaIdx + 1]
+        ? DUNYALAR[dunyaIdx + 1]
+        : null;
+
     if (window.CocukYildiz && fark > 0) {
       window.CocukYildiz.ekle(fark, 'sudoku');
     }
     if (window.CocukSes) window.CocukSes.kazandin();
     if (window.CocukKonfeti) window.CocukKonfeti.patlat(120);
 
-    zaferEkraniGoster(bolum, kazanilan, durum.gecenSaniye);
+    zaferEkraniGoster(bolum, kazanilan, durum.gecenSaniye, yeniAcilanDunya);
   }
 
-  function zaferEkraniGoster(bolum, kazanilan, gecenSn) {
+  function zaferEkraniGoster(bolum, kazanilan, gecenSn, yeniAcilanDunya) {
     const ad = oyuncuHitap();
     let yildizHtml = '';
     for (let i = 1; i <= 3; i++) {
@@ -1484,7 +1530,9 @@
 
     dom.zaferSureOzet.textContent = `⏱ ${sureBicimle(gecenSn)} • Bölüm ${bolum.no} (${bolum.size}×${bolum.size})`;
 
-    if (kazanilan === 3) {
+    if (yeniAcilanDunya) {
+      dom.zaferAlt.textContent = `🎉 Yeni Zorluk Açıldı: ${yeniAcilanDunya.ad} (${yeniAcilanDunya.boyutEtiket})!`;
+    } else if (kazanilan === 3) {
       dom.zaferAlt.textContent = `Muhteşem hız! 3 Yıldız kazandın!`;
     } else if (kazanilan === 2) {
       dom.zaferAlt.textContent = `2 Yıldız! ${sureBicimle(bolum.hedef3)} altı 3 Yıldız verir.`;
@@ -1657,8 +1705,22 @@
     }
 
     dom.btnSiradaki.addEventListener('click', () => {
-      if (window.CocukSes) window.CocukSes.tikla();
-      bolumBaslat(dunyadaSiradakiBolum(durum.dunyaId));
+      const no = dunyadaSiradakiBolum(durum.dunyaId);
+      if (no) {
+        if (window.CocukSes) window.CocukSes.tikla();
+        bolumBaslat(no);
+      } else {
+        const onceki = oncekiDunyaGetir(durum.dunyaId);
+        const tamam = onceki ? dunyaTamamlananSayisi(onceki.id) : 0;
+        const kalan = Math.max(1, DUNYA_ACMA_HEDEF - tamam);
+        if (window.CocukSes) {
+          window.CocukSes.nazikUyari();
+          window.CocukSes.halpKonus('kilitli');
+        }
+        haritaUyariGoster(onceki
+          ? `Bu zorluğu açmak için ${onceki.ad} dünyasında ${kalan} bölüm daha tamamla (${tamam}/${DUNYA_ACMA_HEDEF})!`
+          : `Önceki bölümleri tamamla!`);
+      }
     });
 
     dom.btnHaritayaDon.addEventListener('click', () => {

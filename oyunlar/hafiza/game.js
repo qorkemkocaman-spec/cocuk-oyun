@@ -759,12 +759,70 @@
     haritaSelam.textContent = ad === 'Kahraman' ? 'Hoş geldin! Adını yaz:' : `Merhaba ${ad}! Hazır mısın?`;
   }
 
+  const DUNYA_ACMA_HEDEF = 5;
+
+  function bolumYildizi(bolumNo) {
+    return Number(ilerleme.yildizlar[bolumNo]) || 0;
+  }
+
   function dunyaYildizSay(dunya) {
     let toplam = 0;
     for (let no = dunya.ilkBolum; no <= dunya.sonBolum; no++) {
-      toplam += Number(ilerleme.yildizlar[no]) || 0;
+      toplam += bolumYildizi(no);
     }
     return toplam;
+  }
+
+  function dunyaTamamlananSayisi(dunyaId) {
+    const dunya = DUNYALAR.find((d) => d.id === dunyaId);
+    if (!dunya) return 0;
+    let say = 0;
+    for (let no = dunya.ilkBolum; no <= dunya.sonBolum; no++) {
+      if (bolumYildizi(no) > 0) say += 1;
+    }
+    return say;
+  }
+
+  function oncekiDunyaGetir(dunyaId) {
+    const idx = DUNYALAR.findIndex((d) => d.id === dunyaId);
+    return idx > 0 ? DUNYALAR[idx - 1] : null;
+  }
+
+  function dunyaAcikMi(dunyaId) {
+    const dunya = DUNYALAR.find((d) => d.id === dunyaId);
+    if (!dunya) return false;
+    const onceki = oncekiDunyaGetir(dunyaId);
+    if (!onceki) return true;
+    return (
+      dunyaTamamlananSayisi(onceki.id) >= DUNYA_ACMA_HEDEF ||
+      dunyaTamamlananSayisi(dunyaId) > 0 ||
+      ilerleme.enYuksekAcik >= dunya.ilkBolum
+    );
+  }
+
+  function bolumAcikMi(bolumNo) {
+    const bolum = BOLUMLER[bolumNo - 1];
+    if (!bolum) return false;
+    const dunya = DUNYALAR.find((d) => d.id === bolum.dunyaId);
+    if (!dunya || !dunyaAcikMi(dunya.id)) return false;
+    if (bolumNo === dunya.ilkBolum) return true;
+    return bolumYildizi(bolumNo - 1) > 0 || bolumNo <= ilerleme.enYuksekAcik;
+  }
+
+  function dunyadaSiradakiBolum(dunyaId) {
+    const dunya = DUNYALAR.find((d) => d.id === dunyaId) || DUNYALAR[0];
+    if (!dunyaAcikMi(dunya.id)) return null;
+    for (let no = dunya.ilkBolum; no <= dunya.sonBolum; no++) {
+      if (bolumAcikMi(no) && bolumYildizi(no) === 0) return no;
+    }
+    return dunya.sonBolum;
+  }
+
+  function enSonAcikDunyaId() {
+    for (let i = DUNYALAR.length - 1; i >= 0; i--) {
+      if (dunyaAcikMi(DUNYALAR[i].id)) return DUNYALAR[i].id;
+    }
+    return DUNYALAR[0].id;
   }
 
   function temaSeciciCiz() {
@@ -787,19 +845,23 @@
   function dunyaSeciciCiz() {
     dunyaSecici.innerHTML = '';
     DUNYALAR.forEach((dunya) => {
+      const acik = dunyaAcikMi(dunya.id);
+      const onceki = oncekiDunyaGetir(dunya.id);
+      const oncekiSay = onceki ? Math.min(DUNYA_ACMA_HEDEF, dunyaTamamlananSayisi(onceki.id)) : DUNYA_ACMA_HEDEF;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `dunya-btn ${dunya.btnSinif}` + (dunya.id === seciliDunyaId ? ' aktif' : '');
+      btn.className = `dunya-btn ${dunya.btnSinif}` + (dunya.id === seciliDunyaId ? ' aktif' : '') + (!acik ? ' kilitli-dunya' : '');
       const yildiz = dunyaYildizSay(dunya);
       btn.innerHTML = `
         <span class="dunya-btn-boyut">${dunya.boyutEtiket}</span>
         <span class="dunya-btn-ad">${dunya.kisaAd}</span>
-        <span class="dunya-btn-yildiz">★ ${yildiz}/60</span>
+        <span class="dunya-btn-yildiz">${acik ? `★ ${yildiz}/60` : `🔒 ${oncekiSay}/${DUNYA_ACMA_HEDEF}`}</span>
       `;
       btn.addEventListener('click', () => {
         if (window.CocukSes) window.CocukSes.tikla();
         seciliDunyaId = dunya.id;
         dunyaSeciciCiz();
+        siradakiButonGuncelle();
         haritaCiz();
       });
       dunyaSecici.appendChild(btn);
@@ -807,8 +869,15 @@
   }
 
   function siradakiButonGuncelle() {
-    const no = Math.min(BOLUMLER.length, ilerleme.enYuksekAcik);
-    siradakiYazi.textContent = `Bölüm ${no} Oyna`;
+    const dunya = DUNYALAR.find((d) => d.id === seciliDunyaId) || DUNYALAR[0];
+    if (dunyaAcikMi(dunya.id)) {
+      const no = dunyadaSiradakiBolum(dunya.id);
+      siradakiYazi.textContent = `Bölüm ${no} Oyna`;
+    } else {
+      const onceki = oncekiDunyaGetir(dunya.id);
+      const kalan = Math.max(1, DUNYA_ACMA_HEDEF - (onceki ? dunyaTamamlananSayisi(onceki.id) : 0));
+      siradakiYazi.textContent = `🔒 ${kalan} Bölüm Sonra Açılır`;
+    }
   }
 
   function haritaUyariGoster(metin) {
@@ -816,14 +885,24 @@
     haritaUyari.classList.remove('gizli');
     setTimeout(() => {
       haritaUyari.classList.add('gizli');
-    }, 3200);
+    }, 3400);
   }
 
   function haritaCiz() {
     const dunya = DUNYALAR.find((d) => d.id === seciliDunyaId) || DUNYALAR[0];
+    const acikDunya = dunyaAcikMi(dunya.id);
+    const oncekiDunya = oncekiDunyaGetir(dunya.id);
+    const siradakiNo = dunyadaSiradakiBolum(dunya.id);
+
     haritaSahne.className = `harita-sahne ${dunya.sinif}`;
     haritaDunyaBaslik.textContent = `${dunya.ad} • ${dunya.boyutEtiket}`;
-    haritaDunyaAlt.textContent = `Bölüm ${dunya.ilkBolum}–${dunya.sonBolum} • Kartları eşleştir, Halp'ten bilgi öğren!`;
+    if (!acikDunya && oncekiDunya) {
+      const tamam = dunyaTamamlananSayisi(oncekiDunya.id);
+      const kalan = Math.max(1, DUNYA_ACMA_HEDEF - tamam);
+      haritaDunyaAlt.textContent = `Açmak için ${oncekiDunya.ad} dünyasında ${kalan} bölüm daha tamamla (${tamam}/${DUNYA_ACMA_HEDEF})`;
+    } else {
+      haritaDunyaAlt.textContent = `Bölüm ${dunya.ilkBolum}–${dunya.sonBolum} • Kartları eşleştir, Halp'ten bilgi öğren!`;
+    }
     haritaDunyaYildiz.textContent = `★ ${dunyaYildizSay(dunya)} / 60`;
 
     // S-yolu SVG çizgisi
@@ -853,9 +932,9 @@
       const no = dunya.ilkBolum + i;
       const bolum = BOLUMLER[no - 1];
       const pt = SAGA_NOKTALAR[i];
-      const kazanilan = Number(ilerleme.yildizlar[no]) || 0;
-      const acik = no <= ilerleme.enYuksekAcik;
-      const siradaki = no === ilerleme.enYuksekAcik;
+      const kazanilan = bolumYildizi(no);
+      const acik = bolumAcikMi(no);
+      const siradaki = acik && no === siradakiNo && kazanilan === 0;
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -887,7 +966,13 @@
             window.CocukSes.nazikUyari();
             window.CocukSes.halpKonus('kilitli');
           }
-          haritaUyariGoster(`Önce Bölüm ${no - 1} tamamlanmalı, ${oyuncuAd()}!`);
+          if (!acikDunya && oncekiDunya) {
+            const tamam = dunyaTamamlananSayisi(oncekiDunya.id);
+            const kalan = Math.max(1, DUNYA_ACMA_HEDEF - tamam);
+            haritaUyariGoster(`${dunya.ad} için ${oncekiDunya.ad} dünyasında ${kalan} bölüm daha tamamla (${tamam}/${DUNYA_ACMA_HEDEF}), ${oyuncuAd()}!`);
+          } else {
+            haritaUyariGoster(`Önce Bölüm ${no - 1} tamamlanmalı, ${oyuncuAd()}!`);
+          }
         });
       }
 
@@ -909,8 +994,11 @@
     zaferKatman.classList.add('gizli');
     ekranOyun.classList.add('gizli');
     ekranHarita.classList.remove('gizli');
-    const siradakiBolum = BOLUMLER[Math.min(BOLUMLER.length, ilerleme.enYuksekAcik) - 1];
-    if (siradakiBolum) seciliDunyaId = siradakiBolum.dunyaId;
+    if (aktifBolum && dunyaAcikMi(aktifBolum.dunyaId)) {
+      seciliDunyaId = aktifBolum.dunyaId;
+    } else {
+      seciliDunyaId = enSonAcikDunyaId();
+    }
     siradakiButonGuncelle();
     dunyaSeciciCiz();
     haritaCiz();
@@ -1193,17 +1281,22 @@
     bitti = true;
     tumZamanlayicilariTemizle();
 
+    const oncekiTamam = dunyaTamamlananSayisi(aktifBolum.dunyaId);
     const kazanilan = anlikYildizHesapla();
-    const onceki = Number(ilerleme.yildizlar[aktifBolum.no]) || 0;
+    const onceki = bolumYildizi(aktifBolum.no);
     const fark = Math.max(0, kazanilan - onceki);
 
     if (kazanilan > onceki) {
       ilerleme.yildizlar[aktifBolum.no] = kazanilan;
     }
-    if (aktifBolum.no >= ilerleme.enYuksekAcik && aktifBolum.no < BOLUMLER.length) {
-      ilerleme.enYuksekAcik = aktifBolum.no + 1;
-    }
     yazIlerleme(ilerleme);
+
+    const yeniTamam = dunyaTamamlananSayisi(aktifBolum.dunyaId);
+    const dunyaIdx = DUNYALAR.findIndex((d) => d.id === aktifBolum.dunyaId);
+    const yeniAcilanDunya =
+      oncekiTamam < DUNYA_ACMA_HEDEF && yeniTamam >= DUNYA_ACMA_HEDEF && DUNYALAR[dunyaIdx + 1]
+        ? DUNYALAR[dunyaIdx + 1]
+        : null;
 
     if (fark > 0 && window.CocukYildiz) {
       window.CocukYildiz.ekle(fark, 'hafiza');
@@ -1226,9 +1319,13 @@
         : `Aferin ${ad}!`;
 
     zaferSureOzet.textContent = `⏱ ${sureFormatla(gecenSaniye)} • ${hamleSayisi} Hamle`;
-    zaferAlt.textContent = fark > 0
-      ? `${kazanilan} Yıldız Kazandın! (+${fark} yeni yıldız)`
-      : `${kazanilan} Yıldızla Tamamladın!`;
+    if (yeniAcilanDunya) {
+      zaferAlt.textContent = `🎉 Yeni Zorluk Açıldı: ${yeniAcilanDunya.ad} (${yeniAcilanDunya.boyutEtiket})!`;
+    } else {
+      zaferAlt.textContent = fark > 0
+        ? `${kazanilan} Yıldız Kazandın! (+${fark} ortak yıldız)`
+        : `${kazanilan} Yıldızla Tamamladın!`;
+    }
 
     const oneCikan = sonKart || ogrenilenKartlar[ogrenilenKartlar.length - 1];
     if (zaferHalpAvatar && window.CocukHalp) {
@@ -1240,10 +1337,14 @@
       zaferKlipId = oneCikan.klipId;
     }
 
-    const sonrakiVar = aktifBolum.no < BOLUMLER.length;
-    btnZaferSonraki.style.display = sonrakiVar ? '' : 'none';
-    if (sonrakiVar) {
-      btnZaferSonraki.querySelector('span').textContent = `Bölüm ${aktifBolum.no + 1} ▶`;
+    const dunyaObj = DUNYALAR[dunyaIdx] || DUNYALAR[0];
+    const sonrakiNo = aktifBolum.no < dunyaObj.sonBolum
+      ? aktifBolum.no + 1
+      : (DUNYALAR[dunyaIdx + 1] && dunyaAcikMi(DUNYALAR[dunyaIdx + 1].id) ? DUNYALAR[dunyaIdx + 1].ilkBolum : null);
+    btnZaferSonraki.style.display = sonrakiNo ? '' : 'none';
+    if (sonrakiNo) {
+      btnZaferSonraki.dataset.sonraki = String(sonrakiNo);
+      btnZaferSonraki.querySelector('span').textContent = `Bölüm ${sonrakiNo} ▶`;
     }
 
     setTimeout(() => {
@@ -1287,9 +1388,22 @@
     }
 
     btnSiradaki.addEventListener('click', () => {
-      if (window.CocukSes) window.CocukSes.tikla();
-      const no = Math.min(BOLUMLER.length, ilerleme.enYuksekAcik);
-      bolumBaslat(no);
+      const no = dunyadaSiradakiBolum(seciliDunyaId);
+      if (no) {
+        if (window.CocukSes) window.CocukSes.tikla();
+        bolumBaslat(no);
+      } else {
+        const onceki = oncekiDunyaGetir(seciliDunyaId);
+        const tamam = onceki ? dunyaTamamlananSayisi(onceki.id) : 0;
+        const kalan = Math.max(1, DUNYA_ACMA_HEDEF - tamam);
+        if (window.CocukSes) {
+          window.CocukSes.nazikUyari();
+          window.CocukSes.halpKonus('kilitli');
+        }
+        haritaUyariGoster(onceki
+          ? `Bu zorluğu açmak için ${onceki.ad} dünyasında ${kalan} bölüm daha tamamla (${tamam}/${DUNYA_ACMA_HEDEF})!`
+          : `Önceki bölümleri tamamla!`);
+      }
     });
 
     btnHaritayaDon.addEventListener('click', () => {
@@ -1318,7 +1432,8 @@
 
     btnZaferSonraki.addEventListener('click', () => {
       if (window.CocukSes) window.CocukSes.tikla();
-      bolumBaslat(Math.min(BOLUMLER.length, aktifBolum.no + 1));
+      const sonraki = Number(btnZaferSonraki.dataset.sonraki) || Math.min(BOLUMLER.length, aktifBolum.no + 1);
+      bolumBaslat(sonraki);
     });
 
     btnZaferTekrar.addEventListener('click', () => {
@@ -1337,8 +1452,7 @@
     halpMaskotGuncelle('mutlu');
     temaSeciciCiz();
 
-    const siradakiBolum = BOLUMLER[Math.min(BOLUMLER.length, ilerleme.enYuksekAcik) - 1];
-    if (siradakiBolum) seciliDunyaId = siradakiBolum.dunyaId;
+    seciliDunyaId = enSonAcikDunyaId();
 
     siradakiButonGuncelle();
     dunyaSeciciCiz();
