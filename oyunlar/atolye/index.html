@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Şekil, Gölge ve Renk Atölyesi — Halp</title>
+  <meta name="description" content="4-8 yaş çocuklar için 60 bölümlü gölge eşleştirme, renk karıştırma laboratuvarı ve şekil tamamlama atölyesi.">
+  <meta name="theme-color" content="#E85D9E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Şekil, Gölge ve Renk Atölyesi — Halp">
+  <meta property="og:description" content="Gölgeleri eşleştir, renkleri karıştırıp yeni tonlar keşfet ve şekilleri tamamla!">
+  <meta property="og:image" content="../../gorseller/halp-og.png">
+
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../gorseller/halp-ikon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="../../gorseller/halp-ikon-512.png">
+  <link rel="stylesheet" href="../../ortak/ortak.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-oyun-id="atolye">
+  <div class="ato-kabuk">
+    <!-- ====================================================================
+         EKRAN 1: KURULUM VE 60 BÖLÜMLÜ ATÖLYE MACERA HARİTASI
+         ==================================================================== -->
+    <div id="ekran-harita" class="ekran-gorunum">
+      <header class="ust-bar" aria-label="Atölye haritası üst menüsü">
+        <div class="ust-bar-sol">
+          <a href="../../index.html" id="btn-ana-menu" class="ikon-btn" aria-label="Ana Menü">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M5 15.5L16 6L27 15.5" stroke="#2B3044" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 14V25.5C8.5 26.3 9.2 27 10 27H22C22.8 27 23.5 26.3 23.5 25.5V14" fill="#FFE6B3" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="13.5" y="18.5" width="5" height="8.5" rx="1.5" fill="#FF9F1C"/>
+            </svg>
+            <span class="btn-etiket">Ana Menü</span>
+          </a>
+          <h1 class="oyun-baslik">Renk &amp; Şekil<span class="baslik-ek"> Atölyesi</span></h1>
+        </div>
+
+        <div class="ust-bar-sag">
+          <div class="yildiz-sayac" data-yildiz-rozet aria-label="Ortak toplam yıldız">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3L19.8 11.1L28.7 12.2L22.1 18.4L23.8 27.2L16 22.8L8.2 27.2L9.9 18.4L3.3 12.2L12.2 11.1L16 3Z" fill="#FFC933" stroke="#D69B00" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-yildiz-sayi>0</span>
+          </div>
+          <button type="button" id="btn-ses" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+          <button type="button" id="btn-tam-ekran" class="ikon-btn kare" aria-label="Tam ekran"></button>
+        </div>
+      </header>
+
+      <main class="harita-govde">
+        <section class="kurulum-kart" aria-label="Oyun öncesi ayarlar">
+          <div class="kurulum-blok">
+            <label for="ato-isim-input" class="kurulum-baslik">
+              <span class="kurulum-selam" id="harita-selam">Hoş geldin!</span>
+            </label>
+            <div class="isim-satir">
+              <span class="isim-ikon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="12" r="6" fill="#FFD166" stroke="#2B3044" stroke-width="2.2"/>
+                  <path d="M6 27C7.5 21.5 11.5 19.5 16 19.5C20.5 19.5 24.5 21.5 26 27" fill="#E85D9E" stroke="#2B3044" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="ato-isim-input"
+                class="ato-isim-input"
+                maxlength="20"
+                autocomplete="off"
+                placeholder="Adını yaz..."
+                aria-label="Oyuncu adı"
+              >
+            </div>
+          </div>
+
+          <div class="kurulum-blok">
+            <span class="kurulum-baslik">Atölye Dünyası Seç</span>
+            <div id="dunya-secici" class="dunya-secici" role="group" aria-label="Atölye dünyası seçimi"></div>
+          </div>
+
+          <div class="kurulum-aksiyonlar">
+            <button type="button" id="btn-siradaki-bolum" class="ikon-btn renkli-turkuaz siradaki-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 5L19 12L7 19V5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span id="siradaki-bolum-yazi">Bölüm 1 Oyna</span>
+            </button>
+
+            <button type="button" id="btn-oduller-harita" class="ikon-btn odul-btn kurulum-odul-btn" data-odul-btn aria-label="Türk Mitolojisi Kart Albümü">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="4" y="7" width="16" height="20" rx="4" fill="#FFD166" stroke="#4D3096" stroke-width="2.2"/>
+                <rect x="11" y="4" width="16" height="20" rx="4" fill="#BFA6F7" stroke="#4D3096" stroke-width="2.2"/>
+                <path d="M19 9L20.6 12.6L24.5 13L21.5 15.6L22.4 19.4L19 17.4L15.6 19.4L16.5 15.6L13.5 13L17.4 12.6L19 9Z" fill="#FFF4B8"/>
+              </svg>
+              <span>Kartlar</span>
+              <span data-odul-sayac>0/12</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="harita-sahne" class="harita-sahne dunya-golge" aria-label="Bölüm ilerleme haritası">
+          <div class="harita-ust">
+            <div>
+              <h2 id="harita-dunya-baslik" class="harita-dunya-baslik">Gölge Bahçesi • Eşleştir</h2>
+              <p id="harita-dunya-alt" class="harita-dunya-alt">Bölüm 1–20 • Gölgenin hangi resme ait olduğunu bul!</p>
+            </div>
+            <div id="harita-dunya-yildiz" class="dunya-yildiz-ozet">★ 0 / 60</div>
+          </div>
+
+          <div id="harita-uyari" class="harita-uyari gizli" role="status" aria-live="polite"></div>
+
+          <div id="saga-yol-kaydir" class="saga-yol-kaydir">
+            <div id="saga-yol-sarici" class="saga-yol-sarici">
+              <svg id="saga-yol-svg" class="saga-yol-svg" viewBox="0 0 360 980" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="saga-dugumler" class="saga-dugumler"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ====================================================================
+         EKRAN 2: ŞEKİL, GÖLGE VE RENK ATÖLYESİ SAHNESİ
+         ==================================================================== -->
+    <div id="ekran-oyun" class="ekran-gorunum gizli">
+      <header class="ust-bar oyun-ust-bar" aria-label="Oyun üst çubuğu">
+        <div class="ust-bar-sol">
+          <button type="button" id="btn-haritaya-don" class="ikon-btn" aria-label="Haritaya dön">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M19 7L10 16L19 25" stroke="#2B3044" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-etiket">Harita</span>
+          </button>
+          <div id="oyun-bolum-rozet" class="bolum-rozet">Bölüm 1</div>
+        </div>
+
+        <div class="ust-bar-sag">
+          <div id="sure-panel" class="sure-panel" aria-label="Geçen süre ve canlı yıldız göstergesi">
+            <svg class="sure-saat-ikon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" fill="#FFFDF7" stroke="#2B3044" stroke-width="2.2"/>
+              <path d="M12 9V13L15 15" stroke="#E85D9E" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M9.5 3H14.5" stroke="#2B3044" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span id="sure-metin" class="sure-metin">00:00</span>
+            <span id="canli-yildizlar" class="canli-yildizlar" aria-hidden="true"></span>
+          </div>
+          <button type="button" id="btn-ses-oyun" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+        </div>
+      </header>
+
+      <!-- Halp Yardımcı Balonu -->
+      <div class="geri-bildirim-sarici">
+        <div id="geri-bildirim-balon" class="geri-bildirim-balon" role="status" aria-live="polite">
+          <span id="balon-maskot" class="balon-maskot" aria-hidden="true"></span>
+          <div class="balon-icerik">
+            <span id="geri-bildirim-metin" class="balon-metin">Hadi atölyede harika şeyler keşfedelim!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- İlerleme Noktaları + Seri -->
+      <div class="durum-serit">
+        <div id="tur-noktalar" class="tur-noktalar" aria-label="Bölüm ilerlemesi"></div>
+        <span id="seri-rozet" class="seri-rozet gizli">🔥 2x Seri!</span>
+        <div id="hedef-bilgi" class="hedef-bilgi"></div>
+      </div>
+
+      <!-- Ana Soru Sahnesi ve Seçenekler -->
+      <main class="ato-alan">
+        <section id="soru-sahne" class="soru-sahne" aria-label="Atölye görev alanı">
+          <div id="soru-baslik" class="soru-baslik">Bu gölge hangisine ait?</div>
+          <div id="soru-gorsel" class="soru-gorsel"></div>
+        </section>
+
+        <section id="secenek-izgara" class="secenek-izgara" role="group" aria-label="Seçenekler"></section>
+
+        <div class="aksiyon-bar" role="group" aria-label="Yardımcı butonlar">
+          <button type="button" id="btn-ipucu" class="ikon-btn aksiyon-btn btn-ipucu" aria-label="Halp'ten ipucu iste">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 4C11 4 7.5 7.7 7.5 12.2C7.5 15.1 9 17.5 11.2 19.1C11.9 19.6 12.3 20.4 12.4 21.3H19.6C19.7 20.4 20.1 19.6 20.8 19.1C23 17.5 24.5 15.1 24.5 12.2C24.5 7.7 21 4 16 4Z" fill="#FFD166" stroke="#2B3044" stroke-width="2.3" stroke-linejoin="round"/>
+              <rect x="12.5" y="21.5" width="7" height="3.2" rx="1.4" fill="#D4DBE6" stroke="#2B3044" stroke-width="2"/>
+              <path d="M13.5 27.2H18.5" stroke="#2B3044" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>Halp'e Sor</span>
+          </button>
+
+          <button type="button" id="btn-yeni-oyun" class="ikon-btn aksiyon-btn btn-yeni" aria-label="Bu bölümü yeniden başlat">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M25.5 14A9.5 9.5 0 1 0 23.4 22" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M26 7.5V14.5H19" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Yenile</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Oyun Sonu Kutlama Ekranı -->
+  <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
+    <div class="zafer-kart">
+      <div id="zafer-yildizlar" class="zafer-yildizlar" aria-hidden="true"></div>
+      <h2 id="zafer-baslik">Harikasın!</h2>
+      <p id="zafer-sure-ozet" class="zafer-sure-ozet">⏱ 00:00</p>
+      <p id="zafer-alt" class="zafer-alt">3 Yıldız Kazandın!</p>
+
+      <div id="zafer-bilgi-kutu" class="zafer-bilgi-kutu">
+        <span id="zafer-halp-avatar" class="zafer-halp-avatar" aria-hidden="true"></span>
+        <div class="zafer-bilgi-yazi">
+          <strong id="zafer-bilgi-baslik">Halp'in Bilgisi 💡</strong>
+          <p id="zafer-bilgi-metin"></p>
+        </div>
+        <button type="button" id="btn-zafer-bilgi-dinle" class="ikon-btn kare zafer-dinle-btn" aria-label="Bilgiyi tekrar dinle">🔊</button>
+      </div>
+
+      <div class="zafer-butonlar">
+        <button type="button" id="btn-zafer-sonraki" class="ikon-btn renkli-turkuaz zafer-btn zafer-btn-ana">
+          <span>Sonraki Bölüm ▶</span>
+        </button>
+        <button type="button" id="btn-zafer-kartlar" class="ikon-btn odul-btn zafer-btn zafer-btn-ana" data-odul-btn>
+          <span>Mitoloji Kartları</span>
+          <span data-odul-sayac>0/12</span>
+        </button>
+        <button type="button" id="btn-zafer-tekrar" class="ikon-btn zafer-btn">
+          <span>Tekrar</span>
+        </button>
+        <button type="button" id="btn-zafer-harita" class="ikon-btn renkli-turuncu zafer-btn">
+          <span>Harita</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../ortak/ses.js"></script>
+  <script src="../../ortak/yildiz.js"></script>
+  <script src="../../ortak/oyuncu.js"></script>
+  <script src="../../ortak/halp.js"></script>
+  <script src="../../ortak/konfeti.js"></script>
+  <script src="../../ortak/bilgi.js"></script>
+  <script src="../../ortak/oduller.js"></script>
+  <script src="../../ortak/ekran.js"></script>
+  <script src="../../ortak/pwa.js"></script>
+  <script src="../../ortak/rehber.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

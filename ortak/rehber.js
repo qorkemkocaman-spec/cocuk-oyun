@@ -63,6 +63,17 @@
         { ikon: '▶️', baslik: 'Başlat tuşuna bas', metin: 'Adımların hazır olunca yeşil Başlat! tuşuna bas, Halp yürüsün!' },
         { ikon: '🔑⭐', baslik: 'Yıldıza ve hazineye ulaş', metin: 'Engellere çarpmadan hedefe ulaş! İleri dünyalarda önce anahtarı al.' }
       ]
+    },
+    atolye: {
+      baslik: 'Renk ve Şekil Atölyesi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_atolye',
+      temaRenk: '#E85D9E',
+      adimlar: [
+        { ikon: '🦋', baslik: 'Gölgelerin eşini bul', metin: 'Üstteki koyu gölgeye bak, aşağıdan aynı resmi seç!' },
+        { ikon: '🎨', baslik: 'Renkleri karıştır', metin: 'İki boya kavanozunu karıştırınca hangi yeni renk çıkar, keşfet!' },
+        { ikon: '🔺', baslik: 'Eksik şekli tamamla', metin: 'Resimdeki kesikli boşluğa uyan geometrik parçayı seçip yerine koy!' }
+      ]
     }
   };
 

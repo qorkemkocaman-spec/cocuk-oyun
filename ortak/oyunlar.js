@@ -257,6 +257,43 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'atolye',
+      ad: 'Şekil, Gölge ve Renk Atölyesi',
+      aciklama: '60 bölümlü sanat ve görsel algı atölyesi! Gölge eşleştir, renk karıştır, şekil tamamla.',
+      yol: './oyunlar/atolye/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: 'Gölge • Renk • Tangram',
+      temaRengi: '#E85D9E',
+      temaZemin: '#FFF0F7',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Şekil, Gölge ve Renk Atölyesi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#FFF0F7"/>
+          <circle cx="28" cy="28" r="24" fill="#FFD6E8" opacity="0.75"/>
+          <circle cx="212" cy="144" r="28" fill="#FFE6B3" opacity="0.75"/>
+
+          <!-- Üst sıra: Sarı + Mavi = Yeşil boya karıştırma -->
+          <rect x="20" y="18" width="200" height="62" rx="18" fill="#FFFFFF" stroke="#F4B2D2" stroke-width="3.2"/>
+          <circle cx="52" cy="49" r="18" fill="#FFD43B" stroke="#C99200" stroke-width="2.4"/>
+          <text x="84" y="56" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="22" font-weight="900" fill="#9C5A00">+</text>
+          <circle cx="116" cy="49" r="18" fill="#3B82F6" stroke="#1D55B3" stroke-width="2.4"/>
+          <text x="148" y="56" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="22" font-weight="900" fill="#9C5A00">=</text>
+          <circle cx="184" cy="49" r="20" fill="#2EC971" stroke="#147D4B" stroke-width="2.6"/>
+
+          <!-- Sol alt: Gölge kelebek kartı -->
+          <rect x="24" y="92" width="88" height="62" rx="16" fill="#FFFFFF" stroke="#E896BE" stroke-width="2.6" stroke-dasharray="6 4"/>
+          <path d="M67 122C60 107 46 107 48 119C49 125 56 127 65 125C55 128 51 136 58 140C63 143 67 134 67 128Z" fill="#2E3654"/>
+          <path d="M69 122C76 107 90 107 88 119C87 125 80 127 71 125C81 128 85 136 78 140C73 143 69 134 69 128Z" fill="#2E3654"/>
+
+          <!-- Sağ alt: Tangram ev + kesikli üçgen çatı -->
+          <rect x="128" y="92" width="88" height="62" rx="16" fill="#FFFFFF" stroke="#9EC8FF" stroke-width="2.6"/>
+          <polygon points="172,99 196,121 148,121" fill="#FFF2D6" stroke="#FF7B54" stroke-width="2.6" stroke-dasharray="5 3" stroke-linejoin="round"/>
+          <rect x="154" y="121" width="36" height="26" rx="4" fill="#FFE6B3" stroke="#9C6B24" stroke-width="2.2"/>
+          <rect x="167" y="131" width="10" height="16" rx="2" fill="#8C5932"/>
+        </svg>
+      `
     }
   ];
 })(window);

@@ -749,10 +749,10 @@ input[type="text"] {
 .rehber-balon-btn {
   margin-left: auto;
   flex-shrink: 0;
-  min-width: 56px;
-  min-height: 56px;
-  width: 56px;
-  height: 56px;
+  min-width: 58px;
+  min-height: 58px;
+  width: 58px;
+  height: 58px;
   background: #FFF9E6;
   border-color: #F4CE6A;
   box-shadow: 0 3px 0 #DFB64C;

@@ -1,14 +1,19 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-11-30
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v18 güncellemesiyle tüm oyunlar için kalıcı **"Oyun Girişinde Halp'ten Sesli ve Görsel Rehberlik"** kuralı (`KURALLAR.md` Kural 8) eklendi; ortak `ortak/rehber.js` modülü ve XTTS-v2 ile üretilip tek tek dinlenip onaylanan 5 yeni Halp anlatım sesi (`sesler/halp/nasil_*.mp3`, `ses.js`: `?v=8`, `sw.js`: `halp-v18`) 5 oyunun tamamına entegre edildi.
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v19 güncellemesiyle 6. oyun olan **Şekil, Gölge ve Renk Atölyesi** (`oyunlar/atolye/`, 60 bölüm, 3 Dünya: Gölge Bahçesi, Renk Laboratuvarı, Şekil & Tangram) eklendi; Halp'in onaylı XTTS-v2 giriş anlatımı (`sesler/halp/nasil_atolye.mp3`, `ses.js`: `?v=9`, `sw.js`: `halp-v19`) ve rehber kartı entegre edildi.
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **6. Oyun — 60 Bölümlü Şekil, Gölge ve Renk Atölyesi (`oyunlar/atolye/` — `v19`):**
+  - **Dünya 1 (Bölüm 1–20): Gölge Bahçesi:** 20 özgün kod içi SVG siluet eşleştirme (ileri bölümlerde açılı gölgeler + doğru cevapta renge bürünme animasyonu).
+  - **Dünya 2 (Bölüm 21–40): Renk Laboratuvarı:** 10 gerçek boya karışımı (`Kırmızı + Sarı = Turuncu`, `Sarı + Mavi = Yeşil` vb.) + B31–40 arası eksik boyayı bulma (`A + ? = C`).
+  - **Dünya 3 (Bölüm 41–60): Şekil & Tangram Ustası:** 12 geometrik sanat yapbozu (Ev, Dondurma, Çam Ağacı, Kamyon, Robot, Mantar, Uçurtma, Havuç, Güneş, Roket, Vagon, İglo) — eksik parçayı seçip resmi tamamlama.
+  - **Halp Giriş Rehberi (`nasil_atolye.mp3` — dinlenip onaylandı), Ortak Yıldız Havuzu (`CocukYildiz`), 5 Bölümde Sonraki Dünya Açma (`DUNYA_ACMA_HEDEF = 5`), Akıllı İpucu (`Halp'e Sor`).**
 - [x] **Evrensel "Nasıl Oynanır?" Halp Sesli + Görsel Rehber Sistemi (`ortak/rehber.js` — `v18`):**
-  - Mevcut 5 oyunun tamamına (`sudoku`, `hafiza`, `matematik`, `okuma`, `kodlama`) ve gelecekteki tüm oyunlara zorunlu genel kural olarak eklendi (`KURALLAR.md` Madde 8).
-  - Her oyuna girildiğinde Halp'in 3 adımlı görsel rehber kartı otomatik açılır ve Halp'in onaylı 6 yaş çocuk sesiyle (`nasil_sudoku.mp3`, `nasil_hafiza.mp3`, `nasil_matematik.mp3`, `nasil_okuma.mp3`, `nasil_kodlama.mp3`) ne yapılacağını sesli anlatır.
+  - Mevcut 6 oyunun tamamına ve gelecekteki tüm oyunlara zorunlu genel kural olarak eklendi (`KURALLAR.md` Madde 8).
+  - Her oyuna girildiğinde Halp'in 3 adımlı görsel rehber kartı otomatik açılır ve Halp'in onaylı 6 yaş çocuk sesiyle (`nasil_*.mp3`) ne yapılacağını sesli anlatır.
   - Kurulum ekranında **"Nasıl Oynanır? (Halp Anlatsın)"** ve oyun içindeki Halp balonunda **`?`** butonuyla her an tekrar açılıp dinlenebilir.
 - [x] **5. Oyun — 60 Bölümlü Halp ile Kodlama Labirenti (`oyunlar/kodlama/` — `v17`):**
   - **Dünya 1 (Bölüm 1–20): İlk Adımlar (`4×4`):** Yön oklarını (`Yukarı`, `Sol`, `Aşağı`, `Sağ`) sıraya dizip Halp'i engellerden geçirerek hedefe ulaştırma.
@@ -30,9 +35,9 @@
 - [x] **3. Oyun — 60 Bölümlü Matematik ve Örüntü (`oyunlar/matematik/`):** Sayma Bahçesi, Örüntü Ormanı, İşlem Galaksisi.
 - [x] **2. Oyun — 60 Bölümlü Hafıza ve Bilgi Eşleştirme (`oyunlar/hafiza/`):** 4 tema (42 sesli SVG kart), her eşleşmede Halp sesli bilgisi.
 - [x] **1. Oyun — 60 Bölümlü Çocuk Sudokusu (`oyunlar/sudoku/`):** 4×4, 6×6, 9×9 süreli bulmacalar.
-- [x] **Halp Onaylı 6 Yaş Erkek Çocuk Sesi (`sesler/halp/` — 152 MP3, `?v=8`), Halp'in Bilgi Dünyası (`ortak/bilgi.js`), Türk Mitolojisi Ödül Albümü (`ortak/oduller.js`).**
-- [x] **PWA & Canlı Yayın:** `sw.js` (`halp-v18`), `manifest.json`, GitHub Pages (`HTTPS`).
+- [x] **Halp Onaylı 6 Yaş Erkek Çocuk Sesi (`sesler/halp/` — 153 MP3, `?v=9`), Halp'in Bilgi Dünyası (`ortak/bilgi.js`), Türk Mitolojisi Ödül Albümü (`ortak/oduller.js`).**
+- [x] **PWA & Canlı Yayın:** `sw.js` (`halp-v19`), `manifest.json`, GitHub Pages (`HTTPS`).
 
-## Test Özeti (v18 — Doğrulandı)
-- **Evrensel Halp Rehber Sistemi (v18):** 5 yeni XTTS-v2 anlatım MP3'ü (`nasil_sudoku`, `nasil_hafiza`, `nasil_matematik`, `nasil_okuma`, `nasil_kodlama`) `view_file` ile tek tek dinlenip onaylandı. Playwright ile **5 oyunun tamamı × 2 ekran boyutu (`390×844` mobil ve `1280×800` masaüstü)** üzerinde oyuna girişte otomatik rehber açılışı, kurulum ekranı rehber butonu, oyun içi `?` butonu, tüm butonların `≥ 56×56px` boyutu, `0` yatay taşma, `0` JS hatası ve `0` HTTP 404 doğrulandı.
-- **Kodlama Labirenti (v17):** 60 bölümün tamamının BFS çözücüyle %100 çözülebilirliği (`60/60`) ve B1/B2/B5/B21/B41 oynanışı doğrulandı.
+## Test Özeti (v19 — Doğrulandı)
+- **Şekil, Gölge ve Renk Atölyesi (v19):** `nasil_atolye.mp3` XTTS-v2 ses kaydı `view_file` ile dinlenip onaylandı. Playwright ile mobil (`390×844`) ve masaüstü (`1280×800`) ekranlarda ana menü (6 oyun kartı), harita, otomatik Halp giriş rehberi, 3 dünya (Gölge B1/B5, Renk Laboratuvarı B21, Şekil & Tangram B41), 5 bölümde yeni dünya açılışı, ortak yıldız aktarımı, tüm butonların `≥ 56×56px` boyutu, `0` yatay taşma, `0` JS hatası ve `0` HTTP 404 doğrulandı.
+- **Evrensel Halp Rehber Sistemi (v18):** 5 oyunun tamamında 5 yeni XTTS-v2 anlatım MP3'ü ve otomatik/manuel rehber akışı doğrulandı.
