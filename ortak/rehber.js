@@ -118,6 +118,17 @@
         { ikon: '⬆️❓', baslik: 'Zıpla ve kutulara vur', metin: 'Yeşil Zıpla tuşuyla engellerden atla, altın ? kutularına alttan vur!' },
         { ikon: '⭐🚩', baslik: 'Yıldızları topla, bayrağa ulaş', metin: 'Sevimli düşmanların üstünden zıplayıp geç, yıldızlı bayrağa varınca kazan!' }
       ]
+    },
+    boyama: {
+      baslik: 'Boyama ve Çizim Defteri Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_boyama',
+      temaRenk: '#FF5C93',
+      adimlar: [
+        { ikon: '🎨', baslik: 'Renk seç ve dokunarak boya', metin: 'Aşağıdan sevdiğin rengi seç, resmin parçalarına dokunup renklendir!' },
+        { ikon: '🖌️✨', baslik: 'Fırça ve çıkartmalar kullan', metin: 'Fırçayla özgürce çizim yap, yıldız ve gökkuşağı çıkartmaları yapıştır!' },
+        { ikon: '📸⭐', baslik: 'Kaydet ve yıldız kazan', metin: 'Resmin bitince Resmi Tamamladım tuşuna bas, istersen telefona kaydet!' }
+      ]
     }
   };
 

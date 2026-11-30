@@ -486,6 +486,37 @@
           <rect x="0" y="128" width="240" height="14" rx="5" fill="#2DB964" stroke="#1C8E48" stroke-width="2"/>
         </svg>
       `
+    },
+    {
+      id: 'boyama',
+      ad: 'Boyama ve Çizim Defteri',
+      aciklama: '12 boyama sayfası, serbest parmak çizimi, sevimli çıkartmalar ve resmi kaydetme!',
+      yol: './oyunlar/boyama/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 1,
+      zorlukEtiketi: '12 Sayfa • Çizim • ✨',
+      temaRengi: '#FF5C93',
+      temaZemin: '#FFF0F6',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Boyama ve Çizim Defteri önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#FFF0F6"/>
+          <circle cx="32" cy="28" r="22" fill="#FFD6E7" opacity="0.8"/>
+          <circle cx="208" cy="140" r="26" fill="#FFF0B8" opacity="0.8"/>
+          <!-- Ressam Paleti -->
+          <path d="M56 88C56 48 94 26 138 30C178 34 202 60 198 92C195 114 176 118 162 114C148 110 144 128 134 136C116 148 56 132 56 88Z" fill="#FFE6B3" stroke="#9C6500" stroke-width="3.2"/>
+          <circle cx="94" cy="64" r="11" fill="#FF4D5A" stroke="#2B3044" stroke-width="2"/>
+          <circle cx="128" cy="52" r="11" fill="#FFD43B" stroke="#2B3044" stroke-width="2"/>
+          <circle cx="162" cy="64" r="11" fill="#22A559" stroke="#2B3044" stroke-width="2"/>
+          <circle cx="172" cy="94" r="11" fill="#339AF0" stroke="#2B3044" stroke-width="2"/>
+          <circle cx="88" cy="98" r="11" fill="#9775FA" stroke="#2B3044" stroke-width="2"/>
+          <circle cx="122" cy="112" r="10" fill="#FFF0F6" stroke="#9C6500" stroke-width="2.5"/>
+          <!-- Fırça -->
+          <g transform="rotate(-32 162 112)">
+            <rect x="130" y="106" width="66" height="11" rx="5" fill="#FF922B" stroke="#2B3044" stroke-width="2.2"/>
+            <path d="M112 111.5C118 103 128 103 132 107V116C128 120 118 120 112 111.5Z" fill="#FF5C93" stroke="#2B3044" stroke-width="2.2"/>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);
