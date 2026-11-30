@@ -237,12 +237,12 @@
 
     /* 1. Güvenli başlangıç zemini */
     let curX = 0;
-    const basW = 280;
+    const basW = 420;
     zeminler.push({ x: curX, y: GROUND_Y, w: basW, h: CH - GROUND_Y });
 
     /* Başlangıçta 3 neşeli karşılama yıldızı */
     for (let i = 0; i < 3; i++) {
-      altinlar.push({ x: 145 + i * 36, y: GROUND_Y - 46, r: 12, alindi: false, faz: i * 0.6 });
+      altinlar.push({ x: 312 + i * 36, y: GROUND_Y - 46, r: 12, alindi: false, faz: i * 0.6 });
     }
     curX += basW;
 
@@ -882,7 +882,7 @@
     zaferAnimasyon = false;
     zaferSure = 0;
 
-    halp.x = 64;
+    halp.x = 252;
     halp.y = GROUND_Y - halp.h;
     halp.vx = 0;
     halp.vy = 0;
@@ -894,7 +894,7 @@
     halp.kalkan = false;
     halp.dokunulmaz = 0;
     halp.kosuFaz = 0;
-    halp.sonGuvenliX = 64;
+    halp.sonGuvenliX = 252;
     halp.sonGuvenliY = GROUND_Y - halp.h;
     halp.ifade = 'mutlu';
     halp.ifadeSure = 0;
@@ -1030,7 +1030,7 @@
         halp.y = GROUND_Y - halp.h - 4;
         balonGuncelle('Hiç sorun değil! Ara bayraktan yeniden koşalım!', 'uyari', 'mutlu');
       } else {
-        halp.x = 64;
+        halp.x = 252;
         halp.y = GROUND_Y - halp.h - 4;
         balonGuncelle('Hadi bir daha deneyelim, bu sefer başaracaksın!', 'uyari', 'mutlu');
       }
