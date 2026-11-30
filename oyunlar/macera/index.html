@@ -158,6 +158,27 @@
         </div>
       </div>
 
+      <!-- Yatay Tam Ekran Yüzer Üst HUD (Sadece yatay/tam ekranda görünür) -->
+      <div class="yatay-ust-bar" aria-label="Yatay tam ekran kontrolleri">
+        <div class="yatay-sol">
+          <button type="button" id="btn-yatay-harita" class="yatay-btn" aria-label="Haritaya dön">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M19 7L10 16L19 25" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="yatay-durum-hap">
+            <span id="yatay-bolum">B1</span>
+            <span id="yatay-kalpler">❤️❤️❤️</span>
+            <span id="yatay-altin">⭐ 0/0</span>
+          </div>
+        </div>
+        <div class="yatay-sag">
+          <button type="button" id="btn-yatay-kalkan" class="yatay-btn" aria-label="Süper Kalkan al">🛡️</button>
+          <button type="button" id="btn-yatay-ses" class="yatay-btn" aria-label="Sesi aç veya kapat"></button>
+          <button type="button" id="btn-yatay-cikis" class="yatay-btn yatay-cikis" aria-label="Tam ekrandan çık">✕</button>
+        </div>
+      </div>
+
       <!-- Platform Sahnesi + Canlı HUD + Dokunmatik Oyun Kumandası -->
       <main class="mac-alan">
         <div class="hud-serit" aria-label="Oyun durumu">
@@ -218,6 +239,14 @@
               <path d="M26 7.5V14.5H19" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span>Yeniden Başla</span>
+          </button>
+
+          <button type="button" id="btn-yatay-tam-ekran" class="ikon-btn aksiyon-btn btn-yatay-mod" aria-label="Yatay tam ekran modunda oyna">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="24" height="16" rx="4" fill="#E8F4FF" stroke="#1D4FB8" stroke-width="2.5"/>
+              <path d="M9 14V11H12M23 14V11H20M9 18V21H12M23 18V21H20" stroke="#1D4FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Yatay Tam Ekran Oyna</span>
           </button>
         </div>
 

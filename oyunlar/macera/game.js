@@ -14,7 +14,7 @@
   const TOPLAM_BOLUM = 60;
   const DUNYA_ACMA_HEDEF = 5;
 
-  const CW = 720;
+  let CW = 720;
   const CH = 420;
   const GROUND_Y = 344;
   const TILE = 40;
@@ -527,6 +527,14 @@
     btnZipla: document.getElementById('btn-zipla'),
     btnKalkan: document.getElementById('btn-kalkan'),
     btnYeniOyun: document.getElementById('btn-yeni-oyun'),
+    btnYatayTamEkran: document.getElementById('btn-yatay-tam-ekran'),
+    btnYatayHarita: document.getElementById('btn-yatay-harita'),
+    btnYatayKalkan: document.getElementById('btn-yatay-kalkan'),
+    btnYataySes: document.getElementById('btn-yatay-ses'),
+    btnYatayCikis: document.getElementById('btn-yatay-cikis'),
+    yatayBolum: document.getElementById('yatay-bolum'),
+    yatayKalpler: document.getElementById('yatay-kalpler'),
+    yatayAltin: document.getElementById('yatay-altin'),
 
     zaferKatman: document.getElementById('zafer-katman'),
     zaferYildizlar: document.getElementById('zafer-yildizlar'),
@@ -555,6 +563,7 @@
   let gecenSaniye = 0;
   let sureTimer = null;
   let sonBilgi = null;
+  let sonZaferKlip = null;
   let toplamAltin = 0;
   let alinanAltin = 0;
   let kameraX = 0;
@@ -689,6 +698,7 @@
     const html = sesIkonSvg(acik);
     if (dom.btnSes) dom.btnSes.innerHTML = html;
     if (dom.btnSesOyun) dom.btnSesOyun.innerHTML = html;
+    if (dom.btnYataySes) dom.btnYataySes.innerHTML = html;
   }
 
   function balonGuncelle(metin, tip, ifade) {
@@ -719,6 +729,10 @@
     dom.hudKalpler.textContent = kalpMetin;
     dom.hudAltinMetin.textContent = `${alinanAltin}/${toplamAltin}`;
     dom.hudKalkan.classList.toggle('gizli', !halp.kalkan);
+
+    if (dom.yatayBolum) dom.yatayBolum.textContent = `B${aktifBolumNo}`;
+    if (dom.yatayKalpler) dom.yatayKalpler.textContent = kalpMetin;
+    if (dom.yatayAltin) dom.yatayAltin.textContent = `⭐ ${alinanAltin}/${toplamAltin}${halp.kalkan ? ' 🛡️' : ''}`;
 
     if (seviye) {
       const oran = Math.max(0, Math.min(100, Math.round((halp.x / Math.max(1, seviye.bayrakX)) * 100)));
@@ -905,6 +919,7 @@
       }
     }, 1000);
 
+    canvasBoyutGuncelle();
     hudGuncelle();
     oyunCalisiyor = true;
     sonZaman = performance.now();
@@ -1101,9 +1116,9 @@
     dom.zaferKatman.classList.remove('gizli');
 
     if (window.CocukKonfeti) window.CocukKonfeti.patlat(95);
+    const zKlip = kazanilan === 3 ? 'zafer_3' : (kazanilan === 2 ? 'zafer_2' : 'zafer_1');
+    sonZaferKlip = zKlip;
     if (window.CocukSes) {
-      const zaferKlipler = ['zafer_1', 'zafer_2', 'zafer_3'];
-      const zKlip = zaferKlipler[aktifBolumNo % zaferKlipler.length];
       if (sonBilgi && sonBilgi.id && typeof window.CocukSes.halpSiraliKonus === 'function') {
         window.CocukSes.halpSiraliKonus([zKlip, `bilgi_${sonBilgi.id}`]);
       } else {
@@ -1445,10 +1460,11 @@
 
     /* Paralaks Bulutlar */
     const bulutOfset = (kameraX * 0.2) % 280;
+    const bulutSayi = Math.ceil(CW / 280) + 2;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
-    for (let i = -1; i < 4; i++) {
+    for (let i = -1; i < bulutSayi; i++) {
       const bx = i * 280 - bulutOfset + 60;
-      const by = 52 + (i % 2) * 34;
+      const by = 52 + (Math.abs(i) % 2) * 34;
       ctx.beginPath();
       ctx.arc(bx, by, 22, 0, Math.PI * 2);
       ctx.arc(bx + 22, by - 8, 26, 0, Math.PI * 2);
@@ -1458,8 +1474,9 @@
 
     /* Paralaks Uzak Tepeler veya Piramitler */
     const uzakOfset = (kameraX * 0.35) % 360;
+    const uzakSayi = Math.ceil(CW / 360) + 2;
     ctx.fillStyle = dunya.tepeUzak;
-    for (let i = -1; i < 4; i++) {
+    for (let i = -1; i < uzakSayi; i++) {
       const tx = i * 360 - uzakOfset;
       ctx.beginPath();
       if (dunya.id === 'col') {
@@ -1475,8 +1492,9 @@
 
     /* Yakın Tepeler */
     const yakinOfset = (kameraX * 0.55) % 260;
+    const yakinSayi = Math.ceil(CW / 260) + 2;
     ctx.fillStyle = dunya.tepeYakin;
-    for (let i = -1; i < 5; i++) {
+    for (let i = -1; i < yakinSayi; i++) {
       const tx = i * 260 - yakinOfset;
       ctx.beginPath();
       if (dunya.id === 'col') {
@@ -2108,7 +2126,7 @@
     });
 
     /* Süper Kalkan yardımı butonu */
-    dom.btnKalkan.addEventListener('click', () => {
+    const kalkanVer = () => {
       if (!oyunCalisiyor || zaferAnimasyon) return;
       halp.kalkan = true;
       if (halp.kalp < 3) halp.kalp = 3;
@@ -2117,20 +2135,52 @@
       balonGuncelle(`Süper Kalkan ve tam can hazır ${oyuncuAd()}! Haydi bayrağa!`, 'basari', 'sevinc');
       if (window.CocukSes) window.CocukSes.halpKonus('ipucu');
       hudGuncelle();
-    });
+    };
+    dom.btnKalkan.addEventListener('click', kalkanVer);
+    if (dom.btnYatayKalkan) dom.btnYatayKalkan.addEventListener('click', kalkanVer);
 
     dom.btnYeniOyun.addEventListener('click', () => bolumBaslat(aktifBolumNo));
-    dom.btnHaritayaDon.addEventListener('click', haritayaDon);
+    dom.btnHaritayaDon.addEventListener('click', () => {
+      yatayTamEkranKapat();
+      haritayaDon();
+    });
+    if (dom.btnYatayHarita) {
+      dom.btnYatayHarita.addEventListener('click', () => {
+        yatayTamEkranKapat();
+        haritayaDon();
+      });
+    }
+
+    if (dom.btnYatayTamEkran) {
+      dom.btnYatayTamEkran.addEventListener('click', yatayTamEkranAc);
+    }
+    if (dom.btnYatayCikis) {
+      dom.btnYatayCikis.addEventListener('click', yatayTamEkranKapat);
+    }
 
     dom.btnSiradaki.addEventListener('click', () => {
       const dunya = DUNYALAR.find((d) => d.id === seciliDunyaId) || DUNYALAR[0];
       bolumBaslat(siradakiBolumBul(dunya));
     });
 
-    dom.btnSes.addEventListener('click', () => setTimeout(sesButonGuncelle, 0));
-    dom.btnSesOyun.addEventListener('click', () => {
+    const oyunSesiDegistir = () => {
       if (window.CocukSes) window.CocukSes.degistir();
       sesButonGuncelle();
+    };
+    dom.btnSes.addEventListener('click', () => setTimeout(sesButonGuncelle, 0));
+    dom.btnSesOyun.addEventListener('click', oyunSesiDegistir);
+    if (dom.btnYataySes) dom.btnYataySes.addEventListener('click', oyunSesiDegistir);
+
+    window.addEventListener('resize', canvasBoyutGuncelle);
+    window.addEventListener('orientationchange', () => setTimeout(canvasBoyutGuncelle, 120));
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.body.classList.contains('yatay-tam-ekran')) {
+        /* Kullanıcı sistem geri tuşuyla tam ekrandan çıkarsa sınıfı temizle */
+        if (window.innerWidth < window.innerHeight || window.innerHeight > 540) {
+          document.body.classList.remove('yatay-tam-ekran');
+        }
+      }
+      canvasBoyutGuncelle();
     });
 
     /* İsim girişi senkronizasyonu */
@@ -2146,15 +2196,83 @@
     dom.btnZaferSonraki.addEventListener('click', () => {
       const sonraki = Math.min(TOPLAM_BOLUM, aktifBolumNo + 1);
       if (bolumAcikMi(sonraki)) bolumBaslat(sonraki);
-      else haritayaDon();
+      else {
+        yatayTamEkranKapat();
+        haritayaDon();
+      }
     });
     dom.btnZaferTekrar.addEventListener('click', () => bolumBaslat(aktifBolumNo));
-    dom.btnZaferHarita.addEventListener('click', haritayaDon);
+    dom.btnZaferHarita.addEventListener('click', () => {
+      yatayTamEkranKapat();
+      haritayaDon();
+    });
     dom.btnZaferDinle.addEventListener('click', () => {
       if (sonBilgi && sonBilgi.id && window.CocukSes) {
         window.CocukSes.halpKonus(`bilgi_${sonBilgi.id}`);
       }
     });
+  }
+
+  function yatayModAktifMi() {
+    return document.body.classList.contains('yatay-tam-ekran') ||
+      (window.innerWidth > window.innerHeight && window.innerHeight <= 540);
+  }
+
+  function canvasBoyutGuncelle() {
+    if (!dom.canvas) return;
+    if (yatayModAktifMi() && window.innerWidth > window.innerHeight) {
+      const oran = window.innerWidth / Math.max(1, window.innerHeight);
+      CW = Math.max(720, Math.min(960, Math.round(CH * oran)));
+    } else {
+      CW = 720;
+    }
+    if (dom.canvas.width !== CW) {
+      dom.canvas.width = CW;
+      dom.canvas.height = CH;
+    }
+  }
+
+  function yatayTamEkranAc() {
+    document.body.classList.add('yatay-tam-ekran');
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    const kilitDene = () => {
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+      } catch (_) {}
+    };
+    if (req) {
+      try {
+        const res = req.call(el);
+        if (res && typeof res.then === 'function') {
+          res.then(kilitDene).catch(() => {});
+        } else {
+          kilitDene();
+        }
+      } catch (_) {}
+    } else if (window.innerWidth < window.innerHeight) {
+      balonGuncelle('Telefonunu yan çevir, oyun otomatik yatay tam ekran olur!', 'basari', 'mutlu');
+    }
+    setTimeout(canvasBoyutGuncelle, 120);
+  }
+
+  function yatayTamEkranKapat() {
+    document.body.classList.remove('yatay-tam-ekran');
+    try {
+      if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+        screen.orientation.unlock();
+      }
+    } catch (_) {}
+    try {
+      const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (exitFn && (document.fullscreenElement || document.webkitFullscreenElement)) {
+        const res = exitFn.call(document);
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+      }
+    } catch (_) {}
+    setTimeout(canvasBoyutGuncelle, 80);
   }
 
   /* ========================================================================
@@ -2166,13 +2284,18 @@
     }
     sesButonGuncelle();
     olaylariBagla();
+    canvasBoyutGuncelle();
     haritaCiz();
   }
 
   /* Otomatik 60-bölüm ulaşılabilirlik & test yardımcısı */
   window.__HALP_MACERA_DEBUG__ = {
     bolumUret,
-    halpDurum: () => ({ x: halp.x, y: halp.y, kalp: halp.kalp, kalkan: halp.kalkan, altin: alinanAltin, toplamAltin }),
+    halpDurum: () => ({
+      x: halp.x, y: halp.y, kalp: halp.kalp, kalkan: halp.kalkan,
+      altin: alinanAltin, toplamAltin, cw: CW,
+      canliYildiz: canliYildizHesapla(), sonZaferKlip
+    }),
     bayragaGotur: () => {
       if (seviye && oyunCalisiyor) {
         halp.x = seviye.bayrakX - 10;
