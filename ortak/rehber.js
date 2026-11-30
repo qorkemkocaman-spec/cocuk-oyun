@@ -129,6 +129,17 @@
         { ikon: '🖌️✨', baslik: 'Fırça ve çıkartmalar kullan', metin: 'Fırçayla özgürce çizim yap, yıldız ve gökkuşağı çıkartmaları yapıştır!' },
         { ikon: '📸⭐', baslik: 'Kaydet ve yıldız kazan', metin: 'Resmin bitince Resmi Tamamladım tuşuna bas, istersen telefona kaydet!' }
       ]
+    },
+    yapboz: {
+      baslik: 'Yapboz Bahçesi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_yapboz',
+      temaRenk: '#8B5CF6',
+      adimlar: [
+        { ikon: '🧩', baslik: 'Aşağıdan parça seç', metin: 'Tepsideki renkli yapboz parçalarından birine dokun!' },
+        { ikon: '👆', baslik: 'Boş kutuya yerleştir', metin: 'Yukarıdaki silik ipucu resmine bak ve parçayı doğru kutuya koy!' },
+        { ikon: '⭐', baslik: 'Resmi tamamla, yıldız kap', metin: 'Takılırsan Halp’e Sor tuşuna bas; tüm parçalar bitince yıldız kazan!' }
+      ]
     }
   };
 

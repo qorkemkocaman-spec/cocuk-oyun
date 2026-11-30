@@ -41,7 +41,7 @@
   const audioCache = {};
 
   function klipUrl(klipId) {
-    return `${HALP_DIR}${klipId}.mp3?v=14`;
+    return `${HALP_DIR}${klipId}.mp3?v=15`;
   }
 
   function getContext() {

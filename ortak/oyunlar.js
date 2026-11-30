@@ -517,6 +517,35 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'yapboz',
+      ad: 'Yapboz Bahçesi',
+      aciklama: '60 bölümlü yapboz (puzzle) macerası! 4, 6, 9 ve 12 parçalık sevimli resimleri tamamla!',
+      yol: './oyunlar/yapboz/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: '4 • 6 • 9–12 Parça',
+      temaRengi: '#8B5CF6',
+      temaZemin: '#F5EEFF',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Yapboz Bahçesi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#F5EEFF"/>
+          <circle cx="28" cy="144" r="24" fill="#E3D4FF" opacity="0.8"/>
+          <circle cx="212" cy="24" r="24" fill="#FFE6B3" opacity="0.8"/>
+          <!-- 4 Renkli Yapboz Parçası -->
+          <g transform="translate(56, 24)">
+            <rect x="0" y="0" width="58" height="58" rx="12" fill="#FF6B6B" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="58" cy="29" r="10" fill="#FF6B6B"/>
+            <rect x="64" y="0" width="58" height="58" rx="12" fill="#FFD43B" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="93" cy="58" r="10" fill="#FFD43B"/>
+            <rect x="0" y="64" width="58" height="58" rx="12" fill="#32C86D" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="29" cy="64" r="10" fill="#32C86D"/>
+            <rect x="74" y="72" width="58" height="58" rx="12" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3" transform="rotate(8 103 101)"/>
+            <path d="M98 86L102 94L111 95L104 101L106 110L98 106L90 110L92 101L85 95L94 94Z" fill="#FFF3B0"/>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);
