@@ -292,13 +292,13 @@
         bloklar.push({ x: bx, y: blokY, w: TILE, h: TILE, tip: 'tugla', ziplamaY: 0 });
         bloklar.push({
           x: bx + TILE, y: blokY, w: TILE, h: TILE, tip: 'soru',
-          odul: (seg === 1 && bolumNo % 2 === 0) ? 'kalkan' : 'altin',
+          odul: seg === 0 ? 'mantar' : (seg === 1 ? (bolumNo % 2 === 0 ? 'hiz' : 'kalkan') : 'altin'),
           kullanildi: false, ziplamaY: 0
         });
         bloklar.push({ x: bx + TILE * 2, y: blokY, w: TILE, h: TILE, tip: 'tugla', ziplamaY: 0 });
         bloklar.push({
           x: bx + TILE * 3, y: blokY, w: TILE, h: TILE, tip: 'soru',
-          odul: 'altin', kullanildi: false, ziplamaY: 0
+          odul: seg === 2 ? 'hiz' : 'altin', kullanildi: false, ziplamaY: 0
         });
 
         /* Blokların üstünde bonus yıldızlar */
@@ -451,6 +451,39 @@
       }
     }
 
+    /* 1.5 Bölüm Sonu Boss Arenası (Her Dünyanın Finali: Bölüm 20, 40, 60) */
+    let boss = null;
+    if (bolumNo === 20 || bolumNo === 40 || bolumNo === 60) {
+      const arenaW = 430;
+      zeminler.push({ x: curX, y: GROUND_Y, w: arenaW, h: CH - GROUND_Y });
+      /* Boss'un kafasına rahatça zıplamak için 2 yardımcı yay */
+      yaylar.push({ x: curX + 36, y: GROUND_Y - 22, w: 42, h: 22, sikisma: 0 });
+      yaylar.push({ x: curX + arenaW - 86, y: GROUND_Y - 22, w: 42, h: 22, sikisma: 0 });
+
+      const bossAd = bolumNo === 20
+        ? 'Dev Mantar Kralı'
+        : (bolumNo === 40 ? 'Altın Kum Kralı' : 'Fırtına Kralı');
+      boss = {
+        ad: bossAd,
+        tip: dunya.dusmanTip,
+        x: curX + 220,
+        y: GROUND_Y - 64,
+        w: 66,
+        h: 64,
+        vx: -82 - dIdx * 16,
+        vy: 0,
+        minX: curX + 86,
+        maxX: curX + arenaW - 96,
+        bariyerX: curX + arenaW - 14,
+        can: 3,
+        maksCan: 3,
+        canli: true,
+        hasarFlaş: 0,
+        ziplaSayac: 1.8
+      };
+      curX += arenaW;
+    }
+
     /* 2. Bitiş Alanı: Mario Tarzı Küçük Merdiven + Yıldızlı Bayrak Direği + Halp Kalesi */
     const bitisW = 400;
     zeminler.push({ x: curX, y: GROUND_Y, w: bitisW, h: CH - GROUND_Y });
@@ -477,6 +510,8 @@
       yaylar,
       altinlar,
       dusmanlar,
+      gucler: [],
+      boss,
       araBayrakX,
       araBayrakAlindi: false,
       bayrakX,
@@ -583,6 +618,8 @@
     jumpBuf: 0,
     kalp: 3,
     kalkan: false,
+    buyuk: false,
+    hizSure: 0,
     dokunulmaz: 0,
     kosuFaz: 0,
     sonGuvenliX: 64,
@@ -892,6 +929,8 @@
     halp.jumpBuf = 0;
     halp.kalp = 3;
     halp.kalkan = false;
+    halp.buyuk = false;
+    halp.hizSure = 0;
     halp.dokunulmaz = 0;
     halp.kosuFaz = 0;
     halp.sonGuvenliX = 252;
@@ -904,9 +943,12 @@
     dom.ekranHarita.classList.add('gizli');
     dom.ekranOyun.classList.remove('gizli');
     dom.zaferKatman.classList.add('gizli');
-    dom.bolumRozet.textContent = `Bölüm ${aktifBolumNo}`;
+    dom.bolumRozet.textContent = seviye.boss ? `Bölüm ${aktifBolumNo} 👑` : `Bölüm ${aktifBolumNo}`;
 
-    balonGuncelle(`Bölüm ${aktifBolumNo} başlıyor ${oyuncuAd()}! Koş, zıpla ve yıldızlı bayrağa ulaş!`, 'normal', 'mutlu');
+    const girisYazi = seviye.boss
+      ? `👑 Final Bölümü ${oyuncuAd()}! Sonda ${seviye.boss.ad} bekliyor — kafasına 3 kez zıpla!`
+      : `Bölüm ${aktifBolumNo} başlıyor ${oyuncuAd()}! Koş, zıpla ve yıldızlı bayrağa ulaş!`;
+    balonGuncelle(girisYazi, 'normal', 'mutlu');
     if (window.CocukSes) window.CocukSes.halpKonus('basla');
 
     gecenSaniye = 0;
@@ -978,7 +1020,23 @@
       sesKutu();
       parcacikSac(blok.x + blok.w / 2, blok.y, '#FFD166', 12);
 
-      if (blok.odul === 'kalkan') {
+      if (blok.odul === 'mantar') {
+        seviye.gucler.push({
+          tip: 'mantar', x: blok.x + 6, y: blok.y - 30, w: 28, h: 28,
+          vx: 85, vy: -180, alindi: false
+        });
+        sesKalkan();
+        yaziUcur(blok.x + 20, blok.y - 12, '🍄 Süper Mantar!', '#E63946');
+        balonGuncelle('Süper Mantar çıktı! Onu yakala ve Dev Halp ol!', 'basari', 'sevinc');
+      } else if (blok.odul === 'hiz') {
+        seviye.gucler.push({
+          tip: 'hiz', x: blok.x + 6, y: blok.y - 32, w: 28, h: 28,
+          vx: 105, vy: -240, alindi: false
+        });
+        sesKalkan();
+        yaziUcur(blok.x + 20, blok.y - 12, '🌟 Hız Yıldızı!', '#FFB703');
+        balonGuncelle('Gökkuşağı Hız Yıldızı çıktı! Yakalarsan süper hızlı olursun!', 'basari', 'sevinc');
+      } else if (blok.odul === 'kalkan') {
         halp.kalkan = true;
         sesKalkan();
         yaziUcur(blok.x + 20, blok.y - 10, '🛡️ Süper Kalkan!', '#38BDF8');
@@ -1005,6 +1063,7 @@
 
   function hasarAl(neden) {
     if (halp.dokunulmaz > 0 || zaferAnimasyon) return;
+    if (halp.hizSure > 0 && neden !== 'cukur') return;
 
     if (halp.kalkan) {
       halp.kalkan = false;
@@ -1014,6 +1073,18 @@
       parcacikSac(halp.x + halp.w / 2, halp.y + halp.h / 2, '#38BDF8', 16);
       yaziUcur(halp.x + 14, halp.y - 12, '🛡️ Kalkan Korudu!', '#38BDF8');
       balonGuncelle('Süper Kalkan seni korudu! Yola devam!', 'uyari', 'mutlu');
+      hudGuncelle();
+      return;
+    }
+
+    if (halp.buyuk && neden !== 'cukur') {
+      halp.buyuk = false;
+      halp.dokunulmaz = 1.5;
+      halp.vy = -300;
+      sesHasar();
+      parcacikSac(halp.x + halp.w / 2, halp.y + halp.h / 2, '#FFD166', 14);
+      yaziUcur(halp.x + 14, halp.y - 12, '🍄 Mantar Korudu!', '#FF9F1C');
+      balonGuncelle('Süper Mantar gücün canını korudu! Devam et!', 'uyari', 'mutlu');
       hudGuncelle();
       return;
     }
@@ -1184,15 +1255,33 @@
     }
 
     /* 4. Halp Girdi + Yatay Hareket */
+    if (halp.hizSure > 0) {
+      halp.hizSure = Math.max(0, halp.hizSure - dt);
+      if (Math.random() < 0.35) {
+        const renkler = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#A855F7'];
+        parcaciklar.push({
+          x: halp.x + halp.w / 2,
+          y: halp.y + halp.h * 0.6,
+          vx: (Math.random() - 0.5) * 45,
+          vy: (Math.random() - 0.5) * 45,
+          r: 3.2,
+          renk: renkler[Math.floor(Math.random() * renkler.length)],
+          omur: 0.35,
+          maksOmur: 0.35
+        });
+      }
+    }
+
     const solBasili = girdi.klavyeSol || girdi.dokunSol;
     const sagBasili = girdi.klavyeSag || girdi.dokunSag;
     const ziplaBasili = girdi.klavyeZipla || girdi.dokunZipla;
+    const aktifMaxHiz = halp.hizSure > 0 ? MAX_SPEED * 1.32 : MAX_SPEED;
 
     if (solBasili && !sagBasili) {
-      halp.vx = Math.max(-MAX_SPEED, halp.vx - ACCEL * dt);
+      halp.vx = Math.max(-aktifMaxHiz, halp.vx - ACCEL * dt);
       halp.yon = -1;
     } else if (sagBasili && !solBasili) {
-      halp.vx = Math.min(MAX_SPEED, halp.vx + ACCEL * dt);
+      halp.vx = Math.min(aktifMaxHiz, halp.vx + ACCEL * dt);
       halp.yon = 1;
     } else {
       if (Math.abs(halp.vx) < FRICTION * dt) halp.vx = 0;
@@ -1334,15 +1423,129 @@
 
       if (aabbCakisir(halp.x + 2, halp.y + 2, halp.w - 4, halp.h - 2, d.x + 2, d.y + 4, d.w - 4, d.h - 4)) {
         const usttenEzdi = halp.vy > 0 && (halp.y + halp.h) <= (d.y + d.h * 0.68);
-        if (usttenEzdi) {
+        if (usttenEzdi || halp.hizSure > 0) {
           d.canli = false;
           d.ezilme = 0.45;
-          halp.vy = STOMP_VY;
+          if (usttenEzdi) halp.vy = STOMP_VY;
           halp.ifade = 'sevinc';
           halp.ifadeSure = 0.6;
           sesEz();
           parcacikSac(d.x + d.w / 2, d.y + 10, '#FF9F1C', 12);
-          yaziUcur(d.x + d.w / 2, d.y - 8, 'Süper! ⭐', '#2EC4B6');
+          yaziUcur(d.x + d.w / 2, d.y - 8, halp.hizSure > 0 ? '⚡ Süper +2 ⭐' : 'Süper! ⭐', '#2EC4B6');
+          if (halp.hizSure > 0) {
+            alinanAltin += 2;
+            toplamAltin += 2;
+          }
+        } else {
+          hasarAl('dusman');
+        }
+      }
+    }
+
+    /* 9.5 Süper Mantar ve Gökkuşağı Hız Yıldızı Güçleri */
+    for (let i = 0; i < seviye.gucler.length; i++) {
+      const g = seviye.gucler[i];
+      if (g.alindi) continue;
+      g.vy = Math.min(500, g.vy + 900 * dt);
+      g.x += g.vx * dt;
+      g.y += g.vy * dt;
+
+      for (let j = 0; j < katilar.length; j++) {
+        const k = katilar[j];
+        if (aabbCakisir(g.x, g.y, g.w, g.h, k.x, k.y, k.w, k.h)) {
+          if (g.vy > 0 && g.y + g.h - g.vy * dt <= k.y + 12) {
+            g.y = k.y - g.h;
+            g.vy = g.tip === 'hiz' ? -290 : 0;
+          } else {
+            g.vx = -g.vx;
+          }
+        }
+      }
+
+      if (aabbCakisir(halp.x - 4, halp.y - 4, halp.w + 8, halp.h + 8, g.x, g.y, g.w, g.h)) {
+        g.alindi = true;
+        halp.ifade = 'sevinc';
+        halp.ifadeSure = 1.0;
+        if (g.tip === 'mantar') {
+          halp.buyuk = true;
+          tonCal(330, 660, 0.14, 'triangle', 0.15, 0);
+          tonCal(494, 988, 0.22, 'triangle', 0.15, 0.1);
+          parcacikSac(halp.x + halp.w / 2, halp.y + halp.h / 2, '#E63946', 16);
+          yaziUcur(halp.x + 14, halp.y - 16, '🍄 DEV HALP!', '#E63946');
+          balonGuncelle('Vay canına! Süper Mantar seni Dev Halp yaptı!', 'basari', 'sevinc');
+        } else if (g.tip === 'hiz') {
+          halp.hizSure = 8;
+          sesKalkan();
+          parcacikSac(halp.x + halp.w / 2, halp.y + halp.h / 2, '#FFD43B', 20);
+          yaziUcur(halp.x + 14, halp.y - 16, '🌟 GÖKKUŞAĞI HIZI!', '#FFB703');
+          balonGuncelle('Gökkuşağı Hız Yıldızı aktif! Artık çok hızlı ve yenilmezsin!', 'basari', 'sevinc');
+        }
+        hudGuncelle();
+      }
+    }
+
+    /* 9.8 Bölüm Sonu Boss Mücadelesi (Bölüm 20, 40, 60) */
+    if (seviye.boss && seviye.boss.canli) {
+      const boss = seviye.boss;
+      if (boss.hasarFlaş > 0) boss.hasarFlaş = Math.max(0, boss.hasarFlaş - dt);
+
+      boss.x += boss.vx * dt;
+      if (boss.x <= boss.minX) {
+        boss.x = boss.minX;
+        boss.vx = Math.abs(boss.vx);
+      } else if (boss.x + boss.w >= boss.maxX) {
+        boss.x = boss.maxX - boss.w;
+        boss.vx = -Math.abs(boss.vx);
+      }
+
+      /* Boss arada neşeli bir zıplama yapar */
+      boss.ziplaSayac -= dt;
+      if (boss.ziplaSayac <= 0 && boss.y >= GROUND_Y - boss.h - 1) {
+        boss.vy = -340;
+        boss.ziplaSayac = 2.0 + Math.random() * 0.8;
+      }
+      boss.vy += 980 * dt;
+      boss.y += boss.vy * dt;
+      if (boss.y >= GROUND_Y - boss.h) {
+        boss.y = GROUND_Y - boss.h;
+        boss.vy = 0;
+      }
+
+      /* Boss yenilmeden bayrağa geçiş bariyeri */
+      if (halp.x + halp.w > boss.bariyerX) {
+        halp.x = boss.bariyerX - halp.w;
+        halp.vx = -120;
+        balonGuncelle(`Önce ${boss.ad}'nın kafasına zıplayarak onu yen!`, 'uyari', 'mutlu');
+      }
+
+      /* Boss çarpışma (üstten zıplayarak 3 vuruşta yen!) */
+      if (
+        boss.hasarFlaş <= 0 &&
+        aabbCakisir(halp.x + 2, halp.y + 2, halp.w - 4, halp.h - 2, boss.x + 4, boss.y + 4, boss.w - 8, boss.h - 4)
+      ) {
+        const bossUst = halp.vy > 0 && (halp.y + halp.h) <= (boss.y + boss.h * 0.58);
+        if (bossUst || halp.hizSure > 0) {
+          boss.can--;
+          boss.hasarFlaş = 0.65;
+          halp.vy = -445;
+          halp.ifade = 'sevinc';
+          halp.ifadeSure = 0.8;
+          sesEz();
+          parcacikSac(boss.x + boss.w / 2, boss.y + 10, '#FFD43B', 18);
+
+          if (boss.can <= 0) {
+            boss.canli = false;
+            alinanAltin += 5;
+            toplamAltin += 5;
+            sesBayrakZafer();
+            parcacikSac(boss.x + boss.w / 2, boss.y + 24, '#32C86D', 26);
+            yaziUcur(boss.x + boss.w / 2, boss.y - 16, '👑 BOSS YENİLDİ! +5 ⭐', '#FFD43B');
+            balonGuncelle(`MUHTEŞEM ${oyuncuAd()}! ${boss.ad} yenildi — bayrak açıldı!`, 'basari', 'sevinc');
+            hudGuncelle();
+          } else {
+            yaziUcur(boss.x + boss.w / 2, boss.y - 12, `💥 ${boss.can} Kaldı!`, '#FF595E');
+            balonGuncelle(`Süper vuruş! ${boss.ad}'ya ${boss.can} kez daha zıpla!`, 'basari', 'sevinc');
+          }
         } else {
           hasarAl('dusman');
         }
@@ -1862,7 +2065,19 @@
       ctx.stroke();
     }
 
-    ctx.scale(halp.yon, 1);
+    /* Gökkuşağı Hız Yıldızı parıltısı */
+    if (halp.hizSure > 0) {
+      const rHiz = 30 + Math.sin(dunyaZaman * 16) * 3;
+      const gRenkler = ['#FF595E', '#FFCA3A', '#8AC926', '#38BDF8', '#A855F7'];
+      ctx.beginPath();
+      ctx.arc(0, -22, rHiz, 0, Math.PI * 2);
+      ctx.strokeStyle = gRenkler[Math.floor(dunyaZaman * 12) % gRenkler.length];
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    const boyOlcek = halp.buyuk ? 1.26 : 1;
+    ctx.scale(halp.yon * boyOlcek, boyOlcek);
 
     const kostum = (window.CocukHalp && typeof window.CocukHalp.aktifKostum === 'function')
       ? window.CocukHalp.aktifKostum()
@@ -2135,6 +2350,159 @@
     ctx.globalAlpha = 1;
   }
 
+  function cizGucler() {
+    for (let i = 0; i < seviye.gucler.length; i++) {
+      const g = seviye.gucler[i];
+      if (g.alindi) continue;
+      const sx = g.x - kameraX;
+      if (sx + g.w < -20 || sx > CW + 20) continue;
+
+      if (g.tip === 'mantar') {
+        /* Klasik Mario Süper Mantarı */
+        const cx = sx + g.w / 2;
+        const cy = g.y + g.h;
+        ctx.fillStyle = '#FFF1D6';
+        ctx.strokeStyle = '#5A3E2B';
+        ctx.lineWidth = 2;
+        yuvarlakKutu(cx - 8, cy - 13, 16, 13, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#E63946';
+        ctx.beginPath();
+        ctx.arc(cx, cy - 12, 14, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(cx - 5, cy - 19, 3.2, 0, Math.PI * 2);
+        ctx.arc(cx + 5, cy - 18, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        /* Gökkuşağı Hız Yıldızı */
+        const renkler = ['#FFD43B', '#FF6B6B', '#38BDF8', '#32C86D'];
+        const renk = renkler[Math.floor(dunyaZaman * 10) % renkler.length];
+        cizYildiz(sx + g.w / 2, g.y + g.h / 2, 15, 7, renk, '#2B3044');
+      }
+    }
+  }
+
+  function cizBoss() {
+    if (!seviye.boss || !seviye.boss.canli) return;
+    const boss = seviye.boss;
+    const sx = boss.x - kameraX;
+    if (sx + boss.w < -60 || sx > CW + 80) return;
+
+    /* Altın Yıldız Bariyeri (Boss yenilince kaybolur) */
+    const barX = boss.bariyerX - kameraX;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 209, 51, 0.75)';
+    ctx.lineWidth = 5;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(barX, GROUND_Y);
+    ctx.lineTo(barX, GROUND_Y - 190);
+    ctx.stroke();
+    ctx.restore();
+
+    if (boss.hasarFlaş > 0 && Math.floor(boss.hasarFlaş * 18) % 2 === 0) return;
+
+    ctx.save();
+    const cx = sx + boss.w / 2;
+    const cy = boss.y + boss.h;
+    ctx.translate(cx, cy);
+
+    /* Ayaklar */
+    const adim = Math.sin(dunyaZaman * 9) * 4;
+    ctx.fillStyle = '#3B251B';
+    ctx.beginPath();
+    ctx.ellipse(-15, -5 + Math.max(0, adim), 10, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(15, -5 + Math.max(0, -adim), 10, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Gövde (Dünyaya göre Dev Mantar Kralı / Altın Kum Kralı / Fırtına Kralı) */
+    if (boss.tip === 'mantar') {
+      ctx.fillStyle = '#FFE4C9';
+      ctx.strokeStyle = '#4A2B1D';
+      ctx.lineWidth = 3;
+      yuvarlakKutu(-20, -34, 40, 28, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#9333EA';
+      ctx.beginPath();
+      ctx.arc(0, -32, 33, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#F3E8FF';
+      ctx.beginPath();
+      ctx.arc(-13, -46, 5.5, 0, Math.PI * 2);
+      ctx.arc(13, -45, 5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (boss.tip === 'bocek') {
+      ctx.fillStyle = '#F59E0B';
+      ctx.strokeStyle = '#78350F';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, -26, 31, Math.PI, 0);
+      ctx.lineTo(31, -8);
+      ctx.lineTo(-31, -8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#6D28D9';
+      ctx.strokeStyle = '#3B0764';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(-14, -28, 20, 0, Math.PI * 2);
+      ctx.arc(14, -28, 20, 0, Math.PI * 2);
+      ctx.arc(0, -40, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    /* Sevimli Boss Gözleri + Altın Taç */
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(-10, -24, 6.5, 0, Math.PI * 2);
+    ctx.arc(10, -24, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2B3044';
+    ctx.beginPath();
+    ctx.arc(-10, -24, 3.2, 0, Math.PI * 2);
+    ctx.arc(10, -24, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Altın Boss Tacı */
+    ctx.fillStyle = '#FFD43B';
+    ctx.strokeStyle = '#9C6500';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-16, -61);
+    ctx.lineTo(-13, -76);
+    ctx.lineTo(-5, -67);
+    ctx.lineTo(0, -79);
+    ctx.lineTo(5, -67);
+    ctx.lineTo(13, -76);
+    ctx.lineTo(16, -61);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    /* Boss İsim & 3 Kalp Can Barı */
+    ctx.font = '900 13px ui-rounded, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#2B3044';
+    ctx.fillText(boss.ad, 0, -96);
+    let canYazi = '';
+    for (let h = 0; h < boss.maksCan; h++) canYazi += h < boss.can ? '❤️' : '🤍';
+    ctx.font = '14px sans-serif';
+    ctx.fillText(canYazi, 0, -82);
+
+    ctx.restore();
+  }
+
   function cizSahne() {
     if (!seviye) return;
     cizArkaPlan(seviye.dunya);
@@ -2143,7 +2511,9 @@
     cizBloklar(seviye.dunya);
     cizYaylar();
     cizAltinlar();
+    cizGucler();
     cizDusmanlar();
+    cizBoss();
     cizHalp();
     cizEfektler();
   }
@@ -2387,13 +2757,23 @@
   /* Otomatik 60-bölüm ulaşılabilirlik & test yardımcısı */
   window.__HALP_MACERA_DEBUG__ = {
     bolumUret,
+    bolumBaslat,
     halpDurum: () => ({
       x: halp.x, y: halp.y, kalp: halp.kalp, kalkan: halp.kalkan,
+      buyuk: halp.buyuk, hizSure: halp.hizSure,
       altin: alinanAltin, toplamAltin, cw: CW,
-      canliYildiz: canliYildizHesapla(), sonZaferKlip
+      canliYildiz: canliYildizHesapla(), sonZaferKlip,
+      bossCan: seviye && seviye.boss ? seviye.boss.can : null
     }),
+    bossaGotur: () => {
+      if (seviye && seviye.boss && oyunCalisiyor) {
+        halp.x = seviye.boss.minX - 20;
+        halp.y = GROUND_Y - halp.h;
+      }
+    },
     bayragaGotur: () => {
       if (seviye && oyunCalisiyor) {
+        if (seviye.boss) seviye.boss.canli = false;
         halp.x = seviye.bayrakX - 10;
         halp.y = GROUND_Y - halp.h;
       }

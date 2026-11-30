@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v26';
+const CACHE_NAME = 'halp-v27';
 
 const PRECACHE_URLS = [
   './',
