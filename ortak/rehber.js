@@ -140,6 +140,17 @@
         { ikon: '👆', baslik: 'Boş kutuya yerleştir', metin: 'Yukarıdaki silik ipucu resmine bak ve parçayı doğru kutuya koy!' },
         { ikon: '⭐', baslik: 'Resmi tamamla, yıldız kap', metin: 'Takılırsan Halp’e Sor tuşuna bas; tüm parçalar bitince yıldız kazan!' }
       ]
+    },
+    uzay: {
+      baslik: 'Uzay Macerası Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_uzay',
+      temaRenk: '#3B49DF',
+      adimlar: [
+        { ikon: '⬆️⬇️', baslik: 'Yukarı ve Aşağı uç', metin: 'Büyük Yukarı ve Aşağı tuşlarıyla ya da klavyeyle Halp’in roketini yönlendir!' },
+        { ikon: '⭐☄️', baslik: 'Yıldız topla, göktaşından kaç', metin: 'Altın uzay yıldızlarını topla, dönen göktaşlarına çarpmamaya çalış!' },
+        { ikon: '🪐🛡️', baslik: 'Gezegenlere ulaş ve kalkan aç', metin: 'Zorlanırsan Uzay Kalkanı’nı aç; gezegene ulaşınca yeni uzay bilgisi kazan!' }
+      ]
     }
   };
 

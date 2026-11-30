@@ -546,6 +546,52 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'uzay',
+      ad: 'Halp ile Uzay Macerası',
+      aciklama: '60 bölümlü Güneş Sistemi roket uçuşu! Göktaşlarından kaç, yıldızları topla, 8 gezegeni keşfet!',
+      yol: './oyunlar/uzay/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: '60 Bölüm • 8 Gezegen',
+      temaRengi: '#3B49DF',
+      temaZemin: '#EEF2FF',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Halp ile Uzay Macerası önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#182154"/>
+          <!-- Yıldızlar -->
+          <circle cx="28" cy="28" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="76" cy="20" r="2" fill="#FFE066" opacity="0.9"/>
+          <circle cx="136" cy="30" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="44" cy="138" r="2.5" fill="#FFE066" opacity="0.9"/>
+          <circle cx="118" cy="148" r="2" fill="#FFFFFF" opacity="0.85"/>
+          <circle cx="212" cy="132" r="2.5" fill="#FFE066" opacity="0.85"/>
+          <!-- Satürn -->
+          <g transform="translate(184, 52)">
+            <ellipse cx="0" cy="4" rx="40" ry="10" transform="rotate(-18)" fill="none" stroke="#FFE066" stroke-width="6" opacity="0.85"/>
+            <circle cx="0" cy="0" r="24" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+            <path d="M-21 -6Q0 -12 21 -6" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-22 6Q0 12 22 6" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <!-- Altın Uzay Yıldızı -->
+          <path d="M138 112L142 120L151 121L144 127L146 136L138 131L130 136L132 127L125 121L134 120Z" fill="#FFD43B" stroke="#B87600" stroke-width="2"/>
+          <!-- Halp'in Uzay Roketi -->
+          <g transform="translate(82, 92) rotate(-14)">
+            <path d="M-30 -8L-54 0L-30 8Z" fill="#FF922B"/>
+            <path d="M-30 -4L-44 0L-30 4Z" fill="#FFE066"/>
+            <path d="M-22 -13L-34 -25L-8 -13Z" fill="#E63946"/>
+            <path d="M-22 13L-34 25L-8 13Z" fill="#E63946"/>
+            <path d="M38 0Q18 -20 -26 -15L-26 15Q18 20 38 0Z" fill="#FFFFFF" stroke="#2B3044" stroke-width="2.6"/>
+            <path d="M38 0Q26 -11 16 -13L16 13Q26 11 38 0Z" fill="#E63946"/>
+            <circle cx="-1" cy="0" r="12" fill="#74C0FC" stroke="#1D4FB8" stroke-width="2.5"/>
+            <circle cx="-1" cy="2" r="7.5" fill="#FFE4C9"/>
+            <path d="M-8.5 0A7.5 7.5 0 0 1 6.5 0Z" fill="#EDBE45"/>
+            <circle cx="-3.5" cy="2" r="1.4" fill="#2B3044"/>
+            <circle cx="1.5" cy="2" r="1.4" fill="#2B3044"/>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);

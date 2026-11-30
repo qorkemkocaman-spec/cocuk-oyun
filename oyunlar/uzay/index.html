@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Halp ile Uzay Macerası — Halp</title>
+  <meta name="description" content="4-8 yaş çocuklar için 60 bölümlü Güneş Sistemi roket macerası! Göktaşlarından kaç, yıldızları topla ve 8 gezegeni keşfet.">
+  <meta name="theme-color" content="#3B49DF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Halp ile Uzay Macerası — Halp">
+  <meta property="og:description" content="Halp roketiyle Güneş Sistemi'ndeki gezegenleri gez, yıldızları topla ve uzay bilgileri öğren!">
+  <meta property="og:image" content="../../gorseller/halp-og.png">
+
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../gorseller/halp-ikon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="../../gorseller/halp-ikon-512.png">
+  <link rel="stylesheet" href="../../ortak/ortak.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-oyun-id="uzay">
+  <div class="uz-kabuk">
+    <!-- EKRAN 1: 60 BÖLÜMLÜ UZAY HARİTASI -->
+    <div id="ekran-harita" class="ekran-gorunum">
+      <header class="ust-bar" aria-label="Uzay Macerası haritası üst menüsü">
+        <div class="ust-bar-sol">
+          <a href="../../index.html" id="btn-ana-menu" class="ikon-btn" aria-label="Ana Menü">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M5 15.5L16 6L27 15.5" stroke="#2B3044" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 14V25.5C8.5 26.3 9.2 27 10 27H22C22.8 27 23.5 26.3 23.5 25.5V14" fill="#FFE6B3" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="13.5" y="18.5" width="5" height="8.5" rx="1.5" fill="#FF9F1C"/>
+            </svg>
+            <span class="btn-etiket">Ana Menü</span>
+          </a>
+          <h1 class="oyun-baslik">Uzay<span class="baslik-ek"> Macerası</span></h1>
+        </div>
+
+        <div class="ust-bar-sag">
+          <div class="yildiz-sayac" data-yildiz-rozet aria-label="Ortak toplam yıldız">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3L19.8 11.1L28.7 12.2L22.1 18.4L23.8 27.2L16 22.8L8.2 27.2L9.9 18.4L3.3 12.2L12.2 11.1L16 3Z" fill="#FFC933" stroke="#D69B00" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-yildiz-sayi>0</span>
+          </div>
+          <button type="button" id="btn-ses" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+          <button type="button" id="btn-tam-ekran" class="ikon-btn kare" aria-label="Tam ekran"></button>
+        </div>
+      </header>
+
+      <main class="harita-govde">
+        <section class="kurulum-kart" aria-label="Uzay uçuşu ayarları">
+          <div class="kurulum-blok">
+            <label for="uz-isim-input" class="kurulum-baslik">
+              <span class="kurulum-selam" id="harita-selam">Hoş geldin!</span>
+            </label>
+            <div class="isim-satir">
+              <span class="isim-ikon" aria-hidden="true">🚀</span>
+              <input type="text" id="uz-isim-input" class="uz-isim-input" maxlength="20" autocomplete="off" placeholder="Astronot adın..." aria-label="Oyuncu adı">
+            </div>
+          </div>
+
+          <div class="kurulum-blok">
+            <span class="kurulum-baslik">Uzay Bölgesi Seç</span>
+            <div id="dunya-secici" class="dunya-secici" role="group" aria-label="Uzay bölgesi seçimi"></div>
+          </div>
+
+          <div class="kurulum-aksiyonlar">
+            <button type="button" id="btn-siradaki-bolum" class="ikon-btn renkli-turkuaz siradaki-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 5L19 12L7 19V5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span id="siradaki-bolum-yazi">Bölüm 1 Oyna</span>
+            </button>
+            <button type="button" id="btn-oduller-harita" class="ikon-btn odul-btn kurulum-odul-btn" data-odul-btn aria-label="Türk Mitolojisi Kart Albümü">
+              <span>Kartlar</span><span data-odul-sayac>0/12</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="harita-sahne" class="harita-sahne dunya-ay" aria-label="Uzay görev haritası">
+          <div class="harita-ust">
+            <div>
+              <h2 id="harita-dunya-baslik" class="harita-dunya-baslik">Ay ve Yakın Gezegenler</h2>
+              <p id="harita-dunya-alt" class="harita-dunya-alt">Bölüm 1–20 • Ay, Merkür ve Venüs’e keyifli roket uçuşu!</p>
+            </div>
+            <div id="harita-dunya-yildiz" class="dunya-yildiz-ozet">★ 0 / 60</div>
+          </div>
+          <div id="harita-uyari" class="harita-uyari gizli" role="status" aria-live="polite"></div>
+          <div id="saga-yol-kaydir" class="saga-yol-kaydir">
+            <div id="saga-yol-sarici" class="saga-yol-sarici">
+              <svg id="saga-yol-svg" class="saga-yol-svg" viewBox="0 0 360 980" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="saga-dugumler" class="saga-dugumler"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- EKRAN 2: ROKET UÇUŞ SAHNESİ -->
+    <div id="ekran-oyun" class="ekran-gorunum gizli">
+      <header class="ust-bar oyun-ust-bar" aria-label="Oyun üst çubuğu">
+        <div class="ust-bar-sol">
+          <button type="button" id="btn-haritaya-don" class="ikon-btn" aria-label="Haritaya dön">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M19 7L10 16L19 25" stroke="#2B3044" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="btn-etiket">Harita</span>
+          </button>
+          <div id="oyun-bolum-rozet" class="bolum-rozet">Bölüm 1</div>
+        </div>
+        <div class="ust-bar-sag">
+          <div class="sure-panel"><span id="hedef-gezegen-rozet" class="hedef-gezegen">🌕 Ay</span></div>
+          <button type="button" id="btn-ses-oyun" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+        </div>
+      </header>
+
+      <!-- Yatay Tam Ekran Yüzer Üst Bar -->
+      <div class="yatay-ust-bar" aria-label="Yatay tam ekran kontrolleri">
+        <div class="yatay-sol">
+          <button type="button" id="btn-yatay-harita" class="yatay-btn" aria-label="Haritaya dön">◀</button>
+          <div class="yatay-durum-hap">
+            <span id="yatay-bolum">B1</span>
+            <span id="yatay-kalpler">❤️❤️❤️</span>
+            <span id="yatay-altin">⭐ 0</span>
+          </div>
+        </div>
+        <div class="yatay-sag">
+          <button type="button" id="btn-yatay-kalkan" class="yatay-btn" aria-label="Uzay Kalkanı aç">🛡️</button>
+          <button type="button" id="btn-yatay-ses" class="yatay-btn" aria-label="Sesi aç veya kapat"></button>
+          <button type="button" id="btn-yatay-cikis" class="yatay-btn yatay-cikis" aria-label="Tam ekrandan çık">✕</button>
+        </div>
+      </div>
+
+      <div class="geri-bildirim-sarici">
+        <div id="geri-bildirim-balon" class="geri-bildirim-balon" role="status" aria-live="polite">
+          <span id="balon-maskot" class="balon-maskot" aria-hidden="true"></span>
+          <div class="balon-icerik">
+            <span id="geri-bildirim-metin" class="balon-metin">Yukarı ve aşağı tuşlarla uç, yıldızları topla!</span>
+          </div>
+        </div>
+      </div>
+
+      <main class="uz-alan">
+        <div class="hud-serit">
+          <div id="hud-kalpler" class="hud-kalpler">❤️❤️❤️</div>
+          <div class="hud-yol">
+            <div class="hud-yol-ray"><div id="hud-yol-dolgu" class="hud-yol-dolgu"></div></div>
+            <span id="hud-gezegen-ikon" aria-hidden="true">🪐</span>
+          </div>
+          <div id="hud-altin" class="hud-altin">⭐ <span id="hud-altin-metin">0</span></div>
+        </div>
+
+        <section class="sahne-kutu" aria-label="Uzay roketi uçuş alanı">
+          <canvas id="uzay-canvas" class="uzay-canvas" width="720" height="420"></canvas>
+        </section>
+
+        <!-- Büyük Roket Kontrolleri -->
+        <div class="kumanda-bar" role="group" aria-label="Roket kontrolleri">
+          <button type="button" id="btn-yukari" class="kumanda-btn kumanda-yukari" aria-label="Yukarı uç">
+            <span>⬆️ Yukarı</span>
+          </button>
+          <button type="button" id="btn-asagi" class="kumanda-btn kumanda-asagi" aria-label="Aşağı in">
+            <span>⬇️ Aşağı</span>
+          </button>
+        </div>
+
+        <div class="aksiyon-bar" role="group" aria-label="Yardımcı butonlar">
+          <button type="button" id="btn-kalkan" class="ikon-btn aksiyon-btn btn-kalkan"><span>🛡️ Uzay Kalkanı</span></button>
+          <button type="button" id="btn-yeni-oyun" class="ikon-btn aksiyon-btn"><span>🔄 Yenile</span></button>
+          <button type="button" id="btn-yatay-tam-ekran" class="ikon-btn aksiyon-btn btn-yatay-mod"><span>📱 Yatay Tam Ekran Oyna</span></button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Zafer Modalı -->
+  <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
+    <div class="zafer-kart">
+      <div id="zafer-yildizlar" class="zafer-yildizlar" aria-hidden="true"></div>
+      <h2 id="zafer-baslik">Gezegene Ulaştın!</h2>
+      <p id="zafer-alt" class="zafer-alt">3 Yıldız Kazandın!</p>
+      <div class="zafer-bilgi-kutu">
+        <span id="zafer-halp-avatar" class="zafer-halp-avatar" aria-hidden="true"></span>
+        <div class="zafer-bilgi-yazi">
+          <strong id="zafer-bilgi-baslik">🚀 Gezegen Bilgisi</strong>
+          <p id="zafer-bilgi-metin"></p>
+        </div>
+      </div>
+      <div class="zafer-butonlar">
+        <button type="button" id="btn-zafer-sonraki" class="ikon-btn renkli-turkuaz zafer-btn zafer-btn-ana"><span>Sonraki Görev ▶</span></button>
+        <button type="button" id="btn-zafer-tekrar" class="ikon-btn zafer-btn"><span>Tekrar</span></button>
+        <button type="button" id="btn-zafer-harita" class="ikon-btn renkli-turuncu zafer-btn"><span>Harita</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../ortak/ses.js"></script>
+  <script src="../../ortak/yildiz.js"></script>
+  <script src="../../ortak/oyuncu.js"></script>
+  <script src="../../ortak/halp.js"></script>
+  <script src="../../ortak/konfeti.js"></script>
+  <script src="../../ortak/bilgi.js"></script>
+  <script src="../../ortak/oduller.js"></script>
+  <script src="../../ortak/ekran.js"></script>
+  <script src="../../ortak/pwa.js"></script>
+  <script src="../../ortak/rehber.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
