@@ -96,6 +96,17 @@
         { ikon: '🎹', baslik: 'Renkli ksilofonla çal', metin: 'Ksilofon tuşlarına aynı sırayla bas veya doğru müzik aletini seç!' },
         { ikon: '🎵', baslik: 'İstersen tekrar dinle', metin: 'Mavi Dinle tuşuna basıp melodiyi istediğin kadar tekrar dinleyebilirsin!' }
       ]
+    },
+    doga: {
+      baslik: 'Doğa ve Bilim Kaşifi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_doga',
+      temaRenk: '#22A559',
+      adimlar: [
+        { ikon: '🦁🌊', baslik: 'Yaşam alanını bul', metin: 'Üstteki hayvan kara, su ya da hava dünyasından hangisinde yaşar?' },
+        { ikon: '🌸❄️', baslik: 'Mevsimleri tanı', metin: 'İlkbahar, yaz, sonbahar ve kış resimlerini doğru mevsime yerleştir!' },
+        { ikon: '♻️🥗', baslik: 'Doğa dostu ol', metin: 'Kağıt, plastik, cam ve organik atıkları doğru geri dönüşüm kutusuna at!' }
+      ]
     }
   };
 

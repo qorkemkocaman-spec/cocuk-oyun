@@ -378,6 +378,47 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'doga',
+      ad: 'Doğa ve Bilim Kaşifi',
+      aciklama: '60 bölümlü keşif! Hayvan yaşam alanları, dört mevsim, geri dönüşüm ve sağlıklı besinler.',
+      yol: './oyunlar/doga/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: 'Yaşam • Mevsim • ♻️',
+      temaRengi: '#22A559',
+      temaZemin: '#E9FBF0',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Doğa ve Bilim Kaşifi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#E9FBF0"/>
+          <circle cx="30" cy="26" r="24" fill="#C2F2D5" opacity="0.75"/>
+          <circle cx="212" cy="144" r="28" fill="#FFE6B3" opacity="0.75"/>
+
+          <!-- Ortada gülen Dünya gezegeni -->
+          <circle cx="120" cy="76" r="46" fill="#4DB5FF" stroke="#1E74C7" stroke-width="3.5"/>
+          <path d="M90 52C102 44 116 48 118 58C120 68 106 72 100 82C94 92 84 86 82 74C80 64 84 56 90 52Z" fill="#34C770"/>
+          <path d="M132 46C146 46 158 56 156 70C154 82 142 88 134 80C126 72 124 54 132 46Z" fill="#34C770"/>
+          <path d="M116 92C128 90 144 96 140 108C136 116 116 118 110 108C106 102 108 94 116 92Z" fill="#34C770"/>
+          <!-- Sevimli yüz -->
+          <circle cx="107" cy="72" r="3.2" fill="#2B3044"/><circle cx="133" cy="72" r="3.2" fill="#2B3044"/>
+          <path d="M112 82Q120 89 128 82" stroke="#2B3044" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- Sol üst: Güneş • Sağ üst: Yaprak -->
+          <circle cx="44" cy="48" r="14" fill="#FFD133" stroke="#D98A00" stroke-width="2.4"/>
+          <path d="M196 34C206 42 208 56 198 66C190 66 182 58 184 46C186 38 190 36 196 34Z" fill="#22A559" stroke="#146B38" stroke-width="2.2"/>
+
+          <!-- Altta 3 mini geri dönüşüm kutusu (Mavi, Sarı, Yeşil) -->
+          <g transform="translate(52, 128)">
+            <rect x="0" y="0" width="34" height="28" rx="7" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.2"/>
+            <text x="17" y="20" text-anchor="middle" font-size="15" fill="#FFFFFF">♻</text>
+            <rect x="51" y="0" width="34" height="28" rx="7" fill="#FBBF24" stroke="#B45309" stroke-width="2.2"/>
+            <text x="68" y="20" text-anchor="middle" font-size="15" fill="#78350F">♻</text>
+            <rect x="102" y="0" width="34" height="28" rx="7" fill="#22C55E" stroke="#15803D" stroke-width="2.2"/>
+            <text x="119" y="20" text-anchor="middle" font-size="15" fill="#FFFFFF">♻</text>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);

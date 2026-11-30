@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v21';
+const CACHE_NAME = 'halp-v22';
 
 const PRECACHE_URLS = [
   './',
@@ -47,6 +47,9 @@ const PRECACHE_URLS = [
   './oyunlar/muzik/index.html',
   './oyunlar/muzik/style.css',
   './oyunlar/muzik/game.js',
+  './oyunlar/doga/index.html',
+  './oyunlar/doga/style.css',
+  './oyunlar/doga/game.js',
   './sesler/halp/merhaba.mp3',
   './sesler/halp/basla.mp3',
   './sesler/halp/bos_sec.mp3',
@@ -70,7 +73,8 @@ const PRECACHE_URLS = [
   './sesler/halp/nasil_kodlama.mp3',
   './sesler/halp/nasil_atolye.mp3',
   './sesler/halp/nasil_saat.mp3',
-  './sesler/halp/nasil_muzik.mp3'
+  './sesler/halp/nasil_muzik.mp3',
+  './sesler/halp/nasil_doga.mp3'
 ];
 
 self.addEventListener('install', (event) => {
