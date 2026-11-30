@@ -419,6 +419,73 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'macera',
+      ad: 'Halp’in Macerası',
+      aciklama: '60 bölümlü Mario tarzı platform macerası! Halp ile koş, zıpla, soru kutularına vur ve bayrağa ulaş!',
+      yol: './oyunlar/macera/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: 'Vadi • Çöl • Bulut',
+      temaRengi: '#E63946',
+      temaZemin: '#E5F6FF',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Halp’in Macerası önizlemesi">
+          <!-- Gökyüzü ve bulut -->
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#7BD5FF"/>
+          <circle cx="48" cy="34" r="14" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="62" cy="28" r="17" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="78" cy="34" r="13" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="204" cy="30" r="16" fill="#FFE066"/>
+
+          <!-- Uzak yeşil tepe -->
+          <path d="M0 132Q65 78 130 132Z" fill="#63C784"/>
+          <path d="M110 132Q175 88 240 132Z" fill="#4DB872"/>
+
+          <!-- Havada Tuğla + Altın ? Soru Kutusu + Tuğla -->
+          <g transform="translate(86, 36)">
+            <rect x="0" y="0" width="26" height="26" rx="5" fill="#D97B3E" stroke="#8C4317" stroke-width="2.2"/>
+            <line x1="2" y1="13" x2="24" y2="13" stroke="#8C4317" stroke-width="1.8"/>
+            <rect x="28" y="0" width="28" height="26" rx="6" fill="#FFD43B" stroke="#B87600" stroke-width="2.4"/>
+            <text x="42" y="19" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="18" font-weight="900" fill="#FFFFFF">?</text>
+            <rect x="58" y="0" width="26" height="26" rx="5" fill="#D97B3E" stroke="#8C4317" stroke-width="2.2"/>
+            <line x1="60" y1="13" x2="82" y2="13" stroke="#8C4317" stroke-width="1.8"/>
+          </g>
+
+          <!-- Parlayan altın yıldızlar -->
+          <path d="M128 11L130.6 16.5L136.6 17.3L132.2 21.4L133.3 27.3L128 24.4L122.7 27.3L123.8 21.4L119.4 17.3L125.4 16.5Z" fill="#FFD43B" stroke="#B87600" stroke-width="1.4"/>
+
+          <!-- Klasik yeşil Mario borusu -->
+          <rect x="148" y="102" width="30" height="32" fill="#24B35B" stroke="#147A3B" stroke-width="2.4"/>
+          <rect x="143" y="92" width="40" height="12" rx="4" fill="#32C86D" stroke="#147A3B" stroke-width="2.4"/>
+
+          <!-- Sağda yıldızlı bayrak direği -->
+          <rect x="206" y="48" width="5" height="84" fill="#E2E8F0" stroke="#475569" stroke-width="1.6"/>
+          <path d="M211 54L232 63L211 72Z" fill="#E63946" stroke="#9B1D26" stroke-width="1.6"/>
+          <circle cx="208.5" cy="44" r="6" fill="#FFD43B" stroke="#B87600" stroke-width="1.6"/>
+
+          <!-- Zıplayan Kahraman HALP! -->
+          <g transform="translate(68, 92)">
+            <!-- Kırmızı ayakkabılar & bacaklar -->
+            <rect x="-10" y="12" width="9" height="6" rx="3" fill="#E63946" stroke="#2B3044" stroke-width="1.6"/>
+            <rect x="3" y="8" width="9" height="6" rx="3" fill="#E63946" stroke="#2B3044" stroke-width="1.6"/>
+            <!-- Geometrik mont gövde -->
+            <rect x="-10" y="-4" width="20" height="16" rx="6" fill="#4B525E" stroke="#2E333C" stroke-width="2"/>
+            <path d="M-4 -4L0 2L4 -4Z" fill="#FFFFFF"/>
+            <!-- Kafa + Altın saç -->
+            <circle cx="0" cy="-14" r="12" fill="#FFE4C9" stroke="#5A3E2B" stroke-width="2"/>
+            <path d="M-12 -14C-14 -24 -6 -29 5 -27C14 -25 14 -17 11 -13C7 -17 2 -16 -2 -17C-6 -16 -9 -17 -12 -14Z" fill="#EDBE45" stroke="#6B4A23" stroke-width="2"/>
+            <circle cx="-3" cy="-13" r="2.1" fill="#3B251B"/>
+            <circle cx="5" cy="-13" r="2.1" fill="#3B251B"/>
+            <path d="M-1 -8Q2 -5 5 -8" stroke="#5A3E2B" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Çim & Toprak zemin -->
+          <rect x="0" y="132" width="240" height="36" fill="#C68447"/>
+          <rect x="0" y="128" width="240" height="14" rx="5" fill="#2DB964" stroke="#1C8E48" stroke-width="2"/>
+        </svg>
+      `
     }
   ];
 })(window);

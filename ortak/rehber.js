@@ -107,6 +107,17 @@
         { ikon: '🌸❄️', baslik: 'Mevsimleri tanı', metin: 'İlkbahar, yaz, sonbahar ve kış resimlerini doğru mevsime yerleştir!' },
         { ikon: '♻️🥗', baslik: 'Doğa dostu ol', metin: 'Kağıt, plastik, cam ve organik atıkları doğru geri dönüşüm kutusuna at!' }
       ]
+    },
+    macera: {
+      baslik: 'Halp’in Macerası Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_macera',
+      temaRenk: '#E63946',
+      adimlar: [
+        { ikon: '⬅️➡️', baslik: 'Sol ve sağ tuşlarla koş', metin: 'Alttaki mavi ok tuşlarıyla ya da klavyeyle Halp’i yürüt ve koştur!' },
+        { ikon: '⬆️❓', baslik: 'Zıpla ve kutulara vur', metin: 'Yeşil Zıpla tuşuyla engellerden atla, altın ? kutularına alttan vur!' },
+        { ikon: '⭐🚩', baslik: 'Yıldızları topla, bayrağa ulaş', metin: 'Sevimli düşmanların üstünden zıplayıp geç, yıldızlı bayrağa varınca kazan!' }
+      ]
     }
   };
 
