@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Halp — Evrensel Oyun Rehberi / Nasıl Oynanır? (ortak/rehber.js)
+   - Kural: Her oyuna girildiğinde Halp, oyunda ne yapılacağını kısa görsel
+     adımlarla ve kendi onaylı 6 yaş erkek çocuk sesiyle anlatır.
+   - Hem kurulum ekranında ("Nasıl Oynanır?") hem de oyun içi Halp balonunda
+     ("?") istendiği zaman tekrar açılıp dinlenebilir.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const REHBERLER = {
+    sudoku: {
+      baslik: 'Çocuk Sudokusu Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_sudoku',
+      temaRenk: '#2EC4B6',
+      adimlar: [
+        { ikon: '⬜', baslik: 'Boş kutuya dokun', metin: 'Tahtada doldurmak istediğin boş bir kare seç.' },
+        { ikon: '🦁', baslik: 'Aşağıdan şekil seç', metin: 'Her satırda ve sütunda aynı şekil yalnızca bir kez olmalı!' },
+        { ikon: '⭐', baslik: 'Tüm kareleri tamamla', metin: 'Takılırsan Halp’e Sor tuşuna bas, yıldızları topla!' }
+      ]
+    },
+    hafiza: {
+      baslik: 'Hafıza ve Bilgi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_hafiza',
+      temaRenk: '#7B61FF',
+      adimlar: [
+        { ikon: '🃏', baslik: 'İki kart aç', metin: 'Kapalı kartlara dokun, resimlerini gör ve yerlerini aklında tut.' },
+        { ikon: '✨', baslik: 'Aynı çifti eşleştir', metin: 'Aynı iki resmi bulunca kartlar açılır ve Halp sana bilgi anlatır!' },
+        { ikon: '🏆', baslik: 'Tüm çiftleri bul', metin: 'Bütün kartları eşleştir, yıldızları ve kartları kazan!' }
+      ]
+    },
+    matematik: {
+      baslik: 'Matematik ve Örüntü Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_matematik',
+      temaRenk: '#FF7B54',
+      adimlar: [
+        { ikon: '👆', baslik: 'Dokunarak say', metin: 'Nesnelere tek tek dokunup sayabilir ya da örüntü sırasına bakabilirsin.' },
+        { ikon: '🔢', baslik: 'Doğru cevabı seç', metin: 'Aşağıdaki büyük kartlardan doğru sayıyı veya sıradaki şekli seç!' },
+        { ikon: '💡', baslik: 'Yardım isteyebilirsin', metin: 'Zorlanırsan Halp’e Sor tuşuna bas, iki yanlış şıkkı eleyelim!' }
+      ]
+    },
+    okuma: {
+      baslik: 'Hece ve Harf Bahçesi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_okuma',
+      temaRenk: '#20A4F3',
+      adimlar: [
+        { ikon: '🔊', baslik: 'Kelimeyi dinle', metin: 'Resme veya Dinle tuşuna bas, Halp kelimeyi senin için söylesin.' },
+        { ikon: '👏', baslik: 'Heceleri ve harfleri bul', metin: 'Alkışla hecele, ilk sesi bul, hece trenini kur veya kelimeyi oku!' },
+        { ikon: '🔤', baslik: 'Harf tipini seç', metin: 'BÜYÜK, Büyük+küçük ya da küçük harf görünümüyle rahatça oyna!' }
+      ]
+    },
+    kodlama: {
+      baslik: 'Kodlama Labirenti Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_kodlama',
+      temaRenk: '#19B87A',
+      adimlar: [
+        { ikon: '⬆️➡️', baslik: 'Yön oklarına sırayla bas', metin: 'Aşağıdaki renkli oklara dokunarak Halp’in gideceği adımları şeride diz.' },
+        { ikon: '▶️', baslik: 'Başlat tuşuna bas', metin: 'Adımların hazır olunca yeşil Başlat! tuşuna bas, Halp yürüsün!' },
+        { ikon: '🔑⭐', baslik: 'Yıldıza ve hazineye ulaş', metin: 'Engellere çarpmadan hedefe ulaş! İleri dünyalarda önce anahtarı al.' }
+      ]
+    }
+  };
+
+  let aktifOyunId = null;
+  let katmanEl = null;
+  let otomatikGosterildi = false;
+  let otomatikTimer = null;
+
+  function oyunIdTespitEt() {
+    if (document.body && document.body.dataset && document.body.dataset.oyunId) {
+      return document.body.dataset.oyunId;
+    }
+    try {
+      const m = window.location.pathname.match(/\/oyunlar\/([^/]+)\//);
+      if (m && m[1]) return m[1];
+    } catch (_) {}
+    return null;
+  }
+
+  function rehberSoruIkonSvg() {
+    return `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="#FFF1C2" stroke="#D98A00" stroke-width="2.4"/>
+      <path d="M12.5 12.2C12.5 10.2 14.1 8.8 16.2 8.8C18.3 8.8 19.8 10.1 19.8 12C19.8 13.5 18.9 14.3 17.5 15.1C16.5 15.7 16 16.3 16 17.6V18.2" stroke="#9C5800" stroke-width="2.7" stroke-linecap="round"/>
+      <circle cx="16" cy="22.4" r="1.7" fill="#9C5800"/>
+    </svg>`;
+  }
+
+  function sesCal(klip) {
+    if (!klip || !global.CocukSes) return;
+    global.CocukSes.halpKonus(klip);
+  }
+
+  function modalOlustur() {
+    if (katmanEl) return katmanEl;
+    const div = document.createElement('div');
+    div.id = 'halp-rehber-katman';
+    div.className = 'rehber-katman gizli';
+    div.setAttribute('role', 'dialog');
+    div.setAttribute('aria-modal', 'true');
+    div.setAttribute('aria-labelledby', 'halp-rehber-baslik');
+
+    div.innerHTML = `
+      <div class="rehber-kart">
+        <div class="rehber-ust">
+          <div id="halp-rehber-maskot" class="rehber-maskot" aria-hidden="true"></div>
+          <div class="rehber-baslik-sarici">
+            <span id="halp-rehber-alt" class="rehber-alt">Halp sana kısaca anlatıyor:</span>
+            <h2 id="halp-rehber-baslik" class="rehber-baslik">Nasıl Oynanır?</h2>
+          </div>
+        </div>
+        <ol id="halp-rehber-adimlar" class="rehber-adimlar"></ol>
+        <div class="rehber-butonlar">
+          <button type="button" id="btn-rehber-dinle" class="ikon-btn rehber-dinle-btn" aria-label="Halp'in anlatımını tekrar dinle">
+            <span>🔊 Tekrar Dinle</span>
+          </button>
+          <button type="button" id="btn-rehber-basla" class="ikon-btn renkli-turkuaz rehber-basla-btn">
+            <span>▶ Anladım, Başlayalım!</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    div.addEventListener('click', (e) => {
+      if (e.target === div) kapat();
+    });
+
+    document.body.appendChild(div);
+
+    div.querySelector('#btn-rehber-dinle').addEventListener('click', () => {
+      const veri = REHBERLER[aktifOyunId];
+      if (veri) sesCal(veri.klip);
+    });
+
+    div.querySelector('#btn-rehber-basla').addEventListener('click', () => {
+      if (global.CocukSes) global.CocukSes.tikla();
+      kapat();
+    });
+
+    katmanEl = div;
+    return katmanEl;
+  }
+
+  function ac(oyunId, sesliOynat) {
+    const id = oyunId || aktifOyunId || oyunIdTespitEt();
+    const veri = id ? REHBERLER[id] : null;
+    if (!veri) return;
+
+    aktifOyunId = id;
+    const modal = modalOlustur();
+
+    const maskotEl = modal.querySelector('#halp-rehber-maskot');
+    if (maskotEl && global.CocukHalp) {
+      maskotEl.innerHTML = global.CocukHalp.tamSvg('mutlu');
+    }
+
+    modal.querySelector('#halp-rehber-alt').textContent = veri.alt || 'Halp sana kısaca anlatıyor:';
+    modal.querySelector('#halp-rehber-baslik').textContent = veri.baslik;
+
+    const kart = modal.querySelector('.rehber-kart');
+    if (kart && veri.temaRenk) {
+      kart.style.setProperty('--rehber-renk', veri.temaRenk);
+    }
+
+    const liste = modal.querySelector('#halp-rehber-adimlar');
+    liste.innerHTML = '';
+    veri.adimlar.forEach((adim, idx) => {
+      const li = document.createElement('li');
+      li.className = 'rehber-adim';
+      li.innerHTML = `
+        <span class="rehber-adim-no" aria-hidden="true">${idx + 1}</span>
+        <span class="rehber-adim-ikon" aria-hidden="true">${adim.ikon}</span>
+        <div class="rehber-adim-yazi">
+          <strong>${adim.baslik}</strong>
+          <p>${adim.metin}</p>
+        </div>
+      `;
+      liste.appendChild(li);
+    });
+
+    modal.classList.remove('gizli');
+
+    if (sesliOynat !== false) {
+      sesCal(veri.klip);
+    }
+  }
+
+  function kapat() {
+    if (otomatikTimer) {
+      clearTimeout(otomatikTimer);
+      otomatikTimer = null;
+    }
+    if (katmanEl) {
+      katmanEl.classList.add('gizli');
+    }
+    if (global.CocukSes) {
+      global.CocukSes.sustur();
+    }
+  }
+
+  function butonlariYerlestir() {
+    // 1. Harita ekranındaki kurulum kartına "Nasıl Oynanır?" butonu ekle
+    const kurulumKart = document.querySelector('#ekran-harita .kurulum-kart');
+    if (kurulumKart && !document.getElementById('btn-rehber-harita')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btn-rehber-harita';
+      btn.className = 'ikon-btn rehber-harita-btn';
+      btn.setAttribute('aria-label', 'Nasıl oynanır? Halp anlatsın');
+      btn.innerHTML = `${rehberSoruIkonSvg()}<span>Nasıl Oynanır? (Halp Anlatsın)</span>`;
+      btn.addEventListener('click', () => {
+        ac(aktifOyunId, true);
+      });
+      kurulumKart.appendChild(btn);
+    }
+
+    // 2. Oyun ekranındaki Halp balonunun sağ köşesine "?" butonu ekle
+    const balon = document.getElementById('geri-bildirim-balon');
+    if (balon && !document.getElementById('btn-rehber-oyun')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btn-rehber-oyun';
+      btn.className = 'ikon-btn kare rehber-balon-btn';
+      btn.setAttribute('aria-label', 'Nasıl oynanır? Halp tekrar anlatsın');
+      btn.innerHTML = rehberSoruIkonSvg();
+      btn.addEventListener('click', () => {
+        ac(aktifOyunId, true);
+      });
+      balon.appendChild(btn);
+    }
+  }
+
+  function oyunGirisiniIzle() {
+    const ekranOyun = document.getElementById('ekran-oyun');
+    if (!ekranOyun) return;
+
+    function kontrolEt() {
+      if (otomatikGosterildi) return;
+      if (!ekranOyun.classList.contains('gizli')) {
+        otomatikGosterildi = true;
+        // Oyun açılışındaki genel "basla" klibini ezip doğrudan Halp'in anlatımını oynat
+        otomatikTimer = setTimeout(() => {
+          ac(aktifOyunId, true);
+        }, 120);
+      }
+    }
+
+    const observer = new MutationObserver(kontrolEt);
+    observer.observe(ekranOyun, { attributes: true, attributeFilter: ['class'] });
+    kontrolEt();
+  }
+
+  function baslat(ozelOyunId) {
+    aktifOyunId = ozelOyunId || oyunIdTespitEt();
+    if (!aktifOyunId || !REHBERLER[aktifOyunId]) return;
+    butonlariYerlestir();
+    oyunGirisiniIzle();
+  }
+
+  const CocukRehber = {
+    baslat,
+    ac,
+    kapat,
+    ekle(oyunId, tanim) {
+      if (oyunId && tanim) {
+        REHBERLER[oyunId] = tanim;
+      }
+    },
+    bilgi(oyunId) {
+      return REHBERLER[oyunId || aktifOyunId] || null;
+    }
+  };
+
+  global.CocukRehber = CocukRehber;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    baslat();
+  });
+})(window);

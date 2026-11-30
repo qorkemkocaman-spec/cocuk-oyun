@@ -41,5 +41,10 @@ Bu belge, **Çocuk Oyun** eğitici oyun merkezinin temel tasarım, mimari, güve
 - Çevrimdışı destek için **Network-First** (önce ağ, erişilemezse önbellek) stratejili `sw.js` (Service Worker) kurulur; böylece internet varken her zaman güncel sürüm alınır, internet yokken oyunlar sorunsuz açılır.
 
 ## 7. Kota Tasarrufu ve Sürdürülebilirlik
-- Gelecek görevlerde yalnızca `KURALLAR.md`, `DURUM.md` ve üzerinde çalışılan ilgili oyun klasörüne (gerekirse `ortak/oyunlar.js` ve `sw.js` önbellek listesine) odaklanılır.
+- Gelecek görevlerde yalnızca `KURALLAR.md`, `DURUM.md` ve üzerinde çalışılan ilgili oyun klasörüne (gerekirse `ortak/oyunlar.js`, `ortak/rehber.js` ve `sw.js` önbellek listesine) odaklanılır.
 - İlgisiz oyun klasörleri veya değişmeyen ortak dosyalar gereksiz yere tekrar taranmaz.
+
+## 8. Oyun Girişinde Halp'ten Sesli ve Görsel Rehberlik (Zorunlu Genel Kural)
+- Mevcut ve gelecekte eklenecek **her oyuna** girildiğinde, **Halp** oyunda ne yapılacağını çocukların ve ebeveynlerin ilk saniyede anlayacağı şekilde **kısa, görsel adımlı bir rehber kartıyla** ve **kendi onaylı 6 yaş erkek çocuk sesiyle (XTTS-v2)** anlatır (`ortak/rehber.js`).
+- Rehber kartı oyuna ilk girişte otomatik açılır; ayrıca kurulum ekranındaki **"Nasıl Oynanır? (Halp Anlatsın)"** butonundan ve oyun içindeki Halp balonunun **`?`** butonundan istenildiği zaman tekrar açılıp dinlenebilir.
+- Yeni bir oyun eklendiğinde mutlaka `ortak/rehber.js` içine rehber adımları ve `sesler/halp/nasil_<oyun-id>.mp3` onaylı Halp anlatım sesi eklenir.

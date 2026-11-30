@@ -728,3 +728,196 @@ input[type="text"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Evrensel Halp Rehber / Nasıl Oynanır? (ortak/rehber.js)
+   ========================================================================== */
+.rehber-harita-btn {
+  width: 100%;
+  min-height: 56px;
+  background: #FFF9E6;
+  border-color: #F4CE6A;
+  box-shadow: 0 4px 0 #DFB64C;
+  color: #7D4F00;
+  font-size: 0.94rem;
+}
+
+.rehber-harita-btn:hover {
+  background: #FFF3CC;
+}
+
+.rehber-balon-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  min-width: 56px;
+  min-height: 56px;
+  width: 56px;
+  height: 56px;
+  background: #FFF9E6;
+  border-color: #F4CE6A;
+  box-shadow: 0 3px 0 #DFB64C;
+}
+
+.rehber-balon-btn svg {
+  width: 32px;
+  height: 32px;
+}
+
+.rehber-katman {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(28, 34, 56, 0.58);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.rehber-katman.gizli {
+  display: none;
+}
+
+.rehber-kart {
+  --rehber-renk: #2EC4B6;
+  width: 100%;
+  max-width: 470px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 3px solid var(--rehber-renk);
+  border-radius: 30px;
+  box-shadow: 0 18px 42px rgba(28, 34, 56, 0.28);
+  padding: 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rehber-ust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #FFF9E6 0%, #EEF9F6 100%);
+  border: 2px solid #F3E2B8;
+  border-radius: 22px;
+  padding: 10px 12px;
+}
+
+.rehber-maskot {
+  width: 72px;
+  height: 78px;
+  flex-shrink: 0;
+}
+
+.rehber-maskot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rehber-baslik-sarici {
+  flex: 1;
+  min-width: 0;
+}
+
+.rehber-alt {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #9C5A00;
+  margin-bottom: 2px;
+}
+
+.rehber-baslik {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.rehber-adimlar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rehber-adim {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFDF8;
+  border: 2px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 10px 12px;
+}
+
+.rehber-adim-no {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--rehber-renk);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rehber-adim-ikon {
+  font-size: 1.45rem;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 34px;
+  text-align: center;
+}
+
+.rehber-adim-yazi {
+  flex: 1;
+  min-width: 0;
+}
+
+.rehber-adim-yazi strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+
+.rehber-adim-yazi p {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  line-height: 1.32;
+}
+
+.rehber-butonlar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rehber-dinle-btn,
+.rehber-basla-btn {
+  width: 100%;
+  min-height: 58px;
+  font-size: 1.02rem;
+  justify-content: center;
+}
+
+.rehber-dinle-btn {
+  background: #FFF9E6;
+  border-color: #F4CE6A;
+  box-shadow: 0 4px 0 #DFB64C;
+  color: #7D4F00;
+}
+
