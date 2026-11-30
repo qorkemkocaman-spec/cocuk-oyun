@@ -1,5 +1,5 @@
-/* Çocuk Oyun — Network-First Service Worker */
-const CACHE_NAME = 'cocuk-oyun-v15';
+/* Halp — Network-First Service Worker */
+const CACHE_NAME = 'halp-v16';
 
 const PRECACHE_URLS = [
   './',
@@ -7,8 +7,10 @@ const PRECACHE_URLS = [
   './style.css',
   './app.js',
   './manifest.json',
-  './icon.svg',
-  './og-image.svg',
+  './gorseller/halp-ust-bar.png',
+  './gorseller/halp-ikon-192.png',
+  './gorseller/halp-ikon-512.png',
+  './gorseller/halp-og.png',
   './ortak/ortak.css',
   './ortak/ses.js',
   './ortak/yildiz.js',

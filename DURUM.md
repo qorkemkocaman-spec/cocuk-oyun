@@ -1,7 +1,7 @@
-# Çocuk Oyun — Devir Günlüğü (`DURUM.md`)
+# Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-11-29
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v15 güncellemesiyle **Hece ve Harf Bahçesi** oyunu **120 bölüm (4 Dünya × 30 Bölüm)** ve **72 sesli kelimeye** (tüm 72 kelime + 5 yönerge tek tek dinlenip onaylanmış Halp çocuk sesiyle) çıkarıldı.
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v16 güncellemesiyle sitenin adı tüm sayfalarda ve PWA bildiriminde **"Halp"** olarak yenilendi; kullanıcının `Halp.png` görselinden şeffaf üst bar logosu (`gorseller/halp-ust-bar.png`), kare uygulama ikonları (`halp-ikon-192.png`, `halp-ikon-512.png`) ve OpenGraph paylaşım görseli (`halp-og.png`) üretilip entegre edildi (`sw.js`: `halp-v16`).
 
 ---
 
