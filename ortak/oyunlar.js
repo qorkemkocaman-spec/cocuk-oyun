@@ -592,6 +592,44 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'ingilizce',
+      ad: 'Halp ile İlk İngilizce',
+      aciklama: '60 bölümlü sesli İngilizce kelime oyunu! Renkler, sayılar, hayvanlar ve meyveleri Halp’le öğren!',
+      yol: './oyunlar/ingilizce/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 1,
+      zorlukEtiketi: '60 Bölüm • 24 Sesli Kelime',
+      temaRengi: '#0EA5E9',
+      temaZemin: '#E0F2FE',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Halp ile İlk İngilizce Kelimeler önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#E0F2FE"/>
+          <circle cx="30" cy="28" r="24" fill="#BAE6FD" opacity="0.8"/>
+          <circle cx="212" cy="142" r="26" fill="#FEF08A" opacity="0.8"/>
+          <!-- Üstte "ABC • Hello!" konuşma rozeti -->
+          <rect x="34" y="16" width="172" height="44" rx="22" fill="#0284C7" stroke="#FFFFFF" stroke-width="3"/>
+          <text x="120" y="45" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">Hello! • ABC</text>
+          <!-- Altta 2 sevimli resimli kelime kartı: Apple & Cat -->
+          <g transform="translate(26, 74)">
+            <rect x="0" y="0" width="88" height="78" rx="16" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="3"/>
+            <path d="M44 20C34 18 26 26 26 36C26 48 34 56 44 54C54 56 62 48 62 36C62 26 54 18 44 20Z" fill="#EF4444" stroke="#991B1B" stroke-width="2.4"/>
+            <path d="M44 20C44 14 47 11 50 10" stroke="#78350F" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M47 16C52 10 58 11 59 17C54 19 49 19 47 16Z" fill="#22C55E"/>
+            <text x="44" y="70" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="13" font-weight="900" fill="#0369A1">Apple</text>
+          </g>
+          <g transform="translate(126, 74)">
+            <rect x="0" y="0" width="88" height="78" rx="16" fill="#FFFFFF" stroke="#FDBA74" stroke-width="3"/>
+            <polygon points="28,28 32,12 42,22" fill="#FB923C" stroke="#7C2D12" stroke-width="2"/>
+            <polygon points="60,28 56,12 46,22" fill="#FB923C" stroke="#7C2D12" stroke-width="2"/>
+            <circle cx="44" cy="36" r="17" fill="#FDBA74" stroke="#7C2D12" stroke-width="2.2"/>
+            <circle cx="38" cy="34" r="2.2" fill="#2B3044"/><circle cx="50" cy="34" r="2.2" fill="#2B3044"/>
+            <polygon points="41,39 47,39 44,42" fill="#F43F5E"/>
+            <text x="44" y="70" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="13" font-weight="900" fill="#9A3412">Cat</text>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);

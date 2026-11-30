@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Halp ile İlk İngilizce Kelimeler — Halp</title>
+  <meta name="description" content="4-8 yaş çocuklar için 60 bölümlü sesli İngilizce kelime macerası! Renkler, sayılar, hayvanlar ve meyveleri Halp'in sesiyle eğlenerek öğren.">
+  <meta name="theme-color" content="#0EA5E9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Halp ile İlk İngilizce Kelimeler — Halp">
+  <meta property="og:description" content="Halp ile ilk İngilizce kelimelerini dinle, doğru resmi bul ve yıldızları topla!">
+  <meta property="og:image" content="../../gorseller/halp-og.png">
+
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../gorseller/halp-ikon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="../../gorseller/halp-ikon-512.png">
+  <link rel="stylesheet" href="../../ortak/ortak.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-oyun-id="ingilizce">
+  <div class="ing-kabuk">
+    <!-- EKRAN 1: 60 BÖLÜMLÜ İNGİLİZCE KELİME HARİTASI -->
+    <div id="ekran-harita" class="ekran-gorunum">
+      <header class="ust-bar" aria-label="İngilizce Kelimeler haritası üst menüsü">
+        <div class="ust-bar-sol">
+          <a href="../../index.html" id="btn-ana-menu" class="ikon-btn" aria-label="Ana Menü">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M5 15.5L16 6L27 15.5" stroke="#2B3044" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 14V25.5C8.5 26.3 9.2 27 10 27H22C22.8 27 23.5 26.3 23.5 25.5V14" fill="#FFE6B3" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="13.5" y="18.5" width="5" height="8.5" rx="1.5" fill="#FF9F1C"/>
+            </svg>
+            <span class="btn-etiket">Ana Menü</span>
+          </a>
+          <h1 class="oyun-baslik">İngilizce<span class="baslik-ek"> Kelimeler</span></h1>
+        </div>
+
+        <div class="ust-bar-sag">
+          <div class="yildiz-sayac" data-yildiz-rozet aria-label="Ortak toplam yıldız">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3L19.8 11.1L28.7 12.2L22.1 18.4L23.8 27.2L16 22.8L8.2 27.2L9.9 18.4L3.3 12.2L12.2 11.1L16 3Z" fill="#FFC933" stroke="#D69B00" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-yildiz-sayi>0</span>
+          </div>
+          <button type="button" id="btn-ses" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+          <button type="button" id="btn-tam-ekran" class="ikon-btn kare" aria-label="Tam ekran"></button>
+        </div>
+      </header>
+
+      <main class="harita-govde">
+        <section class="kurulum-kart" aria-label="İngilizce oyun ayarları">
+          <div class="kurulum-blok">
+            <label for="ing-isim-input" class="kurulum-baslik">
+              <span class="kurulum-selam" id="harita-selam">Hello! Hoş geldin!</span>
+            </label>
+            <div class="isim-satir">
+              <span class="isim-ikon" aria-hidden="true">🇬🇧</span>
+              <input type="text" id="ing-isim-input" class="ing-isim-input" maxlength="20" autocomplete="off" placeholder="Adını yaz..." aria-label="Oyuncu adı">
+            </div>
+          </div>
+
+          <div class="kurulum-blok">
+            <span class="kurulum-baslik">Kelime Dünyası Seç</span>
+            <div id="dunya-secici" class="dunya-secici" role="group" aria-label="Dünya seçimi"></div>
+          </div>
+
+          <div class="kurulum-aksiyonlar">
+            <button type="button" id="btn-siradaki-bolum" class="ikon-btn renkli-turkuaz siradaki-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 5L19 12L7 19V5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span id="siradaki-bolum-yazi">Bölüm 1 Oyna</span>
+            </button>
+            <button type="button" id="btn-oduller-harita" class="ikon-btn odul-btn kurulum-odul-btn" data-odul-btn aria-label="Türk Mitolojisi Kart Albümü">
+              <span>Kartlar</span><span data-odul-sayac>0/12</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="harita-sahne" class="harita-sahne dunya-renk" aria-label="İngilizce bölüm haritası">
+          <div class="harita-ust">
+            <div>
+              <h2 id="harita-dunya-baslik" class="harita-dunya-baslik">Renkler ve Sayılar</h2>
+              <p id="harita-dunya-alt" class="harita-dunya-alt">Bölüm 1–20 • Red, Blue, Yellow, One, Two kelimelerini keşfet!</p>
+            </div>
+            <div id="harita-dunya-yildiz" class="dunya-yildiz-ozet">★ 0 / 60</div>
+          </div>
+          <div id="harita-uyari" class="harita-uyari gizli" role="status" aria-live="polite"></div>
+          <div id="saga-yol-kaydir" class="saga-yol-kaydir">
+            <div id="saga-yol-sarici" class="saga-yol-sarici">
+              <svg id="saga-yol-svg" class="saga-yol-svg" viewBox="0 0 360 980" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="saga-dugumler" class="saga-dugumler"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- EKRAN 2: İNGİLİZCE KELİME OYUN SAHNESİ -->
+    <div id="ekran-oyun" class="ekran-gorunum gizli">
+      <header class="ust-bar oyun-ust-bar" aria-label="Oyun üst çubuğu">
+        <div class="ust-bar-sol">
+          <button type="button" id="btn-haritaya-don" class="ikon-btn" aria-label="Haritaya dön">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M19 7L10 16L19 25" stroke="#2B3044" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="btn-etiket">Harita</span>
+          </button>
+          <div id="oyun-bolum-rozet" class="bolum-rozet">Bölüm 1</div>
+        </div>
+        <div class="ust-bar-sag">
+          <div id="tur-sayac" class="tur-sayac">Soru 1 / 5</div>
+          <button type="button" id="btn-ses-oyun" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+        </div>
+      </header>
+
+      <div class="geri-bildirim-sarici">
+        <div id="geri-bildirim-balon" class="geri-bildirim-balon" role="status" aria-live="polite">
+          <span id="balon-maskot" class="balon-maskot" aria-hidden="true"></span>
+          <div class="balon-icerik">
+            <span id="geri-bildirim-metin" class="balon-metin">Dinle tuşuna bas ve doğru resmi seç!</span>
+          </div>
+        </div>
+      </div>
+
+      <main class="ing-alan">
+        <!-- İlerleme Noktaları -->
+        <div id="tur-noktalar" class="tur-noktalar" aria-label="Tur ilerlemesi"></div>
+
+        <!-- Soru Kartı (Dinle & Kelime / Resim) -->
+        <section id="soru-kart" class="soru-kart" aria-label="İngilizce kelime sorusu">
+          <div id="soru-gorsel-kutu" class="soru-gorsel-kutu gizli" aria-hidden="true"></div>
+          <div id="soru-kelime" class="soru-kelime">Red</div>
+          <div id="soru-tr-ipucu" class="soru-tr-ipucu gizli"></div>
+          <button type="button" id="btn-dinle" class="ikon-btn dinle-btn" aria-label="İngilizce kelimeyi dinle">
+            <span class="dinle-ikon" aria-hidden="true">🔊</span>
+            <span>Dinle • Listen</span>
+          </button>
+        </section>
+
+        <!-- Seçenek Kartları -->
+        <section id="secenekler-izgara" class="secenekler-izgara" aria-label="Cevap seçenekleri"></section>
+
+        <!-- Alt Aksiyon Barı -->
+        <div class="aksiyon-bar">
+          <button type="button" id="btn-ipucu" class="ikon-btn renkli-altin aksiyon-btn">
+            <span>💡 Halp’e Sor</span>
+          </button>
+          <button type="button" id="btn-yeni-oyun" class="ikon-btn aksiyon-btn">
+            <span>🔄 Yenile</span>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <!-- ZAFER MODALI -->
+    <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
+      <div class="zafer-kart">
+        <div id="zafer-yildizlar" class="zafer-yildizlar" aria-hidden="true"></div>
+        <h2 id="zafer-baslik">Great Job! Harika!</h2>
+        <p id="zafer-alt" class="zafer-alt">3 Yıldız Kazandın!</p>
+        <div class="zafer-ozet-kutu">
+          <div id="zafer-halp-avatar" class="zafer-halp-avatar" aria-hidden="true"></div>
+          <div class="zafer-ozet-yazi">
+            <strong>🇬🇧 Bu Bölümde Öğrendiğin Kelimeler</strong>
+            <div id="zafer-kelime-listesi" class="zafer-kelime-listesi"></div>
+          </div>
+        </div>
+        <div class="zafer-butonlar">
+          <button type="button" id="btn-zafer-sonraki" class="ikon-btn renkli-turkuaz zafer-btn zafer-btn-ana">▶ Sonraki Bölüm</button>
+          <button type="button" id="btn-zafer-tekrar" class="ikon-btn zafer-btn">🔄 Tekrar</button>
+          <button type="button" id="btn-zafer-harita" class="ikon-btn zafer-btn">🗺️ Harita</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../ortak/ses.js"></script>
+  <script src="../../ortak/yildiz.js"></script>
+  <script src="../../ortak/oyuncu.js"></script>
+  <script src="../../ortak/halp.js"></script>
+  <script src="../../ortak/bilgi.js"></script>
+  <script src="../../ortak/oduller.js"></script>
+  <script src="../../ortak/konfeti.js"></script>
+  <script src="../../ortak/ekran.js"></script>
+  <script src="../../ortak/rehber.js"></script>
+  <script src="../../ortak/pwa.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

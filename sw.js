@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v30';
+const CACHE_NAME = 'halp-v31';
 
 const PRECACHE_URLS = [
   './',
@@ -64,6 +64,9 @@ const PRECACHE_URLS = [
   './oyunlar/uzay/index.html',
   './oyunlar/uzay/style.css',
   './oyunlar/uzay/game.js',
+  './oyunlar/ingilizce/index.html',
+  './oyunlar/ingilizce/style.css',
+  './oyunlar/ingilizce/game.js',
   './sesler/halp/merhaba.mp3',
   './sesler/halp/basla.mp3',
   './sesler/halp/bos_sec.mp3',
@@ -92,7 +95,32 @@ const PRECACHE_URLS = [
   './sesler/halp/nasil_macera.mp3',
   './sesler/halp/nasil_boyama.mp3',
   './sesler/halp/nasil_yapboz.mp3',
-  './sesler/halp/nasil_uzay.mp3'
+  './sesler/halp/nasil_uzay.mp3',
+  './sesler/halp/nasil_ingilizce.mp3',
+  './sesler/halp/en_red.mp3',
+  './sesler/halp/en_blue.mp3',
+  './sesler/halp/en_yellow.mp3',
+  './sesler/halp/en_green.mp3',
+  './sesler/halp/en_orange.mp3',
+  './sesler/halp/en_purple.mp3',
+  './sesler/halp/en_one.mp3',
+  './sesler/halp/en_two.mp3',
+  './sesler/halp/en_cat.mp3',
+  './sesler/halp/en_dog.mp3',
+  './sesler/halp/en_bird.mp3',
+  './sesler/halp/en_fish.mp3',
+  './sesler/halp/en_lion.mp3',
+  './sesler/halp/en_duck.mp3',
+  './sesler/halp/en_frog.mp3',
+  './sesler/halp/en_bear.mp3',
+  './sesler/halp/en_apple.mp3',
+  './sesler/halp/en_banana.mp3',
+  './sesler/halp/en_sun.mp3',
+  './sesler/halp/en_star.mp3',
+  './sesler/halp/en_moon.mp3',
+  './sesler/halp/en_tree.mp3',
+  './sesler/halp/en_car.mp3',
+  './sesler/halp/en_book.mp3'
 ];
 
 self.addEventListener('install', (event) => {

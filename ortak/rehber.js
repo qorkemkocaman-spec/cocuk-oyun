@@ -151,6 +151,17 @@
         { ikon: '⭐☄️', baslik: 'Yıldız topla, göktaşından kaç', metin: 'Altın uzay yıldızlarını topla, dönen göktaşlarına çarpmamaya çalış!' },
         { ikon: '🪐🛡️', baslik: 'Gezegenlere ulaş ve kalkan aç', metin: 'Zorlanırsan Uzay Kalkanı’nı aç; gezegene ulaşınca yeni uzay bilgisi kazan!' }
       ]
+    },
+    ingilizce: {
+      baslik: 'İlk İngilizce Kelimeler Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_ingilizce',
+      temaRenk: '#0EA5E9',
+      adimlar: [
+        { ikon: '🔊', baslik: 'İngilizce kelimeyi dinle', metin: 'Mavi Dinle tuşuna bas, Halp sana İngilizce kelimeyi söylesin!' },
+        { ikon: '🍎🐱', baslik: 'Doğru resmi seç', metin: 'Duyduğun kelimenin resmine dokun; renkler, hayvanlar ve meyveleri öğren!' },
+        { ikon: '💡⭐', baslik: 'İpucu al, yıldızları topla', metin: 'Takılırsan Halp’e Sor tuşuna bas, Türkçesini görelim ve 3 yıldız kazanalım!' }
+      ]
     }
   };
 

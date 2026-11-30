@@ -1,27 +1,34 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-11-30
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v24 güncellemesiyle **Halp'in Macerası** (`oyunlar/macera/`) oyununa **mobil yatay tam ekran konsol modu** (`Yatay Tam Ekran Oyna` butonu + telefonu yan çevirince otomatik tam ekran genişleyen sahne) eklendi ve zafer ekranında Halp'in her zaman kazanılan gerçek yıldız sayısını (`zafer_1` / `zafer_2` / `zafer_3`) söylemesi düzeltildi (`sw.js`: `halp-v24`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v26`–`v31` büyük güncelleme paketiyle **Halp** artık **14 çevrimdışı eğitici oyun**, **👕 Halp'i Giydir (Yıldız Dükkanı, 8 kostüm)**, **🎯 Günlük Mini Görevler**, **🍄 Mario Güçleri & Bölüm Sonu Boss Mücadelesi** ve tüm oyunlarda Halp'in onaylı 6 yaş erkek çocuk sesiyle otomatik **"Nasıl Oynanır?"** rehberiyle yayında (`sw.js`: `halp-v31`, `ortak/ses.js`: `?v=17`).
 
 ---
 
 ## Tamamlanan Bileşenler
-- [x] **10. Oyun — 60 Bölümlü Halp'in Macerası (`oyunlar/macera/` — `v23` → `v24`):**
-  - **Kahramanımız HALP:** Sarı-altın saçlı, geometrik montlu, koşan-zıplayan animasyonlu 2D platform kahramanı + dokunmatik büyük kumanda (`◀`, `▶`, `Zıpla`) + klavye desteği.
-  - **Mobil Yatay Tam Ekran Konsol Modu (`v24`):** `Yatay Tam Ekran Oyna` tuşu (Tam Ekran + Yatay Kilit) veya telefonu yan çevirince otomatik açılan uçtan uca genişleyen tam ekran sahne, şeffaf yüzer üst HUD ve başparmak kumandaları.
-  - **Dünya 1 (Bölüm 1–20): Yeşil Vadi** • **Dünya 2 (Bölüm 21–40): Çöl Piramitleri** • **Dünya 3 (Bölüm 41–60): Bulut Kalesi.**
-  - **Halp Giriş Rehberi (`nasil_macera.mp3`), Ortak Yıldız Havuzu (`CocukYildiz`), 5 Bölümde Sonraki Dünya Açma (`DUNYA_ACMA_HEDEF = 5`), Süper Kalkan Yardımı, Kazanılan Yıldızla Birebir Uyumlu Zafer Sesi (`zafer_1`/`zafer_2`/`zafer_3`).**
-- [x] **9. Oyun — 60 Bölümlü Doğa ve Bilim Kaşifi (`oyunlar/doga/` — `v22`):** Yaşam Alanları & Canlı/Cansız, Dört Mevsim, Geri Dönüşüm & Sağlıklı Besinler.
-- [x] **8. Oyun — 60 Bölümlü Müzik ve Ritim Bahçesi (`oyunlar/muzik/` — `v21`):** Ksilofon Eko, Enstrüman Orkestrası (8 Web Audio çalgı), Renkli Nota Şarkıları.
-- [x] **7. Oyun — 60 Bölümlü Saat ve Zaman Kaşifi (`oyunlar/saat/` — `v20`):** Tam Saatler ve Günün Vakitleri, Buçuk ve Çeyrek Saatler, Etkileşimli Saat Kurma.
-- [x] **6. Oyun — 60 Bölümlü Şekil, Gölge ve Renk Atölyesi (`oyunlar/atolye/` — `v19`):** Gölge Bahçesi, Renk Laboratuvarı, Şekil & Tangram Ustası.
-- [x] **Evrensel "Nasıl Oynanır?" Halp Sesli + Görsel Rehber Sistemi (`ortak/rehber.js` — `v18`):** Mevcut **10 oyunun tamamına** zorunlu genel kural olarak eklendi (`KURALLAR.md` Madde 8).
-- [x] **5. Oyun — 60 Bölümlü Halp ile Kodlama Labirenti (`oyunlar/kodlama/` — `v17`):** İlk Adımlar (`4×4`), Anahtar ve Hazine (`5×5`), Sihirli Portal (`5×5` & `6×6`).
-- [x] **4. Oyun — 120 Bölümlü, 72 Kelimeli Hece ve Harf Bahçesi (`oyunlar/okuma/` — `v15`):** Alkışla Hecele, İlk Sesi Bul, Hece Treni, Okuma Ustası.
-- [x] **3. Oyun — 60 Bölümlü Matematik ve Örüntü (`oyunlar/matematik/`):** Sayma Bahçesi, Örüntü Ormanı, İşlem Galaksisi.
-- [x] **2. Oyun — 60 Bölümlü Hafıza ve Bilgi Eşleştirme (`oyunlar/hafiza/`):** 4 tema (42 sesli SVG kart).
-- [x] **1. Oyun — 60 Bölümlü Çocuk Sudokusu (`oyunlar/sudoku/`):** 4×4, 6×6, 9×9 süreli bulmacalar.
-- [x] **Kalıcı Altyapı:** Ortak yıldız havuzu (`ortak/yildiz.js`), 5 bölümde yeni zorluk açma (`DUNYA_ACMA_HEDEF = 5`), **Halp Onaylı 6 Yaş Erkek Çocuk Sesi (`sesler/halp/` — 157 MP3, `?v=13`)**, Halp'in Bilgi Dünyası (`ortak/bilgi.js`), Türk Mitolojisi Ödül Albümü (`ortak/oduller.js`), PWA (`sw.js`: `halp-v24`).
+- [x] **14. Oyun — 60 Bölümlü Halp ile İlk İngilizce Kelimeler (`oyunlar/ingilizce/` — `v31`):**
+  - 3 Dünya (`Renkler & Sayılar`, `Sevimli Hayvanlar`, `Meyveler & Dünya`), 24 özel çevrimdışı SVG illüstrasyonu ve **Halp'in kendi sesiyle 24 İngilizce telaffuz klibi** (`sesler/halp/en_*.mp3`), `Dinle • Listen` butonu, `Halp'e Sor` Türkçe ipucu + yanlış eleme, ileri bölümlerde resimden İngilizce kelime tanıma turları ve zafer kelime özeti (`nasil_ingilizce.mp3`).
+- [x] **13. Oyun — 60 Bölümlü Halp ile Uzay Macerası (`oyunlar/uzay/` — `v30`):**
+  - 3 Uzay Bölgesi (`Ay & Yakın Gezegenler`, `Mars & Jüpiter`, `Derin Uzay`), Güneş Sistemi'nin 8 gezegeni ve gerçek Türkçe uzay bilgileri, Halp'in kokpitte gülümsediği roket, büyük `⬆️ Yukarı`/`⬇️ Aşağı` tuşları, Uzay Kalkanı ve **mobil yatay tam ekran konsol modu** (`nasil_uzay.mp3`).
+- [x] **12. Oyun — 60 Bölümlü Yapboz Bahçesi (`oyunlar/yapboz/` — `v29`):**
+  - 3 Dünya (`2×2` 4 parça, `3×2` 6 parça, `3×3`/`4×3` 9–12 parça), 12 Canvas illüstrasyonu, silik hayalet ipucu resmi ve `Halp'e Sor` otomatik yerleştirme (`nasil_yapboz.mp3`).
+- [x] **11. Oyun — Halp'in Boyama ve Çizim Defteri (`oyunlar/boyama/` — `v28`):**
+  - 12 dokun-boya SVG sayfası, serbest parmak çizim tuvali, fırça/silgi, 8 sevimli çıkartma, Geri Al, telefona PNG indirme ve ortak havuza `+2 ⭐` (`nasil_boyama.mp3`).
+- [x] **10. Oyun — 60 Bölümlü Halp'in Macerası (`oyunlar/macera/` — `v23` → `v27`):**
+  - **Mario Güçleri & Boss Mücadelesi (`v27`):** 🍄 Süper Mantar (büyüme + ekstra koruma), 🌟 Gökkuşağı Hız Yıldızı (8 sn yenilmezlik + hız), ve 3 Dünya Sonu Boss'u (Bölüm 20 Dev Mantar Kralı, Bölüm 40 Altın Kum Kralı, Bölüm 60 Fırtına Kralı).
+  - **Mobil Yatay Tam Ekran & Büyük Başparmak Tuşları (`v24`–`v25`):** Geniş kumandalar, net başlangıç görüşü, giyilen kostümün canlı Canvas çizimi (`v26`) ve kazanılan yıldız sayısıyla birebir eşleşen zafer sesi (`zafer_1`/`zafer_2`/`zafer_3`).
+- [x] **👕 Halp'i Giydir (Yıldız Dükkanı — `ortak/kostum.js`, `ortak/halp.js` — `v26`):** 8 kostüm (Klasik, Güneş Gözlüğü, Süper Pelerin, Altın Taç, Korsan Şapkası, Sihirbaz Şapkası, Astronot Kaskı, Gökkuşağı Kanatları); ortak yıldızlarla açılır ve tüm Halp avatarlarında + Macerası'nda canlı görünür.
+- [x] **🎯 Günlük Mini Görevler (`ortak/gorevler.js` — `v26`):** Her gün otomatik yenilenen 3 mini görev (1 bölüm tamamla `+2 ⭐`, 3 yıldız kazan `+3 ⭐`, 1 bilgi dinle `+2 ⭐`).
+- [x] **9. Oyun — 60 Bölümlü Doğa ve Bilim Kaşifi (`oyunlar/doga/` — `v22`)**
+- [x] **8. Oyun — 60 Bölümlü Müzik ve Ritim Bahçesi (`oyunlar/muzik/` — `v21`)**
+- [x] **7. Oyun — 60 Bölümlü Saat ve Zaman Kaşifi (`oyunlar/saat/` — `v20`)**
+- [x] **6. Oyun — 60 Bölümlü Şekil, Gölge ve Renk Atölyesi (`oyunlar/atolye/` — `v19`)**
+- [x] **5. Oyun — 60 Bölümlü Halp ile Kodlama Labirenti (`oyunlar/kodlama/` — `v17`)**
+- [x] **4. Oyun — 120 Bölümlü, 72 Kelimeli Hece ve Harf Bahçesi (`oyunlar/okuma/` — `v15`)**
+- [x] **3. Oyun — 60 Bölümlü Matematik ve Örüntü (`oyunlar/matematik/`)**
+- [x] **2. Oyun — 60 Bölümlü Hafıza ve Bilgi Eşleştirme (`oyunlar/hafiza/`)**
+- [x] **1. Oyun — 60 Bölümlü Çocuk Sudokusu (`oyunlar/sudoku/`)**
+- [x] **Evrensel Altyapı:** Ortak yıldız havuzu (`ortak/yildiz.js`), 5 bölümde yeni dünya açma (`DUNYA_ACMA_HEDEF = 5`), 14 oyunun tamamında zorunlu Halp sesli+görsel giriş rehberi (`ortak/rehber.js`), Halp'in Bilgi Dünyası (`ortak/bilgi.js`), Türk Mitolojisi Kart Albümü (`ortak/oduller.js`), sıfır dış bağlantı tam çevrimdışı PWA (`sw.js`: `halp-v31`).
 
-## Test Özeti (v24 — Doğrulandı)
-- **Halp'in Macerası Yatay Tam Ekran & Yıldız Sesi Düzeltmesi (v24):** Playwright ile mobil dikey (`390×844`), mobil yatay (`844×390` — otomatik yatay tam ekran konsol modu + genişleyen `CW = 909px` sahne + şeffaf kumandalar + zafer modalı), ve masaüstü (`1280×800`) ekranlarında `0` taşma, `0` JS hatası, `0` HTTP 404, tüm butonlar `≥ 56×56px` ve kazanılan yıldız sayısı ile Halp'in söylediği zafer ses klibinin (`zafer_2` ↔ 2 yıldız) birebir eşleştiği doğrulandı.
+## Test Özeti (v26–v31 — Doğrulandı)
+- Tüm yeni modüller ve 14 oyun Playwright ile mobil dikey (`390×844`), masaüstü (`1280×800`) ve aksiyon oyunlarında mobil yatay (`844×390`) ekranlarında `0` taşma, `0` JS hatası, `0` HTTP 404 ve tüm dokunmatik butonlar `≥ 56×56px` kriterleriyle doğrulanmış, ekran görüntüleri ve yeni Halp ses klipleri tek tek kontrol edilerek `origin/main` dalına yüklenmiştir.
