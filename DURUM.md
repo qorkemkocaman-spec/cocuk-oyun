@@ -1,11 +1,17 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
-**Son Güncelleme:** 2026-11-29
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v16 güncellemesiyle sitenin adı tüm sayfalarda ve PWA bildiriminde **"Halp"** olarak yenilendi; kullanıcının `Halp.png` görselinden şeffaf üst bar logosu (`gorseller/halp-ust-bar.png`), kare uygulama ikonları (`halp-ikon-192.png`, `halp-ikon-512.png`) ve OpenGraph paylaşım görseli (`halp-og.png`) üretilip entegre edildi (`sw.js`: `halp-v16`).
+**Son Güncelleme:** 2026-11-30
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). v17 güncellemesiyle 5. oyun olan **Kodlama Labirenti** (`oyunlar/kodlama/`, 60 bölüm, 3 Dünya, 4 görsel tema, yerleşik BFS akıllı ipucu) eklendi ve `sw.js` önbelleği `halp-v17` sürümüne yükseltildi.
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **5. Oyun — 60 Bölümlü Halp ile Kodlama Labirenti (`oyunlar/kodlama/` — `v17`):**
+  - **Dünya 1 (Bölüm 1–20): İlk Adımlar (`4×4`):** Yön oklarını (`Yukarı`, `Sol`, `Aşağı`, `Sağ`) sıraya dizip Halp'i engellerden geçirerek hedefe ulaştırma.
+  - **Dünya 2 (Bölüm 21–40): Anahtar ve Hazine (`5×5`):** Önce altın anahtarı toplayıp kilitli hazine sandığını açma görevleri.
+  - **Dünya 3 (Bölüm 41–60): Sihirli Portal (`5×5` ve `6×6`):** Işınlanma geçitleri (`Portal`) + anahtarlı çok adımlı algoritma labirentleri.
+  - **4 Macera Teması:** Bahçe, Uzay, Deniz ve Kış (tamamen kod içi çevrimdışı SVG).
+  - **Akıllı BFS İpucu (`Halp'e Sor`), Ortak Yıldız Havuzu (`CocukYildiz`), 5 Bölümde Sonraki Dünya Açma (`DUNYA_ACMA_HEDEF = 5`), Onaylı Halp Çocuk Sesi Klipleri ve Klavye Desteği.**
 - [x] **4. Oyun — 120 Bölümlü, 72 Kelimeli Hece ve Harf Bahçesi (`oyunlar/okuma/` — `v15`):**
   - **Dünya 1 (Bölüm 1–30): Alkışla Hecele (Hece Sayma):** 1–4 heceli 72 kelime + etkileşimli 👏 alkış ritim boncukları + doğru cevapta renkli animasyonlu hece bölümü.
   - **Dünya 2 (Bölüm 31–60): İlk Sesi Bul (Harf Farkındalığı):** Ünlü/ünsüz renk kodlu kelime şeridi (`? L M A`) ve büyük/küçük harf kartları.
@@ -21,7 +27,8 @@
 - [x] **2. Oyun — 60 Bölümlü Hafıza ve Bilgi Eşleştirme (`oyunlar/hafiza/`):** 4 tema (42 sesli SVG kart), her eşleşmede Halp sesli bilgisi.
 - [x] **1. Oyun — 60 Bölümlü Çocuk Sudokusu (`oyunlar/sudoku/`):** 4×4, 6×6, 9×9 süreli bulmacalar.
 - [x] **Halp Onaylı 6 Yaş Erkek Çocuk Sesi (`sesler/halp/` — 147 MP3), Halp'in Bilgi Dünyası (`ortak/bilgi.js`), Türk Mitolojisi Ödül Albümü (`ortak/oduller.js`).**
-- [x] **PWA & Canlı Yayın:** `sw.js` (`cocuk-oyun-v15`), `manifest.json`, GitHub Pages (`HTTPS`).
+- [x] **PWA & Canlı Yayın:** `sw.js` (`halp-v17`), `manifest.json`, GitHub Pages (`HTTPS`).
 
-## Test Özeti (v15 — Doğrulandı)
-- 72 kelime + 5 yönerge = 77 ses dosyasının 1'e 1 eşleşmesi, tek tek dinleme doğrulaması, 4 Dünya × 30 Bölüm = 120 bölüm haritası, 60→120 otomatik ilerleme göçü, 5 bölümde W2/W3/W4 açma kuralı, Dünya 4 (B91 Heceli Oku & B106 Tam Oku) oynanışı ve `390×844` / `1280×800` sıfır yatay taşma Playwright ile doğrulandı (`0 JS hatası`, `0 404`).
+## Test Özeti (v17 — Doğrulandı)
+- **Kodlama Labirenti (v17):** 60 bölümün tamamının BFS çözücüyle 100% çözülebilirliği doğrulandı (`60/60`, `0` erişilemez harita). Playwright ile mobil (`390×844`) ve masaüstü (`1280×800`) ekranlarda ana menü (5 oyun kartı), harita, B1/B2/B5/B21 (anahtar+sandık)/B41 (portal) oynanışı, `Halp'e Sor` ipucu, 5 bölümde yeni dünya açılışı, ortak yıldız aktarımı, tüm butonların `≥ 56×56px` boyutu, `0` yatay taşma, `0` JS hatası ve `0` HTTP 404 doğrulandı.
+- **Hece ve Harf Bahçesi (v15):** 72 kelime + 5 yönerge = 77 ses dosyası, 4 Dünya × 30 Bölüm = 120 bölüm haritası ve oynanışı doğrulandı.

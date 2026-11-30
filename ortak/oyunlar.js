@@ -192,6 +192,71 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'kodlama',
+      ad: 'Kodlama Labirenti',
+      aciklama: '60 bölümlü yön ve algoritma macerası! Okları diz, anahtarı al, portaldan geç.',
+      yol: './oyunlar/kodlama/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: '4×4 • Anahtar • Portal',
+      temaRengi: '#19B87A',
+      temaZemin: '#E7FAF1',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Kodlama Labirenti önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#E7FAF1"/>
+          <circle cx="28" cy="144" r="26" fill="#C4F4DD" opacity="0.75"/>
+          <circle cx="216" cy="24" r="24" fill="#FFE6B3" opacity="0.7"/>
+
+          <!-- Mini 3x2 labirent tahtası -->
+          <rect x="26" y="14" width="188" height="92" rx="18" fill="#FFFFFF" stroke="#19B87A" stroke-width="4"/>
+          <g fill="#F3FCF7" stroke="#BCEBD4" stroke-width="2">
+            <rect x="38" y="24" width="48" height="32" rx="8"/>
+            <rect x="96" y="24" width="48" height="32" rx="8"/>
+            <rect x="154" y="24" width="48" height="32" rx="8"/>
+            <rect x="38" y="64" width="48" height="32" rx="8"/>
+            <rect x="96" y="64" width="48" height="32" rx="8"/>
+            <rect x="154" y="64" width="48" height="32" rx="8"/>
+          </g>
+
+          <!-- Sol üst: Mini Halp ikonu -->
+          <circle cx="62" cy="40" r="12" fill="#FFE4C9" stroke="#5A3E2B" stroke-width="2"/>
+          <path d="M51 37C51 30 57 27 63 27C69 27 74 31 73 37C70 34 66 34 62 35C58 34 54 34 51 37Z" fill="#EDBE45" stroke="#6B4A23" stroke-width="1.6"/>
+          <circle cx="58" cy="41" r="1.8" fill="#3B251B"/><circle cx="66" cy="41" r="1.8" fill="#3B251B"/>
+          <path d="M59 45Q62 47.5 65 45" stroke="#5A3E2B" stroke-width="1.6" stroke-linecap="round"/>
+
+          <!-- Orta üst: Sevimli çalı engeli -->
+          <circle cx="114" cy="42" r="8" fill="#2BB673" stroke="#187D4C" stroke-width="1.8"/>
+          <circle cx="126" cy="42" r="8" fill="#2BB673" stroke="#187D4C" stroke-width="1.8"/>
+          <circle cx="120" cy="36" r="9" fill="#3ED187" stroke="#187D4C" stroke-width="1.8"/>
+
+          <!-- Sağ üst: Parlayan Yıldız Hedef -->
+          <path d="M178 27L181.6 34.4L189.8 35.6L183.8 41.4L185.2 49.5L178 45.7L170.8 49.5L172.2 41.4L166.2 35.6L174.4 34.4L178 27Z" fill="#FFD133" stroke="#C98A00" stroke-width="1.8" stroke-linejoin="round"/>
+
+          <!-- Alt orta: Altın Anahtar -->
+          <circle cx="112" cy="80" r="6" fill="#FFD133" stroke="#B87A00" stroke-width="2"/>
+          <path d="M118 80H131M126 80V85M130 80V84" stroke="#D99400" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- Noktalı yol izi -->
+          <path d="M62 56V80H94M144 80H178V56" stroke="#19B87A" stroke-width="3.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Altta 4 renkli yön kod bloğu -->
+          <g transform="translate(34, 118)">
+            <rect x="0" y="0" width="36" height="36" rx="10" fill="#FF8C3B" stroke="#CC6218" stroke-width="2"/>
+            <path d="M18 26L11 18H15V10H21V18H25L18 26Z" fill="#FFFFFF"/>
+
+            <rect x="46" y="0" width="36" height="36" rx="10" fill="#19B87A" stroke="#108657" stroke-width="2"/>
+            <path d="M26 18L18 25V21H10V15H18V11L26 18Z" transform="translate(46,0)" fill="#FFFFFF"/>
+
+            <rect x="92" y="0" width="36" height="36" rx="10" fill="#19B87A" stroke="#108657" stroke-width="2"/>
+            <path d="M26 18L18 25V21H10V15H18V11L26 18Z" transform="translate(92,0)" fill="#FFFFFF"/>
+
+            <rect x="138" y="0" width="36" height="36" rx="10" fill="#3D8BFF" stroke="#2364C7" stroke-width="2"/>
+            <path d="M18 10L25 18H21V26H15V18H11L18 10Z" transform="translate(138,0)" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);
