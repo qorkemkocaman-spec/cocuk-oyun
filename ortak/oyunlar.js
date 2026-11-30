@@ -332,6 +332,52 @@
           <path d="M191 96V99M191 125V128M175 112H178M204 112H207" stroke="#FF9F1C" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
       `
+    },
+    {
+      id: 'muzik',
+      ad: 'Müzik ve Ritim Bahçesi',
+      aciklama: '60 bölümlü renkli ksilofon, melodi tekrarı, enstrüman sesleri ve nota şarkıları!',
+      yol: './oyunlar/muzik/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: 'Ksilofon • Çalgılar • Nota',
+      temaRengi: '#F59E0B',
+      temaZemin: '#FFF8E5',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Müzik ve Ritim Bahçesi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#FFF8E5"/>
+          <circle cx="28" cy="28" r="24" fill="#FFE4A3" opacity="0.75"/>
+          <circle cx="212" cy="142" r="28" fill="#FFD4E5" opacity="0.7"/>
+
+          <!-- Ahşap ksilofon çerçevesi -->
+          <rect x="22" y="54" width="196" height="96" rx="20" fill="#F2D7AA" stroke="#C99E5E" stroke-width="3.5"/>
+
+          <!-- 6 renkli ksilofon tuşu -->
+          <rect x="34" y="64" width="24" height="76" rx="8" fill="#FF595E" stroke="#C72E34" stroke-width="2.2"/>
+          <rect x="64" y="68" width="24" height="72" rx="8" fill="#FF924C" stroke="#C9611C" stroke-width="2.2"/>
+          <rect x="94" y="72" width="24" height="68" rx="8" fill="#FFCA3A" stroke="#C48F00" stroke-width="2.2"/>
+          <rect x="124" y="76" width="24" height="64" rx="8" fill="#2EC982" stroke="#17945A" stroke-width="2.2"/>
+          <rect x="154" y="80" width="24" height="60" rx="8" fill="#3D8BFF" stroke="#1D5DC7" stroke-width="2.2"/>
+          <rect x="184" y="84" width="24" height="56" rx="8" fill="#8A5CF6" stroke="#5F33C7" stroke-width="2.2"/>
+
+          <!-- Çivi noktaları -->
+          <g fill="#FFFFFF" opacity="0.85">
+            <circle cx="46" cy="74" r="3"/><circle cx="76" cy="78" r="3"/><circle cx="106" cy="82" r="3"/>
+            <circle cx="136" cy="86" r="3"/><circle cx="166" cy="90" r="3"/><circle cx="196" cy="94" r="3"/>
+          </g>
+
+          <!-- Uçuşan neşeli müzik notaları -->
+          <g fill="#EC4899">
+            <circle cx="66" cy="36" r="6"/><rect x="70" y="16" width="3.5" height="20" rx="1.5"/>
+            <circle cx="88" cy="32" r="6"/><rect x="92" y="12" width="3.5" height="20" rx="1.5"/>
+            <path d="M70 16L95.5 12V18L70 22Z"/>
+          </g>
+          <g fill="#3D8BFF">
+            <circle cx="154" cy="38" r="6"/><rect x="158" y="18" width="3.5" height="20" rx="1.5"/>
+            <path d="M158 18C166 18 170 22 170 28C166 25 162 24 158 24Z"/>
+          </g>
+        </svg>
+      `
     }
   ];
 })(window);

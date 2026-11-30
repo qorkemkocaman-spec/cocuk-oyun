@@ -85,6 +85,17 @@
         { ikon: '🔵', baslik: 'Uzun mavi kol = Dakika', metin: '12’de tam saat, 6’da buçuk, 3 ve 9’da çeyrek olur!' },
         { ikon: '⏰', baslik: 'Oku veya kendin kur', metin: 'Doğru saat kartını seç; ileri dünyalarda +1 Saat ve +15 Dk ile saati kendin ayarla!' }
       ]
+    },
+    muzik: {
+      baslik: 'Müzik ve Ritim Bahçesi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_muzik',
+      temaRenk: '#F59E0B',
+      adimlar: [
+        { ikon: '🔊', baslik: 'Melodiyi veya sesi dinle', metin: 'Önce çalan notaları ya da müzik aletinin sesini dikkatlice dinle.' },
+        { ikon: '🎹', baslik: 'Renkli ksilofonla çal', metin: 'Ksilofon tuşlarına aynı sırayla bas veya doğru müzik aletini seç!' },
+        { ikon: '🎵', baslik: 'İstersen tekrar dinle', metin: 'Mavi Dinle tuşuna basıp melodiyi istediğin kadar tekrar dinleyebilirsin!' }
+      ]
     }
   };
 
