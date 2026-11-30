@@ -294,6 +294,44 @@
           <rect x="167" y="131" width="10" height="16" rx="2" fill="#8C5932"/>
         </svg>
       `
+    },
+    {
+      id: 'saat',
+      ad: 'Saat ve Zaman Kaşifi',
+      aciklama: '60 bölümlü analog ve dijital saat macerası! Tam saat, buçuk, çeyrek ve saat kurma.',
+      yol: './oyunlar/saat/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: 'Tam • Buçuk • Saat Kur',
+      temaRengi: '#4F6DF5',
+      temaZemin: '#EEF2FF',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Saat ve Zaman Kaşifi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#EEF2FF"/>
+          <circle cx="30" cy="142" r="26" fill="#D5DFFF" opacity="0.75"/>
+          <circle cx="212" cy="24" r="24" fill="#FFE6B3" opacity="0.75"/>
+
+          <!-- Büyük sevimli analog saat -->
+          <circle cx="88" cy="84" r="60" fill="#4F6DF5" stroke="#314AC7" stroke-width="4"/>
+          <circle cx="88" cy="84" r="52" fill="#FFFFFF" stroke="#DCE5FF" stroke-width="2.5"/>
+          <text x="88" y="47" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="13" font-weight="900" fill="#2B3044">12</text>
+          <text x="128" y="89" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="13" font-weight="900" fill="#2B3044">3</text>
+          <text x="88" y="129" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="13" font-weight="900" fill="#2B3044">6</text>
+          <text x="48" y="89" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="13" font-weight="900" fill="#2B3044">9</text>
+          <!-- Mavi yelkovan (12) + Kırmızı akrep (3) -->
+          <line x1="88" y1="88" x2="88" y2="52" stroke="#3D8BFF" stroke-width="5" stroke-linecap="round"/>
+          <line x1="85" y1="84" x2="114" y2="84" stroke="#FF595E" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="88" cy="84" r="6" fill="#FFD133" stroke="#2B3044" stroke-width="2.2"/>
+
+          <!-- Sağda dijital saat kartı + güneş ikonu -->
+          <rect x="158" y="34" width="66" height="44" rx="14" fill="#FFFFFF" stroke="#4F6DF5" stroke-width="3"/>
+          <text x="191" y="63" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="19" font-weight="900" fill="#314AC7">03:00</text>
+
+          <rect x="158" y="90" width="66" height="44" rx="14" fill="#FFF7DF" stroke="#FFD166" stroke-width="3"/>
+          <circle cx="191" cy="112" r="10" fill="#FFD133" stroke="#D98A00" stroke-width="2"/>
+          <path d="M191 96V99M191 125V128M175 112H178M204 112H207" stroke="#FF9F1C" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `
     }
   ];
 })(window);

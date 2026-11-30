@@ -74,6 +74,17 @@
         { ikon: '🎨', baslik: 'Renkleri karıştır', metin: 'İki boya kavanozunu karıştırınca hangi yeni renk çıkar, keşfet!' },
         { ikon: '🔺', baslik: 'Eksik şekli tamamla', metin: 'Resimdeki kesikli boşluğa uyan geometrik parçayı seçip yerine koy!' }
       ]
+    },
+    saat: {
+      baslik: 'Saat ve Zaman Kaşifi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'nasil_saat',
+      temaRenk: '#4F6DF5',
+      adimlar: [
+        { ikon: '🔴', baslik: 'Kısa kırmızı kol = Saat', metin: 'Kısa kırmızı akrep hangi sayıyı gösteriyorsa saat odur!' },
+        { ikon: '🔵', baslik: 'Uzun mavi kol = Dakika', metin: '12’de tam saat, 6’da buçuk, 3 ve 9’da çeyrek olur!' },
+        { ikon: '⏰', baslik: 'Oku veya kendin kur', metin: 'Doğru saat kartını seç; ileri dünyalarda +1 Saat ve +15 Dk ile saati kendin ayarla!' }
+      ]
     }
   };
 
