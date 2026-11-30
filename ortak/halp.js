@@ -6,8 +6,127 @@
 (function (global) {
   'use strict';
 
-  function halpTamSvg(ifade) {
+  const KOSTUM_KEY = 'cocuk_oyun_halp_kostum_v1';
+
+  function aktifKostumGetir(ozelId) {
+    if (ozelId) return ozelId;
+    try {
+      const ham = localStorage.getItem(KOSTUM_KEY);
+      if (ham) {
+        const veri = JSON.parse(ham);
+        if (veri && veri.aktif) return veri.aktif;
+      }
+    } catch (_) {}
+    return 'klasik';
+  }
+
+  function tamKostumArka(k) {
+    if (k === 'pelerin') {
+      return `
+        <path d="M32 76C16 86 11 106 16 122C28 126 42 122 50 116L84 118C96 122 106 120 107 108C105 94 96 82 86 76Z" fill="#E63946" stroke="#8C1722" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M26 88C20 98 20 110 24 117" stroke="#FF7B85" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+      `;
+    }
+    if (k === 'kanat') {
+      return `
+        <g>
+          <path d="M34 86C14 68 6 76 10 92C13 102 22 106 32 104Z" fill="#FF9F1C" stroke="#8F4B00" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M32 95C16 92 12 102 18 112C24 118 32 114 36 108Z" fill="#FFD166" stroke="#8F4B00" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M86 86C106 68 114 76 110 92C107 102 98 106 88 104Z" fill="#FF9F1C" stroke="#8F4B00" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M88 95C104 92 108 102 102 112C96 118 88 114 84 108Z" fill="#FFD166" stroke="#8F4B00" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+      `;
+    }
+    return '';
+  }
+
+  function tamKostumOn(k) {
+    if (k === 'gozluk') {
+      return `
+        <g>
+          <rect x="36" y="54" width="23" height="15" rx="6" fill="#18B4C9" stroke="#2B3044" stroke-width="2.6"/>
+          <rect x="63" y="53" width="23" height="15" rx="6" fill="#18B4C9" stroke="#2B3044" stroke-width="2.6"/>
+          <path d="M59 60.5H63" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M40 58L47 64M67 57L74 63" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+        </g>
+      `;
+    }
+    if (k === 'pelerin') {
+      return `
+        <path d="M44 78Q60 88 77 78" stroke="#E63946" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M61 90L63.3 94.8L68.6 95.4L64.7 99L65.7 104.2L61 101.6L56.3 104.2L57.3 99L53.4 95.4L58.7 94.8Z" fill="#FFD43B" stroke="#B87600" stroke-width="1.6" stroke-linejoin="round"/>
+      `;
+    }
+    if (k === 'tac') {
+      return `
+        <g>
+          <path d="M40 24L45 7L55 16L61 4L67 16L77 7L82 24Z" fill="#FFD43B" stroke="#9C6500" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="61" cy="17" r="3" fill="#E63946"/>
+          <circle cx="49" cy="19" r="2.3" fill="#38BDF8"/>
+          <circle cx="73" cy="19" r="2.3" fill="#32C86D"/>
+        </g>
+      `;
+    }
+    if (k === 'korsan') {
+      return `
+        <g>
+          <path d="M24 31C32 10 52 5 61 5C72 5 88 10 96 31C80 26 42 26 24 31Z" fill="#2B3044" stroke="#151822" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M26 29C44 23 78 23 94 29" stroke="#FFD43B" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M61 11L63 15.2L67.6 15.8L64.2 18.8L65 23.3L61 21L57 23.3L57.8 18.8L54.4 15.8L59 15.2Z" fill="#FFD43B"/>
+        </g>
+      `;
+    }
+    if (k === 'sihirbaz') {
+      return `
+        <g>
+          <ellipse cx="61" cy="27" rx="34" ry="7.5" fill="#6D4AFF" stroke="#3D22A8" stroke-width="2.5"/>
+          <path d="M38 26L58 1L84 26Z" fill="#7E5EFF" stroke="#3D22A8" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M58 10L59.7 13.5L63.5 14L60.7 16.5L61.4 20.2L58 18.3L54.6 20.2L55.3 16.5L52.5 14L56.3 13.5Z" fill="#FFD43B"/>
+          <circle cx="71" cy="20" r="2" fill="#FFF3B0"/>
+        </g>
+      `;
+    }
+    if (k === 'astronot') {
+      return `
+        <g>
+          <circle cx="61" cy="53" r="37" fill="rgba(165, 232, 255, 0.24)" stroke="#4F8CF7" stroke-width="3.2"/>
+          <path d="M35 37C41 25 53 20 65 20" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <line x1="89" y1="30" x2="98" y2="14" stroke="#4F8CF7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="99" cy="12" r="4.5" fill="#FFD43B" stroke="#B87600" stroke-width="2"/>
+        </g>
+      `;
+    }
+    return '';
+  }
+
+  function yuzKostumOn(k) {
+    if (k === 'gozluk') {
+      return `
+        <g>
+          <rect x="17" y="31" width="13.5" height="9" rx="3.5" fill="#18B4C9" stroke="#2B3044" stroke-width="1.8"/>
+          <rect x="33.5" y="30.5" width="13.5" height="9" rx="3.5" fill="#18B4C9" stroke="#2B3044" stroke-width="1.8"/>
+          <path d="M30.5 35H33.5" stroke="#2B3044" stroke-width="2"/>
+        </g>
+      `;
+    }
+    if (k === 'tac') {
+      return `<path d="M20 14L23 5L29 10L32 3L35 10L41 5L44 14Z" fill="#FFD43B" stroke="#9C6500" stroke-width="1.7" stroke-linejoin="round"/>`;
+    }
+    if (k === 'korsan') {
+      return `<path d="M12 18C18 6 46 6 52 18C42 15 22 15 12 18Z" fill="#2B3044" stroke="#151822" stroke-width="1.8"/><circle cx="32" cy="11.5" r="2.4" fill="#FFD43B"/>`;
+    }
+    if (k === 'sihirbaz') {
+      return `<ellipse cx="32" cy="16" rx="20" ry="4" fill="#6D4AFF" stroke="#3D22A8" stroke-width="1.6"/><path d="M19 15L32 2L45 15Z" fill="#7E5EFF" stroke="#3D22A8" stroke-width="1.6"/>`;
+    }
+    if (k === 'astronot') {
+      return `<circle cx="32" cy="32" r="28" fill="rgba(165, 232, 255, 0.2)" stroke="#4F8CF7" stroke-width="2.4"/>`;
+    }
+    return '';
+  }
+
+  function halpTamSvg(ifade, kostumId) {
     const mod = ifade || 'mutlu';
+    const kostum = aktifKostumGetir(kostumId);
     const agiz = mod === 'sevinc'
       ? `<path d="M55 72.5Q62 81 69 72.5Z" fill="#E87A7A" stroke="#5A3E2B" stroke-width="2" stroke-linejoin="round"/>`
       : (mod === 'merakli'
@@ -23,6 +142,7 @@
     return `<svg viewBox="0 0 120 132" fill="none" role="img" aria-label="Halp">
       <!-- Yumuşak sticker gölgesi -->
       <ellipse cx="60" cy="122" rx="34" ry="6.5" fill="#E8DEC9" opacity="0.7"/>
+      ${tamKostumArka(kostum)}
 
       <!-- Kapüşon arka kısmı (koyu geometrik mont) -->
       <path d="M27 83C22 76 25 65 34 65H82C89 65 92 75 87 83Z" fill="#464D58" stroke="#30353E" stroke-width="2.8" stroke-linejoin="round"/>
@@ -93,11 +213,13 @@
       <ellipse cx="81.5" cy="70.5" rx="6" ry="3.6" fill="#F99F8F" opacity="0.58"/>
       <circle cx="62" cy="67.5" r="1.4" fill="#D99B78"/>
       ${agiz}
+      ${tamKostumOn(kostum)}
     </svg>`;
   }
 
-  function halpYuzSvg(ifade) {
+  function halpYuzSvg(ifade, kostumId) {
     const mod = ifade || 'mutlu';
+    const kostum = aktifKostumGetir(kostumId);
     const agiz = mod === 'sevinc'
       ? `<path d="M27 42.5Q32 48.5 37 42.5Z" fill="#E87A7A" stroke="#5A3E2B" stroke-width="1.6" stroke-linejoin="round"/>`
       : `<path d="M28 43Q30 45.2 32 43.2Q34 45.2 36 43" stroke="#5A3E2B" stroke-width="1.9" stroke-linecap="round" fill="none"/>`;
@@ -119,11 +241,13 @@
       <ellipse cx="19.5" cy="41.5" rx="3.8" ry="2.3" fill="#F99F8F" opacity="0.6"/>
       <ellipse cx="44.5" cy="41" rx="3.8" ry="2.3" fill="#F99F8F" opacity="0.6"/>
       ${agiz}
+      ${yuzKostumOn(kostum)}
     </svg>`;
   }
 
   global.CocukHalp = {
     ad: 'Halp',
+    aktifKostum: aktifKostumGetir,
     tamSvg: halpTamSvg,
     yuzSvg: halpYuzSvg
   };

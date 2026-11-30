@@ -32,11 +32,33 @@
     } catch (_) {}
   }
 
-  function bildir(veri, degisim) {
+  const GOREV_KEY = 'cocuk_oyun_gunluk_gorev_v1';
+
+  function bugunTarih() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function gunlukYildizKaydet(miktar, oyunId) {
+    if (!oyunId || oyunId === 'gorev') return;
+    try {
+      const tarih = bugunTarih();
+      const ham = localStorage.getItem(GOREV_KEY);
+      let g = ham ? JSON.parse(ham) : null;
+      if (!g || g.tarih !== tarih) {
+        g = { tarih, bolum: 0, yildiz: 0, bilgi: 0, alinan: {} };
+      }
+      g.bolum = (Number(g.bolum) || 0) + 1;
+      g.yildiz = (Number(g.yildiz) || 0) + miktar;
+      localStorage.setItem(GOREV_KEY, JSON.stringify(g));
+    } catch (_) {}
+  }
+
+  function bildir(veri, degisim, oyunId) {
     const bakiye = Math.max(0, veri.toplam - veri.harcanan);
     listeners.forEach((fn) => {
       try {
-        fn(bakiye, degisim, veri.toplam);
+        fn(bakiye, degisim, veri.toplam, oyunId);
       } catch (_) {}
     });
   }
@@ -64,7 +86,8 @@
         veri.oyunlar[oyunId] = (Number(veri.oyunlar[oyunId]) || 0) + eklenen;
       }
       yazVeri(veri);
-      bildir(veri, eklenen);
+      gunlukYildizKaydet(eklenen, oyunId);
+      bildir(veri, eklenen, oyunId);
       return Math.max(0, veri.toplam - veri.harcanan);
     },
 

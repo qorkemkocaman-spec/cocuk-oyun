@@ -79,15 +79,22 @@
   function halpBagla() {
     if (!window.CocukHalp) return;
     const anaSlot = document.getElementById('ana-halp-slot');
-    if (anaSlot) anaSlot.innerHTML = window.CocukHalp.tamSvg('mutlu');
-
     const bilgiIkon = document.getElementById('bilgi-kart-halp-ikon');
-    if (bilgiIkon) bilgiIkon.innerHTML = window.CocukHalp.tamSvg('sevinc');
+
+    function maskotlariCiz() {
+      if (anaSlot) anaSlot.innerHTML = window.CocukHalp.tamSvg('mutlu');
+      if (bilgiIkon) bilgiIkon.innerHTML = window.CocukHalp.tamSvg('sevinc');
+    }
+
+    maskotlariCiz();
+
+    if (window.CocukKostum && typeof window.CocukKostum.dinle === 'function') {
+      window.CocukKostum.dinle(maskotlariCiz);
+    }
 
     const halpBtn = document.getElementById('btn-halp-selam');
     if (halpBtn) {
       halpBtn.addEventListener('click', () => {
-        const ad = window.CocukOyuncu ? window.CocukOyuncu.hitap() : 'Şampiyon';
         if (anaSlot) {
           anaSlot.innerHTML = window.CocukHalp.tamSvg('sevinc');
           setTimeout(() => {

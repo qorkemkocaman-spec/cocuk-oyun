@@ -441,6 +441,16 @@
     KATEGORI_IKON,
 
     yeniBilgi(tercihKategori) {
+      try {
+        const d = new Date();
+        const tarih = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const ham = localStorage.getItem('cocuk_oyun_gunluk_gorev_v1');
+        let g = ham ? JSON.parse(ham) : null;
+        if (!g || g.tarih !== tarih) g = { tarih, bolum: 0, yildiz: 0, bilgi: 0, alinan: {} };
+        g.bilgi = (Number(g.bilgi) || 0) + 1;
+        localStorage.setItem('cocuk_oyun_gunluk_gorev_v1', JSON.stringify(g));
+        if (global.CocukGorev && typeof global.CocukGorev.guncelle === 'function') global.CocukGorev.guncelle();
+      } catch (_) {}
       return sonrakiBilgiGetir(tercihKategori);
     },
 
@@ -453,6 +463,16 @@
         soruyuCiz(true);
       } else {
         bilgiKartiniCiz(true);
+        try {
+          const d = new Date();
+          const tarih = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const ham = localStorage.getItem('cocuk_oyun_gunluk_gorev_v1');
+          let g = ham ? JSON.parse(ham) : null;
+          if (!g || g.tarih !== tarih) g = { tarih, bolum: 0, yildiz: 0, bilgi: 0, alinan: {} };
+          g.bilgi = (Number(g.bilgi) || 0) + 1;
+          localStorage.setItem('cocuk_oyun_gunluk_gorev_v1', JSON.stringify(g));
+          if (global.CocukGorev && typeof global.CocukGorev.guncelle === 'function') global.CocukGorev.guncelle();
+        } catch (_) {}
       }
     },
 

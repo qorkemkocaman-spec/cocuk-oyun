@@ -1864,8 +1864,38 @@
 
     ctx.scale(halp.yon, 1);
 
+    const kostum = (window.CocukHalp && typeof window.CocukHalp.aktifKostum === 'function')
+      ? window.CocukHalp.aktifKostum()
+      : 'klasik';
     const kosu = halp.yerde && Math.abs(halp.vx) > 20 ? Math.sin(halp.kosuFaz) : 0;
     const havada = !halp.yerde;
+
+    /* 0. Arka Kostüm Katmanı (Süper Pelerin / Altın Kanatlar) */
+    if (kostum === 'pelerin') {
+      const dalga = Math.sin(dunyaZaman * 12) * 3 + (havada ? 4 : 0);
+      ctx.fillStyle = '#E63946';
+      ctx.strokeStyle = '#8C1722';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-6, -22);
+      ctx.quadraticCurveTo(-20, -14 + dalga, -22, -4 + dalga);
+      ctx.lineTo(-8, -7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (kostum === 'kanat') {
+      const cirp = Math.sin(dunyaZaman * 14) * 5;
+      ctx.fillStyle = '#FF9F1C';
+      ctx.strokeStyle = '#8F4B00';
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.moveTo(-8, -19);
+      ctx.quadraticCurveTo(-24, -30 + cirp, -22, -16 + cirp * 0.5);
+      ctx.quadraticCurveTo(-18, -10, -8, -12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
 
     /* 1. Bacaklar ve Kırmızı Spor Ayakkabılar */
     const solBacakAci = havada ? -0.45 : kosu * 0.55;
@@ -2008,6 +2038,72 @@
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.arc(2.5, -28.5, 2.8, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+
+    /* 6. Ön Kostüm Katmanı (Gözlük, Taç, Korsan, Sihirbaz, Astronot, Pelerin Yıldızı) */
+    if (kostum === 'gozluk') {
+      yuvarlakKutu(-6.5, -34.5, 8.5, 5.5, 2.2);
+      ctx.fillStyle = '#18B4C9';
+      ctx.fill();
+      ctx.strokeStyle = '#2B3044';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      yuvarlakKutu(3, -34.5, 8.5, 5.5, 2.2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (kostum === 'pelerin') {
+      cizYildiz(2, -16, 4.2, 2, '#FFD43B', '#B87600');
+    } else if (kostum === 'tac') {
+      ctx.fillStyle = '#FFD43B';
+      ctx.strokeStyle = '#9C6500';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-9, -45);
+      ctx.lineTo(-7, -54);
+      ctx.lineTo(-2, -49);
+      ctx.lineTo(1, -56);
+      ctx.lineTo(4, -49);
+      ctx.lineTo(9, -54);
+      ctx.lineTo(11, -45);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (kostum === 'korsan') {
+      ctx.fillStyle = '#2B3044';
+      ctx.strokeStyle = '#151822';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-14, -43);
+      ctx.quadraticCurveTo(0, -58, 15, -43);
+      ctx.quadraticCurveTo(0, -46, -14, -43);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      cizYildiz(1, -48.5, 3.6, 1.7, '#FFD43B', null);
+    } else if (kostum === 'sihirbaz') {
+      ctx.fillStyle = '#6D4AFF';
+      ctx.strokeStyle = '#3D22A8';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(1, -44, 15, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-9, -44.5);
+      ctx.lineTo(0, -61);
+      ctx.lineTo(10, -44.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      cizYildiz(1, -51, 3.2, 1.5, '#FFD43B', null);
+    } else if (kostum === 'astronot') {
+      ctx.beginPath();
+      ctx.arc(0, -34, 16.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(165, 232, 255, 0.25)';
+      ctx.fill();
+      ctx.strokeStyle = '#4F8CF7';
+      ctx.lineWidth = 2.2;
       ctx.stroke();
     }
 

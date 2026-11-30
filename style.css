@@ -520,4 +520,94 @@
   .odul-vitrin-yazi span {
     font-size: 0.92rem;
   }
+
+  .halp-ozellik-serit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Halp'i Giydir & Günlük Mini Görevler Şeridi */
+.halp-ozellik-serit {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.ozellik-kart {
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  border: 2.5px solid #E8DEC9;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.ozellik-kart:active {
+  transform: translateY(2px);
+}
+
+.ozellik-kostum {
+  background: linear-gradient(135deg, #FFF5DB 0%, #FFE7B8 100%);
+  border-color: #F2B84B;
+  box-shadow: 0 5px 0 #DF9F28;
+}
+
+.ozellik-gorev {
+  background: linear-gradient(135deg, #E8FBF4 0%, #D2F5E8 100%);
+  border-color: #4FBF9F;
+  box-shadow: 0 5px 0 #2E9B7D;
+}
+
+.ozellik-ikon {
+  font-size: 1.9rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ozellik-yazi {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ozellik-yazi strong {
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: #2B3044;
+}
+
+.ozellik-yazi span {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #545D73;
+}
+
+.ozellik-sayac {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2px solid #E8DEC9;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #2B3044;
+  white-space: nowrap;
+}
+
+.ozellik-sayac.hazir-odul {
+  background: #FFB703;
+  border-color: #C77C00;
+  color: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  .halp-ozellik-serit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
