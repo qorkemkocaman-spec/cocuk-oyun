@@ -338,7 +338,8 @@
   font-weight: 900;
 }
 
-.btn-bitirdim {
+.btn-bitirdim,
+#btn-ipucu-sayili {
   grid-column: 1 / -1;
   font-size: 1.05rem;
 }
@@ -374,9 +375,130 @@
 .zafer-butonlar { display: flex; flex-direction: column; gap: 8px; }
 .zafer-btn { min-height: 58px; width: 100%; font-size: 1rem; }
 
+/* Kategori Sekmeleri (Boyama Sayfaları / Sayı ile Boya) */
+.mod-sekmeler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mod-sekme {
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 18px;
+  border: 2.5px solid #F7B5CE;
+  background: #FFFFFF;
+  color: #7A2348;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #F7B5CE;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.mod-sekme.secili {
+  background: linear-gradient(180deg, #FF70A6, #E84384);
+  border-color: #C22564;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #C22564;
+}
+.mod-sekme:active { transform: translateY(2px); }
+
+.sablon-kart { position: relative; }
+.sablon-rozet {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #FFF3BF;
+  border: 2px solid #F59F00;
+  color: #8A4B00;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  z-index: 2;
+}
+.sablon-rozet.sayili {
+  background: #E0F2FE;
+  border-color: #0284C7;
+  color: #0369A1;
+}
+
+.sayili-ilerleme {
+  background: #E0F2FE;
+  border: 2.5px solid #38BDF8;
+  color: #0369A1;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.sayili-ilerleme.gizli,
+.arac-serit.gizli,
+.aksiyon-btn.gizli { display: none; }
+
+/* Sayı ile Boya Numaralı Palet & Etiketler */
+.renk-palet.sayili-palet {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.renk-btn.sayili-btn {
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+}
+.renk-sayi-rozet {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1F2438;
+  border: 2px solid #2B3044;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.renk-btn.sayili-tamam {
+  opacity: 0.45;
+}
+.renk-btn.nabiz {
+  animation: renkNabiz 0.45s ease 2;
+}
+@keyframes renkNabiz {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); box-shadow: 0 0 0 4px #FFD43B, 0 0 0 7px #2B3044; }
+}
+
+.svg-katman text.sayi-etiket {
+  font-family: ui-rounded, system-ui, sans-serif;
+  font-weight: 900;
+  fill: #2B3044;
+  pointer-events: none;
+  user-select: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: #FFFFFF;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: opacity 0.2s ease;
+}
+.svg-katman text.sayi-etiket.gizle { opacity: 0; }
+.svg-katman .hedef-parla {
+  filter: drop-shadow(0 0 6px #FFD43B);
+}
+
 @media (min-width: 720px) {
   .sablon-izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .renk-palet { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .renk-palet.sayili-palet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .renk-btn { min-width: 56px; }
   .cikartma-serit { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
@@ -386,4 +508,13 @@
   .oyun-baslik .baslik-ek { display: none; }
   .btn-etiket { display: none; }
   .cikartma-serit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mod-sekme { font-size: 0.82rem; padding: 6px; }
+  .oyun-ust-bar { gap: 4px; }
+  .oyun-ust-bar .ust-bar-sol, .oyun-ust-bar .ust-bar-sag { gap: 4px; }
+  .bolum-rozet { max-width: 112px; overflow: hidden; text-overflow: ellipsis; padding: 6px 8px; font-size: 0.78rem; }
+  .sayili-ilerleme { padding: 5px 8px; font-size: 0.78rem; }
+  .kaydet-btn { padding: 0 10px; min-width: 48px; }
+  .renk-palet.sayili-palet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .renk-palet.sayili-palet .renk-btn.sayili-btn { min-width: 56px; min-height: 58px; padding: 4px; }
 }
+

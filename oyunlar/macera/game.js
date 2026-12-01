@@ -581,7 +581,14 @@
     btnZaferDinle: document.getElementById('btn-zafer-bilgi-dinle'),
     btnZaferSonraki: document.getElementById('btn-zafer-sonraki'),
     btnZaferTekrar: document.getElementById('btn-zafer-tekrar'),
-    btnZaferHarita: document.getElementById('btn-zafer-harita')
+    btnZaferHarita: document.getElementById('btn-zafer-harita'),
+    quizKatman: document.getElementById('mac-quiz-katman'),
+    quizKategori: document.getElementById('mac-quiz-kategori'),
+    quizOdul: document.getElementById('mac-quiz-odul'),
+    quizGorsel: document.getElementById('mac-quiz-gorsel'),
+    quizSoru: document.getElementById('mac-quiz-soru'),
+    quizSecenekler: document.getElementById('mac-quiz-secenekler'),
+    quizGeri: document.getElementById('mac-quiz-geri')
   };
 
   const ctx = dom.canvas.getContext('2d');
@@ -603,6 +610,10 @@
   let alinanAltin = 0;
   let kameraX = 0;
   let dunyaZaman = 0;
+  let quizAcik = false;
+  let bolumQuizSayisi = 0;
+  let bolumDogruQuiz = 0;
+  let quizSayac = 0;
 
   /* Halp Karakter Durumu */
   const halp = {
@@ -918,6 +929,9 @@
     ucanYazilar = [];
     zaferAnimasyon = false;
     zaferSure = 0;
+    quizAcik = false;
+    bolumQuizSayisi = 0;
+    bolumDogruQuiz = 0;
 
     halp.x = 252;
     halp.y = GROUND_Y - halp.h;
@@ -943,11 +957,12 @@
     dom.ekranHarita.classList.add('gizli');
     dom.ekranOyun.classList.remove('gizli');
     dom.zaferKatman.classList.add('gizli');
+    if (dom.quizKatman) dom.quizKatman.classList.add('gizli');
     dom.bolumRozet.textContent = seviye.boss ? `Bölüm ${aktifBolumNo} 👑` : `Bölüm ${aktifBolumNo}`;
 
     const girisYazi = seviye.boss
       ? `👑 Final Bölümü ${oyuncuAd()}! Sonda ${seviye.boss.ad} bekliyor — kafasına 3 kez zıpla!`
-      : `Bölüm ${aktifBolumNo} başlıyor ${oyuncuAd()}! Koş, zıpla ve yıldızlı bayrağa ulaş!`;
+      : `Bölüm ${aktifBolumNo} başlıyor ${oyuncuAd()}! Altın ? bilgi kutularına vur, soruyu bil ve güç kazan!`;
     balonGuncelle(girisYazi, 'normal', 'mutlu');
     if (window.CocukSes) window.CocukSes.halpKonus('basla');
 
@@ -955,7 +970,7 @@
     dom.sureMetin.textContent = '00:00';
     if (sureTimer) clearInterval(sureTimer);
     sureTimer = setInterval(() => {
-      if (oyunCalisiyor && !zaferAnimasyon) {
+      if (oyunCalisiyor && !zaferAnimasyon && !quizAcik) {
         gecenSaniye++;
         dom.sureMetin.textContent = sureBicimle(gecenSaniye);
       }
@@ -1013,49 +1028,220 @@
     return liste;
   }
 
+  /* ========================================================================
+     EĞLENİRKEN ÖĞRETEN SİHİRLİ ? BİLGİ KUTULARI (4–8 YAŞ MÜFREDATI)
+     ======================================================================== */
+  const SABIT_SORULAR_W1 = [
+    { kat: '🔤 Harf Kutusu', gorsel: '🍎 ELMA', soru: '“Elma” kelimesi hangi harfle başlar?', sec: ['E', 'M', 'A'], dogru: 0 },
+    { kat: '🔤 Harf Kutusu', gorsel: '🐱 KEDİ', soru: '“Kedi” kelimesi hangi harfle başlar?', sec: ['T', 'K', 'D'], dogru: 1 },
+    { kat: '🔺 Şekil Kutusu', gorsel: '🔺', soru: 'Üçgenin kaç tane kenarı vardır?', sec: ['3', '4', '5'], dogru: 0 },
+    { kat: '🔺 Şekil Kutusu', gorsel: '🟥', soru: 'Karenin kaç tane köşesi vardır?', sec: ['2', '3', '4'], dogru: 2 },
+    { kat: '🎨 Renk Kutusu', gorsel: '🟡 + 🔵 = ?', soru: 'Sarı ile Mavi karışınca hangi renk olur?', sec: ['Mor', 'Yeşil', 'Turuncu'], dogru: 1 },
+    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🐱 CAT', soru: 'İngilizce “Cat” hangi hayvandır?', sec: ['Kedi', 'Köpek', 'Kuş'], dogru: 0 },
+    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🍎 APPLE', soru: 'İngilizce “Apple” ne demektir?', sec: ['Muz', 'Armut', 'Elma'], dogru: 2 },
+    { kat: '🌿 Doğa Kutusu', gorsel: '🐟', soru: 'Balıklar nerede yaşar?', sec: ['Suda', 'Ağaçta', 'Çölde'], dogru: 0 }
+  ];
+
+  const SABIT_SORULAR_W2 = [
+    { kat: '🎨 Renk Kutusu', gorsel: '🔴 + 🟡 = ?', soru: 'Kırmızı ile Sarı karışınca hangi renk olur?', sec: ['Turuncu', 'Mavi', 'Yeşil'], dogru: 0 },
+    { kat: '🎨 Renk Kutusu', gorsel: '🔴 + 🔵 = ?', soru: 'Kırmızı ile Mavi karışınca hangi renk olur?', sec: ['Yeşil', 'Mor', 'Sarı'], dogru: 1 },
+    { kat: '❄️ Mevsim Kutusu', gorsel: '⛄', soru: 'Kardan adam hangi mevsimde yapılır?', sec: ['Yaz', 'İlkbahar', 'Kış'], dogru: 2 },
+    { kat: '🐝 Doğa Kutusu', gorsel: '🐝', soru: 'Çalışkan arılar bizim için ne yapar?', sec: ['Bal', 'Süt', 'Yumurta'], dogru: 0 },
+    { kat: '👏 Hece Kutusu', gorsel: '🚗 A - RA - BA', soru: '“Araba” kelimesi kaç hecelidir?', sec: ['2', '3', '4'], dogru: 1 },
+    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '☀️ SUN', soru: 'İngilizce “Sun” ne demektir?', sec: ['Ay', 'Yıldız', 'Güneş'], dogru: 2 },
+    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🔵 BLUE', soru: 'İngilizce “Blue” hangi renktir?', sec: ['Mavi', 'Kırmızı', 'Sarı'], dogru: 0 },
+    { kat: '🧩 Örüntü Kutusu', gorsel: '🔴 🔵 🔴 🔵 ?', soru: 'Sırada hangi renk gelmelidir?', sec: ['🔵 Mavi', '🔴 Kırmızı', '🟢 Yeşil'], dogru: 1 }
+  ];
+
+  const SABIT_SORULAR_W3 = [
+    { kat: '🪐 Uzay Kutusu', gorsel: '🔴 🪐', soru: 'Kızıl Gezegen olarak bilinen gezegen hangisidir?', sec: ['Mars', 'Satürn', 'Ay'], dogru: 0 },
+    { kat: '🪐 Uzay Kutusu', gorsel: '🪐', soru: 'Etrafında parlak halkaları olan dev gezegen hangisidir?', sec: ['Merkür', 'Satürn', 'Venüs'], dogru: 1 },
+    { kat: '♻️ Doğa Kutusu', gorsel: '📰 📦', soru: 'Eski defter ve gazeteler hangi geri dönüşüm kutusuna atılır?', sec: ['Cam', 'Plastik', 'Kağıt'], dogru: 2 },
+    { kat: '⏰ Saat Kutusu', gorsel: '🕒', soru: 'Bir gün toplam kaç saattir?', sec: ['12', '24', '60'], dogru: 1 },
+    { kat: '✖️ Çarpma Kutusu', gorsel: '⭐⭐ + ⭐⭐ + ⭐⭐', soru: '3 tane 2 (3 × 2) kaç eder?', sec: ['5', '6', '8'], dogru: 1 },
+    { kat: '✖️ Çarpma Kutusu', gorsel: '🍎🍎🍎 + 🍎🍎🍎', soru: '2 tane 3 (2 × 3) kaç eder?', sec: ['6', '5', '9'], dogru: 0 },
+    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🌳 TREE', soru: 'İngilizce “Tree” ne demektir?', sec: ['Çiçek', 'Ağaç', 'Kitap'], dogru: 1 },
+    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '📚 BOOK', soru: 'İngilizce “Book” ne demektir?', sec: ['Kalem', 'Araba', 'Kitap'], dogru: 2 }
+  ];
+
+  function egiticiSoruUret() {
+    const dIdx = DUNYALAR.indexOf(bolumDunyasi(aktifBolumNo));
+    quizSayac++;
+
+    /* Her 2 sorudan biri canlı görsel matematik, diğeri çok yönlü bilgi sorusu */
+    if (quizSayac % 2 === 1) {
+      if (dIdx === 0) {
+        const a = 1 + ((aktifBolumNo + quizSayac) % 4);
+        const b = 1 + ((aktifBolumNo * 2 + quizSayac) % 4);
+        const top = a + b;
+        const ikonlar = ['🍎', '⭐', '🍓', '🎈'];
+        const ik = ikonlar[(aktifBolumNo + quizSayac) % ikonlar.length];
+        const sec = [String(top), String(top + 1), String(Math.max(1, top - 1))];
+        const sira = [0, 1, 2].sort(() => Math.random() - 0.5);
+        return {
+          kat: '🧮 Matematik Kutusu',
+          gorsel: `${ik.repeat(a)} + ${ik.repeat(b)} = ?`,
+          soru: `Toplam kaç tane var? (${a} + ${b})`,
+          sec: sira.map((i) => sec[i]),
+          dogru: sira.indexOf(0)
+        };
+      }
+      if (dIdx === 1) {
+        const cikarmaMi = quizSayac % 4 === 3;
+        const a = cikarmaMi ? (6 + (quizSayac % 5)) : (3 + (quizSayac % 6));
+        const b = cikarmaMi ? (2 + (aktifBolumNo % 4)) : (2 + (aktifBolumNo % 5));
+        const cev = cikarmaMi ? (a - b) : (a + b);
+        const sec = [String(cev), String(cev + 2), String(Math.max(1, cev - 1))];
+        const sira = [0, 1, 2].sort(() => Math.random() - 0.5);
+        return {
+          kat: '🧮 İşlem Kutusu',
+          gorsel: cikarmaMi ? `${a} − ${b} = ?` : `${a} + ${b} = ?`,
+          soru: 'Doğru sonucu seç, süper gücü kap!',
+          sec: sira.map((i) => sec[i]),
+          dogru: sira.indexOf(0)
+        };
+      }
+      const a = 7 + (quizSayac % 8);
+      const b = 3 + (aktifBolumNo % 6);
+      const cikarmaMi = quizSayac % 4 === 3;
+      const cev = cikarmaMi ? (a - b) : (a + b);
+      const sec = [String(cev), String(cev + 1), String(Math.max(1, cev - 2))];
+      const sira = [0, 1, 2].sort(() => Math.random() - 0.5);
+      return {
+        kat: '🧮 Zeka Kutusu',
+        gorsel: cikarmaMi ? `${a} − ${b} = ?` : `${a} + ${b} = ?`,
+        soru: 'İşlemi çöz ve hazineyi aç!',
+        sec: sira.map((i) => sec[i]),
+        dogru: sira.indexOf(0)
+      };
+    }
+
+    const havuz = dIdx === 0 ? SABIT_SORULAR_W1 : (dIdx === 1 ? SABIT_SORULAR_W2 : SABIT_SORULAR_W3);
+    return havuz[(aktifBolumNo + quizSayac) % havuz.length];
+  }
+
+  function kutuOdulEtiketi(odul) {
+    if (odul === 'mantar') return 'Ödül: 🍄 Süper Mantar';
+    if (odul === 'hiz') return 'Ödül: 🌟 Hız Yıldızı';
+    if (odul === 'kalkan') return 'Ödül: 🛡️ Süper Kalkan';
+    if (odul === 'kalp') return 'Ödül: ❤️ +1 Can';
+    return 'Ödül: ⭐ +3 Yıldız';
+  }
+
+  function kutuOdulunuVer(blok, quizBonus) {
+    sesKutu();
+    parcacikSac(blok.x + blok.w / 2, blok.y, '#FFD166', 14);
+    if (quizBonus) {
+      alinanAltin += 2;
+      toplamAltin += 2;
+    }
+
+    if (blok.odul === 'mantar') {
+      seviye.gucler.push({
+        tip: 'mantar', x: blok.x + 6, y: blok.y - 30, w: 28, h: 28,
+        vx: 85, vy: -180, alindi: false
+      });
+      sesKalkan();
+      yaziUcur(blok.x + 20, blok.y - 12, '🍄 Süper Mantar!', '#E63946');
+      balonGuncelle('Doğru bildin! Süper Mantar çıktı — onu yakala ve Dev Halp ol!', 'basari', 'sevinc');
+    } else if (blok.odul === 'hiz') {
+      seviye.gucler.push({
+        tip: 'hiz', x: blok.x + 6, y: blok.y - 32, w: 28, h: 28,
+        vx: 105, vy: -240, alindi: false
+      });
+      sesKalkan();
+      yaziUcur(blok.x + 20, blok.y - 12, '🌟 Hız Yıldızı!', '#FFB703');
+      balonGuncelle('Harika cevap! Gökkuşağı Hız Yıldızı çıktı, yakala!', 'basari', 'sevinc');
+    } else if (blok.odul === 'kalkan') {
+      halp.kalkan = true;
+      sesKalkan();
+      yaziUcur(blok.x + 20, blok.y - 10, '🛡️ Süper Kalkan!', '#38BDF8');
+      balonGuncelle('Süper cevap! Süper Kalkan kazandın, artık çok güçlüsün!', 'basari', 'sevinc');
+    } else if (blok.odul === 'kalp' && halp.kalp < 3) {
+      halp.kalp = Math.min(3, halp.kalp + 1);
+      sesKalkan();
+      yaziUcur(blok.x + 20, blok.y - 10, '❤️ +1 Can!', '#EF4444');
+      balonGuncelle('Doğru bildin! Gizli kutudan ekstra can çıktı!', 'basari', 'sevinc');
+    } else {
+      alinanAltin += 3;
+      toplamAltin += 3;
+      sesAltin();
+      yaziUcur(blok.x + 20, blok.y - 10, quizBonus ? '+5 ⭐' : '+3 ⭐', '#FFB703');
+      balonGuncelle('Soru kutusundan altın yıldızlar fırladı!', 'basari', 'sevinc');
+    }
+    halp.ifade = 'sevinc';
+    halp.ifadeSure = 0.9;
+    hudGuncelle();
+  }
+
+  function bilgiKutusuAc(blok) {
+    if (!dom.quizKatman) {
+      kutuOdulunuVer(blok, false);
+      return;
+    }
+    quizAcik = true;
+    bolumQuizSayisi++;
+    girisSifirla();
+    halp.vx = 0;
+
+    const q = egiticiSoruUret();
+    dom.quizKategori.textContent = q.kat;
+    dom.quizOdul.textContent = kutuOdulEtiketi(blok.odul);
+    dom.quizGorsel.textContent = q.gorsel;
+    dom.quizSoru.textContent = q.soru;
+    dom.quizGeri.textContent = 'Doğru cevabı seç, sürpriz ödülü hemen aç!';
+    dom.quizSecenekler.innerHTML = '';
+
+    let cozuldu = false;
+    q.sec.forEach((metin, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mac-quiz-btn';
+      btn.dataset.dogru = idx === q.dogru ? '1' : '0';
+      btn.textContent = metin;
+      btn.addEventListener('click', () => {
+        if (cozuldu) return;
+        if (idx === q.dogru) {
+          cozuldu = true;
+          bolumDogruQuiz++;
+          btn.classList.add('dogru');
+          dom.quizGeri.textContent = '🎉 Harikasın! Doğru cevap! Ödülün açılıyor...';
+          if (window.CocukSes) {
+            window.CocukSes.yerlestir();
+            window.CocukSes.halpKonus('quiz_dogru');
+          }
+          setTimeout(() => {
+            dom.quizKatman.classList.add('gizli');
+            quizAcik = false;
+            sonZaman = performance.now();
+            kutuOdulunuVer(blok, true);
+          }, 560);
+        } else {
+          btn.classList.add('elendi');
+          dom.quizGeri.textContent = '💡 Neredeyse! Bir daha düşünelim, diğer seçeneğe bak!';
+          if (window.CocukSes) {
+            window.CocukSes.nazikUyari();
+            window.CocukSes.halpKonus('quiz_tekrar');
+          }
+        }
+      });
+      dom.quizSecenekler.appendChild(btn);
+    });
+
+    dom.quizKatman.classList.remove('gizli');
+    if (window.CocukSes) window.CocukSes.ipucu();
+  }
+
   function kutuVuruldu(blok) {
     blok.ziplamaY = -10;
     if (blok.tip === 'soru' && !blok.kullanildi) {
       blok.kullanildi = true;
-      sesKutu();
-      parcacikSac(blok.x + blok.w / 2, blok.y, '#FFD166', 12);
-
-      if (blok.odul === 'mantar') {
-        seviye.gucler.push({
-          tip: 'mantar', x: blok.x + 6, y: blok.y - 30, w: 28, h: 28,
-          vx: 85, vy: -180, alindi: false
-        });
-        sesKalkan();
-        yaziUcur(blok.x + 20, blok.y - 12, '🍄 Süper Mantar!', '#E63946');
-        balonGuncelle('Süper Mantar çıktı! Onu yakala ve Dev Halp ol!', 'basari', 'sevinc');
-      } else if (blok.odul === 'hiz') {
-        seviye.gucler.push({
-          tip: 'hiz', x: blok.x + 6, y: blok.y - 32, w: 28, h: 28,
-          vx: 105, vy: -240, alindi: false
-        });
-        sesKalkan();
-        yaziUcur(blok.x + 20, blok.y - 12, '🌟 Hız Yıldızı!', '#FFB703');
-        balonGuncelle('Gökkuşağı Hız Yıldızı çıktı! Yakalarsan süper hızlı olursun!', 'basari', 'sevinc');
-      } else if (blok.odul === 'kalkan') {
-        halp.kalkan = true;
-        sesKalkan();
-        yaziUcur(blok.x + 20, blok.y - 10, '🛡️ Süper Kalkan!', '#38BDF8');
-        balonGuncelle('Harika! Süper Kalkan kazandın, artık çok güçlüsün!', 'basari', 'sevinc');
-      } else if (blok.odul === 'kalp' && halp.kalp < 3) {
-        halp.kalp = Math.min(3, halp.kalp + 1);
-        sesKalkan();
-        yaziUcur(blok.x + 20, blok.y - 10, '❤️ +1 Can!', '#EF4444');
-        balonGuncelle('Süper! Gizli kutudan ekstra can çıktı!', 'basari', 'sevinc');
+      /* Her bölümde ilk 2 altın ? kutusu eğitici Sihirli Bilgi Kutusu açar! */
+      if (bolumQuizSayisi < 2) {
+        bilgiKutusuAc(blok);
       } else {
-        alinanAltin += 3;
-        toplamAltin += 3;
-        sesAltin();
-        yaziUcur(blok.x + 20, blok.y - 10, '+3 ⭐', '#FFB703');
-        balonGuncelle('Soru kutusundan 3 altın yıldız fırladı!', 'basari', 'sevinc');
+        kutuOdulunuVer(blok, false);
       }
-      halp.ifade = 'sevinc';
-      halp.ifadeSure = 0.8;
-      hudGuncelle();
     } else if (blok.tip === 'tugla') {
       tonCal(210, 140, 0.08, 'square', 0.06, 0);
     }
@@ -1164,7 +1350,9 @@
 
     dom.zaferYildizlar.innerHTML = yildizSvg(kazanilan >= 1) + yildizSvg(kazanilan >= 2) + yildizSvg(kazanilan >= 3);
     dom.zaferBaslik.textContent = `Harikasın, ${oyuncuAd()}!`;
-    dom.zaferSureOzet.textContent = `⏱ ${sureBicimle(gecenSaniye)} • ⭐ ${alinanAltin} Altın Yıldız`;
+    dom.zaferSureOzet.textContent = bolumDogruQuiz > 0
+      ? `⏱ ${sureBicimle(gecenSaniye)} • ⭐ ${alinanAltin} Altın • 🧠 ${bolumDogruQuiz} Bilgi`
+      : `⏱ ${sureBicimle(gecenSaniye)} • ⭐ ${alinanAltin} Altın Yıldız`;
 
     if (yeniAcilanDunya) {
       dom.zaferAlt.textContent = `🎉 Yeni Dünya Açıldı: ${yeniAcilanDunya.ad}! (+${kazanilan} Yıldız)`;
@@ -2527,7 +2715,7 @@
     if (!oyunCalisiyor) return;
     const dt = Math.min(0.035, Math.max(0.001, (simdi - sonZaman) / 1000));
     sonZaman = simdi;
-    if (!rehberAcikMi()) {
+    if (!rehberAcikMi() && !quizAcik) {
       guncelle(dt);
     }
     cizSahne();
@@ -2769,6 +2957,12 @@
       if (seviye && seviye.boss && oyunCalisiyor) {
         halp.x = seviye.boss.minX - 20;
         halp.y = GROUND_Y - halp.h;
+      }
+    },
+    quizAcTest: () => {
+      if (seviye && oyunCalisiyor) {
+        const b = seviye.bloklar.find((x) => x.tip === 'soru' && !x.kullanildi);
+        if (b) kutuVuruldu(b);
       }
     },
     bayragaGotur: () => {

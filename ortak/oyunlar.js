@@ -423,7 +423,7 @@
     {
       id: 'macera',
       ad: 'Halp’in Macerası',
-      aciklama: '60 bölümlü Mario tarzı platform macerası! Halp ile koş, zıpla, soru kutularına vur ve bayrağa ulaş!',
+      aciklama: '60 bölümlü eğitici Mario tarzı macera! ? bilgi kutularını çöz, Süper Mantar ve Hız Yıldızı kap, bayrağa ulaş!',
       yol: './oyunlar/macera/index.html',
       yas: '4–8 Yaş',
       zorlukSeviyesi: 2,
@@ -490,11 +490,11 @@
     {
       id: 'boyama',
       ad: 'Boyama ve Çizim Defteri',
-      aciklama: '12 boyama sayfası, serbest parmak çizimi, sevimli çıkartmalar ve resmi kaydetme!',
+      aciklama: '20 detaylı boyama sayfası, 6 Sayı ile Boya bulmacası, serbest parmak çizimi, çıkartmalar ve kayıt!',
       yol: './oyunlar/boyama/index.html',
       yas: '4–8 Yaş',
       zorlukSeviyesi: 1,
-      zorlukEtiketi: '12 Sayfa • Çizim • ✨',
+      zorlukEtiketi: '20 Sayfa • Sayı ile Boya',
       temaRengi: '#FF5C93',
       temaZemin: '#FFF0F6',
       onizlemeSvg: `

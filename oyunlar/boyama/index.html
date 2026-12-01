@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Halp'in Boyama Defteri — Halp</title>
-  <meta name="description" content="4-8 yaş çocuklar için 12 boyama sayfası, serbest parmak çizimi, çıkartmalar ve resim kaydetme!">
+  <title>Halp'in Boyama ve Sayı ile Boyama Defteri — Halp</title>
+  <meta name="description" content="4-8 yaş çocuklar için 20 detaylı boyama sayfası, 6 Sayı ile Boya bulmacası, serbest parmak çizimi, çıkartmalar ve resim kaydetme!">
   <meta name="theme-color" content="#FF6B9D">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Halp'in Boyama Defteri — Halp">
-  <meta property="og:description" content="Hayvanları, uzayı, araçları ve Halp'i boya, serbest çizim yap ve çıkartmalar ekle!">
+  <meta property="og:title" content="Halp'in Boyama ve Sayı ile Boyama Defteri — Halp">
+  <meta property="og:description" content="Detaylı şato, korsan gemisi, tekboynuz, denizaltı boya; Sayı ile Boya oyna, serbest çiz ve kaydet!">
   <meta property="og:image" content="../../gorseller/halp-og.png">
 
   <link rel="manifest" href="../../manifest.json">
@@ -20,7 +20,7 @@
 <body data-oyun-id="boyama">
   <div class="boy-kabuk">
     <!-- ====================================================================
-         EKRAN 1: BOYAMA SAYFASI SEÇİMİ (12 SAYFA + SERBEST DEFTER)
+         EKRAN 1: BOYAMA SAYFASI & SAYI İLE BOYA SEÇİMİ
          ==================================================================== -->
     <div id="ekran-harita" class="ekran-gorunum">
       <header class="ust-bar" aria-label="Boyama Defteri üst menüsü">
@@ -52,9 +52,17 @@
         <section class="kurulum-kart" aria-label="Boyama Defteri başlangıç">
           <div class="kurulum-ust-satir">
             <span class="kurulum-selam" id="harita-selam">Hoş geldin!</span>
-            <span class="tamam-ozet" id="boyama-ozet">🎨 0 / 12 Tamamlandı</span>
+            <span class="tamam-ozet" id="boyama-ozet">🎨 0 / 26 Tamamlandı</span>
           </div>
-          <p class="kurulum-alt-yazi">Boyamak istediğin resmi seç ya da boş sayfada özgürce çiz!</p>
+          <p class="kurulum-alt-yazi">Detaylı boyama sayfalarını renklendir, <strong>Sayı ile Boya</strong> oyna ya da boş sayfada özgürce çiz!</p>
+          <div class="mod-sekmeler" role="tablist" aria-label="Boyama kategorileri">
+            <button type="button" id="sekme-serbest" class="mod-sekme secili" role="tab" aria-selected="true" data-sekme="serbest">
+              <span>🎨 Boyama Sayfaları (20)</span>
+            </button>
+            <button type="button" id="sekme-sayili" class="mod-sekme" role="tab" aria-selected="false" data-sekme="sayili">
+              <span>🔢 Sayı ile Boya (6)</span>
+            </button>
+          </div>
           <button type="button" id="btn-serbest-cizim" class="ikon-btn renkli-turkuaz serbest-btn">
             <span>🖌️ Boş Sayfada Serbest Çizim Yap</span>
           </button>
@@ -65,7 +73,7 @@
     </div>
 
     <!-- ====================================================================
-         EKRAN 2: BOYAMA VE ÇİZİM ATÖLYESİ
+         EKRAN 2: BOYAMA VE SAYI İLE BOYAMA ATÖLYESİ
          ==================================================================== -->
     <div id="ekran-oyun" class="ekran-gorunum gizli">
       <header class="ust-bar oyun-ust-bar" aria-label="Boyama atölyesi üst çubuğu">
@@ -76,10 +84,11 @@
             </svg>
             <span class="btn-etiket">Sayfalar</span>
           </button>
-          <div id="oyun-sayfa-rozet" class="bolum-rozet">🦁 Aslan</div>
+          <div id="oyun-sayfa-rozet" class="bolum-rozet">🏰 Masal Şatosu</div>
         </div>
 
         <div class="ust-bar-sag">
+          <div id="sayili-ilerleme" class="sayili-ilerleme gizli" aria-live="polite">0 / 18</div>
           <button type="button" id="btn-kaydet" class="ikon-btn kaydet-btn" aria-label="Resmi telefona kaydet">
             <span>📸</span>
             <span class="btn-etiket">Kaydet</span>
@@ -99,8 +108,8 @@
       </div>
 
       <main class="boy-alan">
-        <!-- Araç Seçici: Kova / Fırça / Çıkartma / Silgi -->
-        <div class="arac-serit" role="group" aria-label="Çizim araçları">
+        <!-- Araç Seçici: Kova / Fırça / Çıkartma / Silgi (Sayı ile Boya modunda gizlenir) -->
+        <div id="arac-serit" class="arac-serit" role="group" aria-label="Çizim araçları">
           <button type="button" class="arac-btn secili" data-arac="kova" aria-label="Dokunarak boya kovası">
             <span aria-hidden="true">🪣</span>
             <span>Boya</span>
@@ -119,16 +128,16 @@
           </button>
         </div>
 
-        <!-- Alt Araç Seçenekleri: Çıkartma Seçici (sadece çıkartma modunda görünür) -->
+        <!-- Alt Araç Seçenekleri: Çıkartma Seçici -->
         <div id="cikartma-serit" class="cikartma-serit gizli" role="group" aria-label="Çıkartma seçimi"></div>
 
-        <!-- Boyama Tuvali (SVG Boyama Katmanı + Serbest Fırça/Çıkartma Canvas Katmanı) -->
+        <!-- Boyama Tuvali -->
         <section class="tuval-kutu" id="tuval-kutu" aria-label="Boyama ve çizim alanı">
           <div id="svg-katman" class="svg-katman"></div>
           <canvas id="cizim-canvas" class="cizim-canvas" width="640" height="480"></canvas>
         </section>
 
-        <!-- 12 Canlı Boya Rengi Paleti -->
+        <!-- Renk Paleti (Serbest modda 12 renk, Sayı ile Boya modunda 1-6 numaralı renkler) -->
         <div id="renk-palet" class="renk-palet" role="group" aria-label="Renk paleti"></div>
 
         <!-- Alt Aksiyonlar -->
@@ -138,6 +147,9 @@
           </button>
           <button type="button" id="btn-temizle" class="ikon-btn aksiyon-btn" aria-label="Sayfayı temizle">
             <span>🗑️ Temizle</span>
+          </button>
+          <button type="button" id="btn-ipucu-sayili" class="ikon-btn renkli-altin aksiyon-btn gizli" aria-label="Halp'e Sor ipucu">
+            <span>💡 Halp’e Sor</span>
           </button>
           <button type="button" id="btn-bitirdim" class="ikon-btn renkli-turkuaz aksiyon-btn btn-bitirdim" aria-label="Resmi tamamladım, yıldız kazan">
             <span>⭐ Resmi Tamamladım!</span>
@@ -150,7 +162,7 @@
   <!-- Kutlama Modalı -->
   <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
     <div class="zafer-kart">
-      <div class="zafer-ikon" aria-hidden="true">🎨⭐⭐</div>
+      <div class="zafer-ikon" aria-hidden="true">🎨⭐⭐⭐</div>
       <h2 id="zafer-baslik">Harika Bir Ressamsın!</h2>
       <p id="zafer-alt" class="zafer-alt">Resmin muhteşem oldu! +2 Yıldız Kazandın!</p>
       <div class="zafer-butonlar">
@@ -158,10 +170,10 @@
           <span>📸 Resmi Kaydet</span>
         </button>
         <button type="button" id="btn-zafer-yeni" class="ikon-btn renkli-turuncu zafer-btn">
-          <span>🎨 Başka Resim Seç</span>
+          <span>🎨 Yeni Resim</span>
         </button>
         <button type="button" id="btn-zafer-devam" class="ikon-btn zafer-btn">
-          <span>Boyamaya Devam Et</span>
+          <span>🖌️ Devam Et</span>
         </button>
       </div>
     </div>
@@ -171,12 +183,12 @@
   <script src="../../ortak/yildiz.js"></script>
   <script src="../../ortak/oyuncu.js"></script>
   <script src="../../ortak/halp.js"></script>
-  <script src="../../ortak/konfeti.js"></script>
   <script src="../../ortak/bilgi.js"></script>
   <script src="../../ortak/oduller.js"></script>
+  <script src="../../ortak/konfeti.js"></script>
   <script src="../../ortak/ekran.js"></script>
-  <script src="../../ortak/pwa.js"></script>
   <script src="../../ortak/rehber.js"></script>
+  <script src="../../ortak/pwa.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
