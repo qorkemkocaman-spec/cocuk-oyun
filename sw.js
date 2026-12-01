@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v31';
+const CACHE_NAME = 'halp-v32';
 
 const PRECACHE_URLS = [
   './',
@@ -126,7 +126,13 @@ const PRECACHE_URLS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => Promise.allSettled(
+        PRECACHE_URLS.map((url) =>
+          fetch(url, { cache: 'no-cache' })
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -143,7 +149,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/* Network-First: önce ağdan en güncel dosyayı al, erişilemezse önbellekten sun */
+/* Network-First: HTML/CSS/JS için HTTP önbelleğini atlayıp en güncel dosyayı al, çevrimdışıysa önbellekten sun */
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -151,8 +157,16 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const kodVeyaSayfa = request.mode === 'navigate'
+    || /\.(html|js|css|json)$/i.test(url.pathname)
+    || url.pathname.endsWith('/');
+
+  const agIstegi = kodVeyaSayfa
+    ? fetch(request, { cache: 'no-cache' })
+    : fetch(request);
+
   event.respondWith(
-    fetch(request)
+    agIstegi
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
           const responseToCache = networkResponse.clone();
