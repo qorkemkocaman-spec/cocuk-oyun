@@ -28,8 +28,8 @@
 
 @media (max-width: 520px) {
   .marka-banner-img {
-    height: 54px;
-    max-width: 158px;
+    height: 48px;
+    max-width: 132px;
   }
 }
 
@@ -292,7 +292,11 @@
 @media (max-width: 480px) {
   .ust-bar {
     padding: 8px 10px;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .ust-bar-sag {
+    gap: 6px;
   }
 
   .marka-logo {

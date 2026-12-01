@@ -141,52 +141,53 @@
       .kostum-katman {
         position: fixed; inset: 0; background: rgba(24, 30, 52, 0.62);
         backdrop-filter: blur(4px); display: flex; align-items: center;
-        justify-content: center; padding: 10px; z-index: 70;
+        justify-content: center; padding: 10px; z-index: 70; overflow: hidden;
       }
       .kostum-katman.gizli { display: none; }
       .kostum-kart {
-        width: 100%; max-width: 640px; max-height: 94dvh; overflow-y: auto;
+        width: 100%; max-width: 640px; max-height: 94dvh; overflow-y: auto; overflow-x: hidden;
         background: #FFFDF7; border: 3px solid #FFB74D; border-radius: 26px;
         box-shadow: 0 18px 42px rgba(24, 30, 52, 0.34); padding: 14px;
-        display: flex; flex-direction: column; gap: 10px;
+        display: flex; flex-direction: column; gap: 10px; box-sizing: border-box;
       }
       .kostum-ust {
         position: sticky; top: -14px; z-index: 6;
         background: #FFFDF7; padding: 10px 0 6px; margin-top: -10px;
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
       }
-      .kostum-ust h2 { margin: 0; font-size: 1.16rem; font-weight: 900; color: #2B3044; }
+      .kostum-ust h2 { margin: 0; font-size: 1.08rem; font-weight: 900; color: #2B3044; min-width: 0; }
       .kostum-bakiye {
-        display: inline-flex; align-items: center; gap: 5px;
+        display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
         background: #FFF4CC; border: 2px solid #F4C45D; border-radius: 999px;
-        padding: 5px 11px; font-size: 0.96rem; font-weight: 900; color: #9A5B00;
+        padding: 4px 10px; font-size: 0.92rem; font-weight: 900; color: #9A5B00;
       }
 
       /* Knight Online Paperdoll Düzeni (Sol 3 Yuva + Orta Halp + Sağ 3 Yuva) */
       .ko-sahne {
         display: grid;
-        grid-template-columns: minmax(76px, 1fr) minmax(132px, 1.45fr) minmax(76px, 1fr);
-        gap: 8px;
+        grid-template-columns: minmax(0, 1fr) minmax(108px, 1.3fr) minmax(0, 1fr);
+        gap: 6px;
         align-items: center;
         background: radial-gradient(circle at 50% 45%, #FFF8E1 0%, #FDEBC4 100%);
         border: 2.5px solid #F3C463;
         border-radius: 22px;
-        padding: 10px 8px;
+        padding: 10px 6px;
+        overflow: hidden;
       }
-      .ko-sutun { display: flex; flex-direction: column; gap: 7px; }
+      .ko-sutun { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
       .ko-merkez {
         display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 4px; text-align: center;
+        gap: 4px; text-align: center; min-width: 0;
       }
       .ko-halp-vitrin {
-        width: 132px; height: 152px; display: flex; align-items: center; justify-content: center;
+        width: 118px; max-width: 100%; height: 138px; display: flex; align-items: center; justify-content: center;
       }
       .ko-halp-vitrin svg { width: 100%; height: 100%; }
       .ko-halp-vitrin.zipla { animation: kostumZipla 0.45s ease; }
       @keyframes kostumZipla { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-9px) scale(1.07); } }
       .ko-aura-etiket {
-        font-size: 0.74rem; font-weight: 900; padding: 3px 9px; border-radius: 999px;
-        background: #FFFFFF; border: 2px solid #E5D4AA; color: #5C4924;
+        font-size: 0.7rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+        background: #FFFFFF; border: 2px solid #E5D4AA; color: #5C4924; max-width: 100%;
       }
       .ko-aura-etiket.parlak {
         background: linear-gradient(90deg, #6366F1, #EC4899, #F59E0B);
@@ -195,8 +196,8 @@
       }
 
       .ko-yuva-btn {
-        position: relative;
-        min-height: 62px; padding: 5px 4px; border-radius: 15px;
+        position: relative; width: 100%; min-width: 0;
+        min-height: 60px; padding: 5px 3px; border-radius: 14px;
         border: 2.5px solid #DFC99B; background: #FFFFFF;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 1px; cursor: pointer; font: inherit; text-align: center;

@@ -875,7 +875,9 @@
         const f = (el.getAttribute('fill') || '#FFFFFF').toUpperCase();
         return f !== '#FFFFFF' && f !== 'WHITE' && f !== 'NONE';
       });
-      const yuzde = tum.length ? Math.round((boyali.length / tum.length) * 100) : 0;
+      const svgYuzde = tum.length ? Math.round((boyali.length / tum.length) * 100) : 0;
+      const fircaKatki = Math.min(100, (cizimDarbeSayisi * 8) + (cikartmaSayisi * 16));
+      const yuzde = Math.min(100, Math.max(svgYuzde, Math.min(85, fircaKatki)));
       return { tip: 'sablon', boyali: boyali.length, toplam: tum.length, yuzde, hazir: yuzde >= 60 };
     }
     const hedef = 6;
