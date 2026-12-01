@@ -149,53 +149,78 @@
   ];
 
   /* ========================================================================
-     40 Eğlenceli Mini Bilgi Sorusu (İlk 12 soru Halp sesli MP3'lü)
+     40 Eğlenceli Sesli & Emojili Mini Bilgi Sorusu (Tümü Halp sesli!)
      ======================================================================== */
   const SORULAR = [
-    /* İlk 12 sesli soru (soru_<bilgiId>.mp3 mevcut) */
-    { bilgiId: 'h1', sesliSoru: true, soru: 'Hangi hayvanın tam üç tane kalbi vardır?', secenekler: ['Ahtapot', 'Aslan', 'Kurbağa'], dogru: 0 },
-    { bilgiId: 'h2', sesliSoru: true, soru: 'Arılar çiçeklerin yerini arkadaşlarına nasıl anlatır?', secenekler: ['Şarkı söyleyerek', 'Dans ederek', 'Zıplayarak'], dogru: 1 },
-    { bilgiId: 'h4', sesliSoru: true, soru: 'Filler sıcak havalarda nasıl serinler?', secenekler: ['Kulaklarını sallayarak', 'Zıplayarak', 'Uçarak'], dogru: 0 },
-    { bilgiId: 'h8', sesliSoru: true, soru: 'Kelebekler çiçeklerin tadını neresiyle alır?', secenekler: ['Kulaklarıyla', 'Kanatlarıyla', 'Ayaklarıyla'], dogru: 2 },
-    { bilgiId: 'm1', sesliSoru: true, soru: 'Elmayı suya atarsak ne olur?', secenekler: ['Batar', 'Yüzer', 'Erir'], dogru: 1 },
-    { bilgiId: 'm2', sesliSoru: true, soru: 'Çekirdekleri dış yüzeyinde olan meyve hangisidir?', secenekler: ['Elma', 'Muz', 'Çilek'], dogru: 2 },
-    { bilgiId: 'u2', sesliSoru: true, soru: 'Gece ve gündüz nasıl oluşur?', secenekler: ['Dünya kendi etrafında dönünce', 'Rüzgar esince', 'Bulutlar geçince'], dogru: 0 },
-    { bilgiId: 'u4', sesliSoru: true, soru: 'Gökkuşağında kaç tane renk vardır?', secenekler: ['3 renk', '7 renk', '2 renk'], dogru: 1 },
-    { bilgiId: 'd1', sesliSoru: true, soru: 'Ağaçlar bize nefes almamız için ne verir?', secenekler: ['Oksijen', 'Tuz', 'Kum'], dogru: 0 },
-    { bilgiId: 'v1', sesliSoru: true, soru: 'Kalbin yaklaşık ne kadar büyüklüktedir?', secenekler: ['Bir ev kadar', 'Kendi yumruğun kadar', 'Bir araba kadar'], dogru: 1 },
-    { bilgiId: 't1', sesliSoru: true, soru: "Türkiye'nin başkenti hangi şehirdir?", secenekler: ['Ankara', 'İzmir', 'Antalya'], dogru: 0 },
-    { bilgiId: 't3', sesliSoru: true, soru: "Türkiye'nin en yüksek dağı hangisidir?", secenekler: ['Uludağ', 'Ağrı Dağı', 'Erciyes'], dogru: 1 },
+    { bilgiId: 'h1', soru: 'Hangi hayvanın tam üç tane kalbi vardır?', secenekler: ['🐙 Ahtapot', '🦁 Aslan', '🐸 Kurbağa'], dogru: 0 },
+    { bilgiId: 'h2', soru: 'Arılar çiçeklerin yerini arkadaşlarına nasıl anlatır?', secenekler: ['🎵 Şarkı söyleyerek', '💃 Dans ederek', '🦘 Zıplayarak'], dogru: 1 },
+    { bilgiId: 'h4', soru: 'Filler sıcak havalarda nasıl serinler?', secenekler: ['🐘 Kulaklarını sallayarak', '🦘 Zıplayarak', '🦅 Uçarak'], dogru: 0 },
+    { bilgiId: 'h8', soru: 'Kelebekler çiçeklerin tadını neresiyle alır?', secenekler: ['👂 Kulaklarıyla', '🦋 Kanatlarıyla', '🦶 Ayaklarıyla'], dogru: 2 },
+    { bilgiId: 'm1', soru: 'Elmayı suya atarsak ne olur?', secenekler: ['⬇️ Batar', '🌊 Yüzer', '💧 Erir'], dogru: 1 },
+    { bilgiId: 'm2', soru: 'Çekirdekleri dış yüzeyinde olan meyve hangisidir?', secenekler: ['🍎 Elma', '🍌 Muz', '🍓 Çilek'], dogru: 2 },
+    { bilgiId: 'u2', soru: 'Gece ve gündüz nasıl oluşur?', secenekler: ['🌍 Dünya dönünce', '💨 Rüzgar esince', '☁️ Bulutlar geçince'], dogru: 0 },
+    { bilgiId: 'u4', soru: 'Gökkuşağında kaç tane renk vardır?', secenekler: ['3️⃣ 3 renk', '7️⃣ 7 renk', '2️⃣ 2 renk'], dogru: 1 },
+    { bilgiId: 'd1', soru: 'Ağaçlar bize nefes almamız için ne verir?', secenekler: ['🌬️ Oksijen', '🧂 Tuz', '🏖️ Kum'], dogru: 0 },
+    { bilgiId: 'v1', soru: 'Kalbin yaklaşık ne kadar büyüklüktedir?', secenekler: ['🏠 Bir ev kadar', '✊ Kendi yumruğun kadar', '🚗 Bir araba kadar'], dogru: 1 },
+    { bilgiId: 't1', soru: "Türkiye'nin başkenti hangi şehirdir?", secenekler: ['🏛️ Ankara', '🌊 İzmir', '☀️ Antalya'], dogru: 0 },
+    { bilgiId: 't3', soru: "Türkiye'nin en yüksek dağı hangisidir?", secenekler: ['⛷️ Uludağ', '🏔️ Ağrı Dağı', '🌋 Erciyes'], dogru: 1 },
 
-    /* 28 yeni eğlenceli soru (toplam 40) */
-    { bilgiId: 'h9', soru: 'Yunuslar su altında nefes alabilmek için nasıl uyur?', secenekler: ['Tek gözü açık', 'Ağaç dalında', 'Kumsalda'], dogru: 0 },
-    { bilgiId: 'h11', soru: 'Su samurları uyurken ayrılmamak için ne yapar?', secenekler: ['Şarkı söyler', 'El ele tutuşur', 'Uçar'], dogru: 1 },
-    { bilgiId: 'h13', soru: 'Geriye doğru uçabilen özel kuş hangisidir?', secenekler: ['Penguen', 'Tavuk', 'Sinek kuşu'], dogru: 2 },
-    { bilgiId: 'h14', soru: 'Kutup ayılarının beyaz tüylerinin altındaki derisi ne renktir?', secenekler: ['Siyah', 'Mavi', 'Yeşil'], dogru: 0 },
-    { bilgiId: 'h17', soru: 'Hangi hayvan ileriye çok iyi zıplar ama geri yürüyemez?', secenekler: ['Kedi', 'Kanguru', 'Köpek'], dogru: 1 },
-    { bilgiId: 'h19', soru: 'Kediler dar bir yerden geçip geçemeyeceğini neyle ölçer?', secenekler: ['Kuyruğuyla', 'Bıyıklarıyla', 'Kulaklarıyla'], dogru: 1 },
-    { bilgiId: 'm7', soru: 'Kırılınca şekli tıpkı bir beyne benzeyen sağlıklı yiyecek hangisidir?', secenekler: ['Ceviz', 'Karpuz', 'Patates'], dogru: 0 },
-    { bilgiId: 'm8', soru: 'Kapağı kapalı saklandığında binlerce yıl bozulmayan doğal besin hangisidir?', secenekler: ['Süt', 'Bal', 'Ekmek'], dogru: 1 },
-    { bilgiId: 'm9', soru: 'Kemiklerimizin ve dişlerimizin güçlenmesi için hangisinde bol kalsiyum vardır?', secenekler: ['Süt ve yoğurt', 'Şeker', 'Tuz'], dogru: 0 },
-    { bilgiId: 'm12', soru: 'İçinde çekirdekleri olduğu için bilim dünyasında meyve sayılan hangisidir?', secenekler: ['Havuç', 'Domates', 'Patates'], dogru: 1 },
-    { bilgiId: 'u6', soru: 'Çevresinde buzdan parlak halkaları olan gezegen hangisidir?', secenekler: ['Satürn', 'Mars', 'Merkür'], dogru: 0 },
-    { bilgiId: 'u7', soru: 'Uzayda neden hiç ses duyulmaz?', secenekler: ['Çok uzak olduğu için', 'Hava olmadığı için', 'Karanlık olduğu için'], dogru: 1 },
-    { bilgiId: 'u10', soru: 'Ay’daki astronot ayak izleri neden milyonlarca yıl silinmez?', secenekler: ['Rüzgar ve yağmur olmadığı için', 'Buz tuttuğu için', 'Taş olduğu için'], dogru: 0 },
-    { bilgiId: 'u12', soru: 'Güneş Sistemimizin en büyük gezegeni hangisidir?', secenekler: ['Venüs', 'Mars', 'Jüpiter'], dogru: 2 },
-    { bilgiId: 'u13', soru: 'Bir top gibi yan yatmış hâlde dönen gezegen hangisidir?', secenekler: ['Dünya', 'Uranüs', 'Merkür'], dogru: 1 },
-    { bilgiId: 'd5', soru: 'Bir ağacın kaç yaşında olduğunu gövdesindeki neden anlayabiliriz?', secenekler: ['Halkalarından', 'Renginden', 'Kokusundan'], dogru: 0 },
-    { bilgiId: 'd6', soru: 'Gün boyunca başını çevirip Güneş’i takip eden çiçek hangisidir?', secenekler: ['Kaktüs', 'Ayçiçeği', 'Mantar'], dogru: 1 },
-    { bilgiId: 'd11', soru: 'Buz neden suyun üstünde yüzer?', secenekler: ['Sudan daha hafif olduğu için', 'Rüzgar ittiği için', 'Tuzlu olduğu için'], dogru: 0 },
-    { bilgiId: 'd12', soru: 'Pusulanın renkli iğnesi her zaman hangi yönü gösterir?', secenekler: ['Kuzey', 'Doğu', 'Batı'], dogru: 0 },
-    { bilgiId: 'v6', soru: 'Vücudumuzdaki en sert madde hangisidir?', secenekler: ['Saç teli', 'Tırnak', 'Diş minesi'], dogru: 2 },
-    { bilgiId: 'v8', soru: 'Sol akciğerimiz neden sağ akciğerimizden biraz küçüktür?', secenekler: ['Kalbimize yer açmak için', 'Daha az çalıştığı için', 'Uykuda küçüldüğü için'], dogru: 0 },
-    { bilgiId: 'v10', soru: 'Boyumuzun sağlıklı uzaması için vücudumuz en çok ne zaman büyüme hormonu salgılar?', secenekler: ['Gece uyurken', 'Televizyon izlerken', 'Koşarken'], dogru: 0 },
-    { bilgiId: 't5', soru: 'Bembeyaz pamuk gibi basamaklarıyla ünlü doğa harikamız hangisidir?', secenekler: ['Pamukkale', 'Uludağ', 'Kız Kulesi'], dogru: 0 },
-    { bilgiId: 't6', soru: 'Peribacaları ve rengârenk sıcak hava balonlarıyla ünlü yerimiz neresidir?', secenekler: ['Kapadokya', 'Van Gölü', 'Ağrı Dağı'], dogru: 0 },
-    { bilgiId: 't10', soru: 'Dünyada çocuklara armağan edilen ilk bayram hangisidir?', secenekler: ['23 Nisan', '1 Ocak', '5 Mayıs'], dogru: 0 },
-    { bilgiId: 't12', soru: 'Penguenlerin yaşadığı en soğuk buzlar kıtası hangisidir?', secenekler: ['Afrika', 'Antarktika', 'Avrupa'], dogru: 1 },
-    { bilgiId: 'dn2', soru: 'Dinozorların kayalarda kalan taşlaşmış izlerine ne ad verilir?', secenekler: ['Fosil', 'Bulut', 'Mercan'], dogru: 0 },
-    { bilgiId: 'dn5', soru: 'Günümüzdeki hangi hayvanlar tüylü dinozorların akrabasıdır?', secenekler: ['Balıklar', 'Kuşlar', 'Kurbağalar'], dogru: 1 }
+    { bilgiId: 'h9', soru: 'Yunuslar su altında nefes alabilmek için nasıl uyur?', secenekler: ['👁️ Tek gözü açık', '🌳 Ağaç dalında', '🏖️ Kumsalda'], dogru: 0 },
+    { bilgiId: 'h11', soru: 'Su samurları uyurken ayrılmamak için ne yapar?', secenekler: ['🎵 Şarkı söyler', '🤝 El ele tutuşur', '🕊️ Uçar'], dogru: 1 },
+    { bilgiId: 'h13', soru: 'Geriye doğru uçabilen özel kuş hangisidir?', secenekler: ['🐧 Penguen', '🐔 Tavuk', '🐦 Sinek kuşu'], dogru: 2 },
+    { bilgiId: 'h14', soru: 'Kutup ayılarının beyaz tüylerinin altındaki derisi ne renktir?', secenekler: ['⬛ Siyah', '🟦 Mavi', '🟩 Yeşil'], dogru: 0 },
+    { bilgiId: 'h17', soru: 'Hangi hayvan ileriye çok iyi zıplar ama geri yürüyemez?', secenekler: ['🐱 Kedi', '🦘 Kanguru', '🐶 Köpek'], dogru: 1 },
+    { bilgiId: 'h19', soru: 'Kediler dar bir yerden geçip geçemeyeceğini neyle ölçer?', secenekler: ['🐈 Kuyruğuyla', '😺 Bıyıklarıyla', '👂 Kulaklarıyla'], dogru: 1 },
+    { bilgiId: 'm7', soru: 'Kırılınca şekli tıpkı bir beyne benzeyen sağlıklı yiyecek hangisidir?', secenekler: ['🧠 Ceviz', '🍉 Karpuz', '🥔 Patates'], dogru: 0 },
+    { bilgiId: 'm8', soru: 'Kapağı kapalı saklandığında binlerce yıl bozulmayan doğal besin hangisidir?', secenekler: ['🥛 Süt', '🍯 Bal', '🍞 Ekmek'], dogru: 1 },
+    { bilgiId: 'm9', soru: 'Kemiklerimizin ve dişlerimizin güçlenmesi için hangisinde bol kalsiyum vardır?', secenekler: ['🥛 Süt ve yoğurt', '🍬 Şeker', '🧂 Tuz'], dogru: 0 },
+    { bilgiId: 'm12', soru: 'İçinde çekirdekleri olduğu için bilim dünyasında meyve sayılan hangisidir?', secenekler: ['🥕 Havuç', '🍅 Domates', '🥔 Patates'], dogru: 1 },
+    { bilgiId: 'u6', soru: 'Çevresinde buzdan parlak halkaları olan gezegen hangisidir?', secenekler: ['🪐 Satürn', '🔴 Mars', '🪨 Merkür'], dogru: 0 },
+    { bilgiId: 'u7', soru: 'Uzayda neden hiç ses duyulmaz?', secenekler: ['🚀 Çok uzak', '🌌 Hava olmadığı için', '🌑 Karanlık'], dogru: 1 },
+    { bilgiId: 'u10', soru: 'Ay’daki astronot ayak izleri neden milyonlarca yıl silinmez?', secenekler: ['🌕 Rüzgar olmadığı için', '🧊 Buz tuttuğu için', '🪨 Taş olduğu için'], dogru: 0 },
+    { bilgiId: 'u12', soru: 'Güneş Sistemimizin en büyük gezegeni hangisidir?', secenekler: ['🟡 Venüs', '🔴 Mars', '🟠 Jüpiter'], dogru: 2 },
+    { bilgiId: 'u13', soru: 'Bir top gibi yan yatmış hâlde dönen gezegen hangisidir?', secenekler: ['🌍 Dünya', '🩵 Uranüs', '🪨 Merkür'], dogru: 1 },
+    { bilgiId: 'd5', soru: 'Bir ağacın kaç yaşında olduğunu gövdesindeki neden anlayabiliriz?', secenekler: ['🪵 Halkalarından', '🎨 Renginden', '👃 Kokusundan'], dogru: 0 },
+    { bilgiId: 'd6', soru: 'Gün boyunca başını çevirip Güneş’i takip eden çiçek hangisidir?', secenekler: ['🌵 Kaktüs', '🌻 Ayçiçeği', '🍄 Mantar'], dogru: 1 },
+    { bilgiId: 'd11', soru: 'Buz neden suyun üstünde yüzer?', secenekler: ['🧊 Sudan hafif olduğu için', '💨 Rüzgar ittiği için', '🧂 Tuzlu olduğu için'], dogru: 0 },
+    { bilgiId: 'd12', soru: 'Pusulanın renkli iğnesi her zaman hangi yönü gösterir?', secenekler: ['🧭 Kuzey', '🌅 Doğu', '🌇 Batı'], dogru: 0 },
+    { bilgiId: 'v6', soru: 'Vücudumuzdaki en sert madde hangisidir?', secenekler: ['💇 Saç teli', '💅 Tırnak', '🦷 Diş minesi'], dogru: 2 },
+    { bilgiId: 'v8', soru: 'Sol akciğerimiz neden sağ akciğerimizden biraz küçüktür?', secenekler: ['❤️ Kalbimize yer açmak için', '😴 Daha az çalıştığı için', '🌙 Uykuda küçüldüğü için'], dogru: 0 },
+    { bilgiId: 'v10', soru: 'Boyumuzun sağlıklı uzaması için vücudumuz en çok ne zaman büyüme hormonu salgılar?', secenekler: ['😴 Gece uyurken', '📺 Ekran izlerken', '🏃 Koşarken'], dogru: 0 },
+    { bilgiId: 't5', soru: 'Bembeyaz pamuk gibi basamaklarıyla ünlü doğa harikamız hangisidir?', secenekler: ['🤍 Pamukkale', '⛷️ Uludağ', '🗼 Kız Kulesi'], dogru: 0 },
+    { bilgiId: 't6', soru: 'Peribacaları ve rengârenk sıcak hava balonlarıyla ünlü yerimiz neresidir?', secenekler: ['🎈 Kapadokya', '🌊 Van Gölü', '🏔️ Ağrı Dağı'], dogru: 0 },
+    { bilgiId: 't10', soru: 'Dünyada çocuklara armağan edilen ilk bayram hangisidir?', secenekler: ['🇹🇷 23 Nisan', '🎉 1 Ocak', '🌸 5 Mayıs'], dogru: 0 },
+    { bilgiId: 't12', soru: 'Penguenlerin yaşadığı en soğuk buzlar kıtası hangisidir?', secenekler: ['🦁 Afrika', '🐧 Antarktika', '🏰 Avrupa'], dogru: 1 },
+    { bilgiId: 'dn2', soru: 'Dinozorların kayalarda kalan taşlaşmış izlerine ne ad verilir?', secenekler: ['🦴 Fosil', '☁️ Bulut', '🪸 Mercan'], dogru: 0 },
+    { bilgiId: 'dn5', soru: 'Günümüzdeki hangi hayvanlar tüylü dinozorların akrabasıdır?', secenekler: ['🐟 Balıklar', '🐦 Kuşlar', '🐸 Kurbağalar'], dogru: 1 }
   ];
+
+  /* Mevcut Halp MP3 ses kayıtları (bunlar doğrudan Halp MP3 çalar; diğerleri ve gelecek günlük bilgiler sıfır 404 ile otomatik Türkçe okunur) */
+  const MP3_BILGILER = new Set([
+    'h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20',
+    'm1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12',
+    'u1','u2','u3','u4','u5','d1','d2','d3','d4','v1','v2','v3','t1','t2','t3','t4',
+    'gunluk_2026-12-01_1','gunluk_2026-12-01_2','gunluk_2026-12-01_3'
+  ]);
+  const MP3_SORULAR = new Set(['h1','h2','h4','h8','m1','m2','u2','u4','d1','v1','t1','t3']);
+
+  function bilgiSeslendir(id, metin) {
+    if (!global.CocukSes) return;
+    if (MP3_BILGILER.has(id)) {
+      global.CocukSes.halpKonus(`bilgi_${id}`, metin);
+    } else if (typeof global.CocukSes.metinOku === 'function') {
+      global.CocukSes.metinOku(metin);
+    }
+  }
+
+  function soruSeslendir(bilgiId, soruMetin) {
+    if (!global.CocukSes) return;
+    if (MP3_SORULAR.has(bilgiId)) {
+      global.CocukSes.halpKonus(`soru_${bilgiId}`, soruMetin);
+    } else if (typeof global.CocukSes.metinOku === 'function') {
+      global.CocukSes.metinOku(soruMetin);
+    }
+  }
 
   /* Script yolundan veri/gunluk-bilgiler.json göreli yolunu bul */
   function gunlukJsonYolu() {
@@ -473,8 +498,8 @@
         </div>
       </div>
       <div class="halp-bilgi-butonlar">
-        <button type="button" id="btn-gunluk-begendim" class="ikon-btn renkli-turkuaz">
-          <span>⭐ Harika Bilgi!</span>
+        <button type="button" id="btn-gunluk-dinle" class="ikon-btn renkli-turkuaz">
+          <span>🔊 Halp'i Dinle</span>
         </button>
         <button type="button" id="btn-gunluk-sonraki" class="ikon-btn renkli-turuncu">
           <span>Bugünün Diğer Bilgisi (${(gunlukIndeks % liste.length) + 1}/${liste.length}) ☀️</span>
@@ -482,12 +507,11 @@
       </div>
     `;
 
-    icerik.querySelector('#btn-gunluk-begendim').addEventListener('click', () => {
-      if (global.CocukSes) {
-        global.CocukSes.yerlestir();
-        global.CocukSes.halpKonus(Math.random() < 0.5 ? 'harika_1' : 'harika_2');
-      }
-      if (global.CocukKonfeti) global.CocukKonfeti.patlat(45);
+    bilgiSeslendir(bilgi.id, bilgi.metin);
+
+    icerik.querySelector('#btn-gunluk-dinle').addEventListener('click', () => {
+      if (global.CocukSes) global.CocukSes.tikla();
+      bilgiSeslendir(bilgi.id, bilgi.metin);
     });
     icerik.querySelector('#btn-gunluk-sonraki').addEventListener('click', () => {
       if (global.CocukSes) global.CocukSes.tikla();
@@ -508,7 +532,6 @@
 
     const halpSvg = global.CocukHalp ? global.CocukHalp.tamSvg('mutlu') : '';
     const katIkon = KATEGORI_IKON[aktifBilgi.kategori] || KATEGORI_IKON.doga;
-    const sesliMi = Boolean(aktifBilgi.sesli);
 
     const icerik = el.querySelector('#bilgi-icerik');
     icerik.innerHTML = `
@@ -524,7 +547,7 @@
       </div>
       <div class="halp-bilgi-butonlar">
         <button type="button" id="btn-bilgi-dinle" class="ikon-btn renkli-turkuaz">
-          <span>${sesliMi ? "🔊 Halp'i Dinle" : '⭐ Harika Bilgi!'}</span>
+          <span>🔊 Halp'i Dinle</span>
         </button>
         <button type="button" id="btn-bilgi-sonraki" class="ikon-btn renkli-turuncu">
           <span>Başka Bilgi 💡</span>
@@ -532,21 +555,11 @@
       </div>
     `;
 
-    if (sesliMi && global.CocukSes) global.CocukSes.halpKonus(`bilgi_${aktifBilgi.id}`);
+    bilgiSeslendir(aktifBilgi.id, aktifBilgi.metin);
 
     icerik.querySelector('#btn-bilgi-dinle').addEventListener('click', () => {
-      if (sesliMi) {
-        if (global.CocukSes) {
-          global.CocukSes.tikla();
-          global.CocukSes.halpKonus(`bilgi_${aktifBilgi.id}`);
-        }
-      } else {
-        if (global.CocukSes) {
-          global.CocukSes.yerlestir();
-          global.CocukSes.halpKonus(Math.random() < 0.5 ? 'harika_1' : 'harika_2');
-        }
-        if (global.CocukKonfeti) global.CocukKonfeti.patlat(40);
-      }
+      if (global.CocukSes) global.CocukSes.tikla();
+      bilgiSeslendir(aktifBilgi.id, aktifBilgi.metin);
     });
     icerik.querySelector('#btn-bilgi-sonraki').addEventListener('click', () => {
       if (global.CocukSes) global.CocukSes.tikla();
@@ -567,7 +580,6 @@
 
     const halpSvg = global.CocukHalp ? global.CocukHalp.tamSvg('merakli') : '';
     const icerik = el.querySelector('#bilgi-icerik');
-    const sesliSoruMu = Boolean(aktifSoru.sesliSoru);
 
     let secenekHtml = '';
     aktifSoru.secenekler.forEach((sec, idx) => {
@@ -585,8 +597,8 @@
       </div>
       <div class="quiz-secenekler">${secenekHtml}</div>
       <div class="halp-bilgi-butonlar">
-        <button type="button" id="btn-quiz-oku" class="ikon-btn">
-          <span>${sesliSoruMu ? '🔊 Soruyu Dinle' : '💡 İpucu Gör'}</span>
+        <button type="button" id="btn-quiz-oku" class="ikon-btn renkli-turkuaz">
+          <span>🔊 Soruyu Dinle</span>
         </button>
         <button type="button" id="btn-quiz-sonraki" class="ikon-btn renkli-turuncu">
           <span>Yeni Soru ❓</span>
@@ -594,23 +606,11 @@
       </div>
     `;
 
-    if (sesliSoruMu && global.CocukSes) global.CocukSes.halpKonus(`soru_${aktifSoru.bilgiId}`);
+    soruSeslendir(aktifSoru.bilgiId, aktifSoru.soru);
 
     icerik.querySelector('#btn-quiz-oku').addEventListener('click', () => {
-      if (sesliSoruMu) {
-        if (global.CocukSes) {
-          global.CocukSes.tikla();
-          global.CocukSes.halpKonus(`soru_${aktifSoru.bilgiId}`);
-        }
-      } else {
-        const ilgili = BILGILER.find((b) => b.id === aktifSoru.bilgiId);
-        const sonucEl = icerik.querySelector('#quiz-sonuc');
-        if (ilgili && sonucEl) {
-          sonucEl.textContent = `💡 İpucu: ${ilgili.baslik}`;
-          sonucEl.className = 'quiz-sonuc tekrar';
-        }
-        if (global.CocukSes) global.CocukSes.tikla();
-      }
+      if (global.CocukSes) global.CocukSes.tikla();
+      soruSeslendir(aktifSoru.bilgiId, aktifSoru.soru);
     });
 
     icerik.querySelector('#btn-quiz-sonraki').addEventListener('click', () => {

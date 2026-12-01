@@ -1,14 +1,15 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v32`–`v37` güncelleme paketiyle **Halp** artık **14 çevrimdışı eğitici oyun**, **24 Halp Kostümü** (3 kategori), **36 Koleksiyon Kartı** (3 seri: Mitoloji, Dino & Doğa, Uzay & Bilim), **10 Seviyeli Kaşif Rütbesi** (1000⭐ hedef), **Boyama 2.0** (48 sayfa + %60 başarı ölçütü + İşlem/Piksel/Sihirli Ayna), **okuma bilmeyenler için tam sesli & resimli Macerası ? Bilgi Kutuları** (22 yeni Halp ses klibi), **24/24 net İngilizce telaffuz** ve **100 Sabit Çevrimdışı Bilgi + Her Gün Otomatik Yenilenen Bilgi Sistemi** ile yayında (`sw.js`: `halp-v37`, `ortak/ses.js`: `?v=18`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v38` ile **Knight Online tarzı 6 yuvalı Halp'i Giydir & Parlat (`+1..+7` + `+1..+5 Rebirth` canlı parlama aurası)** ve **okuma yazma bilmeyenler için %100 sesli + emojili Bilgi Dünyası (63 Halp MP3 kaydı + otomatik Türkçe sesli okuma)** yayında (`sw.js`: `halp-v38`, `ortak/ses.js`: `?v=19`).
 
 ---
 
 ## Tamamlanan Bileşenler
-- [x] **Bilgi Dünyası 2.0 — 100 Sabit Çevrimdışı Bilgi + Günlük Otomatik Bilgi (`ortak/bilgi.js`, `veri/gunluk-bilgiler.json`, `scripts/gunluk_bilgi_cek.py`, `.github/workflows/gunluk-bilgi.yml` — `v37`):**
-  - 7 kategoride 100 çevrimdışı çocuk dostu bilgi + 40 mini quiz sorusu + kategori filtreleri.
-  - Her sabah 05:00'te GitHub Actions üzerinden 100+ çocuk dostu beyaz listeden 3 farklı Türkçe Vikipedi özeti otomatik çekilip `veri/gunluk-bilgiler.json` dosyasına yazılır; çocuğun cihazı dış siteye bağlanmadan (aynı kaynak + çevrimdışı önbellek) her gün 3 taze bilgi görür.
+- [x] **Knight Online Tarzı 6 Yuvalı Ekipman Giydirme + `+1..+7` & `+1..+5 Rebirth` Parlama Sistemi (`ortak/kostum.js`, `ortak/halp.js`, `ortak/ses.js` — `v38`):**
+  - 6 ayrı yuva (`Başlık`, `Üst`, `Pantolon`, `Kolluk`, `Ayakkabı`, çocuk dostu `El Aksesuarı` — toplam 30 parça) sol/sağ karakter ekranı; her parça güvenle `+1`→`+7` yükseltilebilir (asla yanmaz), `+7` olunca **✨ REBIRTH BAS!** ile `+1 Reb`→`+5 Reb` katlanarak artan canlı parlama aurası ve kıvılcımlar hem yuvada hem Halp'in tüm ekranlarında parlar.
+- [x] **Bilgi Dünyası %100 Sesli + Emojili Quizler (`ortak/bilgi.js`, `ortak/ses.js`, `sesler/halp/bilgi_*.mp3` — `v37`–`v38`):**
+  - 100 sabit bilgi + 40 emojili mini quiz + her sabah 05:00'te GitHub Actions ile güncellenen 3 günlük bilginin tamamı otomatik sesli okunur (63 gerçek Halp MP3 kaydı + kalan ve gelecek günlük bilgiler için sıfır 404 Türkçe sesli okuma).
 - [x] **24 Halp Kostümü + 36 Koleksiyon Kartı + 10 Seviyeli Kaşif Rütbesi (`ortak/halp.js`, `ortak/kostum.js`, `ortak/oduller.js`, `index.html`, `app.js` — `v36`):**
   - 3 sekmeli 24 kostüm (`Şapkalar`, `Meslek & Kahraman`, `Sihirli & Kanat`), 3 serili 36 özel SVG kart (`Mitoloji`, `Dino & Doğa`, `Uzay & Bilim`) ve 1000⭐ hedefe uzanan canlı Kaşif Rütbesi ilerleme çubuğu.
 - [x] **Boyama & Çizim Defteri 2.0 (`oyunlar/boyama/` — `v35`):**

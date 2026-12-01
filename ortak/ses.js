@@ -41,7 +41,24 @@
   const audioCache = {};
 
   function klipUrl(klipId) {
-    return `${HALP_DIR}${klipId}.mp3?v=18`;
+    return `${HALP_DIR}${klipId}.mp3?v=19`;
+  }
+
+  function metinOkuDahili(metin, onEnd) {
+    if (!enabled || !metin) return;
+    try {
+      if (!global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') return;
+      global.speechSynthesis.cancel();
+      const u = new global.SpeechSynthesisUtterance(String(metin));
+      u.lang = 'tr-TR';
+      u.rate = 0.94;
+      u.pitch = 1.24;
+      const sesler = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
+      const trSes = sesler.find((v) => v.lang && v.lang.toLowerCase().startsWith('tr'));
+      if (trSes) u.voice = trSes;
+      if (typeof onEnd === 'function') u.onend = onEnd;
+      global.speechSynthesis.speak(u);
+    } catch (_) {}
   }
 
   function getContext() {
@@ -86,8 +103,12 @@
     osc.stop(now + duration + 0.02);
   }
 
-  function calTekKlip(klipId, onEnd) {
-    if (!enabled || !klipId) return;
+  function calTekKlip(klipId, onEnd, yedekMetin) {
+    if (!enabled) return;
+    if (!klipId) {
+      if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
+      return;
+    }
     try {
       const url = klipUrl(klipId);
       let audio = audioCache[klipId];
@@ -99,13 +120,19 @@
       audio.pause();
       audio.currentTime = 0;
       audio.onended = typeof onEnd === 'function' ? onEnd : null;
-      audio.onerror = null;
+      audio.onerror = () => {
+        if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
+      };
       aktifAudio = audio;
       const p = audio.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => {});
+        p.catch(() => {
+          if (yedekMetin && audio.error) metinOkuDahili(yedekMetin, onEnd);
+        });
       }
-    } catch (_) {}
+    } catch (_) {
+      if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
+    }
   }
 
   const CocukSes = {
@@ -118,11 +145,15 @@
       if (aktifAudio) {
         try {
           aktifAudio.onended = null;
+          aktifAudio.onerror = null;
           aktifAudio.pause();
           aktifAudio.currentTime = 0;
         } catch (_) {}
         aktifAudio = null;
       }
+      try {
+        if (global.speechSynthesis) global.speechSynthesis.cancel();
+      } catch (_) {}
     },
 
     ayarla(yeniDurum) {
@@ -142,11 +173,18 @@
       return this.ayarla(!enabled);
     },
 
-    /* Halp'in doğal, robotik olmayan erkek çocuk sesiyle tek klip çal */
-    halpKonus(klipId) {
-      if (!enabled || !klipId) return;
+    /* Halp'in doğal, robotik olmayan erkek çocuk sesiyle tek klip çal (dinamik günlük metinlerde yedek okuma ile) */
+    halpKonus(klipId, yedekMetin) {
+      if (!enabled || (!klipId && !yedekMetin)) return;
       this.sustur();
-      calTekKlip(klipId, null);
+      calTekKlip(klipId, null, yedekMetin);
+    },
+
+    /* Sadece metin okuma (yedek) */
+    metinOku(metin) {
+      if (!enabled || !metin) return;
+      this.sustur();
+      metinOkuDahili(metin, null);
     },
 
     /* Halp birden fazla klibi art arda doğal akışla söylesin (ör. zafer + günün bilgisi) */
@@ -211,6 +249,22 @@
       playTone(739.99, 0.10, 0.12, 'triangle', 0.16);
       playTone(880.00, 0.20, 0.16, 'triangle', 0.17);
       playTone(1174.66, 0.34, 0.35, 'sine', 0.18);
+    },
+
+    /* Ekipman seviye yükseltme (+1..+7) sihirli örs çanı */
+    orsYukselt() {
+      playTone(440, 0, 0.08, 'triangle', 0.18, 520);
+      playTone(659.25, 0.09, 0.12, 'triangle', 0.17);
+      playTone(880.0, 0.19, 0.22, 'sine', 0.18, 1046.5);
+    },
+
+    /* Rebirth (+1..+5 Reb) büyülü parlama fanfarı */
+    rebirthParlat() {
+      const n = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+      n.forEach((f, idx) => {
+        playTone(f, idx * 0.07, 0.26, 'triangle', 0.17);
+        playTone(f * 1.5, idx * 0.07 + 0.03, 0.18, 'sine', 0.08);
+      });
     },
 
     /* Oyun tamamlama neşeli kutlama melodisi */
