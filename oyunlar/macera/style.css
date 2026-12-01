@@ -1333,6 +1333,20 @@ body.yatay-tam-ekran #ekran-oyun:not(.gizli) .kumanda-btn svg {
   padding: 4px 10px;
   border-radius: 999px;
 }
+.mac-quiz-dinle {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2.5px solid #0284C7;
+  background: linear-gradient(180deg, #38BDF8, #0284C7);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0369A1;
+}
+.mac-quiz-dinle:active { transform: translateY(2px); box-shadow: 0 1px 0 #0369A1; }
 .mac-quiz-gorsel {
   background: #F8FAFC;
   border: 2.5px dashed #CBD5E1;
@@ -1346,7 +1360,7 @@ body.yatay-tam-ekran #ekran-oyun:not(.gizli) .kumanda-btn svg {
 }
 .mac-quiz-soru {
   margin: 0;
-  font-size: 1.18rem;
+  font-size: 1.12rem;
   font-weight: 900;
   color: #2B3044;
   line-height: 1.3;
@@ -1358,19 +1372,26 @@ body.yatay-tam-ekran #ekran-oyun:not(.gizli) .kumanda-btn svg {
   gap: 8px;
 }
 .mac-quiz-btn {
-  min-height: 62px;
+  min-height: 78px;
   padding: 8px 6px;
   border-radius: 18px;
   border: 3px solid #94A3B8;
   background: #FFFFFF;
   color: #1E293B;
   font: inherit;
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 900;
   cursor: pointer;
   box-shadow: 0 5px 0 #94A3B8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   transition: transform 0.1s ease, background 0.15s ease;
 }
+.mac-quiz-ikon { font-size: 1.85rem; line-height: 1.05; }
+.mac-quiz-etiket { font-size: 0.92rem; font-weight: 900; line-height: 1.1; }
 .mac-quiz-btn:hover { border-color: #38BDF8; transform: translateY(-2px); }
 .mac-quiz-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #94A3B8; }
 .mac-quiz-btn.dogru {

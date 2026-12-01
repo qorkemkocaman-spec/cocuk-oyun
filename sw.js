@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v33';
+const CACHE_NAME = 'halp-v34';
 
 const PRECACHE_URLS = [
   './',
@@ -120,7 +120,29 @@ const PRECACHE_URLS = [
   './sesler/halp/en_moon.mp3',
   './sesler/halp/en_tree.mp3',
   './sesler/halp/en_car.mp3',
-  './sesler/halp/en_book.mp3'
+  './sesler/halp/en_book.mp3',
+  './sesler/halp/mq_topla.mp3',
+  './sesler/halp/mq_islem.mp3',
+  './sesler/halp/mq_cikar.mp3',
+  './sesler/halp/mq_elma_harf.mp3',
+  './sesler/halp/mq_kedi_harf.mp3',
+  './sesler/halp/mq_ucgen.mp3',
+  './sesler/halp/mq_kare.mp3',
+  './sesler/halp/mq_sari_mavi.mp3',
+  './sesler/halp/mq_kirmizi_sari.mp3',
+  './sesler/halp/mq_kirmizi_mavi.mp3',
+  './sesler/halp/mq_balik.mp3',
+  './sesler/halp/mq_kardan_adam.mp3',
+  './sesler/halp/mq_ari.mp3',
+  './sesler/halp/mq_araba_hece.mp3',
+  './sesler/halp/mq_oruntu.mp3',
+  './sesler/halp/mq_mars.mp3',
+  './sesler/halp/mq_saturn.mp3',
+  './sesler/halp/mq_kagit.mp3',
+  './sesler/halp/mq_gun_saat.mp3',
+  './sesler/halp/mq_carp_3x2.mp3',
+  './sesler/halp/mq_carp_2x3.mp3',
+  './sesler/halp/mq_ingilizce.mp3'
 ];
 
 self.addEventListener('install', (event) => {

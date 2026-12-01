@@ -588,7 +588,8 @@
     quizGorsel: document.getElementById('mac-quiz-gorsel'),
     quizSoru: document.getElementById('mac-quiz-soru'),
     quizSecenekler: document.getElementById('mac-quiz-secenekler'),
-    quizGeri: document.getElementById('mac-quiz-geri')
+    quizGeri: document.getElementById('mac-quiz-geri'),
+    btnQuizDinle: document.getElementById('btn-mac-quiz-dinle')
   };
 
   const ctx = dom.canvas.getContext('2d');
@@ -1029,46 +1030,57 @@
   }
 
   /* ========================================================================
-     EĞLENİRKEN ÖĞRETEN SİHİRLİ ? BİLGİ KUTULARI (4–8 YAŞ MÜFREDATI)
+     EĞLENİRKEN ÖĞRETEN SESLİ + GÖRSEL SİHİRLİ ? BİLGİ KUTULARI (4–8 YAŞ)
+     Okuma yazma bilmeyen çocuklar için Halp her soruyu sesli okur ve
+     tüm seçenekler büyük resimli/simgeli kartlarla sunulur!
      ======================================================================== */
   const SABIT_SORULAR_W1 = [
-    { kat: '🔤 Harf Kutusu', gorsel: '🍎 ELMA', soru: '“Elma” kelimesi hangi harfle başlar?', sec: ['E', 'M', 'A'], dogru: 0 },
-    { kat: '🔤 Harf Kutusu', gorsel: '🐱 KEDİ', soru: '“Kedi” kelimesi hangi harfle başlar?', sec: ['T', 'K', 'D'], dogru: 1 },
-    { kat: '🔺 Şekil Kutusu', gorsel: '🔺', soru: 'Üçgenin kaç tane kenarı vardır?', sec: ['3', '4', '5'], dogru: 0 },
-    { kat: '🔺 Şekil Kutusu', gorsel: '🟥', soru: 'Karenin kaç tane köşesi vardır?', sec: ['2', '3', '4'], dogru: 2 },
-    { kat: '🎨 Renk Kutusu', gorsel: '🟡 + 🔵 = ?', soru: 'Sarı ile Mavi karışınca hangi renk olur?', sec: ['Mor', 'Yeşil', 'Turuncu'], dogru: 1 },
-    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🐱 CAT', soru: 'İngilizce “Cat” hangi hayvandır?', sec: ['Kedi', 'Köpek', 'Kuş'], dogru: 0 },
-    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🍎 APPLE', soru: 'İngilizce “Apple” ne demektir?', sec: ['Muz', 'Armut', 'Elma'], dogru: 2 },
-    { kat: '🌿 Doğa Kutusu', gorsel: '🐟', soru: 'Balıklar nerede yaşar?', sec: ['Suda', 'Ağaçta', 'Çölde'], dogru: 0 }
+    { kat: '🔤 Harf Kutusu', klip: 'mq_elma_harf', gorsel: '🍎', soru: '“Elma” hangi harfle başlar?', sec: [{ ik: 'E', t: '' }, { ik: 'M', t: '' }, { ik: 'A', t: '' }], dogru: 0 },
+    { kat: '🔤 Harf Kutusu', klip: 'mq_kedi_harf', gorsel: '🐱', soru: '“Kedi” hangi harfle başlar?', sec: [{ ik: 'T', t: '' }, { ik: 'K', t: '' }, { ik: 'D', t: '' }], dogru: 1 },
+    { kat: '🔺 Şekil Kutusu', klip: 'mq_ucgen', gorsel: '🔺', soru: 'Üçgenin kaç kenarı vardır?', sec: [{ ik: '3', t: '●●●' }, { ik: '4', t: '●●●●' }, { ik: '5', t: '●●●●●' }], dogru: 0 },
+    { kat: '🔺 Şekil Kutusu', klip: 'mq_kare', gorsel: '🟥', soru: 'Karenin kaç köşesi vardır?', sec: [{ ik: '2', t: '●●' }, { ik: '3', t: '●●●' }, { ik: '4', t: '●●●●' }], dogru: 2 },
+    { kat: '🎨 Renk Kutusu', klip: 'mq_sari_mavi', gorsel: '🟡 + 🔵 = ?', soru: 'Sarı + Mavi hangi renk olur?', sec: [{ ik: '🟣', t: 'Mor' }, { ik: '🟢', t: 'Yeşil' }, { ik: '🟠', t: 'Turuncu' }], dogru: 1 },
+    { kat: '🇬🇧 İngilizce Kutusu', klipler: ['mq_ingilizce', 'en_cat'], gorsel: '🔊 CAT', soru: 'Duyduğun İngilizce kelime hangisi?', sec: [{ ik: '🐱', t: 'Kedi' }, { ik: '🐶', t: 'Köpek' }, { ik: '🐦', t: 'Kuş' }], dogru: 0 },
+    { kat: '🇬🇧 İngilizce Kutusu', klipler: ['mq_ingilizce', 'en_apple'], gorsel: '🔊 APPLE', soru: 'Duyduğun İngilizce kelime hangisi?', sec: [{ ik: '🍌', t: 'Muz' }, { ik: '🍐', t: 'Armut' }, { ik: '🍎', t: 'Elma' }], dogru: 2 },
+    { kat: '🌿 Doğa Kutusu', klip: 'mq_balik', gorsel: '🐟', soru: 'Balıklar nerede yaşar?', sec: [{ ik: '🌊', t: 'Suda' }, { ik: '🌳', t: 'Ağaçta' }, { ik: '🏜️', t: 'Çölde' }], dogru: 0 }
   ];
 
   const SABIT_SORULAR_W2 = [
-    { kat: '🎨 Renk Kutusu', gorsel: '🔴 + 🟡 = ?', soru: 'Kırmızı ile Sarı karışınca hangi renk olur?', sec: ['Turuncu', 'Mavi', 'Yeşil'], dogru: 0 },
-    { kat: '🎨 Renk Kutusu', gorsel: '🔴 + 🔵 = ?', soru: 'Kırmızı ile Mavi karışınca hangi renk olur?', sec: ['Yeşil', 'Mor', 'Sarı'], dogru: 1 },
-    { kat: '❄️ Mevsim Kutusu', gorsel: '⛄', soru: 'Kardan adam hangi mevsimde yapılır?', sec: ['Yaz', 'İlkbahar', 'Kış'], dogru: 2 },
-    { kat: '🐝 Doğa Kutusu', gorsel: '🐝', soru: 'Çalışkan arılar bizim için ne yapar?', sec: ['Bal', 'Süt', 'Yumurta'], dogru: 0 },
-    { kat: '👏 Hece Kutusu', gorsel: '🚗 A - RA - BA', soru: '“Araba” kelimesi kaç hecelidir?', sec: ['2', '3', '4'], dogru: 1 },
-    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '☀️ SUN', soru: 'İngilizce “Sun” ne demektir?', sec: ['Ay', 'Yıldız', 'Güneş'], dogru: 2 },
-    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🔵 BLUE', soru: 'İngilizce “Blue” hangi renktir?', sec: ['Mavi', 'Kırmızı', 'Sarı'], dogru: 0 },
-    { kat: '🧩 Örüntü Kutusu', gorsel: '🔴 🔵 🔴 🔵 ?', soru: 'Sırada hangi renk gelmelidir?', sec: ['🔵 Mavi', '🔴 Kırmızı', '🟢 Yeşil'], dogru: 1 }
+    { kat: '🎨 Renk Kutusu', klip: 'mq_kirmizi_sari', gorsel: '🔴 + 🟡 = ?', soru: 'Kırmızı + Sarı hangi renk olur?', sec: [{ ik: '🟠', t: 'Turuncu' }, { ik: '🔵', t: 'Mavi' }, { ik: '🟢', t: 'Yeşil' }], dogru: 0 },
+    { kat: '🎨 Renk Kutusu', klip: 'mq_kirmizi_mavi', gorsel: '🔴 + 🔵 = ?', soru: 'Kırmızı + Mavi hangi renk olur?', sec: [{ ik: '🟢', t: 'Yeşil' }, { ik: '🟣', t: 'Mor' }, { ik: '🟡', t: 'Sarı' }], dogru: 1 },
+    { kat: '❄️ Mevsim Kutusu', klip: 'mq_kardan_adam', gorsel: '⛄', soru: 'Kardan adam hangi mevsimde yapılır?', sec: [{ ik: '☀️', t: 'Yaz' }, { ik: '🌸', t: 'İlkbahar' }, { ik: '❄️', t: 'Kış' }], dogru: 2 },
+    { kat: '🐝 Doğa Kutusu', klip: 'mq_ari', gorsel: '🐝', soru: 'Çalışkan arılar ne yapar?', sec: [{ ik: '🍯', t: 'Bal' }, { ik: '🥛', t: 'Süt' }, { ik: '🥚', t: 'Yumurta' }], dogru: 0 },
+    { kat: '👏 Hece Kutusu', klip: 'mq_araba_hece', gorsel: '🚗 👏', soru: '“Araba” kaç hecelidir?', sec: [{ ik: '2', t: '👏👏' }, { ik: '3', t: '👏👏👏' }, { ik: '4', t: '👏👏👏👏' }], dogru: 1 },
+    { kat: '🇬🇧 İngilizce Kutusu', klipler: ['mq_ingilizce', 'en_sun'], gorsel: '🔊 SUN', soru: 'Duyduğun İngilizce kelime hangisi?', sec: [{ ik: '🌙', t: 'Ay' }, { ik: '⭐', t: 'Yıldız' }, { ik: '☀️', t: 'Güneş' }], dogru: 2 },
+    { kat: '🇬🇧 İngilizce Kutusu', klipler: ['mq_ingilizce', 'en_blue'], gorsel: '🔊 BLUE', soru: 'Duyduğun İngilizce kelime hangisi?', sec: [{ ik: '🔵', t: 'Mavi' }, { ik: '🔴', t: 'Kırmızı' }, { ik: '🟡', t: 'Sarı' }], dogru: 0 },
+    { kat: '🧩 Örüntü Kutusu', klip: 'mq_oruntu', gorsel: '🔴 🔵 🔴 🔵 ?', soru: 'Sırada hangi renk gelmeli?', sec: [{ ik: '🔵', t: 'Mavi' }, { ik: '🔴', t: 'Kırmızı' }, { ik: '🟢', t: 'Yeşil' }], dogru: 1 }
   ];
 
   const SABIT_SORULAR_W3 = [
-    { kat: '🪐 Uzay Kutusu', gorsel: '🔴 🪐', soru: 'Kızıl Gezegen olarak bilinen gezegen hangisidir?', sec: ['Mars', 'Satürn', 'Ay'], dogru: 0 },
-    { kat: '🪐 Uzay Kutusu', gorsel: '🪐', soru: 'Etrafında parlak halkaları olan dev gezegen hangisidir?', sec: ['Merkür', 'Satürn', 'Venüs'], dogru: 1 },
-    { kat: '♻️ Doğa Kutusu', gorsel: '📰 📦', soru: 'Eski defter ve gazeteler hangi geri dönüşüm kutusuna atılır?', sec: ['Cam', 'Plastik', 'Kağıt'], dogru: 2 },
-    { kat: '⏰ Saat Kutusu', gorsel: '🕒', soru: 'Bir gün toplam kaç saattir?', sec: ['12', '24', '60'], dogru: 1 },
-    { kat: '✖️ Çarpma Kutusu', gorsel: '⭐⭐ + ⭐⭐ + ⭐⭐', soru: '3 tane 2 (3 × 2) kaç eder?', sec: ['5', '6', '8'], dogru: 1 },
-    { kat: '✖️ Çarpma Kutusu', gorsel: '🍎🍎🍎 + 🍎🍎🍎', soru: '2 tane 3 (2 × 3) kaç eder?', sec: ['6', '5', '9'], dogru: 0 },
-    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '🌳 TREE', soru: 'İngilizce “Tree” ne demektir?', sec: ['Çiçek', 'Ağaç', 'Kitap'], dogru: 1 },
-    { kat: '🇬🇧 İngilizce Kutusu', gorsel: '📚 BOOK', soru: 'İngilizce “Book” ne demektir?', sec: ['Kalem', 'Araba', 'Kitap'], dogru: 2 }
+    { kat: '🪐 Uzay Kutusu', klip: 'mq_mars', gorsel: '🔴 🪐', soru: 'Kızıl Gezegen hangisidir?', sec: [{ ik: '🔴', t: 'Mars' }, { ik: '🪐', t: 'Satürn' }, { ik: '🌕', t: 'Ay' }], dogru: 0 },
+    { kat: '🪐 Uzay Kutusu', klip: 'mq_saturn', gorsel: '🪐', soru: 'Halkalı dev gezegen hangisidir?', sec: [{ ik: '🪨', t: 'Merkür' }, { ik: '🪐', t: 'Satürn' }, { ik: '💛', t: 'Venüs' }], dogru: 1 },
+    { kat: '♻️ Doğa Kutusu', klip: 'mq_kagit', gorsel: '📰 📦', soru: 'Defter ve gazeteler hangi kutuya atılır?', sec: [{ ik: '🍾', t: 'Cam' }, { ik: '🧴', t: 'Plastik' }, { ik: '📄', t: 'Kağıt' }], dogru: 2 },
+    { kat: '⏰ Saat Kutusu', klip: 'mq_gun_saat', gorsel: '🕒', soru: 'Bir gün kaç saattir?', sec: [{ ik: '12', t: 'Saat' }, { ik: '24', t: 'Saat' }, { ik: '60', t: 'Saat' }], dogru: 1 },
+    { kat: '✖️ Çarpma Kutusu', klip: 'mq_carp_3x2', gorsel: '⭐⭐ + ⭐⭐ + ⭐⭐', soru: '3 tane 2 kaç eder?', sec: [{ ik: '5', t: '' }, { ik: '6', t: '' }, { ik: '8', t: '' }], dogru: 1 },
+    { kat: '✖️ Çarpma Kutusu', klip: 'mq_carp_2x3', gorsel: '🍎🍎🍎 + 🍎🍎🍎', soru: '2 tane 3 kaç eder?', sec: [{ ik: '6', t: '' }, { ik: '5', t: '' }, { ik: '9', t: '' }], dogru: 0 },
+    { kat: '🇬🇧 İngilizce Kutusu', klipler: ['mq_ingilizce', 'en_tree'], gorsel: '🔊 TREE', soru: 'Duyduğun İngilizce kelime hangisi?', sec: [{ ik: '🌸', t: 'Çiçek' }, { ik: '🌳', t: 'Ağaç' }, { ik: '📚', t: 'Kitap' }], dogru: 1 },
+    { kat: '🇬🇧 İngilizce Kutusu', klipler: ['mq_ingilizce', 'en_book'], gorsel: '🔊 BOOK', soru: 'Duyduğun İngilizce kelime hangisi?', sec: [{ ik: '✏️', t: 'Kalem' }, { ik: '🚗', t: 'Araba' }, { ik: '📚', t: 'Kitap' }], dogru: 2 }
   ];
+
+  function quizSesiniCal(q) {
+    if (!q || !window.CocukSes) return;
+    if (Array.isArray(q.klipler) && typeof window.CocukSes.halpSiraliKonus === 'function') {
+      window.CocukSes.halpSiraliKonus(q.klipler);
+    } else if (q.klip) {
+      window.CocukSes.halpKonus(q.klip);
+    }
+  }
 
   function egiticiSoruUret() {
     const dIdx = DUNYALAR.indexOf(bolumDunyasi(aktifBolumNo));
     quizSayac++;
 
-    /* Her 2 sorudan biri canlı görsel matematik, diğeri çok yönlü bilgi sorusu */
+    /* Her 2 sorudan biri canlı görsel matematik, diğeri sesli-simgeli bilgi sorusu */
     if (quizSayac % 2 === 1) {
       if (dIdx === 0) {
         const a = 1 + ((aktifBolumNo + quizSayac) % 4);
@@ -1080,9 +1092,10 @@
         const sira = [0, 1, 2].sort(() => Math.random() - 0.5);
         return {
           kat: '🧮 Matematik Kutusu',
+          klip: 'mq_topla',
           gorsel: `${ik.repeat(a)} + ${ik.repeat(b)} = ?`,
-          soru: `Toplam kaç tane var? (${a} + ${b})`,
-          sec: sira.map((i) => sec[i]),
+          soru: `Resimleri say! (${a} + ${b})`,
+          sec: sira.map((i) => ({ ik: sec[i], t: '' })),
           dogru: sira.indexOf(0)
         };
       }
@@ -1095,9 +1108,10 @@
         const sira = [0, 1, 2].sort(() => Math.random() - 0.5);
         return {
           kat: '🧮 İşlem Kutusu',
+          klip: cikarmaMi ? 'mq_cikar' : 'mq_islem',
           gorsel: cikarmaMi ? `${a} − ${b} = ?` : `${a} + ${b} = ?`,
-          soru: 'Doğru sonucu seç, süper gücü kap!',
-          sec: sira.map((i) => sec[i]),
+          soru: cikarmaMi ? 'Çıkarma işleminin sonucu kaç?' : 'Toplama işleminin sonucu kaç?',
+          sec: sira.map((i) => ({ ik: sec[i], t: '' })),
           dogru: sira.indexOf(0)
         };
       }
@@ -1109,9 +1123,10 @@
       const sira = [0, 1, 2].sort(() => Math.random() - 0.5);
       return {
         kat: '🧮 Zeka Kutusu',
+        klip: cikarmaMi ? 'mq_cikar' : 'mq_islem',
         gorsel: cikarmaMi ? `${a} − ${b} = ?` : `${a} + ${b} = ?`,
-        soru: 'İşlemi çöz ve hazineyi aç!',
-        sec: sira.map((i) => sec[i]),
+        soru: cikarmaMi ? 'Çıkarma işleminin sonucu kaç?' : 'Toplama işleminin sonucu kaç?',
+        sec: sira.map((i) => ({ ik: sec[i], t: '' })),
         dogru: sira.indexOf(0)
       };
     }
@@ -1189,16 +1204,21 @@
     dom.quizOdul.textContent = kutuOdulEtiketi(blok.odul);
     dom.quizGorsel.textContent = q.gorsel;
     dom.quizSoru.textContent = q.soru;
-    dom.quizGeri.textContent = 'Doğru cevabı seç, sürpriz ödülü hemen aç!';
+    dom.quizGeri.textContent = '🔊 Halp’i dinle ve doğru resmi seç!';
     dom.quizSecenekler.innerHTML = '';
 
+    if (dom.btnQuizDinle) {
+      dom.btnQuizDinle.onclick = () => quizSesiniCal(q);
+    }
+
     let cozuldu = false;
-    q.sec.forEach((metin, idx) => {
+    q.sec.forEach((secObj, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'mac-quiz-btn';
       btn.dataset.dogru = idx === q.dogru ? '1' : '0';
-      btn.textContent = metin;
+      btn.innerHTML = `<span class="mac-quiz-ikon" aria-hidden="true">${secObj.ik}</span>${secObj.t ? `<span class="mac-quiz-etiket">${secObj.t}</span>` : ''}`;
+      btn.setAttribute('aria-label', `${secObj.ik} ${secObj.t || ''}`.trim());
       btn.addEventListener('click', () => {
         if (cozuldu) return;
         if (idx === q.dogru) {
@@ -1218,7 +1238,7 @@
           }, 560);
         } else {
           btn.classList.add('elendi');
-          dom.quizGeri.textContent = '💡 Neredeyse! Bir daha düşünelim, diğer seçeneğe bak!';
+          dom.quizGeri.textContent = '💡 Neredeyse! Bir daha dinleyip diğerine bakalım!';
           if (window.CocukSes) {
             window.CocukSes.nazikUyari();
             window.CocukSes.halpKonus('quiz_tekrar');
@@ -1229,7 +1249,7 @@
     });
 
     dom.quizKatman.classList.remove('gizli');
-    if (window.CocukSes) window.CocukSes.ipucu();
+    setTimeout(() => quizSesiniCal(q), 180);
   }
 
   function kutuVuruldu(blok) {
