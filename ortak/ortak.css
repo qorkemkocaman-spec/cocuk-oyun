@@ -350,10 +350,14 @@ input[type="text"] {
 
 .odul-ust {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
+}
+
+.odul-ust > div:first-child {
+  flex: 1;
+  min-width: 0;
 }
 
 .odul-baslik {
@@ -610,6 +614,79 @@ input[type="text"] {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+.bilgi-sekmeler.bilgi-sekmeler-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.bilgi-sekmeler-3 .bilgi-tab {
+  font-size: 0.84rem;
+  padding: 6px 6px;
+}
+
+.bilgi-kat-filtre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.bilgi-kat-pill {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #CFECE8;
+  background: #FFFFFF;
+  color: #21665F;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bilgi-kat-pill.aktif {
+  background: #D7F7F2;
+  border-color: #2EC4B6;
+  color: #0E5750;
+  box-shadow: 0 2px 0 #2EC4B6;
+}
+
+.gunluk-sahne {
+  background: linear-gradient(135deg, #FFFDF2 0%, #FFF5D6 100%);
+  border-color: #F4C45D;
+}
+
+.bilgi-gunluk-etiket {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #0F766E;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.bilgi-kaynak-rozet {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #6B7280;
+}
+
+@media (max-width: 480px) {
+  .bilgi-sekmeler-3 .bilgi-tab {
+    font-size: 0.74rem;
+    padding: 5px 3px;
+  }
+
+  .bilgi-gunluk-etiket {
+    align-self: center;
+  }
 }
 
 .bilgi-tab {

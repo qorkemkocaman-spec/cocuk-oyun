@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v36';
+const CACHE_NAME = 'halp-v37';
 
 const PRECACHE_URLS = [
   './',
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   './style.css',
   './app.js',
   './manifest.json',
+  './veri/gunluk-bilgiler.json',
   './gorseller/halp-ust-bar.png',
   './gorseller/halp-ikon-192.png',
   './gorseller/halp-ikon-512.png',

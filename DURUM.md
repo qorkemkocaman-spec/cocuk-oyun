@@ -1,11 +1,22 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
-**Son Güncelleme:** 2026-11-30
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v26`–`v31` büyük güncelleme paketiyle **Halp** artık **14 çevrimdışı eğitici oyun**, **👕 Halp'i Giydir (Yıldız Dükkanı, 8 kostüm)**, **🎯 Günlük Mini Görevler**, **🍄 Mario Güçleri & Bölüm Sonu Boss Mücadelesi** ve tüm oyunlarda Halp'in onaylı 6 yaş erkek çocuk sesiyle otomatik **"Nasıl Oynanır?"** rehberiyle yayında (`sw.js`: `halp-v31`, `ortak/ses.js`: `?v=17`).
+**Son Güncelleme:** 2026-12-01
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v32`–`v37` güncelleme paketiyle **Halp** artık **14 çevrimdışı eğitici oyun**, **24 Halp Kostümü** (3 kategori), **36 Koleksiyon Kartı** (3 seri: Mitoloji, Dino & Doğa, Uzay & Bilim), **10 Seviyeli Kaşif Rütbesi** (1000⭐ hedef), **Boyama 2.0** (48 sayfa + %60 başarı ölçütü + İşlem/Piksel/Sihirli Ayna), **okuma bilmeyenler için tam sesli & resimli Macerası ? Bilgi Kutuları** (22 yeni Halp ses klibi), **24/24 net İngilizce telaffuz** ve **100 Sabit Çevrimdışı Bilgi + Her Gün Otomatik Yenilenen Bilgi Sistemi** ile yayında (`sw.js`: `halp-v37`, `ortak/ses.js`: `?v=18`).
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **Bilgi Dünyası 2.0 — 100 Sabit Çevrimdışı Bilgi + Günlük Otomatik Bilgi (`ortak/bilgi.js`, `veri/gunluk-bilgiler.json`, `scripts/gunluk_bilgi_cek.py`, `.github/workflows/gunluk-bilgi.yml` — `v37`):**
+  - 7 kategoride 100 çevrimdışı çocuk dostu bilgi + 40 mini quiz sorusu + kategori filtreleri.
+  - Her sabah 05:00'te GitHub Actions üzerinden 100+ çocuk dostu beyaz listeden 3 farklı Türkçe Vikipedi özeti otomatik çekilip `veri/gunluk-bilgiler.json` dosyasına yazılır; çocuğun cihazı dış siteye bağlanmadan (aynı kaynak + çevrimdışı önbellek) her gün 3 taze bilgi görür.
+- [x] **24 Halp Kostümü + 36 Koleksiyon Kartı + 10 Seviyeli Kaşif Rütbesi (`ortak/halp.js`, `ortak/kostum.js`, `ortak/oduller.js`, `index.html`, `app.js` — `v36`):**
+  - 3 sekmeli 24 kostüm (`Şapkalar`, `Meslek & Kahraman`, `Sihirli & Kanat`), 3 serili 36 özel SVG kart (`Mitoloji`, `Dino & Doğa`, `Uzay & Bilim`) ve 1000⭐ hedefe uzanan canlı Kaşif Rütbesi ilerleme çubuğu.
+- [x] **Boyama & Çizim Defteri 2.0 (`oyunlar/boyama/` — `v35`):**
+  - Boş sayfa tamamlama engellendi (`>= %60` boyama ölçütü, serbest/ayna çizimde `>= 6` fırça veya `>= 3` çıkartma); 48 sayfa/bulmaca (24 Boyama, 12 Sayı ile, 6 İşlem ile, 6 Piksel) + 🪞 Sihirli Ayna Çizim modu.
+- [x] **Halp'in Macerası Okuma Bilmeyenler İçin Tam Sesli & Resimli `?` Kutuları (`oyunlar/macera/`, `sesler/halp/mq_*.mp3` — `v34`):**
+  - 22 yeni Halp sesli soru klibi, otomatik sesli okuma + `🔊 Dinle` butonu + büyük resimli/noktalı seçenek kartları.
+- [x] **24/24 Net İngilizce Telaffuz + Kalıcı Masaüstü/Mobil Önbellek Güncellemesi (`ortak/pwa.js`, `sw.js`, `sesler/halp/en_*.mp3` — `v32`–`v33`):**
+  - Tüm 24 İngilizce kelime tek tek yeniden kaydedilip dinlenerek doğrulandı; `{ updateViaCache: 'none' }` + otomatik tek seferlik yenileme ile masaüstünde eski sürüm takılması kalıcı olarak çözüldü.
 - [x] **14. Oyun — 60 Bölümlü Halp ile İlk İngilizce Kelimeler (`oyunlar/ingilizce/` — `v31`):**
   - 3 Dünya (`Renkler & Sayılar`, `Sevimli Hayvanlar`, `Meyveler & Dünya`), 24 özel çevrimdışı SVG illüstrasyonu ve **Halp'in kendi sesiyle 24 İngilizce telaffuz klibi** (`sesler/halp/en_*.mp3`), `Dinle • Listen` butonu, `Halp'e Sor` Türkçe ipucu + yanlış eleme, ileri bölümlerde resimden İngilizce kelime tanıma turları ve zafer kelime özeti (`nasil_ingilizce.mp3`).
 - [x] **13. Oyun — 60 Bölümlü Halp ile Uzay Macerası (`oyunlar/uzay/` — `v30`):**

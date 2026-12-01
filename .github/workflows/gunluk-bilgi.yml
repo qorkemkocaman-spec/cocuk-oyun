@@ -1,0 +1,37 @@
+name: Günlük Halp Bilgilerini Güncelle
+
+on:
+  schedule:
+    # Her sabah Türkiye saati ile 05:00'te (UTC 02:00) otomatik çalışır
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gunluk-bilgi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python ortamını hazırla
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Günün 3 çocuk dostu bilgisini çek
+        run: python3 scripts/gunluk_bilgi_cek.py
+
+      - name: Değişiklik varsa kaydet ve yayınla
+        run: |
+          if [ -n "$(git status --porcelain veri/gunluk-bilgiler.json)" ]; then
+            git config user.name "Halp Bilgi Botu"
+            git config user.email "halp-bot@users.noreply.github.com"
+            git add veri/gunluk-bilgiler.json
+            git commit -m "Günlük bilgiler güncellendi ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "Bugün için değişiklik yok."
+          fi
