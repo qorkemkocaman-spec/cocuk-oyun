@@ -109,11 +109,65 @@
     }
   }
 
+  const KASIF_RUTBELERI = [
+    { yildiz: 0, ikon: '🌱', ad: 'Minik Kaşif' },
+    { yildiz: 15, ikon: '⭐', ad: 'Yıldız Toplayıcı' },
+    { yildiz: 40, ikon: '🧭', ad: 'Meraklı Gezgin' },
+    { yildiz: 80, ikon: '🎨', ad: 'Sanat Ustası' },
+    { yildiz: 140, ikon: '🦕', ad: 'Doğa Bilgini' },
+    { yildiz: 220, ikon: '🚀', ad: 'Uzay Yolcusu' },
+    { yildiz: 340, ikon: '🦉', ad: 'Bilge Baykuş' },
+    { yildiz: 500, ikon: '🛡️', ad: 'Altın Kahraman' },
+    { yildiz: 700, ikon: '👑', ad: 'Süper Şampiyon' },
+    { yildiz: 1000, ikon: '🌟', ad: 'Efsane Halp Ustası' }
+  ];
+
+  function rutbeCubugunuBagla() {
+    const ikonEl = document.getElementById('rutbe-ikon');
+    const adEl = document.getElementById('rutbe-ad');
+    const seviyeEl = document.getElementById('rutbe-seviye');
+    const sonrakiEl = document.getElementById('rutbe-sonraki');
+    const dolguEl = document.getElementById('rutbe-cubuk-dolgu');
+    if (!ikonEl || !adEl || !seviyeEl || !sonrakiEl || !dolguEl) return;
+
+    function guncelle() {
+      const toplam = window.CocukYildiz ? window.CocukYildiz.toplam() : 0;
+      let idx = 0;
+      for (let i = 0; i < KASIF_RUTBELERI.length; i++) {
+        if (toplam >= KASIF_RUTBELERI[i].yildiz) idx = i;
+      }
+      const mevcut = KASIF_RUTBELERI[idx];
+      const sonraki = KASIF_RUTBELERI[idx + 1] || null;
+
+      ikonEl.textContent = mevcut.ikon;
+      adEl.textContent = mevcut.ad;
+      seviyeEl.textContent = `Seviye ${idx + 1}/${KASIF_RUTBELERI.length}`;
+
+      if (sonraki) {
+        const kalan = Math.max(0, sonraki.yildiz - toplam);
+        const aralik = Math.max(1, sonraki.yildiz - mevcut.yildiz);
+        const oran = Math.min(100, Math.max(4, Math.round(((toplam - mevcut.yildiz) / aralik) * 100)));
+        sonrakiEl.textContent = `${sonraki.ikon} ${sonraki.ad} için ${kalan} ★ kaldı • Toplam: ★ ${toplam}`;
+        dolguEl.style.width = `${oran}%`;
+      } else {
+        sonrakiEl.textContent = `En yüksek rütbeye ulaştın! 🎉 Toplam: ★ ${toplam}`;
+        dolguEl.style.width = '100%';
+      }
+    }
+
+    guncelle();
+    if (window.CocukYildiz && typeof window.CocukYildiz.dinle === 'function') {
+      window.CocukYildiz.dinle(guncelle);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     if (window.CocukEkran) window.CocukEkran.baslat();
     if (window.CocukPWA) window.CocukPWA.kaydet('./sw.js');
     halpBagla();
     isimAlaniniBagla();
+    rutbeCubugunuBagla();
     oyunKartlariniCiz();
   });
 })();
+

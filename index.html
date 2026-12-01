@@ -67,7 +67,7 @@
         </button>
         <div class="karsilama-metin">
           <h1 id="ana-baslik">Merhaba, ben Halp!</h1>
-          <p class="karsilama-alt">Birlikte oynayalım, yeni bilgiler öğrenip mitoloji kartları toplayalım!</p>
+          <p class="karsilama-alt">Birlikte oynayalım, 24 kostüm ve 36 koleksiyon kartı toplayalım!</p>
         </div>
         <div class="isim-kutu">
           <label for="ana-isim-input" class="sr-only">Oyuncu adı</label>
@@ -83,15 +83,32 @@
         </div>
       </section>
 
+      <!-- Kaşif Rütbesi İlerleme Şeridi -->
+      <section id="kasif-rutbe-serit" class="kasif-rutbe-serit" aria-label="Kaşif Rütbesi">
+        <div class="rutbe-sol">
+          <span id="rutbe-ikon" class="rutbe-ikon" aria-hidden="true">🌱</span>
+          <div class="rutbe-yazi">
+            <div class="rutbe-ust-satir">
+              <strong id="rutbe-ad">Minik Kaşif</strong>
+              <span id="rutbe-seviye" class="rutbe-seviye-rozet">Seviye 1/10</span>
+            </div>
+            <span id="rutbe-sonraki" class="rutbe-alt">Sonraki rütbeye 15 ★ kaldı!</span>
+          </div>
+        </div>
+        <div class="rutbe-cubuk-sarici" aria-hidden="true">
+          <div id="rutbe-cubuk-dolgu" class="rutbe-cubuk-dolgu" style="width: 0%;"></div>
+        </div>
+      </section>
+
       <!-- Halp'i Giydir & Günlük Mini Görevler Şeridi -->
       <section class="halp-ozellik-serit" aria-label="Halp kostümleri ve günlük görevler">
         <button type="button" id="btn-halp-kostum" class="ozellik-kart ozellik-kostum" data-kostum-btn aria-label="Halp'i Giydir Yıldız Dükkanını aç">
           <span class="ozellik-ikon" aria-hidden="true">👕</span>
           <span class="ozellik-yazi">
             <strong>Halp'i Giydir</strong>
-            <span>Yıldızlarınla şapka, pelerin ve kask aç!</span>
+            <span>24 şapka, kahraman kostümü ve sihirli kanat aç!</span>
           </span>
-          <span class="ozellik-sayac" data-kostum-sayac>1/8</span>
+          <span class="ozellik-sayac" data-kostum-sayac>1/24</span>
         </button>
 
         <button type="button" id="btn-gunluk-gorev" class="ozellik-kart ozellik-gorev" data-gorev-btn aria-label="Günlük Mini Görevleri aç">
@@ -116,7 +133,7 @@
           <span class="odul-vitrin-sayac bilgi-vitrin-sayac" data-bilgi-sayac>0/30</span>
         </button>
 
-        <button type="button" id="btn-oduller" class="odul-vitrin-kart odul-btn" data-odul-btn aria-label="Türk Mitolojisi Kart Albümünü aç">
+        <button type="button" id="btn-oduller" class="odul-vitrin-kart odul-btn" data-odul-btn aria-label="Koleksiyon Kart Albümünü aç">
           <span class="odul-vitrin-ikon" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none">
               <rect x="6" y="12" width="32" height="42" rx="9" fill="#FFD166" stroke="#5B38B3" stroke-width="3.2"/>
@@ -125,10 +142,10 @@
             </svg>
           </span>
           <span class="odul-vitrin-yazi">
-            <strong>Türk Mitolojisi Kartları</strong>
-            <span>Yıldızlarınla sevimli kahraman kartları topla ve sesli dinle!</span>
+            <strong>Koleksiyon Kartları</strong>
+            <span>Mitoloji, Dinozorlar & Doğa ve Uzay serisinden 36 kart topla!</span>
           </span>
-          <span class="odul-vitrin-sayac" data-odul-sayac>0/12</span>
+          <span class="odul-vitrin-sayac" data-odul-sayac>0/36</span>
         </button>
       </section>
     </main>

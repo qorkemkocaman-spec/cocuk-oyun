@@ -1,7 +1,9 @@
 /* ==========================================================================
-   Çocuk Oyun — Türk Mitolojisi Ödül Kartları Albümü (ortak/oduller.js)
-   4–8 yaş çocuklara uygun, sevimli kod içi SVG çizimli 12 Türk mitolojisi
-   ve halk kültürü kahramanı kartı + sesli hikâye anlatımı + oyun arkadaşı seçimi.
+   Çocuk Oyun — Koleksiyon Kartları Albümü (ortak/oduller.js)
+   36 Kart • 3 Seri:
+     1) Türk Mitolojisi (12 kart — Halp sesli hikâye anlatımlı)
+     2) Dinozorlar & Doğa Harikaları (12 kart)
+     3) Uzay & Bilim Kaşifleri (12 kart)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -9,9 +11,18 @@
   const STORAGE_KEY = 'cocuk_oyun_mitoloji_kartlar_v1';
   const listeners = [];
 
+  const SERILER = [
+    { id: 'mitoloji', ad: '🐉 Mitoloji' },
+    { id: 'doga', ad: '🦖 Dino & Doğa' },
+    { id: 'uzay', ad: '🪐 Uzay & Bilim' }
+  ];
+
   const KARTLAR = [
+    /* ================= SERİ 1: TÜRK MİTOLOJİSİ (12 SESLİ KART) ================= */
     {
       id: 'asena',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Asena',
       altBaslik: 'Cesur Yol Gösterici',
       fiyat: 3,
@@ -37,6 +48,8 @@
     },
     {
       id: 'tulpar',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Tulpar',
       altBaslik: 'Kanatlı Beyaz At',
       fiyat: 4,
@@ -47,14 +60,11 @@
         <rect width="120" height="120" rx="26" fill="#E3F8FF"/>
         <ellipse cx="26" cy="96" rx="18" ry="9" fill="#FFFFFF" opacity="0.9"/>
         <ellipse cx="94" cy="94" rx="20" ry="10" fill="#FFFFFF" opacity="0.9"/>
-        <!-- Kanatlar -->
         <path d="M12 52C20 34 38 34 46 54C35 58 24 62 12 52Z" fill="#FFFFFF" stroke="#5CC9F5" stroke-width="3" stroke-linejoin="round"/>
         <path d="M108 52C100 34 82 34 74 54C85 58 96 62 108 52Z" fill="#FFFFFF" stroke="#5CC9F5" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Kulaklar ve altın yele -->
         <path d="M40 20L48 36L34 38Z" fill="#FFFFFF" stroke="#5D728A" stroke-width="2.6" stroke-linejoin="round"/>
         <path d="M80 20L72 36L86 38Z" fill="#FFFFFF" stroke="#5D728A" stroke-width="2.6" stroke-linejoin="round"/>
         <path d="M46 28C54 16 68 18 72 30C64 34 54 34 46 28Z" fill="#FFD166" stroke="#E09B00" stroke-width="2.4"/>
-        <!-- Yüz -->
         <rect x="34" y="34" width="52" height="58" rx="24" fill="#FFFFFF" stroke="#5D728A" stroke-width="3"/>
         <ellipse cx="60" cy="76" rx="21" ry="14" fill="#FFE6EE"/>
         <circle cx="48" cy="54" r="4.6" fill="#2B3044"/><circle cx="72" cy="54" r="4.6" fill="#2B3044"/>
@@ -65,6 +75,8 @@
     },
     {
       id: 'umay',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Umay Ana',
       altBaslik: 'Çocukların Koruyucusu',
       fiyat: 5,
@@ -74,22 +86,21 @@
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#FFF5DF"/>
         <circle cx="60" cy="58" r="42" fill="#FFE8A3" opacity="0.55"/>
-        <!-- Altın taç -->
         <path d="M35 42L43 22L53 34L60 16L67 34L77 22L85 42Z" fill="#FFC933" stroke="#D99000" stroke-width="2.8" stroke-linejoin="round"/>
         <circle cx="60" cy="31" r="4" fill="#2EC4B6"/>
-        <!-- Saç ve yüz -->
         <path d="M28 60C28 40 42 36 60 36C78 36 92 40 92 60V88C92 94 84 98 76 96H44C36 98 28 94 28 88V60Z" fill="#5D4037"/>
         <circle cx="60" cy="64" r="26" fill="#FFE0BD" stroke="#D19A66" stroke-width="2.4"/>
         <circle cx="50" cy="62" r="4" fill="#2B3044"/><circle cx="70" cy="62" r="4" fill="#2B3044"/>
         <circle cx="48.8" cy="60.5" r="1.4" fill="#FFFFFF"/><circle cx="68.8" cy="60.5" r="1.4" fill="#FFFFFF"/>
         <circle cx="42" cy="70" r="4.5" fill="#FF8FA3" opacity="0.55"/><circle cx="78" cy="70" r="4.5" fill="#FF8FA3" opacity="0.55"/>
         <path d="M51 74Q60 82 69 74" stroke="#2B3044" stroke-width="2.8" stroke-linecap="round"/>
-        <!-- Kalp kolye -->
         <path d="M60 104C60 104 49 97 49 91.5C49 88.5 51.5 86.5 54.5 86.5C56.8 86.5 58.6 87.8 60 89.6C61.4 87.8 63.2 86.5 65.5 86.5C68.5 86.5 71 88.5 71 91.5C71 97 60 104 60 104Z" fill="#FF6B6B"/>
       </svg>`
     },
     {
       id: 'tepegoz',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Minik Tepegöz',
       altBaslik: 'Yıldız İzleyen Dev',
       fiyat: 6,
@@ -100,24 +111,22 @@
         <rect width="120" height="120" rx="26" fill="#E8FAF0"/>
         <path d="M22 26L25 32L31 33L26.5 37.5L27.5 44L22 41L16.5 44L17.5 37.5L13 33L19 32Z" fill="#FFC933"/>
         <circle cx="96" cy="28" r="4" fill="#FFC933"/>
-        <!-- Kulaklar ve saç tutamı -->
         <circle cx="24" cy="64" r="9" fill="#6DD69C" stroke="#2D8F5A" stroke-width="2.6"/>
         <circle cx="96" cy="64" r="9" fill="#6DD69C" stroke="#2D8F5A" stroke-width="2.6"/>
         <path d="M52 24C54 14 66 14 68 24C64 22 56 22 52 24Z" fill="#FF9F1C" stroke="#D97E00" stroke-width="2.4"/>
-        <!-- Sevimli gövde/kafa -->
         <rect x="26" y="24" width="68" height="76" rx="32" fill="#7CE3AA" stroke="#2D8F5A" stroke-width="3"/>
-        <!-- Kocaman parlak tek göz -->
         <circle cx="60" cy="54" r="18" fill="#FFFFFF" stroke="#2D8F5A" stroke-width="3"/>
         <circle cx="60" cy="54" r="9.5" fill="#3D8BFF"/>
         <circle cx="60" cy="54" r="5" fill="#2B3044"/>
         <circle cx="56" cy="49.5" r="3.2" fill="#FFFFFF"/>
-        <!-- Yanaklar ve neşeli gülümseme -->
         <circle cx="38" cy="72" r="5.5" fill="#FF8FA3" opacity="0.55"/><circle cx="82" cy="72" r="5.5" fill="#FF8FA3" opacity="0.55"/>
         <path d="M44 79Q60 93 76 79" stroke="#2B3044" stroke-width="3.4" stroke-linecap="round"/>
       </svg>`
     },
     {
       id: 'anka',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Zümrüdüanka',
       altBaslik: 'Bilgelik Kuşu',
       fiyat: 8,
@@ -126,16 +135,13 @@
       hikaye: 'Zümrüdüanka, gökkuşağı renkli kanatlarıyla çocuklara bilgelik ve umut taşıyan büyülü bir kuştur.',
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#FFF0EA"/>
-        <!-- Renkli kanatlar -->
         <path d="M12 66C14 44 34 38 48 58C38 72 24 78 12 66Z" fill="#FF9F1C" stroke="#D96B00" stroke-width="2.6"/>
         <path d="M108 66C106 44 86 38 72 58C82 72 96 78 108 66Z" fill="#FF9F1C" stroke="#D96B00" stroke-width="2.6"/>
         <path d="M20 78C26 66 40 66 48 76C40 86 28 88 20 78Z" fill="#2EC4B6"/>
         <path d="M100 78C94 66 80 66 72 76C80 86 92 88 100 78Z" fill="#2EC4B6"/>
-        <!-- Taç tüyü -->
         <path d="M60 12L54 28H66L60 12Z" fill="#FFC933" stroke="#D98B00" stroke-width="2"/>
         <path d="M46 18L50 30L56 26L46 18Z" fill="#FF5C77"/>
         <path d="M74 18L70 30L64 26L74 18Z" fill="#FF5C77"/>
-        <!-- Kuş gövdesi -->
         <ellipse cx="60" cy="64" rx="26" ry="30" fill="#FF6B6B" stroke="#D14040" stroke-width="3"/>
         <ellipse cx="60" cy="76" rx="16" ry="15" fill="#FFE082"/>
         <circle cx="50" cy="54" r="5" fill="#FFFFFF"/><circle cx="70" cy="54" r="5" fill="#FFFFFF"/>
@@ -145,6 +151,8 @@
     },
     {
       id: 'sahmeran',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Şahmeran',
       altBaslik: 'Şifa Kraliçesi',
       fiyat: 9,
@@ -153,13 +161,10 @@
       hikaye: 'Şahmeran, çiçeklerin ve şifalı bitkilerin sırrını bilen çok nazik ve bilge bir bahçe dostudur.',
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#E6FAF7"/>
-        <!-- Çiçek tacı -->
         <circle cx="42" cy="30" r="8" fill="#FF8FA3"/><circle cx="60" cy="24" r="9" fill="#FFC933"/><circle cx="78" cy="30" r="8" fill="#FF8FA3"/>
         <circle cx="60" cy="24" r="4" fill="#FFFFFF"/>
-        <!-- Zümrüt kuyruk kıvrımı -->
         <path d="M28 96C34 80 48 80 60 88C72 96 86 92 92 78" stroke="#2EC4B6" stroke-width="14" stroke-linecap="round"/>
         <path d="M28 96C34 80 48 80 60 88C72 96 86 92 92 78" stroke="#8CECE3" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/>
-        <!-- Yüz -->
         <circle cx="60" cy="56" r="25" fill="#FFE0BD" stroke="#2EC4B6" stroke-width="3"/>
         <circle cx="50" cy="54" r="4" fill="#2B3044"/><circle cx="70" cy="54" r="4" fill="#2B3044"/>
         <circle cx="48.8" cy="52.6" r="1.4" fill="#FFFFFF"/><circle cx="68.8" cy="52.6" r="1.4" fill="#FFFFFF"/>
@@ -169,6 +174,8 @@
     },
     {
       id: 'keloglan',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Keloğlan',
       altBaslik: 'Akıllı Kahraman',
       fiyat: 10,
@@ -177,23 +184,22 @@
       hikaye: 'Keloğlan, zekâsı ve tatlı gülümsemesiyle en zor bilmeceleri bile kolayca çözen neşeli kahramandır.',
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#FFF6DE"/>
-        <!-- Kulaklar ve parlak kafa -->
         <circle cx="28" cy="56" r="8" fill="#FFD8A8" stroke="#D19A66" stroke-width="2.5"/>
         <circle cx="92" cy="56" r="8" fill="#FFD8A8" stroke="#D19A66" stroke-width="2.5"/>
         <circle cx="60" cy="54" r="30" fill="#FFE0BD" stroke="#D19A66" stroke-width="3"/>
         <path d="M46 34C50 30 58 29 64 31" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-        <!-- Neşeli yüz -->
         <circle cx="49" cy="54" r="4.4" fill="#2B3044"/><circle cx="71" cy="54" r="4.4" fill="#2B3044"/>
         <circle cx="47.6" cy="52.5" r="1.5" fill="#FFFFFF"/><circle cx="69.6" cy="52.5" r="1.5" fill="#FFFFFF"/>
         <circle cx="40" cy="63" r="4.8" fill="#FF8FA3" opacity="0.55"/><circle cx="80" cy="63" r="4.8" fill="#FF8FA3" opacity="0.55"/>
         <path d="M48 66Q60 77 72 66" stroke="#2B3044" stroke-width="3.2" stroke-linecap="round"/>
-        <!-- Renkli yelek -->
         <path d="M32 104C34 87 46 82 60 82C74 82 86 87 88 104Z" fill="#FF6B6B" stroke="#C94242" stroke-width="2.8"/>
         <path d="M51 83L60 98L69 83" fill="#FFFDF7"/>
       </svg>`
     },
     {
       id: 'ayata',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Ay Ata',
       altBaslik: 'Tatlı Rüyalar Dedesi',
       fiyat: 12,
@@ -204,7 +210,6 @@
         <rect width="120" height="120" rx="26" fill="#EFEAFF"/>
         <path d="M90 22L93 29L100 30L95 35L96 42L90 38.5L84 42L85 35L80 30L87 29Z" fill="#FFC933"/>
         <circle cx="24" cy="30" r="3.5" fill="#FFC933"/><circle cx="96" cy="86" r="3" fill="#FFC933"/>
-        <!-- Sevimli hilal Ay Ata -->
         <path d="M74 22C47 22 26 41 26 64C26 87 47 102 74 98C84 96 92 91 96 84C76 87 58 76 58 58C58 41 65 29 74 22Z" fill="#FFE082" stroke="#E09B00" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="44" cy="56" r="4" fill="#2B3044"/>
         <circle cx="43" cy="54.8" r="1.4" fill="#FFFFFF"/>
@@ -214,6 +219,8 @@
     },
     {
       id: 'gunana',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Gün Ana',
       altBaslik: 'Altın Işık Kaynağı',
       fiyat: 14,
@@ -238,6 +245,8 @@
     },
     {
       id: 'alageyik',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Alageyik',
       altBaslik: 'Ormanın Zarif Dostu',
       fiyat: 16,
@@ -246,13 +255,10 @@
       hikaye: 'Alageyik, parıltılı boynuzlarıyla ormanı koruyan ve yolunu arayanlara yardım eden zarif bir geyiktir.',
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#EAF8E6"/>
-        <!-- Parıltılı altın boynuzlar -->
         <path d="M44 40C38 26 30 22 26 14M38 28L46 22" stroke="#E09F3E" stroke-width="4.5" stroke-linecap="round"/>
         <path d="M76 40C82 26 90 22 94 14M82 28L74 22" stroke="#E09F3E" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Kulaklar -->
         <ellipse cx="30" cy="50" rx="11" ry="6" transform="rotate(-20 30 50)" fill="#D4935E" stroke="#9C6030" stroke-width="2.4"/>
         <ellipse cx="90" cy="50" rx="11" ry="6" transform="rotate(20 90 50)" fill="#D4935E" stroke="#9C6030" stroke-width="2.4"/>
-        <!-- Yüz -->
         <ellipse cx="60" cy="68" rx="28" ry="30" fill="#DE9E68" stroke="#9C6030" stroke-width="2.8"/>
         <circle cx="48" cy="48" r="2.6" fill="#FFF7EB"/><circle cx="60" cy="45" r="2.6" fill="#FFF7EB"/><circle cx="72" cy="48" r="2.6" fill="#FFF7EB"/>
         <ellipse cx="60" cy="82" rx="16" ry="12" fill="#FFF5E6"/>
@@ -264,6 +270,8 @@
     },
     {
       id: 'merkut',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Merküt',
       altBaslik: 'Cesur Gök Kartalı',
       fiyat: 18,
@@ -272,10 +280,8 @@
       hikaye: 'Merküt, bulutların üstünde süzülen keskin gözlü ve çok cesur altın gök kartalıdır.',
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#E6F0FF"/>
-        <!-- Kanatlar -->
         <path d="M10 56C16 38 34 38 46 58C34 72 18 74 10 56Z" fill="#5A7BB5" stroke="#2D4A7C" stroke-width="2.8"/>
         <path d="M110 56C104 38 86 38 74 58C86 72 102 74 110 56Z" fill="#5A7BB5" stroke="#2D4A7C" stroke-width="2.8"/>
-        <!-- Kartal gövdesi ve beyaz baş -->
         <ellipse cx="60" cy="74" rx="24" ry="26" fill="#4C6FA8" stroke="#2D4A7C" stroke-width="2.8"/>
         <circle cx="60" cy="48" r="24" fill="#FFFFFF" stroke="#2D4A7C" stroke-width="2.8"/>
         <path d="M46 26L53 18L60 24L67 18L74 26Z" fill="#FFC933" stroke="#D99000" stroke-width="2"/>
@@ -286,6 +292,8 @@
     },
     {
       id: 'bayterek',
+      seri: 'mitoloji',
+      sesli: true,
       ad: 'Hayat Ağacı',
       altBaslik: 'Yıldızlara Uzanan Ağaç',
       fiyat: 22,
@@ -298,18 +306,507 @@
         <circle cx="38" cy="48" r="22" fill="#52C77E"/>
         <circle cx="82" cy="48" r="22" fill="#34C0A6"/>
         <circle cx="60" cy="30" r="22" fill="#63D471"/>
-        <!-- Gövde ve kökler -->
         <path d="M51 66H69L74 102C68 98 64 98 60 102C56 98 52 98 46 102L51 66Z" fill="#B07449" stroke="#7A4B2A" stroke-width="2.8" stroke-linejoin="round"/>
-        <!-- Dallardaki parlayan yıldızlar ve çiçekler -->
         <path d="M60 16L62.5 22L69 22.8L64 27L65.5 33L60 29.8L54.5 33L56 27L51 22.8L57.5 22Z" fill="#FFC933"/>
         <circle cx="38" cy="44" r="5" fill="#FF8FA3"/><circle cx="82" cy="44" r="5" fill="#FFD166"/>
         <circle cx="48" cy="58" r="4" fill="#FFE066"/><circle cx="74" cy="56" r="4" fill="#FF8FA3"/>
-        <!-- Gülen gövde -->
         <circle cx="55" cy="80" r="2.4" fill="#4A2E1B"/><circle cx="65" cy="80" r="2.4" fill="#4A2E1B"/>
         <path d="M55 86Q60 90 65 86" stroke="#4A2E1B" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`
+    },
+
+    /* ================= SERİ 2: DİNOZORLAR & DOĞA HARİKALARI (12 KART) ================= */
+    {
+      id: 'trex',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Minik T-Rex',
+      altBaslik: 'Dinozorlar Kralı',
+      fiyat: 4,
+      zemin: '#ECFDF5',
+      cerceve: '#22C55E',
+      hikaye: 'T-Rex milyonlarca yıl önce yaşamış en ünlü dinozordur; güçlü bacakları ve kocaman dişleri vardı!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#E8FBE9"/>
+        <path d="M22 92Q38 78 52 84" stroke="#16A34A" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="56" cy="76" rx="22" ry="20" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+        <ellipse cx="64" cy="80" rx="12" ry="12" fill="#FEF08A"/>
+        <rect x="44" y="24" width="48" height="36" rx="16" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+        <path d="M40 24L47 16L52 24L59 17L64 24" fill="#FACC15" stroke="#CA8A04" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="74" cy="38" r="5" fill="#FFFFFF"/><circle cx="75" cy="38" r="2.8" fill="#1E293B"/>
+        <path d="M62 52Q78 56 89 48" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+        <path d="M70 53L73 58L76 53M79 52L82 57L85 51" fill="#FFFFFF"/>
+        <rect x="44" y="90" width="10" height="16" rx="5" fill="#22C55E" stroke="#15803D" stroke-width="2.6"/>
+        <rect x="62" y="90" width="10" height="16" rx="5" fill="#22C55E" stroke="#15803D" stroke-width="2.6"/>
+      </svg>`
+    },
+    {
+      id: 'triceratops',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Triceratops',
+      altBaslik: 'Üç Boynuzlu Dost',
+      fiyat: 6,
+      zemin: '#FFF7ED',
+      cerceve: '#F97316',
+      hikaye: 'Triceratops başındaki üç boynuzu ve kalkan yakasıyla kendini koruyan çok barışçıl bir otçul dinozordur.',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#FFF3E0"/>
+        <circle cx="60" cy="54" r="34" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
+        <path d="M28 44L34 26L44 36L52 18L60 32L68 18L76 36L86 26L92 44" fill="#FDBA74" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="60" cy="64" r="26" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+        <path d="M40 44L30 22L48 40Z" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+        <path d="M80 44L90 22L72 40Z" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+        <path d="M56 70L60 58L64 70Z" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+        <circle cx="48" cy="62" r="4.4" fill="#1E293B"/><circle cx="72" cy="62" r="4.4" fill="#1E293B"/>
+        <circle cx="46.8" cy="60.6" r="1.4" fill="#FFFFFF"/><circle cx="70.8" cy="60.6" r="1.4" fill="#FFFFFF"/>
+        <path d="M50 78Q60 85 70 78" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'stegosaurus',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Stegosaurus',
+      altBaslik: 'Sırt Plakalı Dev',
+      fiyat: 8,
+      zemin: '#F0FDFA',
+      cerceve: '#14B8A6',
+      hikaye: 'Stegosaurus’un sırtındaki yaprak biçimli plakalar güneş ışığını toplayıp ısınmasına yardım ederdi!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#E6FFFA"/>
+        <path d="M36 52L44 30L54 50Z" fill="#F59E0B" stroke="#B45309" stroke-width="2.4"/>
+        <path d="M52 48L62 24L72 48Z" fill="#FBBF24" stroke="#B45309" stroke-width="2.4"/>
+        <path d="M68 54L78 32L86 56Z" fill="#F59E0B" stroke="#B45309" stroke-width="2.4"/>
+        <ellipse cx="60" cy="70" rx="34" ry="22" fill="#2DD4BF" stroke="#0F766E" stroke-width="3"/>
+        <circle cx="92" cy="64" r="14" fill="#2DD4BF" stroke="#0F766E" stroke-width="3"/>
+        <circle cx="96" cy="61" r="3.2" fill="#1E293B"/>
+        <path d="M90 70Q96 74 101 69" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="38" y="86" width="12" height="18" rx="6" fill="#14B8A6" stroke="#0F766E" stroke-width="2.6"/>
+        <rect x="68" y="86" width="12" height="18" rx="6" fill="#14B8A6" stroke="#0F766E" stroke-width="2.6"/>
+      </svg>`
+    },
+    {
+      id: 'brontosaurus',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Brontosaurus',
+      altBaslik: 'Uzun Boyunlu Dev',
+      fiyat: 10,
+      zemin: '#EFF6FF',
+      cerceve: '#3B82F6',
+      hikaye: 'Brontosaurus upuzun boynuyla en yüksek ağaçların taze yapraklarına kolayca uzanabilirdi.',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#E8F2FF"/>
+        <path d="M68 78C70 50 74 34 80 28" stroke="#60A5FA" stroke-width="16" stroke-linecap="round"/>
+        <path d="M68 78C70 50 74 34 80 28" stroke="#1D4ED8" stroke-width="2.8" fill="none"/>
+        <ellipse cx="48" cy="80" rx="26" ry="18" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+        <circle cx="84" cy="28" r="14" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+        <circle cx="89" cy="26" r="3" fill="#1E293B"/>
+        <path d="M84 34Q90 38 95 33" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="40" cy="76" r="4" fill="#BFDBFE"/><circle cx="54" cy="74" r="3" fill="#BFDBFE"/>
+        <rect x="30" y="92" width="12" height="15" rx="6" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.6"/>
+        <rect x="56" y="92" width="12" height="15" rx="6" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.6"/>
+      </svg>`
+    },
+    {
+      id: 'mavi_balina',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Mavi Balina',
+      altBaslik: 'Okyanusun Şarkıcısı',
+      fiyat: 14,
+      zemin: '#E0F2FE',
+      cerceve: '#0284C7',
+      hikaye: 'Mavi balina dünyamızda yaşamış en büyük canlıdır ve okyanusta kilometrelerce duyulan şarkılar söyler!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#E0F4FF"/>
+        <path d="M58 34Q54 18 44 20M62 34Q66 18 76 20" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 70C18 48 40 38 66 42C86 45 96 58 98 72L110 62C112 72 106 82 94 82C86 92 64 96 42 94C26 92 18 82 18 70Z" fill="#38BDF8" stroke="#0369A1" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M24 80Q46 94 74 88" fill="#E0F2FE"/>
+        <circle cx="38" cy="64" r="4.5" fill="#1E293B"/>
+        <circle cx="36.8" cy="62.6" r="1.5" fill="#FFFFFF"/>
+        <path d="M30 76Q44 83 56 76" stroke="#0369A1" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'cita',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Hızlı Çita',
+      altBaslik: 'Rüzgar Gibi Koşucu',
+      fiyat: 18,
+      zemin: '#FEF9C3',
+      cerceve: '#EAB308',
+      hikaye: 'Çita karadaki en hızlı hayvandır! Bir yarış arabası kadar çabuk hızlanabilir ve benekleri harikadır.',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#FEFCE8"/>
+        <circle cx="34" cy="34" r="12" fill="#FACC15" stroke="#A16207" stroke-width="3"/>
+        <circle cx="86" cy="34" r="12" fill="#FACC15" stroke="#A16207" stroke-width="3"/>
+        <circle cx="34" cy="34" r="5" fill="#1E293B"/><circle cx="86" cy="34" r="5" fill="#1E293B"/>
+        <circle cx="60" cy="64" r="34" fill="#FDE047" stroke="#A16207" stroke-width="3"/>
+        <circle cx="42" cy="46" r="3" fill="#451A03"/><circle cx="60" cy="40" r="3" fill="#451A03"/><circle cx="78" cy="46" r="3" fill="#451A03"/>
+        <circle cx="48" cy="60" r="4.5" fill="#1E293B"/><circle cx="72" cy="60" r="4.5" fill="#1E293B"/>
+        <path d="M47 65L44 76M73 65L76 76" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="60" cy="72" rx="6" ry="4.5" fill="#1E293B"/>
+        <path d="M52 80Q60 87 68 80" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'penguen',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Neşeli Penguen',
+      altBaslik: 'Buzların Yüzücüsü',
+      fiyat: 22,
+      zemin: '#F0F9FF',
+      cerceve: '#38BDF8',
+      hikaye: 'Penguenler uçamaz ama suyun altında bir balık kadar hızlı ve zarif yüzerler; karınları üstünde kaymayı çok severler!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#EAF6FF"/>
+        <ellipse cx="60" cy="66" rx="30" ry="36" fill="#334155" stroke="#0F172A" stroke-width="3"/>
+        <ellipse cx="60" cy="74" rx="20" ry="26" fill="#FFFFFF"/>
+        <circle cx="49" cy="52" r="4.2" fill="#FFFFFF"/><circle cx="71" cy="52" r="4.2" fill="#FFFFFF"/>
+        <circle cx="49" cy="52" r="2.2" fill="#0F172A"/><circle cx="71" cy="52" r="2.2" fill="#0F172A"/>
+        <path d="M53 58H67L60 68Z" fill="#FB923C" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="44" cy="100" rx="10" ry="5" fill="#FB923C" stroke="#C2410C" stroke-width="2"/>
+        <ellipse cx="76" cy="100" rx="10" ry="5" fill="#FB923C" stroke="#C2410C" stroke-width="2"/>
+      </svg>`
+    },
+    {
+      id: 'panda',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Bambu Panda',
+      altBaslik: 'Sevimli Orman Dostu',
+      fiyat: 26,
+      zemin: '#F0FDF4',
+      cerceve: '#4ADE80',
+      hikaye: 'Pandalar günde saatlerce çıtır çıtır bambu yerler ve takla atarak oyun oynamaya bayılırlar!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#ECFDF5"/>
+        <circle cx="32" cy="34" r="13" fill="#1E293B"/><circle cx="88" cy="34" r="13" fill="#1E293B"/>
+        <circle cx="60" cy="64" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+        <ellipse cx="45" cy="60" rx="10" ry="12" transform="rotate(-15 45 60)" fill="#1E293B"/>
+        <ellipse cx="75" cy="60" rx="10" ry="12" transform="rotate(15 75 60)" fill="#1E293B"/>
+        <circle cx="46" cy="58" r="3.2" fill="#FFFFFF"/><circle cx="74" cy="58" r="3.2" fill="#FFFFFF"/>
+        <ellipse cx="60" cy="72" rx="6" ry="4.5" fill="#1E293B"/>
+        <path d="M52 80Q60 87 68 80" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M88 98L102 74" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'kar_leopari',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Kar Leoparı',
+      altBaslik: 'Dağların Gizli Kraliçesi',
+      fiyat: 32,
+      zemin: '#F1F5F9',
+      cerceve: '#64748B',
+      hikaye: 'Kar leoparları yüksek karlı dağlarda yaşar ve kocaman yumuşacık kuyruklarını atkı gibi sarıp ısınırlar!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#F1F5F9"/>
+        <circle cx="34" cy="36" r="11" fill="#CBD5E1" stroke="#475569" stroke-width="2.8"/>
+        <circle cx="86" cy="36" r="11" fill="#CBD5E1" stroke="#475569" stroke-width="2.8"/>
+        <circle cx="60" cy="64" r="33" fill="#E2E8F0" stroke="#475569" stroke-width="3"/>
+        <circle cx="44" cy="44" r="4" fill="#94A3B8"/><circle cx="76" cy="44" r="4" fill="#94A3B8"/><circle cx="60" cy="38" r="3.5" fill="#94A3B8"/>
+        <circle cx="47" cy="60" r="5" fill="#38BDF8"/><circle cx="73" cy="60" r="5" fill="#38BDF8"/>
+        <circle cx="47" cy="60" r="2.4" fill="#0F172A"/><circle cx="73" cy="60" r="2.4" fill="#0F172A"/>
+        <ellipse cx="60" cy="72" rx="6" ry="4.5" fill="#475569"/>
+        <path d="M52 80Q60 87 68 80" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'deniz_ati',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Deniz Atı',
+      altBaslik: 'Mercanların Şövalyesi',
+      fiyat: 38,
+      zemin: '#FDF2F8',
+      cerceve: '#EC4899',
+      hikaye: 'Deniz atları kuyruklarıyla deniz yosunlarına tutunur ve renk değiştirerek kendilerini saklayabilirler!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#FDF2F8"/>
+        <path d="M62 24C74 24 80 34 76 44C72 52 54 58 54 72C54 84 66 94 74 92C80 90 80 82 74 82" stroke="#F472B6" stroke-width="14" stroke-linecap="round"/>
+        <path d="M44 36L56 32L56 42L44 40Z" fill="#F472B6" stroke="#BE185D" stroke-width="2.4"/>
+        <circle cx="66" cy="34" r="14" fill="#F472B6" stroke="#BE185D" stroke-width="2.8"/>
+        <circle cx="62" cy="32" r="3.5" fill="#1E293B"/><circle cx="61" cy="31" r="1.2" fill="#FFFFFF"/>
+        <path d="M78 28L86 24L82 34L88 40L78 42" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+        <circle cx="28" cy="28" r="4" fill="#93C5FD"/><circle cx="92" cy="76" r="5" fill="#93C5FD"/>
+      </svg>`
+    },
+    {
+      id: 'kral_kelebek',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Kral Kelebek',
+      altBaslik: 'Uçan Çiçek Gezgini',
+      fiyat: 46,
+      zemin: '#FFF7ED',
+      cerceve: '#F59E0B',
+      hikaye: 'Kral kelebekler her yıl binlerce kilometre uçar ve ayaklarıyla çiçeklerin tadını anlayabilirler!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#FFF7ED"/>
+        <path d="M60 58C38 22 12 30 16 58C20 76 42 74 60 64Z" fill="#FB923C" stroke="#1E293B" stroke-width="3"/>
+        <path d="M60 58C82 22 108 30 104 58C100 76 78 74 60 64Z" fill="#FB923C" stroke="#1E293B" stroke-width="3"/>
+        <path d="M60 64C42 70 24 88 34 98C46 106 58 88 60 72Z" fill="#FBBF24" stroke="#1E293B" stroke-width="3"/>
+        <path d="M60 64C78 70 96 88 86 98C74 106 62 88 60 72Z" fill="#FBBF24" stroke="#1E293B" stroke-width="3"/>
+        <circle cx="32" cy="50" r="5" fill="#FFFFFF"/><circle cx="88" cy="50" r="5" fill="#FFFFFF"/>
+        <rect x="55" y="40" width="10" height="44" rx="5" fill="#1E293B"/>
+        <path d="M56 40Q48 26 42 26M64 40Q72 26 78 26" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'sekoya',
+      seri: 'doga',
+      sesli: false,
+      ad: 'Dev Sekoya',
+      altBaslik: 'Bulutlara Değen Ağaç',
+      fiyat: 55,
+      zemin: '#ECFDF5',
+      cerceve: '#10B981',
+      hikaye: 'Dev sekoya ağaçları 30 katlı bir bina kadar uzayabilir ve binlerce yıl boyunca ormana nefes verir!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#E6FBF1"/>
+        <rect x="48" y="62" width="24" height="44" rx="6" fill="#9A3412" stroke="#7C2D12" stroke-width="3"/>
+        <polygon points="60,12 30,50 90,50" fill="#10B981" stroke="#047857" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="60,30 24,72 96,72" fill="#22C55E" stroke="#047857" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="60" cy="84" r="3" fill="#FEF08A"/>
+        <circle cx="26" cy="24" r="8" fill="#FDE047"/>
+      </svg>`
+    },
+
+    /* ================= SERİ 3: UZAY & BİLİM KAŞİFLERİ (12 KART) ================= */
+    {
+      id: 'gunes',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Parlak Güneş',
+      altBaslik: 'Sıcak Yıldızımız',
+      fiyat: 6,
+      zemin: '#FFFBEB',
+      cerceve: '#F59E0B',
+      hikaye: 'Güneş aslında dev bir yıldızdır! İçine bir milyondan fazla Dünya sığabilir ve tüm gezegenleri ısıtır.',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#1E293B"/>
+        <circle cx="60" cy="60" r="40" fill="#F59E0B" opacity="0.28"/>
+        <circle cx="60" cy="60" r="30" fill="#FACC15" stroke="#F97316" stroke-width="4"/>
+        <circle cx="50" cy="56" r="4" fill="#7C2D12"/><circle cx="70" cy="56" r="4" fill="#7C2D12"/>
+        <path d="M50 68Q60 76 70 68" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="20" cy="22" r="2.5" fill="#FFFFFF"/><circle cx="98" cy="28" r="2.5" fill="#FFFFFF"/><circle cx="94" cy="96" r="2.5" fill="#FFFFFF"/>
+      </svg>`
+    },
+    {
+      id: 'saturn',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Halkalı Satürn',
+      altBaslik: 'Uzayın Süslü Gezegeni',
+      fiyat: 9,
+      zemin: '#FEF3C7',
+      cerceve: '#D97706',
+      hikaye: 'Satürn’ün çevresindeki parlayan halkalar milyarlarca minik buz ve taş parçasından oluşur!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#1E1B4B"/>
+        <ellipse cx="60" cy="62" rx="48" ry="15" transform="rotate(-18 60 62)" stroke="#FDE047" stroke-width="7"/>
+        <circle cx="60" cy="60" r="25" fill="#FBBF24" stroke="#B45309" stroke-width="3"/>
+        <path d="M36 56H84M38 66H82" stroke="#F59E0B" stroke-width="3"/>
+        <path d="M16 74Q60 88 104 48" stroke="#FEF08A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="2.5" fill="#FFFFFF"/><circle cx="96" cy="92" r="2.5" fill="#FFFFFF"/>
+      </svg>`
+    },
+    {
+      id: 'jupiter',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Dev Jüpiter',
+      altBaslik: 'En Büyük Gezegen',
+      fiyat: 12,
+      zemin: '#FFEDD5',
+      cerceve: '#EA580C',
+      hikaye: 'Jüpiter Güneş Sistemimizin en büyük gezegenidir ve üstünde yüzyıllardır dönen Kırmızı Leke fırtınası vardır!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#1E1B4B"/>
+        <circle cx="60" cy="60" r="34" fill="#FDBA74" stroke="#C2410C" stroke-width="3"/>
+        <path d="M28 50H92M26 62H94M30 74H90" stroke="#EA580C" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="70" cy="66" rx="9" ry="5.5" fill="#DC2626"/>
+        <circle cx="20" cy="24" r="2.5" fill="#FFFFFF"/><circle cx="100" cy="26" r="2.5" fill="#FFFFFF"/>
+      </svg>`
+    },
+    {
+      id: 'mars',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Kızıl Mars',
+      altBaslik: 'Robotların Keşif Gezegeni',
+      fiyat: 16,
+      zemin: '#FEE2E2',
+      cerceve: '#EF4444',
+      hikaye: 'Mars, toprağındaki demir yüzünden kıpkırmızı görünür ve şu an üzerinde bilim robotları dolaşır!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#0F172A"/>
+        <circle cx="60" cy="60" r="32" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+        <circle cx="46" cy="48" r="6" fill="#DC2626"/><circle cx="74" cy="70" r="8" fill="#DC2626"/>
+        <circle cx="50" cy="58" r="3.6" fill="#FFFFFF"/><circle cx="70" cy="58" r="3.6" fill="#FFFFFF"/>
+        <circle cx="50" cy="58" r="1.8" fill="#1E293B"/><circle cx="70" cy="58" r="1.8" fill="#1E293B"/>
+        <path d="M52 68Q60 75 68 68" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'samanyolu',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Samanyolu',
+      altBaslik: 'Yıldızlar Şehri',
+      fiyat: 20,
+      zemin: '#EEF2FF',
+      cerceve: '#6366F1',
+      hikaye: 'Dünyamızın içinde bulunduğu Samanyolu galaksisinde milyarlarca parlayan yıldız bir sarmal gibi döner!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#0F172A"/>
+        <path d="M60 60C60 40 88 32 96 52C104 72 80 94 52 90C24 86 18 54 34 36C48 20 76 22 86 34" stroke="#A5B4FC" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="14" fill="#FDE047"/>
+        <circle cx="32" cy="42" r="3" fill="#FFFFFF"/><circle cx="88" cy="74" r="3.5" fill="#F472B6"/><circle cx="46" cy="86" r="3" fill="#38BDF8"/>
+      </svg>`
+    },
+    {
+      id: 'kuyruklu_yildiz',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Kuyruklu Yıldız',
+      altBaslik: 'Buzlu Uzay Gezgini',
+      fiyat: 25,
+      zemin: '#E0F2FE',
+      cerceve: '#0EA5E9',
+      hikaye: 'Kuyruklu yıldızlar buz ve tozdan oluşur; Güneş’e yaklaştıkça arkalarında ışıl ışıl dev bir kuyruk parlar!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#0F172A"/>
+        <path d="M20 96L72 44" stroke="#38BDF8" stroke-width="18" stroke-linecap="round" opacity="0.5"/>
+        <path d="M34 94L78 48" stroke="#BAE6FD" stroke-width="8" stroke-linecap="round"/>
+        <path d="M82 22L87 35L101 36L90 45L94 59L82 51L70 59L74 45L63 36L77 35Z" fill="#FDE047" stroke="#F59E0B" stroke-width="2.4"/>
+      </svg>`
+    },
+    {
+      id: 'kara_delik',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Işıklı Kara Delik',
+      altBaslik: 'Uzayın Büyük Gizemi',
+      fiyat: 30,
+      zemin: '#FAF5FF',
+      cerceve: '#9333EA',
+      hikaye: 'Kara delikler uzaydaki en güçlü çekim alanına sahiptir; etraflarında altın rengi parlayan ışık halkası döner!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#090D1F"/>
+        <ellipse cx="60" cy="60" rx="46" ry="18" transform="rotate(-14 60 60)" stroke="#FB923C" stroke-width="8"/>
+        <circle cx="60" cy="60" r="24" fill="#020617" stroke="#FACC15" stroke-width="4"/>
+        <circle cx="24" cy="26" r="2.5" fill="#FFFFFF"/><circle cx="94" cy="92" r="2.5" fill="#FFFFFF"/>
+      </svg>`
+    },
+    {
+      id: 'uzay_istasyonu',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Uzay İstasyonu',
+      altBaslik: 'Gökyüzündeki Bilim Evi',
+      fiyat: 36,
+      zemin: '#ECFEFF',
+      cerceve: '#06B6D4',
+      hikaye: 'Astronotlar Uluslararası Uzay İstasyonu’nda süzülerek yaşar ve günde 16 kez gün doğumunu izlerler!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#0F172A"/>
+        <rect x="14" y="42" width="28" height="36" rx="4" fill="#0284C7" stroke="#38BDF8" stroke-width="2.4"/>
+        <rect x="78" y="42" width="28" height="36" rx="4" fill="#0284C7" stroke="#38BDF8" stroke-width="2.4"/>
+        <line x1="42" y1="60" x2="78" y2="60" stroke="#E2E8F0" stroke-width="6"/>
+        <rect x="48" y="44" width="24" height="32" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2.8"/>
+        <circle cx="60" cy="60" r="6" fill="#38BDF8"/>
+      </svg>`
+    },
+    {
+      id: 'ay_yuruyusu',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Ay Yürüyüşü',
+      altBaslik: 'İlk Astronot İzleri',
+      fiyat: 44,
+      zemin: '#F8FAFC',
+      cerceve: '#64748B',
+      hikaye: 'Ay’da rüzgar olmadığı için astronotların bıraktığı ayak izleri milyonlarca yıl bozulmadan kalabilir!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#0F172A"/>
+        <path d="M12 94Q60 72 108 94V112H12Z" fill="#CBD5E1"/>
+        <circle cx="60" cy="50" r="20" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+        <rect x="47" y="40" width="26" height="16" rx="8" fill="#38BDF8"/>
+        <rect x="46" y="70" width="28" height="22" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2.8"/>
+        <line x1="88" y1="36" x2="88" y2="86" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="88" y="36" width="20" height="14" rx="2" fill="#EF4444"/>
+      </svg>`
+    },
+    {
+      id: 'teleskop',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Yıldız Teleskobu',
+      altBaslik: 'Uzakları Yakın Eden Göz',
+      fiyat: 52,
+      zemin: '#EFF6FF',
+      cerceve: '#2563EB',
+      hikaye: 'Teleskoplar çok uzaktaki gezegenleri, bulutsuları ve parlayan yıldızları yakından görmemizi sağlar!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#EBF5FF"/>
+        <path d="M30 62L84 34L94 52L40 80Z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="89" cy="43" r="10" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2.8"/>
+        <line x1="60" y1="68" x2="40" y2="102" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="60" y1="68" x2="80" y2="102" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="60" y1="68" x2="60" y2="104" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M26 24L29 31L36 32L31 37L32 44L26 40L20 44L21 37L16 32L23 31Z" fill="#FACC15"/>
+      </svg>`
+    },
+    {
+      id: 'pusula',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Altın Pusula',
+      altBaslik: 'Kaşiflerin Rehberi',
+      fiyat: 62,
+      zemin: '#FFFBEB',
+      cerceve: '#D97706',
+      hikaye: 'Pusulanın mıknatıslı ibresi Dünya’nın manyetik alanı sayesinde her zaman Kuzey yönünü gösterir!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#FFF7DF"/>
+        <circle cx="60" cy="62" r="38" fill="#FBBF24" stroke="#B45309" stroke-width="3.5"/>
+        <circle cx="60" cy="62" r="30" fill="#FFFDF7" stroke="#D97706" stroke-width="2"/>
+        <polygon points="60,34 68,62 52,62" fill="#EF4444"/>
+        <polygon points="60,90 68,62 52,62" fill="#3B82F6"/>
+        <circle cx="60" cy="62" r="5" fill="#1E293B"/>
+      </svg>`
+    },
+    {
+      id: 'gokkusagi',
+      seri: 'uzay',
+      sesli: false,
+      ad: 'Işık Gökkuşağı',
+      altBaslik: 'Yedi Renkli Bilim Mucizesi',
+      fiyat: 75,
+      zemin: '#FDF4FF',
+      cerceve: '#A855F7',
+      hikaye: 'Güneş ışığı yağmur damlalarının içinden geçip kırıldığında gökyüzünde 7 muhteşem renkten gökkuşağı oluşur!',
+      svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#EEF8FF"/>
+        <path d="M18 82A42 42 0 0 1 102 82" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
+        <path d="M25 82A35 35 0 0 1 95 82" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+        <path d="M32 82A28 28 0 0 1 88 82" stroke="#22C55E" stroke-width="7" stroke-linecap="round"/>
+        <path d="M39 82A21 21 0 0 1 81 82" stroke="#3B82F6" stroke-width="7" stroke-linecap="round"/>
+        <path d="M46 82A14 14 0 0 1 74 82" stroke="#A855F7" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="26" cy="86" rx="16" ry="10" fill="#FFFFFF"/>
+        <ellipse cx="94" cy="86" rx="16" ry="10" fill="#FFFFFF"/>
+      </svg>`
     }
   ];
+
+  let aktifSeri = 'mitoloji';
 
   function okuDurum() {
     try {
@@ -350,8 +847,8 @@
       <div class="odul-pencere">
         <div class="odul-ust">
           <div>
-            <h2 id="odul-baslik" class="odul-baslik">Mitoloji Kartları</h2>
-            <p id="odul-alt" class="odul-alt">Yıldızlarınla sevimli kahraman kartları aç ve sesli dinle!</p>
+            <h2 id="odul-baslik" class="odul-baslik">Koleksiyon Kartları</h2>
+            <p id="odul-alt" class="odul-alt">Yıldızlarınla 3 farklı seriden 36 özel kart topla!</p>
           </div>
           <div class="odul-ust-sag">
             <div class="odul-bakiye-rozet" aria-label="Harcanabilir yıldız">
@@ -365,6 +862,7 @@
             </button>
           </div>
         </div>
+        <div id="odul-sekmeler" class="odul-sekmeler" role="tablist" aria-label="Kart serileri"></div>
         <div id="odul-mesaj" class="odul-mesaj gizli" role="status" aria-live="polite"></div>
         <div id="odul-izgara" class="odul-izgara"></div>
       </div>
@@ -402,10 +900,30 @@
     el.querySelector('#odul-bakiye-sayi').textContent = String(bakiye);
     el.querySelector('#odul-alt').textContent = `${durum.aciklar.length}/${KARTLAR.length} kart açıldı • Toplam kazanılan: ★ ${toplam}`;
 
+    const sekmelerEl = el.querySelector('#odul-sekmeler');
+    sekmelerEl.innerHTML = '';
+    SERILER.forEach((s) => {
+      const seriKartlar = KARTLAR.filter((k) => k.seri === s.id);
+      const seriAcik = seriKartlar.filter((k) => durum.aciklar.includes(k.id)).length;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `odul-sekme${aktifSeri === s.id ? ' aktif' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', aktifSeri === s.id ? 'true' : 'false');
+      btn.dataset.seri = s.id;
+      btn.textContent = `${s.ad} (${seriAcik}/${seriKartlar.length})`;
+      btn.addEventListener('click', () => {
+        aktifSeri = s.id;
+        if (global.CocukSes) global.CocukSes.tikla();
+        kartlariCiz();
+      });
+      sekmelerEl.appendChild(btn);
+    });
+
     const izgara = el.querySelector('#odul-izgara');
     izgara.innerHTML = '';
 
-    KARTLAR.forEach((kart) => {
+    KARTLAR.filter((k) => k.seri === aktifSeri).forEach((kart) => {
       const acik = durum.aciklar.includes(kart.id);
       const alinabilir = !acik && bakiye >= kart.fiyat;
 
@@ -416,18 +934,23 @@
       cardDiv.style.setProperty('--kart-cerceve', kart.cerceve);
 
       if (acik) {
+        const butonEtiket = kart.sesli ? '🔊 Halp\'ten Dinle' : '📖 Bilgiyi Oku';
         cardDiv.innerHTML = `
           <div class="mk-gorsel">${kart.svg}</div>
           <div class="mk-ad">${kart.ad}</div>
           <div class="mk-alt">${kart.altBaslik}</div>
-          <button type="button" class="mk-btn mk-dinle mk-dinle-tam" aria-label="${kart.ad} hikâyesini Halp'ten dinle">🔊 Halp'ten Dinle</button>
+          <button type="button" class="mk-btn mk-dinle mk-dinle-tam" aria-label="${kart.ad} bilgisini göster">${butonEtiket}</button>
         `;
 
         cardDiv.querySelector('.mk-dinle').addEventListener('click', () => {
           odulMesajGoster(`${kart.ad}: ${kart.hikaye}`);
           if (global.CocukSes) {
-            global.CocukSes.tikla();
-            global.CocukSes.halpKonus(`kart_${kart.id}`);
+            if (kart.sesli) {
+              global.CocukSes.tikla();
+              global.CocukSes.halpKonus(`kart_${kart.id}`);
+            } else {
+              global.CocukSes.yerlestir();
+            }
           }
         });
       } else {
@@ -463,7 +986,12 @@
             odulMesajGoster(`Harika ${ad}! ${kart.ad} açıldı: ${kart.hikaye}`);
             if (global.CocukSes) {
               global.CocukSes.odulAc();
-              setTimeout(() => global.CocukSes.halpKonus(`kart_${kart.id}`), 420);
+              if (kart.sesli) {
+                setTimeout(() => global.CocukSes.halpKonus(`kart_${kart.id}`), 420);
+              } else {
+                const tebrik = Math.random() < 0.5 ? 'harika_1' : 'harika_2';
+                setTimeout(() => global.CocukSes.halpKonus(tebrik), 420);
+              }
             }
             if (global.CocukKonfeti) global.CocukKonfeti.patlat(90);
 
@@ -496,6 +1024,7 @@
 
   const CocukOdul = {
     KARTLAR,
+    SERILER,
 
     acikKartlar() {
       return okuDurum().aciklar.slice();

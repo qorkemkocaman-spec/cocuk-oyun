@@ -37,6 +37,24 @@
         </g>
       `;
     }
+    if (k === 'ejderha') {
+      return `
+        <g>
+          <path d="M35 84L8 64L16 88L8 102L34 104Z" fill="#22A559" stroke="#14532D" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M85 84L112 64L104 88L112 102L86 104Z" fill="#22A559" stroke="#14532D" stroke-width="2.4" stroke-linejoin="round"/>
+        </g>
+      `;
+    }
+    if (k === 'tavsan') {
+      return `
+        <g>
+          <ellipse cx="45" cy="14" rx="7" ry="18" transform="rotate(-12 45 14)" fill="#FFFFFF" stroke="#64748B" stroke-width="2.4"/>
+          <ellipse cx="45" cy="15" rx="3.2" ry="11" transform="rotate(-12 45 15)" fill="#FDA4AF"/>
+          <ellipse cx="77" cy="14" rx="7" ry="18" transform="rotate(12 77 14)" fill="#FFFFFF" stroke="#64748B" stroke-width="2.4"/>
+          <ellipse cx="77" cy="15" rx="3.2" ry="11" transform="rotate(12 77 15)" fill="#FDA4AF"/>
+        </g>
+      `;
+    }
     return '';
   }
 
@@ -96,6 +114,133 @@
         </g>
       `;
     }
+    if (k === 'kaptan') {
+      return `
+        <g>
+          <path d="M32 25C36 10 86 10 90 25Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.5"/>
+          <rect x="33" y="23" width="56" height="7" rx="3" fill="#1E3A8A"/>
+          <circle cx="61" cy="18" r="4" fill="#FFD43B" stroke="#9C6500" stroke-width="1.5"/>
+        </g>
+      `;
+    }
+    if (k === 'asci') {
+      return `
+        <g>
+          <path d="M38 26C32 14 42 5 52 9C56 2 68 2 72 9C82 5 90 14 84 26Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="38" y="23" width="46" height="8" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+        </g>
+      `;
+    }
+    if (k === 'dino') {
+      return `
+        <g>
+          <path d="M32 28C34 10 88 10 90 28Z" fill="#22A559" stroke="#14532D" stroke-width="2.5"/>
+          <polygon points="44,14 49,4 54,13" fill="#FFD43B" stroke="#9C6500" stroke-width="1.8"/>
+          <polygon points="57,12 62,2 67,12" fill="#FFD43B" stroke="#9C6500" stroke-width="1.8"/>
+          <polygon points="70,14 75,5 80,15" fill="#FFD43B" stroke="#9C6500" stroke-width="1.8"/>
+        </g>
+      `;
+    }
+    if (k === 'doktor') {
+      return `
+        <g>
+          <path d="M44 76C40 94 50 104 61 104C72 104 82 94 78 76" stroke="#334155" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="61" cy="104" r="6" fill="#38BDF8" stroke="#0369A1" stroke-width="2.2"/>
+          <rect x="52" y="12" width="18" height="14" rx="4" fill="#FFFFFF" stroke="#E63946" stroke-width="2.2"/>
+          <path d="M61 15V23M57 19H65" stroke="#E63946" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+      `;
+    }
+    if (k === 'itfaiye') {
+      return `
+        <g>
+          <path d="M26 30C30 8 92 8 96 30L100 34H22Z" fill="#E63946" stroke="#8C1722" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="61,11 69,24 53,24" fill="#FFD43B" stroke="#9C6500" stroke-width="1.8"/>
+        </g>
+      `;
+    }
+    if (k === 'kasif') {
+      return `
+        <g>
+          <ellipse cx="61" cy="27" rx="36" ry="7" fill="#D4A373" stroke="#7F4F24" stroke-width="2.4"/>
+          <path d="M38 25C40 10 82 10 84 25Z" fill="#E6BE8A" stroke="#7F4F24" stroke-width="2.4"/>
+          <rect x="38" y="21" width="46" height="5" fill="#22A559"/>
+        </g>
+      `;
+    }
+    if (k === 'bilim') {
+      return `
+        <g>
+          <circle cx="48" cy="61" r="10.5" fill="rgba(165, 243, 252, 0.45)" stroke="#6366F1" stroke-width="3"/>
+          <circle cx="74" cy="60.5" r="10.5" fill="rgba(165, 243, 252, 0.45)" stroke="#6366F1" stroke-width="3"/>
+          <path d="M58.5 60.5H63.5" stroke="#6366F1" stroke-width="3"/>
+        </g>
+      `;
+    }
+    if (k === 'sovalye') {
+      return `
+        <g>
+          <path d="M32 30C34 9 88 9 90 30Z" fill="#94A3B8" stroke="#334155" stroke-width="2.5"/>
+          <path d="M57 10C60 1 70 1 76 11C69 10 63 11 57 10Z" fill="#E63946" stroke="#8C1722" stroke-width="1.8"/>
+          <line x1="61" y1="12" x2="61" y2="30" stroke="#334155" stroke-width="2.5"/>
+        </g>
+      `;
+    }
+    if (k === 'ninja') {
+      return `
+        <g>
+          <path d="M29 36Q61 31 93 36V44Q61 39 29 44Z" fill="#E63946" stroke="#8C1722" stroke-width="2"/>
+          <rect x="52" y="34" width="18" height="9" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="1.8"/>
+          <path d="M92 39L106 33L102 44Z" fill="#E63946" stroke="#8C1722" stroke-width="1.8"/>
+        </g>
+      `;
+    }
+    if (k === 'asa') {
+      return `
+        <g>
+          <line x1="94" y1="108" x2="106" y2="62" stroke="#8B5CF6" stroke-width="4.2" stroke-linecap="round"/>
+          <polygon points="106,48 109.5,56 118,57 111.5,63 113,71 106,67 99,71 100.5,63 94,57 102.5,56" fill="#FFD43B" stroke="#B87600" stroke-width="1.8"/>
+        </g>
+      `;
+    }
+    if (k === 'kedi') {
+      return `
+        <g>
+          <polygon points="34,30 39,10 53,24" fill="#FB923C" stroke="#7C2D12" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="88,30 83,10 69,24" fill="#FB923C" stroke="#7C2D12" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="39,26 42,16 49,23" fill="#FDA4AF"/>
+          <polygon points="83,26 80,16 73,23" fill="#FDA4AF"/>
+        </g>
+      `;
+    }
+    if (k === 'robot') {
+      return `
+        <g>
+          <line x1="61" y1="22" x2="61" y2="8" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="61" cy="7" r="5" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/>
+          <rect x="40" y="21" width="42" height="7" rx="3.5" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+        </g>
+      `;
+    }
+    if (k === 'cicek') {
+      return `
+        <g>
+          <circle cx="42" cy="25" r="7" fill="#F06595" stroke="#9D174D" stroke-width="1.8"/>
+          <circle cx="61" cy="21" r="8" fill="#FFD43B" stroke="#B45309" stroke-width="1.8"/>
+          <circle cx="80" cy="25" r="7" fill="#A855F7" stroke="#6B21A8" stroke-width="1.8"/>
+          <circle cx="61" cy="21" r="3" fill="#FFFFFF"/>
+        </g>
+      `;
+    }
+    if (k === 'sampiyon') {
+      return `
+        <g>
+          <path d="M46 77L61 95L76 77" stroke="#E63946" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="61" cy="99" r="9.5" fill="#FFD43B" stroke="#9C6500" stroke-width="2.2"/>
+          <polygon points="61,93 62.8,97 67,97.5 64,100.3 64.7,104.5 61,102.5 57.3,104.5 58,100.3 55,97.5 59.2,97" fill="#FFFFFF"/>
+        </g>
+      `;
+    }
     return '';
   }
 
@@ -109,6 +254,9 @@
         </g>
       `;
     }
+    if (k === 'bilim') {
+      return `<circle cx="24" cy="35" r="6.5" fill="rgba(165,243,252,0.45)" stroke="#6366F1" stroke-width="2"/><circle cx="40" cy="35" r="6.5" fill="rgba(165,243,252,0.45)" stroke="#6366F1" stroke-width="2"/><path d="M30.5 35H33.5" stroke="#6366F1" stroke-width="2"/>`;
+    }
     if (k === 'tac') {
       return `<path d="M20 14L23 5L29 10L32 3L35 10L41 5L44 14Z" fill="#FFD43B" stroke="#9C6500" stroke-width="1.7" stroke-linejoin="round"/>`;
     }
@@ -120,6 +268,21 @@
     }
     if (k === 'astronot') {
       return `<circle cx="32" cy="32" r="28" fill="rgba(165, 232, 255, 0.2)" stroke="#4F8CF7" stroke-width="2.4"/>`;
+    }
+    if (k === 'kedi') {
+      return `<polygon points="15,18 18,6 26,15" fill="#FB923C" stroke="#7C2D12" stroke-width="1.8"/><polygon points="49,18 46,6 38,15" fill="#FB923C" stroke="#7C2D12" stroke-width="1.8"/>`;
+    }
+    if (k === 'cicek') {
+      return `<circle cx="21" cy="14" r="4.5" fill="#F06595"/><circle cx="32" cy="12" r="5" fill="#FFD43B"/><circle cx="43" cy="14" r="4.5" fill="#A855F7"/>`;
+    }
+    if (k === 'itfaiye') {
+      return `<path d="M13 18C17 6 47 6 51 18Z" fill="#E63946" stroke="#8C1722" stroke-width="1.8"/>`;
+    }
+    if (k === 'ninja') {
+      return `<path d="M12 20Q32 17 52 20V25Q32 22 12 25Z" fill="#E63946"/>`;
+    }
+    if (k === 'robot') {
+      return `<line x1="32" y1="13" x2="32" y2="5" stroke="#475569" stroke-width="2.4"/><circle cx="32" cy="4.5" r="3.2" fill="#38BDF8"/>`;
     }
     return '';
   }

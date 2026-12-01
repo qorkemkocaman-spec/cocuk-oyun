@@ -390,6 +390,49 @@ input[type="text"] {
   gap: 6px;
 }
 
+.odul-sekmeler {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.odul-sekme {
+  min-height: 46px;
+  padding: 6px 6px;
+  border-radius: 14px;
+  border: 2px solid #D9C8F7;
+  background: #FFFFFF;
+  color: #533B8C;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #D9C8F7;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.odul-sekme:active {
+  transform: translateY(2px);
+}
+
+.odul-sekme.aktif {
+  background: #EDE3FF;
+  border-color: #8A6CE8;
+  color: #3B1F80;
+  box-shadow: 0 3px 0 #8A6CE8;
+}
+
+@media (max-width: 480px) {
+  .odul-sekmeler {
+    gap: 5px;
+  }
+
+  .odul-sekme {
+    font-size: 0.72rem;
+    padding: 5px 3px;
+  }
+}
+
 .odul-mesaj {
   padding: 10px 14px;
   border-radius: 16px;
