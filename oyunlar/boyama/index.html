@@ -52,20 +52,31 @@
         <section class="kurulum-kart" aria-label="Boyama Defteri başlangıç">
           <div class="kurulum-ust-satir">
             <span class="kurulum-selam" id="harita-selam">Hoş geldin!</span>
-            <span class="tamam-ozet" id="boyama-ozet">🎨 0 / 26 Tamamlandı</span>
+            <span class="tamam-ozet" id="boyama-ozet">🎨 0 / 48 Tamamlandı</span>
           </div>
-          <p class="kurulum-alt-yazi">Detaylı boyama sayfalarını renklendir, <strong>Sayı ile Boya</strong> oyna ya da boş sayfada özgürce çiz!</p>
+          <p class="kurulum-alt-yazi">4 farklı boyama türüyle eğlen: detaylı sayfalar, <strong>Sayı ile Boya</strong>, <strong>İşlem ile Boya</strong> ve <strong>Piksel Boyama</strong>!</p>
           <div class="mod-sekmeler" role="tablist" aria-label="Boyama kategorileri">
             <button type="button" id="sekme-serbest" class="mod-sekme secili" role="tab" aria-selected="true" data-sekme="serbest">
-              <span>🎨 Boyama Sayfaları (20)</span>
+              <span>🎨 Boyama (24)</span>
             </button>
             <button type="button" id="sekme-sayili" class="mod-sekme" role="tab" aria-selected="false" data-sekme="sayili">
-              <span>🔢 Sayı ile Boya (6)</span>
+              <span>🔢 Sayı ile (12)</span>
+            </button>
+            <button type="button" id="sekme-islemli" class="mod-sekme" role="tab" aria-selected="false" data-sekme="islemli">
+              <span>➕ İşlem ile (6)</span>
+            </button>
+            <button type="button" id="sekme-piksel" class="mod-sekme" role="tab" aria-selected="false" data-sekme="piksel">
+              <span>🟩 Piksel (6)</span>
             </button>
           </div>
-          <button type="button" id="btn-serbest-cizim" class="ikon-btn renkli-turkuaz serbest-btn">
-            <span>🖌️ Boş Sayfada Serbest Çizim Yap</span>
-          </button>
+          <div class="cizim-hizli-satir">
+            <button type="button" id="btn-serbest-cizim" class="ikon-btn renkli-turkuaz serbest-btn">
+              <span>🖌️ Serbest Çizim</span>
+            </button>
+            <button type="button" id="btn-simetri-cizim" class="ikon-btn renkli-mor serbest-btn">
+              <span>🪞 Sihirli Ayna Çizim</span>
+            </button>
+          </div>
         </section>
 
         <section class="sablon-izgara" id="sablon-izgara" aria-label="Boyama sayfaları"></section>
@@ -189,6 +200,7 @@
   <script src="../../ortak/ekran.js"></script>
   <script src="../../ortak/rehber.js"></script>
   <script src="../../ortak/pwa.js"></script>
+  <script src="ekstra.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

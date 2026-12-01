@@ -729,7 +729,21 @@
     }
   ];
 
-  const TUM_SABLONLAR = [...SABLONLAR, ...SAYILI_SABLONLAR];
+  const EKSTRA = window.CocukBoyamaEkstra || {};
+  const TUM_SERBEST = [...(EKSTRA.YENI_DETAYLI_SABLONLAR || []), ...SABLONLAR];
+  const TUM_SAYILI = [...SAYILI_SABLONLAR, ...(EKSTRA.YENI_SAYILI_SABLONLAR || [])];
+  const TUM_ISLEMLI = (typeof EKSTRA.islemSablonuUret === 'function')
+    ? [
+      EKSTRA.islemSablonuUret(TUM_SAYILI[0], 'islem_kelebek', 'İşlemli Kelebek', '🦋'),
+      EKSTRA.islemSablonuUret(TUM_SAYILI[1], 'islem_uzay', 'İşlemli Roket', '🚀'),
+      EKSTRA.islemSablonuUret(TUM_SAYILI[4], 'islem_sato', 'İşlemli Şato', '🏰'),
+      EKSTRA.islemSablonuUret(TUM_SAYILI[5], 'islem_dino', 'İşlemli Dinozor', '🦖'),
+      EKSTRA.islemSablonuUret(TUM_SAYILI[2], 'islem_baykus', 'İşlemli Baykuş', '🦉'),
+      EKSTRA.islemSablonuUret(TUM_SAYILI[3], 'islem_kaplumbaga', 'İşlemli Kaplumbağa', '🐢')
+    ]
+    : [];
+  const TUM_PIKSEL = EKSTRA.PIKSEL_SABLONLAR || [];
+  const TUM_SABLONLAR = [...TUM_SERBEST, ...TUM_SAYILI, ...TUM_ISLEMLI, ...TUM_PIKSEL];
 
   const dom = {
     ekranHarita: document.getElementById('ekran-harita'),
@@ -739,6 +753,7 @@
     haritaSelam: document.getElementById('harita-selam'),
     boyamaOzet: document.getElementById('boyama-ozet'),
     btnSerbest: document.getElementById('btn-serbest-cizim'),
+    btnSimetri: document.getElementById('btn-simetri-cizim'),
     sablonIzgara: document.getElementById('sablon-izgara'),
     btnHaritayaDon: document.getElementById('btn-haritaya-don'),
     sayfaRozet: document.getElementById('oyun-sayfa-rozet'),
@@ -766,8 +781,9 @@
 
   const ctx = dom.canvas.getContext('2d');
   let tamamlananlar = okuTamamlanan();
-  let aktifSekme = 'serbest'; // 'serbest' | 'sayili'
+  let aktifSekme = 'serbest'; // 'serbest' | 'sayili' | 'islemli' | 'piksel'
   let aktifSablon = null;
+  let simetriModu = false;
   let aktifArac = 'kova';
   let aktifRenk = RENKLER[0].kod;
   let aktifSayiNo = 1;
@@ -776,6 +792,8 @@
   let sonNokta = null;
   let gecmis = [];
   let sayiliZaferVerildi = false;
+  let cizimDarbeSayisi = 0;
+  let cikartmaSayisi = 0;
 
   function oyuncuAd() {
     const ad = window.CocukOyuncu ? window.CocukOyuncu.isim() : '';
@@ -821,7 +839,10 @@
       s.setAttribute('aria-selected', secili ? 'true' : 'false');
     });
 
-    const liste = aktifSekme === 'sayili' ? SAYILI_SABLONLAR : SABLONLAR;
+    const liste = aktifSekme === 'sayili'
+      ? TUM_SAYILI
+      : (aktifSekme === 'islemli' ? TUM_ISLEMLI : (aktifSekme === 'piksel' ? TUM_PIKSEL : TUM_SERBEST));
+
     dom.sablonIzgara.innerHTML = '';
     liste.forEach((s) => {
       const bitti = tamamlananlar.includes(s.id);
@@ -829,9 +850,11 @@
       btn.type = 'button';
       btn.className = 'sablon-kart' + (bitti ? ' tamam' : '');
       btn.dataset.sablonId = s.id;
-      const rozet = s.sayili
-        ? '<span class="sablon-rozet sayili">🔢 1–6</span>'
-        : (s.detayli ? '<span class="sablon-rozet">✨ Detaylı</span>' : '');
+      let rozet = '';
+      if (s.piksel) rozet = '<span class="sablon-rozet piksel">🟩 8×8</span>';
+      else if (s.islemli) rozet = '<span class="sablon-rozet islemli">➕ İşlem</span>';
+      else if (s.sayili) rozet = '<span class="sablon-rozet sayili">🔢 1–6</span>';
+      else if (s.detayli) rozet = '<span class="sablon-rozet">✨ Detaylı</span>';
       btn.innerHTML = `
         ${rozet}
         <div class="sablon-onizleme">${s.svg}</div>
@@ -839,10 +862,36 @@
       `;
       btn.addEventListener('click', () => {
         if (window.CocukSes) window.CocukSes.tikla();
-        sayfaAc(s);
+        sayfaAc(s, false);
       });
       dom.sablonIzgara.appendChild(btn);
     });
+  }
+
+  function serbestIlerlemeHesapla() {
+    if (aktifSablon && !aktifSablon.sayili) {
+      const tum = Array.from(dom.svgKatman.querySelectorAll('[data-boyama]'));
+      const boyali = tum.filter((el) => {
+        const f = (el.getAttribute('fill') || '#FFFFFF').toUpperCase();
+        return f !== '#FFFFFF' && f !== 'WHITE' && f !== 'NONE';
+      });
+      const yuzde = tum.length ? Math.round((boyali.length / tum.length) * 100) : 0;
+      return { tip: 'sablon', boyali: boyali.length, toplam: tum.length, yuzde, hazir: yuzde >= 60 };
+    }
+    const hedef = 6;
+    const puan = Math.min(hedef, cizimDarbeSayisi + cikartmaSayisi * 2);
+    return { tip: 'cizim', boyali: puan, toplam: hedef, yuzde: Math.round((puan / hedef) * 100), hazir: puan >= hedef };
+  }
+
+  function serbestIlerlemeGuncelle() {
+    if (aktifSablon && aktifSablon.sayili) return;
+    const d = serbestIlerlemeHesapla();
+    dom.sayiliIlerleme.classList.remove('gizli');
+    if (d.tip === 'sablon') {
+      dom.sayiliIlerleme.textContent = `🎨 %${d.yuzde}`;
+    } else {
+      dom.sayiliIlerleme.textContent = `🖌️ ${d.boyali}/${d.toplam}`;
+    }
   }
 
   function aracSec(arac) {
@@ -854,7 +903,11 @@
     dom.tuvalKutu.classList.toggle('mod-cizim', arac !== 'kova');
 
     if (aktifSablon && aktifSablon.sayili) return;
-    if (arac === 'kova') balonGuncelle('Aşağıdan renk seç ve resmin parçalarına dokunup boya!');
+    if (simetriModu) {
+      balonGuncelle('🪞 Sihirli Ayna açık! Bir tarafa çiz, diğer tarafta aynısı sihirle oluşsun!');
+      return;
+    }
+    if (arac === 'kova') balonGuncelle('Aşağıdan renk seç ve resmin en az %60’ını boyayıp yıldız kap!');
     else if (arac === 'firca') balonGuncelle('Parmağınla veya fareyle özgürce çizim yap!');
     else if (arac === 'cikartma') balonGuncelle('Bir çıkartma seç ve resmin üstüne dokunup yapıştır!');
     else balonGuncelle('Silgiyle çizimlerini silebilirsin!');
@@ -864,9 +917,9 @@
     if (!aktifSablon || !aktifSablon.sayili) return;
     const tum = Array.from(dom.svgKatman.querySelectorAll('[data-sayi]'));
     const biten = tum.filter((el) => el.dataset.boyandi === '1');
-    dom.sayiliIlerleme.textContent = `🔢 ${biten.length} / ${tum.length}`;
+    const ik = aktifSablon.piksel ? '🟩' : (aktifSablon.islemli ? '➕' : '🔢');
+    dom.sayiliIlerleme.textContent = `${ik} ${biten.length} / ${tum.length}`;
 
-    /* Tamamlanan sayıların palet düğmelerini hafifçe soluklaştır */
     aktifSablon.palet.forEach((p) => {
       const kalan = tum.some((el) => Number(el.dataset.sayi) === p.no && el.dataset.boyandi !== '1');
       const btn = dom.renkPalet.querySelector(`.renk-btn[data-sayi-no="${p.no}"]`);
@@ -898,7 +951,10 @@
           aktifRenk = r.kod;
           dom.renkPalet.querySelectorAll('.renk-btn').forEach((b) => b.classList.remove('secili'));
           btn.classList.add('secili');
-          balonGuncelle(`${r.no} numara (${r.ad}) seçildi! Şimdi resimde ${r.no} yazan yerlere dokun!`);
+          const mesaj = aktifSablon && aktifSablon.islemli
+            ? `Sonucu ${r.no} olan işlemleri bul ve ${r.ad} rengiyle boya!`
+            : `${r.no} numara (${r.ad}) seçildi! Şimdi resimde ${r.no} yazan yerlere dokun!`;
+          balonGuncelle(mesaj);
           if (window.CocukSes) window.CocukSes.tikla();
         });
         dom.renkPalet.appendChild(btn);
@@ -924,44 +980,49 @@
     }
   }
 
-  function sayiliEtiketleriYerlestir() {
+  function sayiliEtiketleriYerlestir(sablon) {
     const svgEl = dom.svgKatman.querySelector('svg');
     if (!svgEl) return;
     const ns = 'http://www.w3.org/2000/svg';
     const parcalar = Array.from(svgEl.querySelectorAll('[data-sayi]'));
     parcalar.forEach((el, idx) => {
       const no = el.dataset.sayi;
+      const ifade = el.dataset.ifade || no;
       el.dataset.parcaId = `p_${idx}`;
       const lx = Number(el.dataset.lx || 320);
       const ly = Number(el.dataset.ly || 240);
       const t = document.createElementNS(ns, 'text');
       t.setAttribute('x', String(lx));
       t.setAttribute('y', String(ly));
-      t.setAttribute('font-size', '24');
+      t.setAttribute('font-size', sablon.islemli ? '19' : (sablon.piksel ? '20' : '24'));
       t.setAttribute('class', 'sayi-etiket');
       t.dataset.hedefParca = `p_${idx}`;
-      t.textContent = no;
+      t.textContent = ifade;
       svgEl.appendChild(t);
     });
   }
 
-  function sayfaAc(sablon) {
+  function sayfaAc(sablon, simetri) {
     aktifSablon = sablon;
+    simetriModu = !!simetri;
     gecmis = [];
     sayiliZaferVerildi = false;
+    cizimDarbeSayisi = 0;
+    cikartmaSayisi = 0;
     ctx.clearRect(0, 0, dom.canvas.width, dom.canvas.height);
 
     const sayiliMi = !!(sablon && sablon.sayili);
     dom.aracSerit.classList.toggle('gizli', sayiliMi);
     dom.cikartmaSerit.classList.add('gizli');
-    dom.sayiliIlerleme.classList.toggle('gizli', !sayiliMi);
+    dom.sayiliIlerleme.classList.remove('gizli');
     dom.btnIpucuSayili.classList.toggle('gizli', !sayiliMi);
     dom.btnBitirdim.classList.toggle('gizli', sayiliMi);
 
     if (sayiliMi) {
-      dom.sayfaRozet.textContent = `🔢 ${sablon.ad}`;
+      const basIk = sablon.piksel ? '🟩' : (sablon.islemli ? '➕' : '🔢');
+      dom.sayfaRozet.textContent = `${basIk} ${sablon.ad}`;
       dom.svgKatman.innerHTML = sablon.svg;
-      sayiliEtiketleriYerlestir();
+      sayiliEtiketleriYerlestir(sablon);
       paletCiz(sablon.palet);
       aracSec('kova');
 
@@ -980,7 +1041,10 @@
             const lbl = dom.svgKatman.querySelector(`text[data-hedef-parca="${el.dataset.parcaId}"]`);
             if (lbl) lbl.classList.add('gizle');
             if (window.CocukSes) window.CocukSes.yerlestir();
-            balonGuncelle(`Harika! ${gerekenNo} numarayı doğru boyadın!`, 'sevinc');
+            const tebrik = sablon.islemli
+              ? `Süpersin! ${el.dataset.ifade} = ${gerekenNo} doğru!`
+              : `Harika! ${gerekenNo} numarayı doğru boyadın!`;
+            balonGuncelle(tebrik, 'sevinc');
             sayiliDurumGuncelle();
           } else {
             if (window.CocukSes) window.CocukSes.nazikUyari();
@@ -990,13 +1054,19 @@
               void dogruBtn.offsetWidth;
               dogruBtn.classList.add('nabiz');
             }
-            balonGuncelle(`Bu parçada ${gerekenNo} yazıyor! Aşağıdan ${gerekenNo} numaralı rengi seçelim!`);
+            const uyari = sablon.islemli
+              ? `İpucu: ${el.dataset.ifade} kaç eder? ${gerekenNo} numaralı rengi seçelim!`
+              : `Bu parçada ${gerekenNo} yazıyor! Aşağıdan ${gerekenNo} numaralı rengi seçelim!`;
+            balonGuncelle(uyari);
           }
         });
       });
 
       sayiliDurumGuncelle();
-      balonGuncelle(`1 numara (${sablon.palet[0].ad}) seçili! Resimde 1 yazan yerlere dokunup boya!`);
+      const acilis = sablon.islemli
+        ? `İşlemleri çöz! Sonucu 1 olan yerleri 1 numaralı (${sablon.palet[0].ad}) renkle boya!`
+        : `1 numara (${sablon.palet[0].ad}) seçili! Resimde 1 yazan yerlere dokunup boya!`;
+      balonGuncelle(acilis);
     } else if (sablon) {
       dom.sayfaRozet.textContent = `${sablon.ikon} ${sablon.ad}`;
       dom.svgKatman.innerHTML = sablon.svg;
@@ -1005,17 +1075,22 @@
         el.addEventListener('click', () => {
           if (aktifArac !== 'kova') return;
           gecmis.push({ tip: 'svg', el, eski: el.getAttribute('fill') || '#FFFFFF' });
-          if (gecmis.length > 35) gecmis.shift();
+          if (gecmis.length > 40) gecmis.shift();
           el.setAttribute('fill', aktifRenk);
           if (window.CocukSes) window.CocukSes.tikla();
+          serbestIlerlemeGuncelle();
         });
       });
       aracSec('kova');
+      serbestIlerlemeGuncelle();
     } else {
-      dom.sayfaRozet.textContent = '🖌️ Serbest Çizim';
-      dom.svgKatman.innerHTML = '<svg viewBox="0 0 640 480" fill="none"><rect x="0" y="0" width="640" height="480" fill="#FFFFFF"/></svg>';
+      dom.sayfaRozet.textContent = simetriModu ? '🪞 Sihirli Ayna' : '🖌️ Serbest Çizim';
+      dom.svgKatman.innerHTML = simetriModu
+        ? '<svg viewBox="0 0 640 480" fill="none"><rect x="0" y="0" width="640" height="480" fill="#FFFFFF"/><line x1="320" y1="0" x2="320" y2="480" stroke="#9775FA" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/></svg>'
+        : '<svg viewBox="0 0 640 480" fill="none"><rect x="0" y="0" width="640" height="480" fill="#FFFFFF"/></svg>';
       paletCiz(null);
       aracSec('firca');
+      serbestIlerlemeGuncelle();
     }
 
     dom.ekranHarita.classList.add('gizli');
@@ -1034,7 +1109,7 @@
     kalan.classList.add('hedef-parla');
     setTimeout(() => kalan.classList.remove('hedef-parla'), 1400);
     if (window.CocukSes) window.CocukSes.ipucu();
-    balonGuncelle(`Halp’ten ipucu: ${no} numarayı (${renkObj.ad}) seçtik! Parlayan ${no} parçasına dokun!`, 'sevinc');
+    balonGuncelle(`Halp’ten ipucu: ${no} numarayı (${renkObj.ad}) seçtik! Parlayan parçaya dokun!`, 'sevinc');
   }
 
   function canvasKoord(e) {
@@ -1062,8 +1137,11 @@
       sayiliDurumGuncelle();
     } else if (son.tip === 'svg' && son.el) {
       son.el.setAttribute('fill', son.eski);
+      serbestIlerlemeGuncelle();
     } else if (son.tip === 'canvas' && son.data) {
       ctx.putImageData(son.data, 0, 0);
+      if (cizimDarbeSayisi > 0) cizimDarbeSayisi--;
+      serbestIlerlemeGuncelle();
     }
   }
 
@@ -1079,7 +1157,7 @@
     const indir = () => {
       bctx.drawImage(dom.canvas, 0, 0);
       const a = document.createElement('a');
-      a.download = `halp-resmim-${aktifSablon ? aktifSablon.id : 'serbest'}.png`;
+      a.download = `halp-resmim-${aktifSablon ? aktifSablon.id : (simetriModu ? 'ayna' : 'serbest')}.png`;
       a.href = birlesik.toDataURL('image/png');
       a.click();
       balonGuncelle('Harika! Resmin kaydedildi!', 'sevinc');
@@ -1100,7 +1178,21 @@
   }
 
   function resmiTamamla(sayiliTamam) {
-    const id = aktifSablon ? aktifSablon.id : 'serbest';
+    /* Gerçek başarı ölçütü: boş ya da çok az boyanmış resmi tamamlamaya izin verme! */
+    if (!sayiliTamam) {
+      const durum = serbestIlerlemeHesapla();
+      if (!durum.hazir) {
+        if (window.CocukSes) window.CocukSes.nazikUyari();
+        if (durum.tip === 'sablon') {
+          balonGuncelle(`Henüz resmin %${durum.yuzde}’i boyandı! Yıldız kazanmak için en az %60’ını renklendirelim!`);
+        } else {
+          balonGuncelle(`Sayfa henüz çok boş! Yıldız kazanmak için biraz daha çizim veya çıkartma ekle (${durum.boyali}/${durum.toplam})!`);
+        }
+        return;
+      }
+    }
+
+    const id = aktifSablon ? aktifSablon.id : (simetriModu ? 'simetri' : 'serbest');
     const yeniMi = aktifSablon && !tamamlananlar.includes(id);
     const odulYildiz = sayiliTamam ? 3 : 2;
     if (yeniMi) {
@@ -1111,7 +1203,7 @@
       window.CocukYildiz.ekle(odulYildiz, 'boyama');
     }
     dom.zaferBaslik.textContent = sayiliTamam
-      ? `Sayı Ustası Ressam ${oyuncuAd()}!`
+      ? `Usta Ressam ${oyuncuAd()}!`
       : `Harika Bir Ressamsın, ${oyuncuAd()}!`;
     dom.zaferAlt.textContent = (yeniMi || !aktifSablon)
       ? `Resmin muhteşem oldu! Ortak havuza +${odulYildiz} Yıldız eklendi!`
@@ -1142,6 +1234,19 @@
     });
   }
 
+  function noktaCiz(x, y, r) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function cizgiCiz(x1, y1, x2, y2) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
   function olaylariBagla() {
     document.querySelectorAll('.mod-sekme').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1169,18 +1274,25 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(aktifCikartma, p.x, p.y);
+        if (simetriModu) ctx.fillText(aktifCikartma, dom.canvas.width - p.x, p.y);
+        cikartmaSayisi++;
+        serbestIlerlemeGuncelle();
         if (window.CocukSes) window.CocukSes.tikla();
         return;
       }
 
       ciziyor = true;
       sonNokta = p;
+      if (aktifArac !== 'silgi') {
+        cizimDarbeSayisi++;
+        serbestIlerlemeGuncelle();
+      }
       ctx.save();
       ctx.globalCompositeOperation = aktifArac === 'silgi' ? 'destination-out' : 'source-over';
       ctx.fillStyle = aktifRenk;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, aktifArac === 'silgi' ? 18 : 9, 0, Math.PI * 2);
-      ctx.fill();
+      const r = aktifArac === 'silgi' ? 18 : 9;
+      noktaCiz(p.x, p.y, r);
+      if (simetriModu) noktaCiz(dom.canvas.width - p.x, p.y, r);
       ctx.restore();
     });
 
@@ -1194,10 +1306,8 @@
       ctx.lineWidth = aktifArac === 'silgi' ? 36 : 18;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(sonNokta.x, sonNokta.y);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
+      cizgiCiz(sonNokta.x, sonNokta.y, p.x, p.y);
+      if (simetriModu) cizgiCiz(dom.canvas.width - sonNokta.x, sonNokta.y, dom.canvas.width - p.x, p.y);
       ctx.restore();
       sonNokta = p;
     });
@@ -1209,8 +1319,14 @@
 
     dom.btnSerbest.addEventListener('click', () => {
       if (window.CocukSes) window.CocukSes.tikla();
-      sayfaAc(null);
+      sayfaAc(null, false);
     });
+    if (dom.btnSimetri) {
+      dom.btnSimetri.addEventListener('click', () => {
+        if (window.CocukSes) window.CocukSes.tikla();
+        sayfaAc(null, true);
+      });
+    }
     dom.btnHaritayaDon.addEventListener('click', () => {
       dom.ekranOyun.classList.add('gizli');
       dom.ekranHarita.classList.remove('gizli');
@@ -1219,7 +1335,7 @@
     dom.btnGeriAl.addEventListener('click', geriAl);
     dom.btnTemizle.addEventListener('click', () => {
       if (window.CocukSes) window.CocukSes.tikla();
-      sayfaAc(aktifSablon);
+      sayfaAc(aktifSablon, simetriModu);
     });
     dom.btnIpucuSayili.addEventListener('click', sayiliIpucuVer);
     dom.btnKaydet.addEventListener('click', resmiKaydetPng);
@@ -1252,3 +1368,4 @@
 
   document.addEventListener('DOMContentLoaded', baslat);
 })();
+

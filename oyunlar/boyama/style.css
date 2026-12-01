@@ -375,21 +375,32 @@
 .zafer-butonlar { display: flex; flex-direction: column; gap: 8px; }
 .zafer-btn { min-height: 58px; width: 100%; font-size: 1rem; }
 
-/* Kategori Sekmeleri (Boyama Sayfaları / Sayı ile Boya) */
+/* Kategori Sekmeleri (Boyama / Sayı / İşlem / Piksel) */
 .mod-sekmeler {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
+.cizim-hizli-satir {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.renkli-mor {
+  background: linear-gradient(180deg, #9775FA, #7950F2);
+  border-color: #5F3DC4;
+  box-shadow: 0 4px 0 #5F3DC4;
+  color: #FFFFFF;
+}
 .mod-sekme {
-  min-height: 56px;
-  padding: 8px 10px;
+  min-height: 54px;
+  padding: 8px 8px;
   border-radius: 18px;
   border: 2.5px solid #F7B5CE;
   background: #FFFFFF;
   color: #7A2348;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 900;
   cursor: pointer;
   box-shadow: 0 4px 0 #F7B5CE;
@@ -421,6 +432,16 @@
   background: #E0F2FE;
   border-color: #0284C7;
   color: #0369A1;
+}
+.sablon-rozet.islemli {
+  background: #F3E8FF;
+  border-color: #7950F2;
+  color: #5F3DC4;
+}
+.sablon-rozet.piksel {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #166534;
 }
 
 .sayili-ilerleme {

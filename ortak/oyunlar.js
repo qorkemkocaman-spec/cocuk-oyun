@@ -490,11 +490,11 @@
     {
       id: 'boyama',
       ad: 'Boyama ve Çizim Defteri',
-      aciklama: '20 detaylı boyama sayfası, 6 Sayı ile Boya bulmacası, serbest parmak çizimi, çıkartmalar ve kayıt!',
+      aciklama: '48 sayfa ve 4 mod: detaylı boyama, Sayı ile Boya, İşlem ile Boya, Piksel Boyama ve Sihirli Ayna çizimi!',
       yol: './oyunlar/boyama/index.html',
       yas: '4–8 Yaş',
       zorlukSeviyesi: 1,
-      zorlukEtiketi: '20 Sayfa • Sayı ile Boya',
+      zorlukEtiketi: '48 Sayfa • 4 Boyama Türü',
       temaRengi: '#FF5C93',
       temaZemin: '#FFF0F6',
       onizlemeSvg: `
