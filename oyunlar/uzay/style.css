@@ -95,11 +95,8 @@
 .yatay-cikis { background: rgba(230,57,70,0.85); }
 .yatay-durum-hap { display: inline-flex; align-items: center; gap: 10px; background: rgba(20,26,61,0.7); border: 2px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 8px 14px; color: #FFFFFF; font-size: 0.92rem; font-weight: 900; }
 
-body.yatay-tam-ekran #ekran-oyun:not(.gizli),
-@media (orientation: landscape) and (max-height: 540px) {}
-
-body.yatay-tam-ekran { overflow: hidden; background: #141A3D; }
-body.yatay-tam-ekran #ekran-oyun:not(.gizli) { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 40; background: #141A3D; overflow: hidden; }
+body.yatay-tam-ekran { overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; width: 100%; height: 100%; background: #141A3D; }
+body.yatay-tam-ekran #ekran-oyun:not(.gizli) { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; background: #141A3D; overflow: hidden; }
 body.yatay-tam-ekran #ekran-oyun:not(.gizli) .oyun-ust-bar,
 body.yatay-tam-ekran #ekran-oyun:not(.gizli) .geri-bildirim-sarici,
 body.yatay-tam-ekran #ekran-oyun:not(.gizli) .hud-serit,
@@ -112,7 +109,8 @@ body.yatay-tam-ekran #ekran-oyun:not(.gizli) .kumanda-bar { position: fixed; lef
 body.yatay-tam-ekran #ekran-oyun:not(.gizli) .kumanda-btn { pointer-events: auto; opacity: 0.88; min-width: 158px; min-height: 88px; }
 
 @media (orientation: landscape) and (max-height: 540px) {
-  #ekran-oyun:not(.gizli) { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 40; background: #141A3D; overflow: hidden; }
+  body.oyun-aktif { overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; background: #141A3D; }
+  #ekran-oyun:not(.gizli) { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; background: #141A3D; overflow: hidden; }
   #ekran-oyun:not(.gizli) .oyun-ust-bar,
   #ekran-oyun:not(.gizli) .geri-bildirim-sarici,
   #ekran-oyun:not(.gizli) .hud-serit,
@@ -123,7 +121,7 @@ body.yatay-tam-ekran #ekran-oyun:not(.gizli) .kumanda-btn { pointer-events: auto
   #ekran-oyun:not(.gizli) .uzay-canvas { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
   #ekran-oyun:not(.gizli) .kumanda-bar { position: fixed; left: max(18px, env(safe-area-inset-left)); right: max(18px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 45; display: flex; justify-content: space-between; pointer-events: none; }
   #ekran-oyun:not(.gizli) .kumanda-btn { pointer-events: auto; opacity: 0.88; min-width: 158px; min-height: 88px; }
-  .zafer-kart, .rehber-kart { max-height: 92dvh; overflow-y: auto; padding: 14px; }
+  .zafer-kart, .rehber-kart { max-height: 92vh; overflow-y: auto; padding: 14px; }
 }
 
 /* Zafer Modalı */

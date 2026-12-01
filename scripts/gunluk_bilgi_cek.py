@@ -222,13 +222,15 @@ def main():
         time.sleep(0.6)
         if not ozet:
             continue
+        sira = len(secilenler) + 1
         secilenler.append(
             {
-                "id": f"gunluk_{bugun.isoformat()}_{len(secilenler) + 1}",
+                "id": f"gunluk_{bugun.isoformat()}_{sira}",
                 "kategori": kat,
                 "baslik": gorunen_ad,
                 "metin": ozet["metin"],
                 "gunluk": True,
+                "ses": f"veri/gunluk_{sira}.mp3",
                 "kaynak": "Türkçe Vikipedi (Günlük Seçki)",
             }
         )

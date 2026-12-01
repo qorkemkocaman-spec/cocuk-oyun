@@ -195,46 +195,41 @@
     { bilgiId: 'dn5', soru: 'Günümüzdeki hangi hayvanlar tüylü dinozorların akrabasıdır?', secenekler: ['🐟 Balıklar', '🐦 Kuşlar', '🐸 Kurbağalar'], dogru: 1 }
   ];
 
-  /* Mevcut Halp MP3 ses kayıtları (bunlar doğrudan Halp MP3 çalar; diğerleri ve gelecek günlük bilgiler sıfır 404 ile otomatik Türkçe okunur) */
-  const MP3_BILGILER = new Set([
-    'h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20',
-    'm1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12',
-    'u1','u2','u3','u4','u5','d1','d2','d3','d4','v1','v2','v3','t1','t2','t3','t4',
-    'gunluk_2026-12-01_1','gunluk_2026-12-01_2','gunluk_2026-12-01_3'
-  ]);
-  const MP3_SORULAR = new Set(['h1','h2','h4','h8','m1','m2','u2','u4','d1','v1','t1','t3']);
-
-  function bilgiSeslendir(id, metin) {
-    if (!global.CocukSes) return;
-    if (MP3_BILGILER.has(id)) {
-      global.CocukSes.halpKonus(`bilgi_${id}`, metin);
-    } else if (typeof global.CocukSes.metinOku === 'function') {
-      global.CocukSes.metinOku(metin);
-    }
-  }
-
-  function soruSeslendir(bilgiId, soruMetin) {
-    if (!global.CocukSes) return;
-    if (MP3_SORULAR.has(bilgiId)) {
-      global.CocukSes.halpKonus(`soru_${bilgiId}`, soruMetin);
-    } else if (typeof global.CocukSes.metinOku === 'function') {
-      global.CocukSes.metinOku(soruMetin);
-    }
-  }
-
-  /* Script yolundan veri/gunluk-bilgiler.json göreli yolunu bul */
-  function gunlukJsonYolu() {
+  function kokYoluBul() {
     try {
       const scripts = document.querySelectorAll('script[src]');
       for (let i = 0; i < scripts.length; i++) {
         const src = scripts[i].getAttribute('src') || '';
         const idx = src.indexOf('ortak/bilgi.js');
-        if (idx !== -1) {
-          return src.slice(0, idx) + 'veri/gunluk-bilgiler.json';
-        }
+        if (idx !== -1) return src.slice(0, idx);
       }
     } catch (_) {}
-    return './veri/gunluk-bilgiler.json';
+    return './';
+  }
+
+  function bilgiSeslendir(id, metin) {
+    if (!global.CocukSes) return;
+    global.CocukSes.halpKonus(`bilgi_${id}`, metin);
+  }
+
+  function gunlukSeslendir(bilgi, tarih) {
+    if (!global.CocukSes || !bilgi) return;
+    if (bilgi.ses && typeof global.CocukSes.urlCal === 'function') {
+      const url = `${kokYoluBul()}${bilgi.ses}?v=${encodeURIComponent(tarih || '1')}`;
+      global.CocukSes.urlCal(url, bilgi.metin);
+    } else if (typeof global.CocukSes.metinOku === 'function') {
+      global.CocukSes.metinOku(bilgi.metin);
+    }
+  }
+
+  function soruSeslendir(bilgiId, soruMetin) {
+    if (!global.CocukSes) return;
+    global.CocukSes.halpKonus(`soru_${bilgiId}`, soruMetin);
+  }
+
+  /* Script yolundan veri/gunluk-bilgiler.json göreli yolunu bul */
+  function gunlukJsonYolu() {
+    return `${kokYoluBul()}veri/gunluk-bilgiler.json`;
   }
 
   let gunlukVeri = null;
@@ -507,11 +502,11 @@
       </div>
     `;
 
-    bilgiSeslendir(bilgi.id, bilgi.metin);
+    gunlukSeslendir(bilgi, veri.tarih);
 
     icerik.querySelector('#btn-gunluk-dinle').addEventListener('click', () => {
       if (global.CocukSes) global.CocukSes.tikla();
-      bilgiSeslendir(bilgi.id, bilgi.metin);
+      gunlukSeslendir(bilgi, veri.tarih);
     });
     icerik.querySelector('#btn-gunluk-sonraki').addEventListener('click', () => {
       if (global.CocukSes) global.CocukSes.tikla();

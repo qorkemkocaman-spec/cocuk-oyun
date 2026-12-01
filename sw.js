@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v38';
+const CACHE_NAME = 'halp-v39';
 
 const PRECACHE_URLS = [
   './',
@@ -8,6 +8,9 @@ const PRECACHE_URLS = [
   './app.js',
   './manifest.json',
   './veri/gunluk-bilgiler.json',
+  './veri/gunluk_1.mp3',
+  './veri/gunluk_2.mp3',
+  './veri/gunluk_3.mp3',
   './gorseller/halp-ust-bar.png',
   './gorseller/halp-ikon-192.png',
   './gorseller/halp-ikon-512.png',
@@ -183,6 +186,7 @@ self.addEventListener('fetch', (event) => {
 
   const kodVeyaSayfa = request.mode === 'navigate'
     || /\.(html|js|css|json)$/i.test(url.pathname)
+    || url.pathname.includes('/veri/')
     || url.pathname.endsWith('/');
 
   const agIstegi = kodVeyaSayfa

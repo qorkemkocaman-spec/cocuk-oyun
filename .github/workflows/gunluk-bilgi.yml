@@ -1,4 +1,4 @@
-name: Günlük Halp Bilgilerini Güncelle
+name: Günlük Halp Bilgilerini ve Seslerini Güncelle
 
 on:
   schedule:
@@ -19,18 +19,38 @@ jobs:
       - name: Python ortamını hazırla
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
+
+      - name: FFmpeg kur
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
 
       - name: Günün 3 çocuk dostu bilgisini çek
         run: python3 scripts/gunluk_bilgi_cek.py
 
+      - name: XTTS-v2 model ve pip önbelleğini yükle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.local/share/tts
+          key: halp-xtts-v1-${{ runner.os }}
+
+      - name: Halp ses motoru paketlerini kur (XTTS-v2 + yedek edge-tts)
+        run: |
+          pip install --upgrade pip
+          pip install torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install coqui-tts soundfile edge-tts
+
+      - name: Günün 3 bilgisini Halp'in kendi sesiyle MP3'e dönüştür
+        run: python3 scripts/gunluk_ses_uret.py
+
       - name: Değişiklik varsa kaydet ve yayınla
         run: |
-          if [ -n "$(git status --porcelain veri/gunluk-bilgiler.json)" ]; then
+          if [ -n "$(git status --porcelain veri/)" ]; then
             git config user.name "Halp Bilgi Botu"
             git config user.email "halp-bot@users.noreply.github.com"
-            git add veri/gunluk-bilgiler.json
-            git commit -m "Günlük bilgiler güncellendi ($(date -u +%Y-%m-%d))"
+            git add veri/gunluk-bilgiler.json veri/gunluk_1.mp3 veri/gunluk_2.mp3 veri/gunluk_3.mp3
+            git commit -m "Günlük Halp bilgileri ve sesleri güncellendi ($(date -u +%Y-%m-%d))"
             git push
           else
             echo "Bugün için değişiklik yok."

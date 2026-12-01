@@ -8,6 +8,7 @@
       "baslik": "Brachiosaurus",
       "metin": "Brakiyozor ya da Brachiosaurus, Brachiosauridae ailesinden soyu tükenmiş bir sauropod dinozor cinsidir. Bu hayvanlar Geç Jura'da, yaklaşık 157,3 ile 145,0 milyon yıl önce yaşadı. Bilinen en büyük dinozorlardan biridir.",
       "gunluk": true,
+      "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
@@ -16,6 +17,7 @@
       "baslik": "Bukalemun",
       "metin": "Bukalemun, sürüngenler sınıfının Chamaeleonidae familyasından renk değiştirebilen kelerlerin ortak adı.",
       "gunluk": true,
+      "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
@@ -24,6 +26,7 @@
       "baslik": "Ay Tutulması",
       "metin": "Ay, kendi yörüngesinde dolanırken, kimi zaman Dünya'nın gölgesine girer. Buna Ay tutulması denir. Ay tutulması, dolunay zamanında ve Ay'ın düğüm noktalarına yakın olması durumunda meydana gelir.",
       "gunluk": true,
+      "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     }
   ]

@@ -187,6 +187,32 @@
       metinOkuDahili(metin, null);
     },
 
+    /* Doğrudan göreceli ses URL'si çal (ör. günlük otomatik Halp MP3'leri) */
+    urlCal(url, yedekMetin) {
+      if (!enabled || (!url && !yedekMetin)) return;
+      this.sustur();
+      if (!url) {
+        if (yedekMetin) metinOkuDahili(yedekMetin, null);
+        return;
+      }
+      try {
+        const audio = new Audio(url);
+        audio.preload = 'auto';
+        audio.onerror = () => {
+          if (yedekMetin) metinOkuDahili(yedekMetin, null);
+        };
+        aktifAudio = audio;
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (yedekMetin && audio.error) metinOkuDahili(yedekMetin, null);
+          });
+        }
+      } catch (_) {
+        if (yedekMetin) metinOkuDahili(yedekMetin, null);
+      }
+    },
+
     /* Halp birden fazla klibi art arda doğal akışla söylesin (ör. zafer + günün bilgisi) */
     halpSiraliKonus(klipListesi) {
       if (!enabled || !Array.isArray(klipListesi) || klipListesi.length === 0) return;

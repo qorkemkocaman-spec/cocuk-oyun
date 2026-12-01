@@ -217,16 +217,21 @@
     }
   }
 
+  let boyutTimer = null;
   function canvasBoyutGuncelle() {
     const yatay = document.body.classList.contains('yatay-tam-ekran') || (window.innerWidth > window.innerHeight && window.innerHeight <= 540);
-    CW = (yatay && window.innerWidth > window.innerHeight)
-      ? Math.max(720, Math.min(960, Math.round(CH * (window.innerWidth / window.innerHeight))))
-      : 720;
-    if (dom.canvas.width !== CW) {
+    /* Yatay mobil modda sabit 896x420 geniş ekran kullan: adres çubuğu oynasa bile tuval ASLA titreyip sıfırlanmaz */
+    const yeniCW = (yatay && window.innerWidth > window.innerHeight) ? 896 : 720;
+    if (CW !== yeniCW || dom.canvas.width !== yeniCW) {
+      CW = yeniCW;
       dom.canvas.width = CW;
       dom.canvas.height = CH;
+      roket.x = Math.max(145, Math.round(CW * 0.24));
     }
-    roket.x = Math.max(145, Math.round(CW * 0.24));
+  }
+  function canvasBoyutPlanla() {
+    if (boyutTimer) clearTimeout(boyutTimer);
+    boyutTimer = setTimeout(canvasBoyutGuncelle, 180);
   }
 
   function bolumBaslat(no) {
@@ -254,6 +259,7 @@
       x: Math.random() * 960, y: Math.random() * CH, r: 1.2 + Math.random() * 2.2, hiz: 40 + Math.random() * 90
     }));
 
+    document.body.classList.add('oyun-aktif');
     dom.ekranHarita.classList.add('gizli');
     dom.ekranOyun.classList.remove('gizli');
     dom.zaferKatman.classList.add('gizli');
@@ -264,7 +270,7 @@
     balonGuncelle(`Hedefimiz ${hedefGezegen.ad} ${oyuncuAd()}! Göktaşlarından kaç, yıldızları topla!`);
     if (window.CocukSes) window.CocukSes.halpKonus('basla');
 
-    canvasBoyutGuncelle();
+    canvasBoyutGuncelle(true);
     hudGuncelle();
     oyunCalisiyor = true;
     sonZaman = performance.now();
@@ -550,6 +556,7 @@
     oyunCalisiyor = false;
     if (rafId) cancelAnimationFrame(rafId);
     yatayKapat();
+    document.body.classList.remove('oyun-aktif');
     dom.zaferKatman.classList.add('gizli');
     dom.ekranOyun.classList.add('gizli');
     dom.ekranHarita.classList.remove('gizli');
@@ -609,7 +616,8 @@
     dom.btnSes.addEventListener('click', () => setTimeout(sesButonGuncelle, 0));
     dom.btnSesOyun.addEventListener('click', sesDeg);
     dom.btnYataySes.addEventListener('click', sesDeg);
-    window.addEventListener('resize', canvasBoyutGuncelle);
+    window.addEventListener('resize', canvasBoyutPlanla);
+    window.addEventListener('orientationchange', () => setTimeout(() => canvasBoyutGuncelle(true), 220));
     if (window.CocukOyuncu) {
       dom.isimInput.value = window.CocukOyuncu.isim() || '';
       dom.isimInput.addEventListener('input', () => { window.CocukOyuncu.kaydet(dom.isimInput.value); dom.haritaSelam.textContent = `Hoş geldin, ${oyuncuAd()}!`; });

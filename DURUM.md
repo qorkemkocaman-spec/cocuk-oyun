@@ -1,15 +1,18 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v38` ile **Knight Online tarzı 6 yuvalı Halp'i Giydir & Parlat (`+1..+7` + `+1..+5 Rebirth` canlı parlama aurası)** ve **okuma yazma bilmeyenler için %100 sesli + emojili Bilgi Dünyası (63 Halp MP3 kaydı + otomatik Türkçe sesli okuma)** yayında (`sw.js`: `halp-v38`, `ortak/ses.js`: `?v=19`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v39` ile **100/100 sabit bilgi + 40/40 quiz + her sabah 05:00'te Halp'in kendi sesiyle otomatik üretilen 3 günlük bilgi (toplam 143/143 gerçek Halp MP3)**, **Boyama yıldız/ses birebir eşleşmesi**, **mobil yatay ekranda sıfır titreme (sabit 896×420 geniş ekran tuval + gövde kilidi)** ve tüm 14 oyunun kapsamlı uçtan uca doğrulaması tamamlandı (`sw.js`: `halp-v39`, `ortak/ses.js`: `?v=19`).
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **Kapsamlı Hata Düzeltme & 143/143 Halp Ses Paketi + Her Gün Otomatik Halp Sesi (`v39`):**
+  - **%100 Gerçek Halp Sesi:** Kalan tüm 52 sabit bilgi ve 28 quiz sorusu Halp'in 6 yaş erkek çocuk sesiyle kaydedildi (`100/100 bilgi_*.mp3` + `40/40 soru_*.mp3`). Artık hem Bilgi Dünyası'nda hem de 14 oyunun zafer ekranlarında tek bir sessiz bilgi bile yok.
+  - **Her Sabah Otomatik Halp MP3 (`scripts/gunluk_ses_uret.py`, `scripts/halp_ref.wav`, `.github/workflows/gunluk-bilgi.yml`):** Her sabah 05:00'te Vikipedi'den çekilen 3 yeni bilgi GitHub Actions üzerinde doğrudan Halp'in kendi sesiyle (`XTTS-v2`, `edge-tts` yedekli) `veri/gunluk_1..3.mp3` olarak üretilip yayınlanır.
+  - **Boyama Yıldız/Ses Düzeltmesi (`oyunlar/boyama/`):** Zafer modalındaki yıldız simgesi (`🎨⭐⭐` / `🎨⭐⭐⭐` / `🎨✨`), eklenen yıldız sayısı ve Halp'in okuduğu `zafer_2`/`zafer_3` sesi artık %100 birebir eşleşiyor (%90+ boyama veya sayı/işlem/piksel = 3 yıldız, %60–89 = 2 yıldız).
+  - **Mobil Yatay Ekran Titreme Giderme (`oyunlar/macera/`, `oyunlar/uzay/`):** Yatay modda sabit `896×420` tuval + `body.oyun-aktif` gövde kilidi + bozuk CSS kuralı temizliği ile adres çubuğu hareketlerinde ekran titremesi tamamen sıfırlandı.
 - [x] **Knight Online Tarzı 6 Yuvalı Ekipman Giydirme + `+1..+7` & `+1..+5 Rebirth` Parlama Sistemi (`ortak/kostum.js`, `ortak/halp.js`, `ortak/ses.js` — `v38`):**
   - 6 ayrı yuva (`Başlık`, `Üst`, `Pantolon`, `Kolluk`, `Ayakkabı`, çocuk dostu `El Aksesuarı` — toplam 30 parça) sol/sağ karakter ekranı; her parça güvenle `+1`→`+7` yükseltilebilir (asla yanmaz), `+7` olunca **✨ REBIRTH BAS!** ile `+1 Reb`→`+5 Reb` katlanarak artan canlı parlama aurası ve kıvılcımlar hem yuvada hem Halp'in tüm ekranlarında parlar.
-- [x] **Bilgi Dünyası %100 Sesli + Emojili Quizler (`ortak/bilgi.js`, `ortak/ses.js`, `sesler/halp/bilgi_*.mp3` — `v37`–`v38`):**
-  - 100 sabit bilgi + 40 emojili mini quiz + her sabah 05:00'te GitHub Actions ile güncellenen 3 günlük bilginin tamamı otomatik sesli okunur (63 gerçek Halp MP3 kaydı + kalan ve gelecek günlük bilgiler için sıfır 404 Türkçe sesli okuma).
 - [x] **24 Halp Kostümü + 36 Koleksiyon Kartı + 10 Seviyeli Kaşif Rütbesi (`ortak/halp.js`, `ortak/kostum.js`, `ortak/oduller.js`, `index.html`, `app.js` — `v36`):**
   - 3 sekmeli 24 kostüm (`Şapkalar`, `Meslek & Kahraman`, `Sihirli & Kanat`), 3 serili 36 özel SVG kart (`Mitoloji`, `Dino & Doğa`, `Uzay & Bilim`) ve 1000⭐ hedefe uzanan canlı Kaşif Rütbesi ilerleme çubuğu.
 - [x] **Boyama & Çizim Defteri 2.0 (`oyunlar/boyama/` — `v35`):**

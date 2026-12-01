@@ -1178,15 +1178,16 @@
   }
 
   function resmiTamamla(sayiliTamam) {
+    let serbestDurum = null;
     /* Gerçek başarı ölçütü: boş ya da çok az boyanmış resmi tamamlamaya izin verme! */
     if (!sayiliTamam) {
-      const durum = serbestIlerlemeHesapla();
-      if (!durum.hazir) {
+      serbestDurum = serbestIlerlemeHesapla();
+      if (!serbestDurum.hazir) {
         if (window.CocukSes) window.CocukSes.nazikUyari();
-        if (durum.tip === 'sablon') {
-          balonGuncelle(`Henüz resmin %${durum.yuzde}’i boyandı! Yıldız kazanmak için en az %60’ını renklendirelim!`);
+        if (serbestDurum.tip === 'sablon') {
+          balonGuncelle(`Henüz resmin %${serbestDurum.yuzde}’i boyandı! Yıldız kazanmak için en az %60’ını renklendirelim!`);
         } else {
-          balonGuncelle(`Sayfa henüz çok boş! Yıldız kazanmak için biraz daha çizim veya çıkartma ekle (${durum.boyali}/${durum.toplam})!`);
+          balonGuncelle(`Sayfa henüz çok boş! Yıldız kazanmak için biraz daha çizim veya çıkartma ekle (${serbestDurum.boyali}/${serbestDurum.toplam})!`);
         }
         return;
       }
@@ -1194,25 +1195,39 @@
 
     const id = aktifSablon ? aktifSablon.id : (simetriModu ? 'simetri' : 'serbest');
     const yeniMi = aktifSablon && !tamamlananlar.includes(id);
-    const odulYildiz = sayiliTamam ? 3 : 2;
+    const tamBoyali = Boolean(sayiliTamam || (serbestDurum && serbestDurum.tip === 'sablon' && serbestDurum.yuzde >= 90));
+    const odulYildiz = tamBoyali ? 3 : 2;
+    const yildizKazandi = Boolean(yeniMi || !aktifSablon);
+
     if (yeniMi) {
       tamamlananlar.push(id);
       yazTamamlanan();
     }
-    if (window.CocukYildiz && (yeniMi || !aktifSablon)) {
+    if (window.CocukYildiz && yildizKazandi) {
       window.CocukYildiz.ekle(odulYildiz, 'boyama');
     }
-    dom.zaferBaslik.textContent = sayiliTamam
+
+    const zaferIkonEl = document.getElementById('zafer-ikon');
+    if (zaferIkonEl) {
+      zaferIkonEl.textContent = yildizKazandi
+        ? (odulYildiz === 3 ? '🎨⭐⭐⭐' : '🎨⭐⭐')
+        : '🎨✨';
+    }
+    dom.zaferBaslik.textContent = tamBoyali
       ? `Usta Ressam ${oyuncuAd()}!`
       : `Harika Bir Ressamsın, ${oyuncuAd()}!`;
-    dom.zaferAlt.textContent = (yeniMi || !aktifSablon)
+    dom.zaferAlt.textContent = yildizKazandi
       ? `Resmin muhteşem oldu! Ortak havuza +${odulYildiz} Yıldız eklendi!`
       : 'Bu resmi bir kez daha harika boyadın!';
     dom.zaferKatman.classList.remove('gizli');
     if (window.CocukKonfeti) window.CocukKonfeti.patlat(95);
     if (window.CocukSes) {
       window.CocukSes.kazandin();
-      window.CocukSes.halpKonus(sayiliTamam ? 'zafer_3' : 'zafer_2');
+      if (yildizKazandi) {
+        window.CocukSes.halpKonus(odulYildiz === 3 ? 'zafer_3' : 'zafer_2');
+      } else {
+        window.CocukSes.halpKonus('harika_1');
+      }
     }
   }
 

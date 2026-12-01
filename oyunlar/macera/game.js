@@ -955,6 +955,7 @@
 
     girisSifirla();
 
+    document.body.classList.add('oyun-aktif');
     dom.ekranHarita.classList.add('gizli');
     dom.ekranOyun.classList.remove('gizli');
     dom.zaferKatman.classList.add('gizli');
@@ -977,7 +978,7 @@
       }
     }, 1000);
 
-    canvasBoyutGuncelle();
+    canvasBoyutGuncelle(true);
     hudGuncelle();
     oyunCalisiyor = true;
     sonZaman = performance.now();
@@ -990,6 +991,7 @@
     if (rafId) cancelAnimationFrame(rafId);
     if (sureTimer) clearInterval(sureTimer);
     girisSifirla();
+    document.body.classList.remove('oyun-aktif');
     dom.zaferKatman.classList.add('gizli');
     dom.ekranOyun.classList.add('gizli');
     dom.ekranHarita.classList.remove('gizli');
@@ -2845,8 +2847,8 @@
     dom.btnSesOyun.addEventListener('click', oyunSesiDegistir);
     if (dom.btnYataySes) dom.btnYataySes.addEventListener('click', oyunSesiDegistir);
 
-    window.addEventListener('resize', canvasBoyutGuncelle);
-    window.addEventListener('orientationchange', () => setTimeout(canvasBoyutGuncelle, 120));
+    window.addEventListener('resize', canvasBoyutPlanla);
+    window.addEventListener('orientationchange', () => setTimeout(() => canvasBoyutGuncelle(true), 220));
     document.addEventListener('fullscreenchange', () => {
       if (!document.fullscreenElement && document.body.classList.contains('yatay-tam-ekran')) {
         /* Kullanıcı sistem geri tuşuyla tam ekrandan çıkarsa sınıfı temizle */
@@ -2854,7 +2856,7 @@
           document.body.classList.remove('yatay-tam-ekran');
         }
       }
-      canvasBoyutGuncelle();
+      canvasBoyutGuncelle(true);
     });
 
     /* İsim girişi senkronizasyonu */
@@ -2882,7 +2884,7 @@
     });
     dom.btnZaferDinle.addEventListener('click', () => {
       if (sonBilgi && sonBilgi.id && window.CocukSes) {
-        window.CocukSes.halpKonus(`bilgi_${sonBilgi.id}`);
+        window.CocukSes.halpKonus(`bilgi_${sonBilgi.id}`, sonBilgi.metin);
       }
     });
   }
@@ -2892,18 +2894,21 @@
       (window.innerWidth > window.innerHeight && window.innerHeight <= 540);
   }
 
+  let boyutTimer = null;
   function canvasBoyutGuncelle() {
     if (!dom.canvas) return;
-    if (yatayModAktifMi() && window.innerWidth > window.innerHeight) {
-      const oran = window.innerWidth / Math.max(1, window.innerHeight);
-      CW = Math.max(720, Math.min(960, Math.round(CH * oran)));
-    } else {
-      CW = 720;
-    }
-    if (dom.canvas.width !== CW) {
+    /* Yatay mobil modda sabit 896x420 geniş ekran kullan: adres çubuğu oynasa bile tuval ASLA titreyip sıfırlanmaz */
+    const yeniCW = (yatayModAktifMi() && window.innerWidth > window.innerHeight) ? 896 : 720;
+    if (CW !== yeniCW || dom.canvas.width !== yeniCW) {
+      CW = yeniCW;
       dom.canvas.width = CW;
       dom.canvas.height = CH;
     }
+  }
+
+  function canvasBoyutPlanla() {
+    if (boyutTimer) clearTimeout(boyutTimer);
+    boyutTimer = setTimeout(canvasBoyutGuncelle, 180);
   }
 
   function yatayTamEkranAc() {
