@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Halp — 2 Kişilik Kardeş & Ebeveyn Yarışı (oyunlar/ikikisilik/game.js)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'cocuk_oyun_ikikisilik_v1';
+
+  const RENKLER = [
+    { id: 'kirmizi', ad: 'Kırmızı', hex: '#EF4444' },
+    { id: 'mavi', ad: 'Mavi', hex: '#3B82F6' },
+    { id: 'yesil', ad: 'Yeşil', hex: '#22C55E' },
+    { id: 'sari', ad: 'Sarı', hex: '#FACC15' },
+    { id: 'mor', ad: 'Mor', hex: '#A855F7' },
+    { id: 'turuncu', ad: 'Turuncu', hex: '#F97316' }
+  ];
+
+  const HAYVANLAR = [
+    { id: 'aslan', ad: 'Aslan', ikon: '🦁' },
+    { id: 'fil', ad: 'Fil', ikon: '🐘' },
+    { id: 'panda', ad: 'Panda', ikon: '🐼' },
+    { id: 'penguen', ad: 'Penguen', ikon: '🐧' },
+    { id: 'kedi', ad: 'Kedi', ikon: '🐱' },
+    { id: 'kopek', ad: 'Köpek', ikon: '🐶' },
+    { id: 'kurbaga', ad: 'Kurbağa', ikon: '🐸' },
+    { id: 'kelebek', ad: 'Kelebek', ikon: '🦋' },
+    { id: 'tavsan', ad: 'Tavşan', ikon: '🐰' },
+    { id: 'baykus', ad: 'Baykuş', ikon: '🦉' }
+  ];
+
+  const dom = {
+    ekranKurulum: document.getElementById('ekran-kurulum'),
+    ekranArena: document.getElementById('ekran-arena'),
+    halpIkon: document.getElementById('ik-halp-ikon'),
+    inputO1: document.getElementById('input-o1'),
+    inputO2: document.getElementById('input-o2'),
+    modSecici: document.getElementById('mod-secici'),
+    chkTers: document.getElementById('chk-ters'),
+    btnBaslat: document.getElementById('btn-baslat'),
+    bolgeO1: document.getElementById('bolge-o1'),
+    bolgeO2: document.getElementById('bolge-o2'),
+    adO1: document.getElementById('ad-o1'),
+    adO2: document.getElementById('ad-o2'),
+    puanO1: document.getElementById('puan-o1'),
+    puanO2: document.getElementById('puan-o2'),
+    seceneklerO1: document.getElementById('secenekler-o1'),
+    seceneklerO2: document.getElementById('secenekler-o2'),
+    turEtiket: document.getElementById('tur-etiket'),
+    hedefGosterge: document.getElementById('hedef-gosterge'),
+    btnArenaGeri: document.getElementById('btn-arena-geri'),
+    btnArenaSes: document.getElementById('btn-arena-ses'),
+    zaferKatman: document.getElementById('zafer-katman'),
+    zaferBaslik: document.getElementById('zafer-baslik'),
+    zaferSkor: document.getElementById('zafer-skor'),
+    btnTekrar: document.getElementById('btn-tekrar'),
+    btnKurulum: document.getElementById('btn-kurulum')
+  };
+
+  let seciliMod = 'renk';
+  let toplamTur = 5;
+  let mevcutTur = 0;
+  let puan1 = 0;
+  let puan2 = 0;
+  let turKilitli = false;
+  let refleksHazir = false;
+  let refleksTimer = null;
+  let turTimer = null;
+
+  function karistir(dizi) {
+    const a = dizi.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function timerTemizle() {
+    if (refleksTimer) { clearTimeout(refleksTimer); refleksTimer = null; }
+    if (turTimer) { clearTimeout(turTimer); turTimer = null; }
+  }
+
+  function macKaydet() {
+    try {
+      const ham = localStorage.getItem(STORAGE_KEY);
+      const v = ham ? JSON.parse(ham) : { macSayisi: 0 };
+      v.macSayisi = (Number(v.macSayisi) || 0) + 1;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(v));
+    } catch (_) {}
+  }
+
+  function skorGuncelle() {
+    dom.puanO1.textContent = String(puan1);
+    dom.puanO2.textContent = String(puan2);
+  }
+
+  function turKazan(oyuncuNo, btnEl) {
+    if (turKilitli) return;
+    turKilitli = true;
+    timerTemizle();
+    if (btnEl) btnEl.classList.add('dogru');
+    if (oyuncuNo === 1) puan1 += 1;
+    else puan2 += 1;
+    skorGuncelle();
+
+    const kazananAd = oyuncuNo === 1 ? (dom.inputO1.value.trim() || '1. Oyuncu') : (dom.inputO2.value.trim() || '2. Oyuncu');
+    dom.hedefGosterge.textContent = `🎉 ${kazananAd} Puanı Kaptı!`;
+    if (window.CocukSes) window.CocukSes.yerlestir();
+
+    turTimer = setTimeout(() => {
+      if (mevcutTur >= toplamTur) macBitir();
+      else sonrakiTur();
+    }, 950);
+  }
+
+  function macBitir() {
+    timerTemizle();
+    macKaydet();
+    if (window.CocukYildiz) window.CocukYildiz.ekle(3, 'ikikisilik');
+    if (window.CocukKonfeti) window.CocukKonfeti.patlat(100);
+    if (window.CocukSes) {
+      window.CocukSes.kazandin();
+      window.CocukSes.halpKonus('zafer_3');
+    }
+
+    const ad1 = dom.inputO1.value.trim() || '1. Oyuncu';
+    const ad2 = dom.inputO2.value.trim() || '2. Oyuncu';
+    if (puan1 > puan2) dom.zaferBaslik.textContent = `🏆 Şampiyon: ${ad1}!`;
+    else if (puan2 > puan1) dom.zaferBaslik.textContent = `🏆 Şampiyon: ${ad2}!`;
+    else dom.zaferBaslik.textContent = '🤝 Dostluk Kazandı (Berabere)!';
+    dom.zaferSkor.textContent = `${ad1} ${puan1} – ${puan2} ${ad2}`;
+    dom.zaferKatman.classList.remove('gizli');
+  }
+
+  function secenekleriDoldur(secenekler, hedefId, tip) {
+    const doldur = (kapsayici, oyuncuNo) => {
+      kapsayici.className = 'secenek-izgara' + (tip === 'yildiz' ? ' tek' : '');
+      kapsayici.innerHTML = '';
+      if (tip === 'yildiz') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'yarisma-btn refleks-bekle';
+        btn.textContent = '⏳ Yıldızı Bekle...';
+        btn.addEventListener('click', () => {
+          if (turKilitli) return;
+          if (!refleksHazir) {
+            if (window.CocukSes) window.CocukSes.nazikUyari();
+            btn.textContent = '⏳ Çok erken! Bekle...';
+            return;
+          }
+          turKazan(oyuncuNo, btn);
+        });
+        kapsayici.appendChild(btn);
+        return;
+      }
+
+      karistir(secenekler).forEach((s) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'yarisma-btn';
+        btn.dataset.secenekId = String(s.id);
+        if (tip === 'renk') {
+          btn.style.background = s.hex;
+          btn.style.color = s.id === 'sari' ? '#451A03' : '#FFFFFF';
+          btn.textContent = s.ad;
+        } else if (tip === 'hayvan') {
+          btn.textContent = s.ikon;
+          btn.setAttribute('aria-label', s.ad);
+        } else {
+          btn.textContent = String(s.etiket);
+        }
+        btn.addEventListener('click', () => {
+          if (turKilitli) return;
+          if (String(s.id) === String(hedefId)) {
+            turKazan(oyuncuNo, btn);
+          } else {
+            btn.classList.add('yanlis');
+            btn.disabled = true;
+            if (window.CocukSes) window.CocukSes.nazikUyari();
+          }
+        });
+        kapsayici.appendChild(btn);
+      });
+    };
+
+    doldur(dom.seceneklerO1, 1);
+    doldur(dom.seceneklerO2, 2);
+  }
+
+  function sonrakiTur() {
+    timerTemizle();
+    turKilitli = false;
+    refleksHazir = false;
+    mevcutTur += 1;
+    dom.turEtiket.textContent = `Tur ${mevcutTur} / ${toplamTur}`;
+
+    if (seciliMod === 'renk') {
+      const sec = karistir(RENKLER).slice(0, 4);
+      const hedef = sec[Math.floor(Math.random() * sec.length)];
+      dom.hedefGosterge.innerHTML = `<span class="hedef-renk-kutu" style="background:${hedef.hex}"></span><span>${hedef.ad} Rengi Bul!</span>`;
+      secenekleriDoldur(sec, hedef.id, 'renk');
+    } else if (seciliMod === 'hayvan') {
+      const sec = karistir(HAYVANLAR).slice(0, 4);
+      const hedef = sec[Math.floor(Math.random() * sec.length)];
+      dom.hedefGosterge.textContent = `${hedef.ikon} ${hedef.ad} Nerede?`;
+      secenekleriDoldur(sec, hedef.id, 'hayvan');
+    } else if (seciliMod === 'toplama') {
+      const a = 1 + Math.floor(Math.random() * 8);
+      const b = 1 + Math.floor(Math.random() * 7);
+      const c = a + b;
+      const havuz = new Set([c]);
+      while (havuz.size < 4) {
+        const aday = Math.max(2, c + Math.floor(Math.random() * 7) - 3);
+        havuz.add(aday);
+      }
+      const sec = Array.from(havuz).map((n) => ({ id: n, etiket: n }));
+      dom.hedefGosterge.textContent = `🔢 ${a} + ${b} = ?`;
+      secenekleriDoldur(sec, c, 'toplama');
+    } else {
+      dom.hedefGosterge.textContent = '⏳ Bekle... Yıldız Çıkınca Bas!';
+      secenekleriDoldur([], 'yildiz', 'yildiz');
+      const bekleMs = 1100 + Math.floor(Math.random() * 1400);
+      refleksTimer = setTimeout(() => {
+        refleksHazir = true;
+        dom.hedefGosterge.textContent = '⭐ ŞİMDİ BAS!';
+        [dom.seceneklerO1, dom.seceneklerO2].forEach((k) => {
+          const b = k.querySelector('.yarisma-btn');
+          if (b) {
+            b.className = 'yarisma-btn refleks-hazir';
+            b.textContent = '⭐ BAS!';
+          }
+        });
+        if (window.CocukSes) window.CocukSes.tikla();
+      }, bekleMs);
+    }
+  }
+
+  function yarisiBaslat() {
+    timerTemizle();
+    puan1 = 0;
+    puan2 = 0;
+    mevcutTur = 0;
+    skorGuncelle();
+
+    const ad1 = dom.inputO1.value.trim() || '1. Oyuncu';
+    const ad2 = dom.inputO2.value.trim() || '2. Oyuncu';
+    dom.adO1.textContent = `🔵 ${ad1}`;
+    dom.adO2.textContent = `🟠 ${ad2}`;
+    dom.bolgeO2.classList.toggle('ters', Boolean(dom.chkTers.checked));
+
+    dom.zaferKatman.classList.add('gizli');
+    dom.ekranKurulum.classList.add('gizli');
+    dom.ekranArena.classList.remove('gizli');
+    if (window.CocukSes) window.CocukSes.halpKonus('basla');
+    sonrakiTur();
+  }
+
+  function kurulumaDon() {
+    timerTemizle();
+    dom.zaferKatman.classList.add('gizli');
+    dom.ekranArena.classList.add('gizli');
+    dom.ekranKurulum.classList.remove('gizli');
+  }
+
+  function baslat() {
+    if (window.CocukEkran && typeof window.CocukEkran.baslat === 'function') window.CocukEkran.baslat();
+    if (window.CocukHalp && dom.halpIkon) dom.halpIkon.innerHTML = window.CocukHalp.tamSvg('sevinc');
+    if (window.CocukOyuncu && window.CocukOyuncu.isim()) {
+      dom.inputO1.value = window.CocukOyuncu.isim();
+    }
+
+    dom.modSecici.querySelectorAll('.mod-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        seciliMod = btn.dataset.mod;
+        dom.modSecici.querySelectorAll('.mod-btn').forEach((b) => b.classList.toggle('secili', b === btn));
+        if (window.CocukSes) window.CocukSes.tikla();
+      });
+    });
+
+    document.querySelectorAll('.tur-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        toplamTur = Number(btn.dataset.tur) || 5;
+        document.querySelectorAll('.tur-btn').forEach((b) => b.classList.toggle('secili', b === btn));
+        if (window.CocukSes) window.CocukSes.tikla();
+      });
+    });
+
+    dom.btnBaslat.addEventListener('click', yarisiBaslat);
+    dom.btnArenaGeri.addEventListener('click', kurulumaDon);
+    dom.btnArenaSes.addEventListener('click', () => {
+      if (window.CocukSes) window.CocukSes.degistir();
+      dom.btnArenaSes.textContent = (window.CocukSes && !window.CocukSes.acikMi()) ? '🔇' : '🔊';
+    });
+    dom.btnTekrar.addEventListener('click', yarisiBaslat);
+    dom.btnKurulum.addEventListener('click', kurulumaDon);
+  }
+
+  document.addEventListener('DOMContentLoaded', baslat);
+})();

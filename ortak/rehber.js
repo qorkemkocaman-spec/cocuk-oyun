@@ -162,6 +162,28 @@
         { ikon: '🍎🐱', baslik: 'Doğru resmi seç', metin: 'Duyduğun kelimenin resmine dokun; renkler, hayvanlar ve meyveleri öğren!' },
         { ikon: '💡⭐', baslik: 'İpucu al, yıldızları topla', metin: 'Takılırsan Halp’e Sor tuşuna bas, Türkçesini görelim ve 3 yıldız kazanalım!' }
       ]
+    },
+    ikikisilik: {
+      baslik: '2 Kişilik Yarış Nasıl Oynanır?',
+      alt: 'Halp hakemlik yapıyor:',
+      klip: 'basla',
+      temaRenk: '#F97316',
+      adimlar: [
+        { ikon: '👥', baslik: 'İki oyuncu aynı ekranda', metin: 'Kardeşinle ya da anne-babanla adlarınızı yazıp yarış türünü seçin!' },
+        { ikon: '⚡', baslik: 'Ortadaki hedefe bak', metin: 'İstenen rengi, hayvanı, toplamı veya yıldızı ilk bulan puanı kapar!' },
+        { ikon: '🏆', baslik: 'Kupayı ve yıldızları kap', metin: 'Turlar bitince şampiyon kutlanır ve ortak havuza +3 ★ eklenir!' }
+      ]
+    },
+    dinozor: {
+      baslik: 'Dinozor Kazı Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'basla',
+      temaRenk: '#D97706',
+      adimlar: [
+        { ikon: '⛏️', baslik: 'Parmağınla kumu kaz', metin: 'Toprak alanın üzerinde parmağını veya fareyi gezdirerek kumu temizle!' },
+        { ikon: '🦴', baslik: 'Fosil kemiklerini bul', metin: 'Gömülü tüm kemikleri ortaya çıkarınca dinozor fosili tamamlanır!' },
+        { ikon: '🖌️🦕', baslik: 'Takılırsan Halp yardım eder', metin: 'Halp Fırça İpucu tuşuna basıp bir kemiği anında ortaya çıkarabilirsin!' }
+      ]
     }
   };
 

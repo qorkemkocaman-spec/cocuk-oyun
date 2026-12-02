@@ -630,6 +630,55 @@
           </g>
         </svg>
       `
+    },
+    {
+      id: 'ikikisilik',
+      ad: '2 Kişilik Kardeş Yarışı',
+      aciklama: 'Aynı ekranda iki kardeş ya da anne-baba ile 4 hızlı mini yarış: Renk, Toplama, Hayvan & Yıldız!',
+      yol: './oyunlar/ikikisilik/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 1,
+      zorlukEtiketi: '2 Kişilik • 4 Mini Yarış',
+      temaRengi: '#F97316',
+      temaZemin: '#FFF7ED',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="2 Kişilik Kardeş Yarışı önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#FFF7ED"/>
+          <rect x="12" y="14" width="102" height="140" rx="18" fill="#DBEAFE" stroke="#3B82F6" stroke-width="3"/>
+          <rect x="126" y="14" width="102" height="140" rx="18" fill="#FFEDD5" stroke="#F97316" stroke-width="3"/>
+          <text x="63" y="54" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="14" font-weight="900" fill="#1D4ED8">1. Oyuncu</text>
+          <text x="177" y="54" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="14" font-weight="900" fill="#C2410C">2. Oyuncu</text>
+          <circle cx="63" cy="100" r="24" fill="#3B82F6"/><text x="63" y="109" text-anchor="middle" font-size="24">⭐</text>
+          <circle cx="177" cy="100" r="24" fill="#F97316"/><text x="177" y="109" text-anchor="middle" font-size="24">🏆</text>
+          <circle cx="120" cy="84" r="22" fill="#1E293B" stroke="#FACC15" stroke-width="3"/>
+          <text x="120" y="90" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="16" font-weight="900" fill="#FDE047">VS</text>
+        </svg>
+      `
+    },
+    {
+      id: 'dinozor',
+      ad: 'Dinozor Kazı & Fosil',
+      aciklama: '60 bölümlü kazı macerası! Parmağınla kumu kaz, fosil kemiklerini bul ve 12 dinozoru keşfet!',
+      yol: './oyunlar/dinozor/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: '60 Bölüm • 12 Fosil',
+      temaRengi: '#D97706',
+      temaZemin: '#FEF3C7',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Dinozor Kazı ve Fosil Müzesi önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#FEF3C7"/>
+          <rect x="18" y="22" width="204" height="124" rx="20" fill="#D97706" stroke="#78350F" stroke-width="3.5"/>
+          <circle cx="118" cy="84" r="46" fill="#FFFBEB"/>
+          <rect x="86" y="76" width="64" height="16" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
+          <circle cx="86" cy="76" r="9" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
+          <circle cx="86" cy="92" r="9" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
+          <circle cx="150" cy="76" r="9" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
+          <circle cx="150" cy="92" r="9" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
+          <text x="44" y="54" font-size="26">🦖</text>
+          <text x="176" y="130" font-size="26">⛏️</text>
+        </svg>
+      `
     }
   ];
 })(window);

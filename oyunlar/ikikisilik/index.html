@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2 Kişilik Kardeş & Ebeveyn Yarışı — Halp</title>
+  <meta name="description" content="Aynı ekranda iki kardeş veya anne-baba ile 4 farklı mini yarış oyunu: Renk Yakala, Hızlı Toplama, Hayvan Bul ve Yıldız Refleksi!">
+  <meta name="theme-color" content="#F97316">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../gorseller/halp-ikon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="../../gorseller/halp-ikon-512.png">
+  <link rel="stylesheet" href="../../ortak/ortak.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-oyun-id="ikikisilik">
+  <div class="ik-kabuk">
+    <!-- EKRAN 1: KURULUM -->
+    <div id="ekran-kurulum" class="ekran-gorunum">
+      <header class="ust-bar" aria-label="2 Kişilik Yarış üst menüsü">
+        <div class="ust-bar-sol">
+          <a href="../../index.html" id="btn-ana-menu" class="ikon-btn" aria-label="Ana Menü">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M5 15.5L16 6L27 15.5" stroke="#2B3044" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 14V25.5C8.5 26.3 9.2 27 10 27H22C22.8 27 23.5 26.3 23.5 25.5V14" fill="#FFE6B3" stroke="#2B3044" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="13.5" y="18.5" width="5" height="8.5" rx="1.5" fill="#FF9F1C"/>
+            </svg>
+            <span class="btn-etiket">Ana Menü</span>
+          </a>
+          <h1 class="oyun-baslik">2 Kişilik<span class="baslik-ek"> Yarış</span></h1>
+        </div>
+        <div class="ust-bar-sag">
+          <div class="yildiz-sayac" data-yildiz-rozet aria-label="Ortak toplam yıldız">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3L19.8 11.1L28.7 12.2L22.1 18.4L23.8 27.2L16 22.8L8.2 27.2L9.9 18.4L3.3 12.2L12.2 11.1L16 3Z" fill="#FFC933" stroke="#D69B00" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-yildiz-sayi>0</span>
+          </div>
+          <button type="button" id="btn-ses" class="ikon-btn kare" aria-label="Sesi aç veya kapat"></button>
+          <button type="button" id="btn-tam-ekran" class="ikon-btn kare" aria-label="Tam ekran"></button>
+        </div>
+      </header>
+
+      <main class="kurulum-govde">
+        <section class="kurulum-kart">
+          <div class="kurulum-ust">
+            <div id="ik-halp-ikon" class="ik-halp-ikon" aria-hidden="true"></div>
+            <div>
+              <h2>👨‍👩‍👧‍👦 Aynı Ekranda 2 Kişilik Yarış!</h2>
+              <p>Kardeşinle ya da anne-babanla aynı telefon/tablette tatlı bir yarış yap!</p>
+            </div>
+          </div>
+
+          <div class="oyuncu-isim-izgara">
+            <label class="oyuncu-girdi o1">
+              <span>🔵 1. Oyuncu</span>
+              <input type="text" id="input-o1" maxlength="16" value="1. Oyuncu" placeholder="1. Oyuncu">
+            </label>
+            <label class="oyuncu-girdi o2">
+              <span>🟠 2. Oyuncu</span>
+              <input type="text" id="input-o2" maxlength="16" value="2. Oyuncu" placeholder="2. Oyuncu">
+            </label>
+          </div>
+
+          <div class="secim-blok">
+            <span class="secim-baslik">Yarış Türünü Seç</span>
+            <div id="mod-secici" class="mod-secici" role="group" aria-label="Yarış modu">
+              <button type="button" class="mod-btn secili" data-mod="renk">🎨<span>Hızlı Renk</span></button>
+              <button type="button" class="mod-btn" data-mod="toplama">🔢<span>Toplama</span></button>
+              <button type="button" class="mod-btn" data-mod="hayvan">🐾<span>Hayvan Bul</span></button>
+              <button type="button" class="mod-btn" data-mod="yildiz">⭐<span>Yıldız Refleks</span></button>
+            </div>
+          </div>
+
+          <div class="ayar-satir">
+            <div class="tur-secici" role="group" aria-label="Tur sayısı">
+              <button type="button" class="tur-btn" data-tur="3">3 Tur</button>
+              <button type="button" class="tur-btn secili" data-tur="5">5 Tur</button>
+              <button type="button" class="tur-btn" data-tur="7">7 Tur</button>
+            </div>
+            <label class="cevir-etiket">
+              <input type="checkbox" id="chk-ters">
+              <span>🔄 Üst ekranı karşılıklı çevir</span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-baslat" class="ikon-btn renkli-turkuaz baslat-btn">
+            <span>🏁 Yarışı Başlat!</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- EKRAN 2: BÖLÜNMÜŞ YARIŞ ARENASI -->
+    <div id="ekran-arena" class="ekran-gorunum gizli">
+      <div class="arena-kapsayici" id="arena-kapsayici">
+        <!-- 2. OYUNCU (ÜST / SOL) -->
+        <section class="oyuncu-bolge bolge-o2" id="bolge-o2" aria-label="2. Oyuncu alanı">
+          <div class="bolge-ust">
+            <strong id="ad-o2">🟠 2. Oyuncu</strong>
+            <span id="puan-o2" class="bolge-puan">0</span>
+          </div>
+          <div id="secenekler-o2" class="secenek-izgara"></div>
+        </section>
+
+        <!-- ORTA HAKEM ŞERİDİ -->
+        <section class="hakem-serit" aria-label="Tur sorusu ve skor">
+          <button type="button" id="btn-arena-geri" class="hakem-mini-btn" aria-label="Kuruluma dön">◀</button>
+          <div class="hakem-orta">
+            <span id="tur-etiket" class="tur-etiket">Tur 1/5</span>
+            <div id="hedef-gosterge" class="hedef-gosterge">Hazır mısınız?</div>
+          </div>
+          <button type="button" id="btn-arena-ses" class="hakem-mini-btn" aria-label="Ses">🔊</button>
+        </section>
+
+        <!-- 1. OYUNCU (ALT / SAĞ) -->
+        <section class="oyuncu-bolge bolge-o1" id="bolge-o1" aria-label="1. Oyuncu alanı">
+          <div class="bolge-ust">
+            <strong id="ad-o1">🔵 1. Oyuncu</strong>
+            <span id="puan-o1" class="bolge-puan">0</span>
+          </div>
+          <div id="secenekler-o1" class="secenek-izgara"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zafer Modalı -->
+  <div id="zafer-katman" class="zafer-katman gizli" role="dialog" aria-modal="true" aria-labelledby="zafer-baslik">
+    <div class="zafer-kart">
+      <div class="zafer-kupa" aria-hidden="true">🏆</div>
+      <h2 id="zafer-baslik">Harika Yarıştı!</h2>
+      <p id="zafer-skor" class="zafer-skor">5 - 3</p>
+      <p class="zafer-yildiz-not">⭐ Ortak Yıldız Havuzuna +3 ★ Eklendi!</p>
+      <div class="zafer-butonlar">
+        <button type="button" id="btn-tekrar" class="ikon-btn renkli-turkuaz zafer-btn"><span>🔄 Tekrar Yarış</span></button>
+        <button type="button" id="btn-kurulum" class="ikon-btn renkli-turuncu zafer-btn"><span>🎮 Mod Seç</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../ortak/ses.js"></script>
+  <script src="../../ortak/yildiz.js"></script>
+  <script src="../../ortak/oyuncu.js"></script>
+  <script src="../../ortak/halp.js"></script>
+  <script src="../../ortak/konfeti.js"></script>
+  <script src="../../ortak/oduller.js"></script>
+  <script src="../../ortak/ekran.js"></script>
+  <script src="../../ortak/ebeveyn.js"></script>
+  <script src="../../ortak/bulut-ayar.js"></script>
+  <script src="../../ortak/hesap.js"></script>
+  <script src="../../ortak/pwa.js"></script>
+  <script src="../../ortak/rehber.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

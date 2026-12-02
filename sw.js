@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v49';
+const CACHE_NAME = 'halp-v50';
 
 const PRECACHE_URLS = [
   './',
@@ -78,6 +78,12 @@ const PRECACHE_URLS = [
   './oyunlar/ingilizce/index.html',
   './oyunlar/ingilizce/style.css',
   './oyunlar/ingilizce/game.js',
+  './oyunlar/ikikisilik/index.html',
+  './oyunlar/ikikisilik/style.css',
+  './oyunlar/ikikisilik/game.js',
+  './oyunlar/dinozor/index.html',
+  './oyunlar/dinozor/style.css',
+  './oyunlar/dinozor/game.js',
   './sesler/halp/merhaba.mp3',
   './sesler/halp/basla.mp3',
   './sesler/halp/bos_sec.mp3',
