@@ -102,6 +102,14 @@
       return true;
     },
 
+    yenile() {
+      bildir(okuVeri(), 0);
+    },
+
+    guncelle() {
+      bildir(okuVeri(), 0);
+    },
+
     dinle(fn) {
       if (typeof fn === 'function') {
         listeners.push(fn);

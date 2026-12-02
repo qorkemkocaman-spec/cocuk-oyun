@@ -836,6 +836,7 @@
     durum: okuVeri,
     normaleDondur,
     tamSetGiy,
+    yenile: bildir,
     dinle(fn) { if (typeof fn === 'function') dinleyiciler.push(fn); },
     ac,
     kapat,

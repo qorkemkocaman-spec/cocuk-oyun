@@ -107,6 +107,9 @@
   let siralamaModalEl = null;
   let aktifSekme = 'giris';
   let bulutKayitTimer = null;
+  let bulutUygulaniyor = false;
+  let bulutKirli = false;
+  let sonBulutImza = '';
 
   /* ========================================================================
      Saf JavaScript SHA-256 (HTTP & HTTPS uyumlu, sıfır dış bağımlılık)
@@ -198,7 +201,7 @@
     return Boolean(bulutAyarGetir());
   }
 
-  async function bulutRpc(fnAdi, govde) {
+  async function bulutRpc(fnAdi, govde, keepalive) {
     const ayar = bulutAyarGetir();
     if (!ayar) return null;
     try {
@@ -209,11 +212,13 @@
       if (ayar.key.startsWith('eyJ')) {
         headers.Authorization = `Bearer ${ayar.key}`;
       }
-      const resp = await fetch(`${ayar.url}/rest/v1/rpc/${fnAdi}`, {
+      const opts = {
         method: 'POST',
         headers,
         body: JSON.stringify(govde || {})
-      });
+      };
+      if (keepalive) opts.keepalive = true;
+      const resp = await fetch(`${ayar.url}/rest/v1/rpc/${fnAdi}`, opts);
       if (!resp.ok) return null;
       return await resp.json();
     } catch (_) {
@@ -398,19 +403,23 @@
     return { yildiz, kartSayisi, bolumSayisi, maxReb };
   }
 
-  function mevcutIlerlemeyiKaydet(bulutaGonder) {
+  function mevcutIlerlemeyiKaydet(bulutaGonder, hemen) {
+    if (bulutUygulaniyor) return null;
     const oturum = aktifOturumOku();
     const veri = anlikVeriTopla();
     const ozet = ozetHesapla(veri);
 
     if (!oturum || oturum.mod === 'misafir') {
       try { localStorage.setItem(MISAFIR_YEDEK_KEY, JSON.stringify(veri)); } catch (_) {}
-      return;
+      return null;
     }
 
     const norm = oturum.kullanici;
     const hesaplar = hesaplariOku();
-    if (!hesaplar[norm]) return;
+    if (!hesaplar[norm]) return null;
+
+    const imza = JSON.stringify(veri);
+    const degisti = imza !== sonBulutImza;
 
     hesaplar[norm].veri = veri;
     hesaplar[norm].ozet = ozet;
@@ -418,10 +427,12 @@
     hesaplariYaz(hesaplar);
 
     if (bulutaGonder && bulutAktifMi() && !hesaplar[norm].admin) {
-      if (bulutKayitTimer) clearTimeout(bulutKayitTimer);
-      bulutKayitTimer = setTimeout(() => {
-        bulutKayitTimer = null;
-        bulutRpc('halp_kaydet', {
+      if (degisti) bulutKirli = true;
+      const gonder = (keepalive) => {
+        if (!bulutKirli && !degisti) return Promise.resolve(null);
+        bulutKirli = false;
+        sonBulutImza = imza;
+        return bulutRpc('halp_kaydet', {
           p_norm: norm,
           p_hash: hesaplar[norm].sifreHash,
           p_veri: veri,
@@ -429,9 +440,24 @@
           p_kart: ozet.kartSayisi,
           p_bolum: ozet.bolumSayisi,
           p_reb: ozet.maxReb
-        });
+        }, keepalive);
+      };
+
+      if (hemen) {
+        if (bulutKayitTimer) {
+          clearTimeout(bulutKayitTimer);
+          bulutKayitTimer = null;
+        }
+        return gonder(true);
+      }
+
+      if (bulutKayitTimer) clearTimeout(bulutKayitTimer);
+      bulutKayitTimer = setTimeout(() => {
+        bulutKayitTimer = null;
+        gonder(false);
       }, 900);
     }
+    return null;
   }
 
   /* ========================================================================
@@ -583,7 +609,7 @@
   function misafirGiris() {
     const onceki = aktifOturumOku();
     if (onceki && onceki.mod === 'uye') {
-      mevcutIlerlemeyiKaydet(true);
+      mevcutIlerlemeyiKaydet(true, true);
       let misafirVeri = {};
       try {
         const raw = localStorage.getItem(MISAFIR_YEDEK_KEY);
@@ -644,7 +670,7 @@
         return { ok: false, hata: 'Kayıt kodu okunamadı.' };
       }
       anlikVeriUygula(paket.veri);
-      mevcutIlerlemeyiKaydet(true);
+      mevcutIlerlemeyiKaydet(true, true);
       return { ok: true, ad: paket.ad || 'Kaşif' };
     } catch (_) {
       return { ok: false, hata: 'Kayıt kodu eksik veya hatalı kopyalanmış.' };
@@ -655,7 +681,11 @@
      Sıralama Tablosu Verisi (Bulut + Yerel)
      ======================================================================== */
   async function siralamaGetir() {
-    mevcutIlerlemeyiKaydet(false);
+    if (bulutKirli || bulutKayitTimer) {
+      await mevcutIlerlemeyiKaydet(true, true);
+    } else {
+      mevcutIlerlemeyiKaydet(false);
+    }
     const oturum = aktifOturumOku();
     const aktifNorm = oturum && oturum.mod === 'uye' ? oturum.kullanici : null;
 
@@ -1433,9 +1463,11 @@
       global.CocukKostum.dinle(() => mevcutIlerlemeyiKaydet(true));
     }
 
-    window.addEventListener('pagehide', () => mevcutIlerlemeyiKaydet(true));
+    sonBulutImza = JSON.stringify(anlikVeriTopla());
+
+    window.addEventListener('pagehide', () => mevcutIlerlemeyiKaydet(true, true));
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') mevcutIlerlemeyiKaydet(true);
+      if (document.visibilityState === 'hidden') mevcutIlerlemeyiKaydet(true, true);
     });
 
     // Ana sayfada oturumu açık üyeler için sessiz iki yönlü bulut eşitleme
@@ -1453,14 +1485,32 @@
             const bulutZaman = r.guncelleme ? Date.parse(r.guncelleme) : 0;
             const yerelZaman = Number(kayit.guncelleme) || 0;
             if (bulutOzet.yildiz > yerelOzet.yildiz || (bulutOzet.yildiz === yerelOzet.yildiz && bulutOzet.bolumSayisi > yerelOzet.bolumSayisi) || (bulutZaman > yerelZaman + 5000 && bulutOzet.yildiz >= yerelOzet.yildiz)) {
-              anlikVeriUygula(r.veri);
-              hesaplar[oturum.kullanici].veri = r.veri;
-              hesaplar[oturum.kullanici].ozet = bulutOzet;
-              hesaplar[oturum.kullanici].guncelleme = Date.now();
-              hesaplariYaz(hesaplar);
-              rozetleriGuncelle();
-              if (global.CocukYildiz && typeof global.CocukYildiz.guncelle === 'function') global.CocukYildiz.guncelle();
+              bulutUygulaniyor = true;
+              try {
+                anlikVeriUygula(r.veri);
+                hesaplar[oturum.kullanici].veri = r.veri;
+                hesaplar[oturum.kullanici].ozet = bulutOzet;
+                hesaplar[oturum.kullanici].guncelleme = Date.now();
+                hesaplariYaz(hesaplar);
+                sonBulutImza = JSON.stringify(anlikVeriTopla());
+                bulutKirli = false;
+                rozetleriGuncelle();
+                if (global.CocukYildiz && typeof global.CocukYildiz.yenile === 'function') global.CocukYildiz.yenile();
+                if (global.CocukKostum && typeof global.CocukKostum.yenile === 'function') global.CocukKostum.yenile();
+                if (global.CocukOdul && typeof global.CocukOdul.yenile === 'function') global.CocukOdul.yenile();
+                if (global.CocukGorev && typeof global.CocukGorev.guncelle === 'function') global.CocukGorev.guncelle();
+                if (global.CocukOyuncu && typeof global.CocukOyuncu.isim === 'function') {
+                  const ad = global.CocukOyuncu.isim();
+                  const inp = document.getElementById('ana-isim-input');
+                  const bas = document.getElementById('ana-baslik');
+                  if (inp && document.activeElement !== inp) inp.value = ad;
+                  if (bas) bas.textContent = ad ? `Merhaba ${ad}, ben Halp!` : 'Merhaba, ben Halp!';
+                }
+              } finally {
+                bulutUygulaniyor = false;
+              }
             } else if (yerelOzet.yildiz > bulutOzet.yildiz || yerelOzet.bolumSayisi > bulutOzet.bolumSayisi) {
+              bulutKirli = true;
               mevcutIlerlemeyiKaydet(true);
             }
           });

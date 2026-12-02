@@ -1049,6 +1049,10 @@
       if (global.CocukSes) global.CocukSes.sustur();
     },
 
+    yenile() {
+      butonRozetleriniGuncelle();
+    },
+
     dinle(fn) {
       if (typeof fn === 'function') listeners.push(fn);
     },
