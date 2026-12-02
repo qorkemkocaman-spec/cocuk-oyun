@@ -1,16 +1,15 @@
 /* ==========================================================================
-   Halp — İsteğe Bağlı Bulut Senkronizasyon Ayarı (ortak/bulut-ayar.js)
-   - Varsayılan olarak boştur: uygulama %100 çevrimdışı / cihaz içi hesaplarla,
-     HalpAdmin tam yetkili test hesabıyla ve Kayıt Kodu aktarımıyla hemen çalışır.
-   - İleride ücretsiz Supabase (supabase.com) projesi bağlanmak istenirse
-     aşağıdaki 2 alanı doldurmak yeterlidir; tüm kayıt, giriş, cihazlar arası
-     otomatik devam etme ve canlı dünya sıralaması anında devreye girer.
+   Halp — Canlı Bulut Senkronizasyon & Dünya Sıralaması Ayarı (ortak/bulut-ayar.js)
+   - Supabase ücretsiz bulut veritabanı bağlıdır.
+   - İnternet varken: tüm cihazlardan otomatik kaldığın yerden devam + canlı
+     dünya geneli Kaşif Sıralaması.
+   - İnternet kesilirse: oyunlar yerel kayıtla çevrimdışı çalışmaya devam eder.
    ========================================================================== */
 (function (global) {
   'use strict';
 
   global.HALP_BULUT_AYAR = {
-    supabaseUrl: '',
-    supabaseAnonKey: ''
+    supabaseUrl: 'https://xomlmpvanyljnoqffvxg.supabase.co',
+    supabaseAnonKey: 'sb_publishable_yHbTUdTbxUnQjxnSNXXmUQ_1j63hBDn'
   };
 })(window);

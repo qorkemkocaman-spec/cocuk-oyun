@@ -202,13 +202,16 @@
     const ayar = bulutAyarGetir();
     if (!ayar) return null;
     try {
+      const headers = {
+        'Content-Type': 'application/json',
+        apikey: ayar.key
+      };
+      if (ayar.key.startsWith('eyJ')) {
+        headers.Authorization = `Bearer ${ayar.key}`;
+      }
       const resp = await fetch(`${ayar.url}/rest/v1/rpc/${fnAdi}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: ayar.key,
-          Authorization: `Bearer ${ayar.key}`
-        },
+        headers,
         body: JSON.stringify(govde || {})
       });
       if (!resp.ok) return null;
@@ -656,7 +659,7 @@
 
     if (bulutAktifMi()) {
       const bulutListe = await bulutRpc('halp_siralama', {});
-      if (Array.isArray(bulutListe) && bulutListe.length > 0) {
+      if (Array.isArray(bulutListe)) {
         return {
           kaynak: 'bulut',
           liste: bulutListe.map((r) => ({
@@ -1433,8 +1436,37 @@
       if (document.visibilityState === 'hidden') mevcutIlerlemeyiKaydet(true);
     });
 
-    // Ana sayfaya ilk kez gelen ziyaretçiye nazik giriş/kayıt/misafir seçimi göster
+    // Ana sayfada oturumu açık üyeler için sessiz iki yönlü bulut eşitleme
     const oyunSayfasiMi = Boolean(document.body && document.body.dataset && document.body.dataset.oyunId);
+    if (!oyunSayfasiMi && bulutAktifMi()) {
+      const oturum = aktifOturumOku();
+      if (oturum && oturum.mod === 'uye') {
+        const hesaplar = hesaplariOku();
+        const kayit = hesaplar[oturum.kullanici];
+        if (kayit && !kayit.admin && kayit.sifreHash) {
+          bulutRpc('halp_giris', { p_norm: oturum.kullanici, p_hash: kayit.sifreHash }).then((r) => {
+            if (!r || !r.ok || !r.veri) return;
+            const yerelOzet = ozetHesapla();
+            const bulutOzet = ozetHesapla(r.veri);
+            const bulutZaman = r.guncelleme ? Date.parse(r.guncelleme) : 0;
+            const yerelZaman = Number(kayit.guncelleme) || 0;
+            if (bulutOzet.yildiz > yerelOzet.yildiz || (bulutOzet.yildiz === yerelOzet.yildiz && bulutOzet.bolumSayisi > yerelOzet.bolumSayisi) || (bulutZaman > yerelZaman + 5000 && bulutOzet.yildiz >= yerelOzet.yildiz)) {
+              anlikVeriUygula(r.veri);
+              hesaplar[oturum.kullanici].veri = r.veri;
+              hesaplar[oturum.kullanici].ozet = bulutOzet;
+              hesaplar[oturum.kullanici].guncelleme = Date.now();
+              hesaplariYaz(hesaplar);
+              rozetleriGuncelle();
+              if (global.CocukYildiz && typeof global.CocukYildiz.guncelle === 'function') global.CocukYildiz.guncelle();
+            } else if (yerelOzet.yildiz > bulutOzet.yildiz || yerelOzet.bolumSayisi > bulutOzet.bolumSayisi) {
+              mevcutIlerlemeyiKaydet(true);
+            }
+          });
+        }
+      }
+    }
+
+    // Ana sayfaya ilk kez gelen ziyaretçiye nazik giriş/kayıt/misafir seçimi göster
     if (!oyunSayfasiMi && !aktifOturumOku() && document.querySelector('[data-hesap-btn]')) {
       setTimeout(() => {
         if (!aktifOturumOku()) hesapAc(true);

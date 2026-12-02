@@ -1,7 +1,7 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v43` ile **10 Tam Kostüm Seti (60 Parça)**, **kıyafet parçalarının kendi üstünde artan gerçek parlama (+1..+7 & ✨ ★1..★5 Yıldız Işıltısı)**, **tek tıkla Tam Set Giy & ↩️ Normale Döndür**, **Üyelik + Misafir Girişi + Sıralama Tablosu** ve **60/60 parçalı tam yetkili `HalpAdmin` test hesabı** yayında (`sw.js`: `halp-v43`, `ortak/ses.js`: `?v=19`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v44` ile **Canlı Supabase Bulut Senkronizasyonu ve 🌍 Dünya Geneli Kaşif Sıralaması** aktif edildi (`ortak/bulut-ayar.js`, `ortak/hesap.js`): telefon, tablet ve masaüstünden aynı kullanıcı adı ve şifreyle otomatik kaldığın yerden devam edilir; çevrimdışı oynanışta yerel kayıt korunur (`sw.js`: `halp-v44`, `ortak/ses.js`: `?v=19`).
 
 ---
 
