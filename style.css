@@ -591,6 +591,18 @@
   box-shadow: 0 5px 0 #EA580C;
 }
 
+.ozellik-basarim {
+  background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+  border-color: #A78BFA;
+  box-shadow: 0 5px 0 #7C3AED;
+}
+
+.ozellik-ebeveyn {
+  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+  border-color: #60A5FA;
+  box-shadow: 0 5px 0 #2563EB;
+}
+
 .halp-maskot-btn {
   position: relative;
 }
