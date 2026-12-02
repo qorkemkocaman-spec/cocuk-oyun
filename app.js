@@ -73,6 +73,9 @@
     input.addEventListener('input', () => {
       const temiz = window.CocukOyuncu.kaydet(input.value);
       guncelleBaslik(temiz);
+      if (window.CocukHesap && typeof window.CocukHesap.kaydet === 'function') {
+        window.CocukHesap.kaydet();
+      }
     });
   }
 

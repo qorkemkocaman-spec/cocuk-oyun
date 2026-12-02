@@ -49,12 +49,15 @@
     const eq = ekipmanOku();
     const u = eq.giyilen.ust;
     const b = eq.giyilen.baslik;
-    if (u === 'ust_ejder') return 'ejderha';
+    if (u === 'ust_ejder' || b === 'baslik_ejder') return 'ejder';
     if (u === 'ust_kahraman' || b === 'baslik_kahraman') return 'pelerin';
+    if (u === 'ust_savasci' || b === 'baslik_savasci') return 'savasci';
+    if (u === 'ust_sovalye' || b === 'baslik_sovalye') return 'sovalye';
+    if (u === 'ust_buyucu' || b === 'baslik_buyucu') return 'sihirbaz';
     if (u === 'ust_uzay' || b === 'baslik_astronot') return 'astronot';
-    if (b === 'baslik_ejder' || u === 'ust_savasci' || b === 'baslik_savasci') return 'tac';
-    if (u === 'ust_kasif' || b === 'baslik_kasif' || u === 'ust_korsan') return 'kasif';
-    if (u === 'ust_millitakim' || u === 'ust_sovalye' || u === 'ust_buyucu') return 'pelerin';
+    if (u === 'ust_korsan' || b === 'baslik_korsan') return 'korsan';
+    if (u === 'ust_millitakim' || b === 'baslik_millitakim') return 'millitakim';
+    if (u === 'ust_kasif' || b === 'baslik_kasif') return 'kasif';
     try {
       const ham = localStorage.getItem(ESKI_KEY);
       if (ham) {

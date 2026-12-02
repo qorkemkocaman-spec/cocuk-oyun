@@ -1,7 +1,7 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
-**Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v45` ile **giydirme sahnesindeki ve tüm oyunlardaki Halp karakteri resmi logo (`halp-ikon-512.png`) ile birebir aynı hale getirildi** (parlak sarı saç, büyük koyu kahverengi parıltılı gözler, sevimli `w` gülüş, koyu füme fermuarlı kapüşonlu) ve **↩️ Normale Döndür** dendiğinde tüm parlama efektlerinin `%0` sıfırlanması sağlandı (`sw.js`: `halp-v45`, `ortak/ses.js`: `?v=19`).
+**Son Güncelleme:** 2026-12-02
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v46` 4 aşamalı baştan sona tam sistem denetimi **0 hata** ile tamamlandı: 14 oyunun tamamında evrensel yatay ekran zafer penceresi koruması (`ortak/ortak.css`), Halp'in Macerası sahnesinde **10 kostüm setinin tamamı + Yıldız Işıltısı** canlı çizimi (`ortak/halp.js`, `oyunlar/macera/game.js`), isim değişikliğinde anlık hesap kaydı (`app.js`), 32 JS + 15 HTML + 308 MP3 + canlı Supabase doğrulaması tamamlandı (`sw.js`: `halp-v46`, `ortak/ses.js`: `?v=19`).
 
 ---
 

@@ -2292,14 +2292,29 @@
     const kostum = (window.CocukHalp && typeof window.CocukHalp.aktifKostum === 'function')
       ? window.CocukHalp.aktifKostum()
       : 'klasik';
+    const parlamaBilgi = (window.CocukHalp && typeof window.CocukHalp.parlamaBilgisi === 'function')
+      ? window.CocukHalp.parlamaBilgisi()
+      : { maxIsilti: 0, maxPlus: 0 };
     const kosu = halp.yerde && Math.abs(halp.vx) > 20 ? Math.sin(halp.kosuFaz) : 0;
     const havada = !halp.yerde;
 
-    /* 0. Arka Kostüm Katmanı (Süper Pelerin / Altın Kanatlar) */
-    if (kostum === 'pelerin') {
+    /* Parlatılmış kıyafet ışığı (Yıldız Işıltısı ★1..★5) */
+    if (parlamaBilgi.maxIsilti > 0) {
+      const i = parlamaBilgi.maxIsilti;
+      const renk = i >= 5 ? 'rgba(253,224,71,0.34)' : (i >= 3 ? 'rgba(251,191,36,0.28)' : 'rgba(56,189,248,0.26)');
+      ctx.save();
+      ctx.fillStyle = renk;
+      ctx.beginPath();
+      ctx.arc(0, -22, 18 + i * 2 + Math.sin(dunyaZaman * 7) * 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* 0. Arka Kostüm Katmanı (Pelerinler / Ejder Kanatları) */
+    if (kostum === 'pelerin' || kostum === 'sovalye' || kostum === 'savasci') {
       const dalga = Math.sin(dunyaZaman * 12) * 3 + (havada ? 4 : 0);
-      ctx.fillStyle = '#E63946';
-      ctx.strokeStyle = '#8C1722';
+      ctx.fillStyle = kostum === 'sovalye' ? '#1D4ED8' : (kostum === 'savasci' ? '#B91C1C' : '#E63946');
+      ctx.strokeStyle = kostum === 'sovalye' ? '#1E3A8A' : '#7F1D1D';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(-6, -22);
@@ -2308,10 +2323,10 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-    } else if (kostum === 'kanat') {
+    } else if (kostum === 'kanat' || kostum === 'ejder') {
       const cirp = Math.sin(dunyaZaman * 14) * 5;
-      ctx.fillStyle = '#FF9F1C';
-      ctx.strokeStyle = '#8F4B00';
+      ctx.fillStyle = kostum === 'ejder' ? '#7C3AED' : '#FF9F1C';
+      ctx.strokeStyle = kostum === 'ejder' ? '#4C1D95' : '#8F4B00';
       ctx.lineWidth = 1.7;
       ctx.beginPath();
       ctx.moveTo(-8, -19);
@@ -2322,17 +2337,21 @@
       ctx.stroke();
     }
 
-    /* 1. Bacaklar ve Kırmızı Spor Ayakkabılar */
+    /* 1. Bacaklar ve Ayakkabılar */
     const solBacakAci = havada ? -0.45 : kosu * 0.55;
     const sagBacakAci = havada ? 0.45 : -kosu * 0.55;
+    const pantRenk = kostum === 'millitakim' ? '#FFFFFF'
+      : (kostum === 'astronot' ? '#E2E8F0'
+        : (kostum === 'sovalye' ? '#94A3B8'
+          : (kostum === 'ejder' ? '#5B21B6' : '#353A44')));
 
     ctx.save();
     ctx.translate(-5, -10);
     ctx.rotate(solBacakAci);
-    ctx.fillStyle = '#353A44';
+    ctx.fillStyle = pantRenk;
     ctx.fillRect(-3.5, 0, 7, 7);
     yuvarlakKutu(-5, 5, 11, 6, 3);
-    ctx.fillStyle = '#E63946';
+    ctx.fillStyle = kostum === 'ejder' ? '#F59E0B' : (kostum === 'astronot' ? '#38BDF8' : '#E63946');
     ctx.fill();
     ctx.strokeStyle = '#2B3044';
     ctx.lineWidth = 1.6;
@@ -2342,70 +2361,79 @@
     ctx.save();
     ctx.translate(5, -10);
     ctx.rotate(sagBacakAci);
-    ctx.fillStyle = '#353A44';
+    ctx.fillStyle = pantRenk;
     ctx.fillRect(-3.5, 0, 7, 7);
     yuvarlakKutu(-4, 5, 11, 6, 3);
-    ctx.fillStyle = '#E63946';
+    ctx.fillStyle = kostum === 'ejder' ? '#F59E0B' : (kostum === 'astronot' ? '#38BDF8' : '#E63946');
     ctx.fill();
     ctx.strokeStyle = '#2B3044';
     ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
 
-    /* 2. Halp'in İkonik Geometrik Şişme Montu (#4B525E) */
+    /* 2. Üst Kıyafet / Zırh / Milli Forma */
+    const govdeRenk = {
+      millitakim: '#DC2626', kasif: '#22A559', korsan: '#1E3A8A',
+      astronot: '#F8FAFC', sihirbaz: '#3730A3', sovalye: '#CBD5E1',
+      savasci: '#991B1B', pelerin: '#2563EB', ejder: '#6D28D9'
+    }[kostum] || '#4B525E';
+
     yuvarlakKutu(-11, -24, 22, 16, 6);
-    ctx.fillStyle = '#4B525E';
+    ctx.fillStyle = govdeRenk;
     ctx.fill();
     ctx.strokeStyle = '#2E333C';
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    /* Mont üstü geometrik parıltı üçgeni + beyaz yaka + fermuar */
-    ctx.fillStyle = '#687282';
-    ctx.beginPath();
-    ctx.moveTo(-8, -22);
-    ctx.lineTo(0, -14);
-    ctx.lineTo(-9, -11);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.moveTo(-4, -24);
-    ctx.lineTo(1, -18);
-    ctx.lineTo(6, -24);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = '#B5BDC9';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(1, -18);
-    ctx.lineTo(1, -9);
-    ctx.stroke();
+    if (kostum === 'millitakim') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(-10, -19, 20, 5);
+    } else if (kostum === 'klasik') {
+      ctx.fillStyle = '#687282';
+      ctx.beginPath();
+      ctx.moveTo(-8, -22);
+      ctx.lineTo(0, -14);
+      ctx.lineTo(-9, -11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#B5BDC9';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(1, -18);
+      ctx.lineTo(1, -9);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.moveTo(-4, -24);
+      ctx.lineTo(1, -18);
+      ctx.lineTo(6, -24);
+      ctx.closePath();
+      ctx.fill();
+    }
 
     /* Sallanan ön kol */
     ctx.save();
     ctx.translate(8, -21);
     ctx.rotate(havada ? -0.9 : -kosu * 0.6);
     yuvarlakKutu(-3, 0, 6.5, 11, 3);
-    ctx.fillStyle = '#525A68';
+    ctx.fillStyle = govdeRenk;
     ctx.fill();
     ctx.strokeStyle = '#2E333C';
     ctx.lineWidth = 1.7;
     ctx.stroke();
     ctx.restore();
 
-    /* 3. Chibi Yuvarlak Kafa (#FFE4C9) */
+    /* 3. Chibi Yuvarlak Kafa (Logo Halp ile uyumlu) */
     ctx.beginPath();
     ctx.arc(0, -33, 12.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#FFE4C9';
+    ctx.fillStyle = '#FFF0DC';
     ctx.fill();
-    ctx.strokeStyle = '#5A3E2B';
+    ctx.strokeStyle = '#5C3419';
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    /* 4. SARI-ALTIN SEVİMLİ SAÇLAR (#EDBE45 + #FCE286) */
+    /* 4. Parlak Altın-Sarı Saçlar (Logo Halp) */
     ctx.beginPath();
     ctx.moveTo(-12.5, -33);
     ctx.quadraticCurveTo(-15, -43, -8, -46);
@@ -2415,20 +2443,19 @@
     ctx.quadraticCurveTo(0, -39, -4, -36);
     ctx.quadraticCurveTo(-9, -38, -12.5, -33);
     ctx.closePath();
-    ctx.fillStyle = '#EDBE45';
+    ctx.fillStyle = '#FBC93D';
     ctx.fill();
-    ctx.strokeStyle = '#6B4A23';
+    ctx.strokeStyle = '#6B421A';
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    /* Saç parlaklığı */
-    ctx.fillStyle = '#FCE286';
+    ctx.fillStyle = '#FEF08A';
     ctx.beginPath();
     ctx.ellipse(-2, -43, 5.5, 2.2, -0.15, 0, Math.PI * 2);
     ctx.fill();
 
-    /* 5. Büyük Parlak Gözler (sağa bakıyor; ölçekle sola da döner!) */
-    ctx.fillStyle = '#3B251B';
+    /* 5. Büyük Parlak Koyu Kahverengi Logo Gözleri */
+    ctx.fillStyle = '#3B2214';
     ctx.beginPath();
     ctx.ellipse(-2.2, -31.5, 2.3, 2.8, 0, 0, Math.PI * 2);
     ctx.ellipse(6.2, -31.5, 2.3, 2.8, 0, 0, Math.PI * 2);
@@ -2441,7 +2468,7 @@
     ctx.fill();
 
     /* Pembe yanak */
-    ctx.fillStyle = 'rgba(249, 159, 143, 0.65)';
+    ctx.fillStyle = 'rgba(249, 168, 155, 0.72)';
     ctx.beginPath();
     ctx.ellipse(-6.5, -28.5, 2.4, 1.5, 0, 0, Math.PI * 2);
     ctx.ellipse(9, -28.5, 2.4, 1.5, 0, 0, Math.PI * 2);
@@ -2450,7 +2477,7 @@
     /* Gülümseme veya Zıplama Sevinci */
     if (halp.ifade === 'sevinc' || havada) {
       ctx.fillStyle = '#E87A7A';
-      ctx.strokeStyle = '#5A3E2B';
+      ctx.strokeStyle = '#5C3419';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.arc(2.5, -27.5, 3, 0, Math.PI);
@@ -2458,7 +2485,7 @@
       ctx.fill();
       ctx.stroke();
     } else {
-      ctx.strokeStyle = '#5A3E2B';
+      ctx.strokeStyle = '#5C3419';
       ctx.lineWidth = 1.7;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -2466,7 +2493,7 @@
       ctx.stroke();
     }
 
-    /* 6. Ön Kostüm Katmanı (Gözlük, Taç, Korsan, Sihirbaz, Astronot, Pelerin Yıldızı) */
+    /* 6. Ön Kostüm & Başlık Katmanı (10 Set Tam Destek) */
     if (kostum === 'gozluk') {
       yuvarlakKutu(-6.5, -34.5, 8.5, 5.5, 2.2);
       ctx.fillStyle = '#18B4C9';
@@ -2479,7 +2506,45 @@
       ctx.stroke();
     } else if (kostum === 'pelerin') {
       cizYildiz(2, -16, 4.2, 2, '#FFD43B', '#B87600');
-    } else if (kostum === 'tac') {
+    } else if (kostum === 'millitakim') {
+      yuvarlakKutu(-11.5, -42, 23, 4.5, 2);
+      ctx.fillStyle = '#DC2626';
+      ctx.fill();
+      ctx.strokeStyle = '#881337';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(1, -39.8, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (kostum === 'kasif') {
+      ctx.fillStyle = '#D4A373';
+      ctx.strokeStyle = '#7F4F24';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(0, -43.5, 16, 3.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -44, 10, Math.PI, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#E6BE8A';
+      ctx.fill();
+      ctx.stroke();
+    } else if (kostum === 'sovalye' || kostum === 'savasci') {
+      ctx.fillStyle = kostum === 'savasci' ? '#F59E0B' : '#CBD5E1';
+      ctx.strokeStyle = kostum === 'savasci' ? '#78350F' : '#334155';
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.arc(0, -37, 13.5, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = kostum === 'savasci' ? '#DC2626' : '#2563EB';
+      ctx.beginPath();
+      ctx.arc(0, -51, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (kostum === 'tac' || kostum === 'ejder') {
       ctx.fillStyle = '#FFD43B';
       ctx.strokeStyle = '#9C6500';
       ctx.lineWidth = 1.6;
