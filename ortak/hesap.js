@@ -64,12 +64,18 @@
   ];
 
   const TUM_EKIPMAN_IDLER = [
-    'baslik_klasik', 'baslik_kasif', 'baslik_astronot', 'baslik_kahraman', 'baslik_ejder',
-    'ust_klasik', 'ust_kasif', 'ust_uzay', 'ust_kahraman', 'ust_ejder',
-    'pantolon_klasik', 'pantolon_kasif', 'pantolon_uzay', 'pantolon_kahraman', 'pantolon_ejder',
-    'kolluk_klasik', 'kolluk_kasif', 'kolluk_uzay', 'kolluk_kahraman', 'kolluk_ejder',
-    'ayakkabi_klasik', 'ayakkabi_kasif', 'ayakkabi_uzay', 'ayakkabi_kahraman', 'ayakkabi_ejder',
-    'aksesuar_klasik', 'aksesuar_buyutec', 'aksesuar_fener', 'aksesuar_ruzgargulu', 'aksesuar_asa'
+    'baslik_klasik', 'baslik_kasif', 'baslik_millitakim', 'baslik_korsan', 'baslik_astronot',
+    'baslik_buyucu', 'baslik_sovalye', 'baslik_savasci', 'baslik_kahraman', 'baslik_ejder',
+    'ust_klasik', 'ust_kasif', 'ust_millitakim', 'ust_korsan', 'ust_uzay',
+    'ust_buyucu', 'ust_sovalye', 'ust_savasci', 'ust_kahraman', 'ust_ejder',
+    'pantolon_klasik', 'pantolon_kasif', 'pantolon_millitakim', 'pantolon_korsan', 'pantolon_uzay',
+    'pantolon_buyucu', 'pantolon_sovalye', 'pantolon_savasci', 'pantolon_kahraman', 'pantolon_ejder',
+    'kolluk_klasik', 'kolluk_kasif', 'kolluk_millitakim', 'kolluk_korsan', 'kolluk_uzay',
+    'kolluk_buyucu', 'kolluk_sovalye', 'kolluk_savasci', 'kolluk_kahraman', 'kolluk_ejder',
+    'ayakkabi_klasik', 'ayakkabi_kasif', 'ayakkabi_millitakim', 'ayakkabi_korsan', 'ayakkabi_uzay',
+    'ayakkabi_buyucu', 'ayakkabi_sovalye', 'ayakkabi_savasci', 'ayakkabi_kahraman', 'ayakkabi_ejder',
+    'aksesuar_klasik', 'aksesuar_buyutec', 'aksesuar_millitakim', 'aksesuar_korsan', 'aksesuar_fener',
+    'aksesuar_buyucu', 'aksesuar_sovalye', 'aksesuar_savasci', 'aksesuar_ruzgargulu', 'aksesuar_asa'
   ];
 
   const TUM_BOYAMA_IDLER = [
@@ -234,7 +240,7 @@
     });
 
     const seviyeler = {};
-    TUM_EKIPMAN_IDLER.forEach((id) => { seviyeler[id] = { plus: 7, reb: 5 }; }); // +5 Rebirth maksimum parıltı!
+    TUM_EKIPMAN_IDLER.forEach((id) => { seviyeler[id] = { plus: 7, isilti: 5, reb: 5 }; }); // ★5 Yıldız Işıltısı maksimum parıltı!
     veri.cocuk_oyun_halp_ekipman_v2 = JSON.stringify({
       aciklar: TUM_EKIPMAN_IDLER.slice(),
       giyilen: {
@@ -352,8 +358,9 @@
       const sev = eq.seviyeler || {};
       Object.keys(sev).forEach((id) => {
         const s = sev[id];
-        if (s && typeof s === 'object' && Number.isFinite(s.reb)) {
-          maxReb = Math.max(maxReb, Math.min(5, Math.max(0, s.reb)));
+        if (s && typeof s === 'object') {
+          const v = Number.isFinite(s.isilti) ? s.isilti : (Number.isFinite(s.reb) ? s.reb : 0);
+          maxReb = Math.max(maxReb, Math.min(5, Math.max(0, v)));
         }
       });
     } catch (_) {}
@@ -503,9 +510,17 @@
       }
       mevcutIlerlemeyiKaydet(false);
       const hesaplar = hesaplariOku();
-      const adminVeri = (hesaplar[ADMIN_NORM] && hesaplar[ADMIN_NORM].veri)
+      let adminVeri = (hesaplar[ADMIN_NORM] && hesaplar[ADMIN_NORM].veri)
         ? hesaplar[ADMIN_NORM].veri
-        : adminVerisiUret();
+        : null;
+      try {
+        const eq = adminVeri ? JSON.parse(adminVeri.cocuk_oyun_halp_ekipman_v2 || '{}') : null;
+        if (!eq || !Array.isArray(eq.aciklar) || eq.aciklar.length < TUM_EKIPMAN_IDLER.length) {
+          adminVeri = adminVerisiUret();
+        }
+      } catch (_) {
+        adminVeri = adminVerisiUret();
+      }
       hesaplar[ADMIN_NORM] = {
         kullaniciAdi: ADMIN_AD,
         sifreHash: ADMIN_HASH,
@@ -1099,7 +1114,7 @@
             <div class="hesap-ozet-kutu"><strong>★ ${ozet.yildiz}</strong><span>Toplam Yıldız</span></div>
             <div class="hesap-ozet-kutu"><strong>🎮 ${ozet.bolumSayisi}</strong><span>Tamamlanan</span></div>
             <div class="hesap-ozet-kutu"><strong>🃏 ${ozet.kartSayisi}/36</strong><span>Kart Albümü</span></div>
-            <div class="hesap-ozet-kutu"><strong>✨ ${ozet.maxReb > 0 ? '+' + ozet.maxReb + ' Reb' : 'Normal'}</strong><span>En Yüksek Aura</span></div>
+            <div class="hesap-ozet-kutu"><strong>✨ ${ozet.maxReb > 0 ? '★' + ozet.maxReb + ' Işıltı' : 'Normal'}</strong><span>En Yüksek Parıltı</span></div>
           </div>
           <div class="hesap-kod-kutu">
             <small>📦 Başka telefon veya bilgisayardan devam etmek için Kayıt Kodunu kopyalayıp oraya yapıştırabilirsin:</small>
@@ -1265,7 +1280,7 @@
 
       if (global.CocukSes) global.CocukSes.kazandin();
       mesajEl.textContent = sonuc.admin
-        ? '👑 HalpAdmin girişi başarılı! Tüm bölümler, kartlar, +5 Reb ekipmanlar ve 9999 ★ açıldı!'
+        ? '👑 HalpAdmin girişi başarılı! Tüm bölümler, kartlar, 60 kıyafet (★5 Işıltı) ve 9999 ★ açıldı!'
         : `🎉 Hoş geldin ${sonuc.kullaniciAdi}! İlerlemen yükleniyor...`;
       mesajEl.className = 'hesap-mesaj tamam';
       setTimeout(() => window.location.reload(), 550);
@@ -1341,7 +1356,7 @@
     const madalya = (idx) => (idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`)));
     const satirlar = liste.map((u, idx) => {
       const r = rutbeBul(u.yildiz);
-      const rebYazi = u.reb > 0 ? ` • ✨+${u.reb}R` : '';
+      const rebYazi = u.reb > 0 ? ` • ✨★${u.reb}` : '';
       return `
         <div class="siralama-satir${u.ben ? ' ben' : ''}">
           <span class="siralama-sira">${madalya(idx)}</span>

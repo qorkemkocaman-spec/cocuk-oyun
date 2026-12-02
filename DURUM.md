@@ -1,11 +1,15 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v42` ile **Üyelik (Kullanıcı Adı + Şifre), Misafir Girişi, 🏆 Kaşif Sıralaması, Kayıt Kodu ile Cihazlar Arası Taşıma, İsteğe Bağlı Bulut Altyapısı** (`ortak/bulut-ayar.js`, `supabase_kurulum.sql`) ve **14 oyunun tamamının + 36 kartın + 30 `+5 Reb` ekipmanın + 9999 ★ açık olduğu tam yetkili `HalpAdmin` test hesabı** eklendi (`sw.js`: `halp-v42`, `ortak/ses.js`: `?v=19`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v43` ile **10 Tam Kostüm Seti (60 Parça)**, **kıyafet parçalarının kendi üstünde artan gerçek parlama (+1..+7 & ✨ ★1..★5 Yıldız Işıltısı)**, **tek tıkla Tam Set Giy & ↩️ Normale Döndür**, **Üyelik + Misafir Girişi + Sıralama Tablosu** ve **60/60 parçalı tam yetkili `HalpAdmin` test hesabı** yayında (`sw.js`: `halp-v43`, `ortak/ses.js`: `?v=19`).
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **10 Tam Set (60 Parça) + Parça Bazlı Gerçek Parlama (`★1..★5 Yıldız Işıltısı`) & Normale Döndürme (`ortak/halp.js`, `ortak/kostum.js`, `ortak/hesap.js` — `v43`):**
+  - **10 Tam 6 Parçalı Set (60 Parça):** `👦 Normal Halp`, `🧭 Doğa Kaşifi`, `🇹🇷 Türk Milli Takım`, `🏴‍☠️ Deniz Kaptanı`, `🚀 Astronot`, `🔮 Yıldız Büyücüsü`, `🛡️ Gümüş Şövalye`, `🦁 Altın Savaşçı`, `🦸 Süper Kahraman`, `🐉 Efsane Ejder`. Üstten set seçip **✨ Tam Seti Giy** ile baştan aşağı giyilebilir ve **🏆 6/6 Tam Set!** rozeti kazanılır.
+  - **Gerçek Parça Bazlı Parlama (+1..+7 → ★1..★5 Yıldız Işıltısı):** "Rebirth" ifadesi tamamen kaldırılıp Halp'e özel **✨ Yıldız Işıltısı (`★1..★5`)** adına geçildi. Her parça yükseltildikçe arkadaki halkalar yerine **doğrudan kıyafetin/miğferin/zırhın/ayakkabının/aksesuarın kendi kenarı ve yüzeyi** kademeli olarak daha parlak ışıldar (`Parlaklık %0 → %100`).
+  - **↩️ Normale Döndür (Tümünü & Tek Parça):** Tek tıkla tüm kıyafetler veya seçili yuva Halp'in günlük normal kıyafetlerine (kapüşonlu, pantolon, spor ayakkabı, normal saç) geri döner.
 - [x] **Üyelik, Misafir Girişi, Sıralama Tablosu & Tam Yetkili `HalpAdmin` Test Hesabı (`ortak/hesap.js`, `ortak/bulut-ayar.js`, `supabase_kurulum.sql` — `v42`):**
   - **Kullanıcı Adı + Şifre & Misafir Girişi:** İlk açılışta ve ana menüdeki **👤 Üyelik & Giriş** kartından kayıt olunabilir, giriş yapılabilir veya **🎮 Misafir Olarak Devam Et** ile hesap açmadan oynanabilir. Her hesabın yıldız, kart, ekipman ve 14 oyun ilerlemesi birbirinden tamamen izole saklanır; şifreler tuzlu SHA-256 özetiyle tutulur.
   - **`HalpAdmin` Tam Yetkili Test Hesabı:** Her cihazda anında `9999 ★`, `36/36` kart, `30/30` ekipman (full Ejder + Asa `+5 Reb` maksimum parıltı), 14/14 oyunda `0` kilit (888 bölüm/sayfanın tamamı açık) ve tek tıkla **🔄 9999 ★ & Tüm Bölümleri Yenile** özelliği.

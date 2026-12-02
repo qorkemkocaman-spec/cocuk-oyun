@@ -1,7 +1,12 @@
 /* ==========================================================================
-   Halp — Knight Online Tarzı Ekipman Giydirme + Seviye (+1..+7) & Rebirth (+1..+5 Reb)
-   6 Yuva (Başlık, Üst, Pantolon, Kolluk, Ayakkabı, El Aksesuarı) • 30 Parça
-   %100 Çocuk Dostu: Eşyalar asla yanmaz/kırılmaz, her basışta güvenle parlar!
+   Halp — 6 Yuvalı Giydirme, 10 Tam Set (60 Parça) & Yıldız Işıltısı Parlatma
+   (ortak/kostum.js)
+   - Yuvalar: Başlık, Üst, Pantolon, Kolluk, Ayakkabı, El Aksesuarı
+   - 10 Tam Set: Normal, Doğa Kaşifi, Türk Milli Takım, Deniz Kaptanı,
+     Astronot, Yıldız Büyücüsü, Gümüş Şövalye, Altın Savaşçı, Süper Kahraman, Ejder
+   - Parlatma: +1 → +7 kademeli parıltı (asla yanmaz), ardından
+     ✨ YILDIZ IŞILTISI (★1 → ★5) ile kıyafet parçalarının kendisi parlar!
+   - Tek tıkla Tam Set Giy & Tek tıkla Normale Döndür (Halp'in günlük kıyafeti)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -9,59 +14,103 @@
   const STORAGE_KEY = 'cocuk_oyun_halp_ekipman_v2';
 
   const YUVALAR = [
-    { id: 'baslik', ad: 'Başlık', ikon: '👑', taraf: 'sol' },
-    { id: 'ust', ad: 'Üst', ikon: '👕', taraf: 'sol' },
-    { id: 'pantolon', ad: 'Pantolon', ikon: '👖', taraf: 'sol' },
-    { id: 'kolluk', ad: 'Kolluk', ikon: '🧤', taraf: 'sag' },
-    { id: 'ayakkabi', ad: 'Ayakkabı', ikon: '👟', taraf: 'sag' },
-    { id: 'aksesuar', ad: 'Aksesuar', ikon: '🪄', taraf: 'sag' }
+    { id: 'baslik', ad: 'Başlık', ikon: '👑', taraf: 'sol', klasikId: 'baslik_klasik' },
+    { id: 'ust', ad: 'Üst', ikon: '👕', taraf: 'sol', klasikId: 'ust_klasik' },
+    { id: 'pantolon', ad: 'Pantolon', ikon: '👖', taraf: 'sol', klasikId: 'pantolon_klasik' },
+    { id: 'kolluk', ad: 'Kolluk', ikon: '🧤', taraf: 'sag', klasikId: 'kolluk_klasik' },
+    { id: 'ayakkabi', ad: 'Ayakkabı', ikon: '👟', taraf: 'sag', klasikId: 'ayakkabi_klasik' },
+    { id: 'aksesuar', ad: 'El Aksesuarı', ikon: '🪄', taraf: 'sag', klasikId: 'aksesuar_klasik' }
   ];
 
-  const EKIPMANLAR = [
-    /* 1. BAŞLIK (5) */
-    { id: 'baslik_klasik', yuva: 'baslik', set: 'Klasik', ad: 'Klasik Saç', ikon: '👦', fiyat: 0, aciklama: 'Halp’in sevilen altın saçlı klasik görünümü.' },
-    { id: 'baslik_kasif', yuva: 'baslik', set: 'Kaşif', ad: 'Kaşif Şapkası', ikon: '👒', fiyat: 4, aciklama: 'Orman ve dağ keşifleri için macera şapkası!' },
-    { id: 'baslik_astronot', yuva: 'baslik', set: 'Uzay', ad: 'Astronot Kaskı', ikon: '👨‍🚀', fiyat: 12, aciklama: 'Parlak camlı ve antenli uzay kaşifi kaskı!' },
-    { id: 'baslik_kahraman', yuva: 'baslik', set: 'Kahraman', ad: 'Kahraman Tacı', ikon: '🦸', fiyat: 24, aciklama: 'Altın yıldızlı süper kahraman alın bandı!' },
-    { id: 'baslik_ejder', yuva: 'baslik', set: 'Ejder', ad: 'Altın Ejder Tacı', ikon: '👑', fiyat: 42, aciklama: 'Renkli taşlarla ışıldayan efsane kral tacı!' },
-
-    /* 2. ÜST (5) */
-    { id: 'ust_klasik', yuva: 'ust', set: 'Klasik', ad: 'Klasik Mont', ikon: '🧥', fiyat: 0, aciklama: 'Halp’in rahat kapüşonlu günlük montu.' },
-    { id: 'ust_kasif', yuva: 'ust', set: 'Kaşif', ad: 'Kaşif Yeleği', ikon: '🦺', fiyat: 5, aciklama: 'Doğa rozetli yemyeşil orman kaşifi yeleği!' },
-    { id: 'ust_uzay', yuva: 'ust', set: 'Uzay', ad: 'Uzay Kıyafeti', ikon: '🚀', fiyat: 14, aciklama: 'Göğsünde ışıklı kontrol paneli olan uzay giysisi!' },
-    { id: 'ust_kahraman', yuva: 'ust', set: 'Kahraman', ad: 'Süper Pelerin', ikon: '🦸', fiyat: 28, aciklama: 'Kırmızı pelerinli ve altın yıldızlı kahraman üstü!' },
-    { id: 'ust_ejder', yuva: 'ust', set: 'Ejder', ad: 'Ejder Cübbesi', ikon: '🐉', fiyat: 48, aciklama: 'Mor kanatlı ve altın nişanlı efsane sihir cübbesi!' },
-
-    /* 3. PANTOLON (5) */
-    { id: 'pantolon_klasik', yuva: 'pantolon', set: 'Klasik', ad: 'Klasik Pantolon', ikon: '👖', fiyat: 0, aciklama: 'Oyun oynamak için yumuşacık günlük pantolon.' },
-    { id: 'pantolon_kasif', yuva: 'pantolon', set: 'Kaşif', ad: 'Doğa Pantolonu', ikon: '🥾', fiyat: 4, aciklama: 'Bol cepli sağlam orman kaşifi pantolonu!' },
-    { id: 'pantolon_uzay', yuva: 'pantolon', set: 'Uzay', ad: 'Uzay Pantolonu', ikon: '🛰️', fiyat: 12, aciklama: 'Mavi şeritli hafif astronot pantolonu!' },
-    { id: 'pantolon_kahraman', yuva: 'pantolon', set: 'Kahraman', ad: 'Şimşek Pantolon', ikon: '⚡', fiyat: 22, aciklama: 'Süper hızlı koşular için mavi-altın kahraman pantolonu!' },
-    { id: 'pantolon_ejder', yuva: 'pantolon', set: 'Ejder', ad: 'Efsane Pantolon', ikon: '✨', fiyat: 38, aciklama: 'Mor ve altın işlemeli büyülü ejder pantolonu!' },
-
-    /* 4. KOLLUK (5) */
-    { id: 'kolluk_klasik', yuva: 'kolluk', set: 'Klasik', ad: 'Klasik Bileklik', ikon: '🖐️', fiyat: 0, aciklama: 'Rahat günlük bilek manşetleri.' },
-    { id: 'kolluk_kasif', yuva: 'kolluk', set: 'Kaşif', ad: 'Yaprak Kolluk', ikon: '🌿', fiyat: 4, aciklama: 'Tırmanırken elleri koruyan yeşil doğa kolluğu!' },
-    { id: 'kolluk_uzay', yuva: 'kolluk', set: 'Uzay', ad: 'Roket Kolluğu', ikon: '🧤', fiyat: 12, aciklama: 'Turkuaz ışıklı uzay yürüyüşü eldiveni!' },
-    { id: 'kolluk_kahraman', yuva: 'kolluk', set: 'Kahraman', ad: 'Güç Kolluğu', ikon: '💪', fiyat: 24, aciklama: 'Kırmızı-altın süper kahraman güç kolluğu!' },
-    { id: 'kolluk_ejder', yuva: 'kolluk', set: 'Ejder', ad: 'Işık Kolluğu', ikon: '🌟', fiyat: 40, aciklama: 'Yıldız kıvılcımları saçan altın efsane kolluk!' },
-
-    /* 5. AYAKKABI (5) */
-    { id: 'ayakkabi_klasik', yuva: 'ayakkabi', set: 'Klasik', ad: 'Spor Ayakkabı', ikon: '👟', fiyat: 0, aciklama: 'Kırmızı-beyaz rahat koşu ayakkabısı.' },
-    { id: 'ayakkabi_kasif', yuva: 'ayakkabi', set: 'Kaşif', ad: 'Tırmanış Botu', ikon: '🥾', fiyat: 5, aciklama: 'Dağ ve orman yolları için sağlam kaşif botu!' },
-    { id: 'ayakkabi_uzay', yuva: 'ayakkabi', set: 'Uzay', ad: 'Ay Çizmesi', ikon: '🌕', fiyat: 14, aciklama: 'Ay’da zıp zıp zıplatan mavi uzay çizmesi!' },
-    { id: 'ayakkabi_kahraman', yuva: 'ayakkabi', set: 'Kahraman', ad: 'Hız Botu', ikon: '⚡', fiyat: 26, aciklama: 'Rüzgar gibi koşturan kırmızı-altın hız botu!' },
-    { id: 'ayakkabi_ejder', yuva: 'ayakkabi', set: 'Ejder', ad: 'Kanatlı Bot', ikon: '🪽', fiyat: 44, aciklama: 'Yanında minik altın kanatları olan uçan efsane bot!' },
-
-    /* 6. EL AKSESUARI (5 — Çocuklara uygun, kılıçsız büyülü aksesuarlar) */
-    { id: 'aksesuar_klasik', yuva: 'aksesuar', set: 'Klasik', ad: 'Kaşif Bayrağı', ikon: '🚩', fiyat: 0, aciklama: 'Halp’in neşeli turuncu yıldızlı kaşif bayrağı!' },
-    { id: 'aksesuar_buyutec', yuva: 'aksesuar', set: 'Kaşif', ad: 'Altın Büyüteç', ikon: '🔍', fiyat: 6, aciklama: 'Böcekleri ve yaprakları inceleyen sihirli büyüteç!' },
-    { id: 'aksesuar_fener', yuva: 'aksesuar', set: 'Uzay', ad: 'Uzay Feneri', ikon: '🔦', fiyat: 16, aciklama: 'Karanlık gezegenleri aydınlatan ışın feneri!' },
-    { id: 'aksesuar_ruzgargulu', yuva: 'aksesuar', set: 'Kahraman', ad: 'Rüzgar Gülü', ikon: '🌈', fiyat: 30, aciklama: 'Rüzgarla dönen 4 renkli neşeli gökkuşağı gülü!' },
-    { id: 'aksesuar_asa', yuva: 'aksesuar', set: 'Ejder', ad: 'Yıldız Asası', ikon: '🪄', fiyat: 55, aciklama: 'İyilik ve neşe saçan efsane altın dilek asası!' }
+  const SETLER = [
+    { id: 'tumu', ad: 'Tümü', ikon: '🌟' },
+    { id: 'millitakim', ad: 'Milli Takım', ikon: '🇹🇷' },
+    { id: 'astronot', ad: 'Astronot', ikon: '🚀' },
+    { id: 'sovalye', ad: 'Şövalye', ikon: '🛡️' },
+    { id: 'savasci', ad: 'Savaşçı', ikon: '🦁' },
+    { id: 'buyucu', ad: 'Büyücü', ikon: '🔮' },
+    { id: 'korsan', ad: 'Kaptan', ikon: '🏴‍☠️' },
+    { id: 'kasif', ad: 'Kaşif', ikon: '🧭' },
+    { id: 'kahraman', ad: 'Kahraman', ikon: '🦸' },
+    { id: 'ejder', ad: 'Ejder', ikon: '🐉' },
+    { id: 'klasik', ad: 'Normal', ikon: '👦' }
   ];
 
-  const VARSAYILAN_ACIKLAR = EKIPMANLAR.filter((e) => e.fiyat === 0).map((e) => e.id);
+  /* 10 Tam Set × 6 Yuva = 60 Parça */
+  const PARCALAR = [
+    /* ---- BAŞLIK (10) ---- */
+    { id: 'baslik_klasik', yuva: 'baslik', setId: 'klasik', set: 'Normal', ad: 'Normal Saç', ikon: '👦', fiyat: 0, aciklama: 'Halp’in sevilen altın saçlı normal görünümü.' },
+    { id: 'baslik_kasif', yuva: 'baslik', setId: 'kasif', set: 'Kaşif', ad: 'Kaşif Şapkası', ikon: '👒', fiyat: 4, aciklama: 'Orman ve dağ keşifleri için macera şapkası!' },
+    { id: 'baslik_millitakim', yuva: 'baslik', setId: 'millitakim', set: 'Milli Takım', ad: 'Ay-Yıldızlı Bandana', ikon: '🇹🇷', fiyat: 8, aciklama: 'Kırmızı-beyaz Ay-Yıldızlı şampiyon saç bandı!' },
+    { id: 'baslik_korsan', yuva: 'baslik', setId: 'korsan', set: 'Kaptan', ad: 'Kaptan Şapkası', ikon: '🏴‍☠️', fiyat: 10, aciklama: 'Altın yıldızlı deniz kaptanı şapkası!' },
+    { id: 'baslik_astronot', yuva: 'baslik', setId: 'astronot', set: 'Astronot', ad: 'Astronot Kaskı', ikon: '👨‍🚀', fiyat: 12, aciklama: 'Parlak camlı ve antenli uzay kaşifi kaskı!' },
+    { id: 'baslik_buyucu', yuva: 'baslik', setId: 'buyucu', set: 'Büyücü', ad: 'Yıldız Büyücü Şapkası', ikon: '🧙', fiyat: 16, aciklama: 'Gece mavisi, altın yıldızlı sihirli şapka!' },
+    { id: 'baslik_sovalye', yuva: 'baslik', setId: 'sovalye', set: 'Şövalye', ad: 'Gümüş Şövalye Miğferi', ikon: '🛡️', fiyat: 20, aciklama: 'Mavi sorguçlu parlak çelik şövalye miğferi!' },
+    { id: 'baslik_savasci', yuva: 'baslik', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Aslan Miğferi', ikon: '🦁', fiyat: 26, aciklama: 'Altın boynuzlu, kızıl taşlı savaşçı miğferi!' },
+    { id: 'baslik_kahraman', yuva: 'baslik', setId: 'kahraman', set: 'Kahraman', ad: 'Kahraman Alın Bandı', ikon: '🦸', fiyat: 32, aciklama: 'Altın yıldızlı süper kahraman alın bandı!' },
+    { id: 'baslik_ejder', yuva: 'baslik', setId: 'ejder', set: 'Ejder', ad: 'Altın Ejder Tacı', ikon: '👑', fiyat: 42, aciklama: 'Renkli taşlarla ışıldayan efsane ejder tacı!' },
+
+    /* ---- ÜST (10) ---- */
+    { id: 'ust_klasik', yuva: 'ust', setId: 'klasik', set: 'Normal', ad: 'Günlük Kapüşonlu', ikon: '🧥', fiyat: 0, aciklama: 'Halp’in rahat günlük kapüşonlu montu.' },
+    { id: 'ust_kasif', yuva: 'ust', setId: 'kasif', set: 'Kaşif', ad: 'Kaşif Yeleği', ikon: '🦺', fiyat: 5, aciklama: 'Doğa rozetli yemyeşil orman kaşifi yeleği!' },
+    { id: 'ust_millitakim', yuva: 'ust', setId: 'millitakim', set: 'Milli Takım', ad: 'Türk Milli Forma', ikon: '🇹🇷', fiyat: 10, aciklama: 'Göğsünde Ay-Yıldız taşıyan kırmızı-beyaz milli forma!' },
+    { id: 'ust_korsan', yuva: 'ust', setId: 'korsan', set: 'Kaptan', ad: 'Kaptan Ceketi', ikon: '⚓', fiyat: 12, aciklama: 'Altın omuzluklu lacivert deniz kaptanı ceketi!' },
+    { id: 'ust_uzay', yuva: 'ust', setId: 'astronot', set: 'Astronot', ad: 'Astronot Giysisi', ikon: '🚀', fiyat: 14, aciklama: 'Göğsünde ışıklı kontrol paneli olan uzay giysisi!' },
+    { id: 'ust_buyucu', yuva: 'ust', setId: 'buyucu', set: 'Büyücü', ad: 'Yıldız Büyücü Cübbesi', ikon: '🔮', fiyat: 18, aciklama: 'Parlak kumaştan yıldızlı sihirli cübbe!' },
+    { id: 'ust_sovalye', yuva: 'ust', setId: 'sovalye', set: 'Şövalye', ad: 'Gümüş Plaka Zırh', ikon: '🛡️', fiyat: 24, aciklama: 'Mavi pelerinli ve armalı parlak çelik plaka zırh!' },
+    { id: 'ust_savasci', yuva: 'ust', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Savaşçı Zırhı', ikon: '🦁', fiyat: 30, aciklama: 'Altın omuzluklu ve kızıl pelerinli ağır savaşçı zırhı!' },
+    { id: 'ust_kahraman', yuva: 'ust', setId: 'kahraman', set: 'Kahraman', ad: 'Süper Pelerin', ikon: '🦸', fiyat: 36, aciklama: 'Kırmızı pelerinli ve altın yıldızlı kahraman üstü!' },
+    { id: 'ust_ejder', yuva: 'ust', setId: 'ejder', set: 'Ejder', ad: 'Kanatlı Ejder Zırhı', ikon: '🐉', fiyat: 48, aciklama: 'Mor ejder kanatlı ve altın nişanlı efsane zırh!' },
+
+    /* ---- PANTOLON (10) ---- */
+    { id: 'pantolon_klasik', yuva: 'pantolon', setId: 'klasik', set: 'Normal', ad: 'Günlük Pantolon', ikon: '👖', fiyat: 0, aciklama: 'Halp’in rahat günlük pantolonu.' },
+    { id: 'pantolon_kasif', yuva: 'pantolon', setId: 'kasif', set: 'Kaşif', ad: 'Kaşif Kargo', ikon: '🏕️', fiyat: 4, aciklama: 'Çok cepli macera ve doğa yürüyüşü pantolonu!' },
+    { id: 'pantolon_millitakim', yuva: 'pantolon', setId: 'millitakim', set: 'Milli Takım', ad: 'Milli Takım Şortu', ikon: '⚽', fiyat: 8, aciklama: 'Kırmızı şeritli beyaz milli takım şortu!' },
+    { id: 'pantolon_korsan', yuva: 'pantolon', setId: 'korsan', set: 'Kaptan', ad: 'Denizci Pantolonu', ikon: '⚓', fiyat: 10, aciklama: 'Altın kemerli lacivert denizci pantolonu!' },
+    { id: 'pantolon_uzay', yuva: 'pantolon', setId: 'astronot', set: 'Astronot', ad: 'Astronot Tulum Altı', ikon: '🛸', fiyat: 12, aciklama: 'Hafif ve parlak gümüş uzay yürüyüşü pantolonu!' },
+    { id: 'pantolon_buyucu', yuva: 'pantolon', setId: 'buyucu', set: 'Büyücü', ad: 'Sihirli Kumaş Altı', ikon: '✨', fiyat: 15, aciklama: 'Mor parıltılı yumuşak büyücü pantolonu!' },
+    { id: 'pantolon_sovalye', yuva: 'pantolon', setId: 'sovalye', set: 'Şövalye', ad: 'Çelik Zırh Pantolonu', ikon: '🛡️', fiyat: 19, aciklama: 'Parlak gümüş dizlikli şövalye zırh altı!' },
+    { id: 'pantolon_savasci', yuva: 'pantolon', setId: 'savasci', set: 'Savaşçı', ad: 'Savaşçı Zırh Altı', ikon: '🦁', fiyat: 24, aciklama: 'Altın şeritli kızıl savaşçı zırh pantolonu!' },
+    { id: 'pantolon_kahraman', yuva: 'pantolon', setId: 'kahraman', set: 'Kahraman', ad: 'Kahraman Altı', ikon: '⚡', fiyat: 28, aciklama: 'Hızlı koşu için mavi-altın süper pantolon!' },
+    { id: 'pantolon_ejder', yuva: 'pantolon', setId: 'ejder', set: 'Ejder', ad: 'Ejder Zırh Altı', ikon: '🔮', fiyat: 38, aciklama: 'Mor-altın işlemeli efsane ejder zırh pantolonu!' },
+
+    /* ---- KOLLUK (10) ---- */
+    { id: 'kolluk_klasik', yuva: 'kolluk', setId: 'klasik', set: 'Normal', ad: 'Günlük Bileklik', ikon: '✋', fiyat: 0, aciklama: 'Halp’in normal sade bilekliği.' },
+    { id: 'kolluk_kasif', yuva: 'kolluk', setId: 'kasif', set: 'Kaşif', ad: 'Kaşif Eldiveni', ikon: '🧤', fiyat: 4, aciklama: 'Tırmanış ve keşifler için yeşil eldiven!' },
+    { id: 'kolluk_millitakim', yuva: 'kolluk', setId: 'millitakim', set: 'Milli Takım', ad: 'Kırmızı Bileklik', ikon: '🇹🇷', fiyat: 7, aciklama: 'Milli takım renklerinde sporcu bilekliği!' },
+    { id: 'kolluk_korsan', yuva: 'kolluk', setId: 'korsan', set: 'Kaptan', ad: 'Altın Manşet Kolluk', ikon: '⚓', fiyat: 9, aciklama: 'Altın şeritli kaptan bilekliği!' },
+    { id: 'kolluk_uzay', yuva: 'kolluk', setId: 'astronot', set: 'Astronot', ad: 'Astronot Eldiveni', ikon: '🛰️', fiyat: 11, aciklama: 'Turkuaz ışıklı uzay mekiği eldiveni!' },
+    { id: 'kolluk_buyucu', yuva: 'kolluk', setId: 'buyucu', set: 'Büyücü', ad: 'Yıldızlı Büyü Kolluğu', ikon: '🔮', fiyat: 14, aciklama: 'Altın yıldızlı sihirli kumaş eldiven!' },
+    { id: 'kolluk_sovalye', yuva: 'kolluk', setId: 'sovalye', set: 'Şövalye', ad: 'Gümüş Zırh Kolluğu', ikon: '🛡️', fiyat: 18, aciklama: 'Parlak çelik plaka şövalye eldiveni!' },
+    { id: 'kolluk_savasci', yuva: 'kolluk', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Pençe Kolluğu', ikon: '🦁', fiyat: 22, aciklama: 'Altın kaplama güçlü savaşçı eldiveni!' },
+    { id: 'kolluk_kahraman', yuva: 'kolluk', setId: 'kahraman', set: 'Kahraman', ad: 'Süper Güç Eldiveni', ikon: '💪', fiyat: 26, aciklama: 'Altın bileklikli kırmızı kahraman eldiveni!' },
+    { id: 'kolluk_ejder', yuva: 'kolluk', setId: 'ejder', set: 'Ejder', ad: 'Ejder Kolluğu', ikon: '🔥', fiyat: 35, aciklama: 'Altın ve mor ışıldayan efsane ejder eldiveni!' },
+
+    /* ---- AYAKKABI (10) ---- */
+    { id: 'ayakkabi_klasik', yuva: 'ayakkabi', setId: 'klasik', set: 'Normal', ad: 'Günlük Spor Ayakkabı', ikon: '👟', fiyat: 0, aciklama: 'Halp’in rahat günlük kırmızı spor ayakkabısı.' },
+    { id: 'ayakkabi_kasif', yuva: 'ayakkabi', setId: 'kasif', set: 'Kaşif', ad: 'Doğa Botu', ikon: '🥾', fiyat: 4, aciklama: 'Orman ve dağ patikaları için sağlam bot!' },
+    { id: 'ayakkabi_millitakim', yuva: 'ayakkabi', setId: 'millitakim', set: 'Milli Takım', ad: 'Milli Krampon', ikon: '⚽', fiyat: 8, aciklama: 'Hızlı goller için kırmızı-beyaz krampon!' },
+    { id: 'ayakkabi_korsan', yuva: 'ayakkabi', setId: 'korsan', set: 'Kaptan', ad: 'Kaptan Çizmesi', ikon: '⚓', fiyat: 10, aciklama: 'Altın tokalı dayanıklı kaptan çizmesi!' },
+    { id: 'ayakkabi_uzay', yuva: 'ayakkabi', setId: 'astronot', set: 'Astronot', ad: 'Ay Yürüyüş Botu', ikon: '🚀', fiyat: 12, aciklama: 'Ayda zıplamayı sağlayan turkuaz uzay botu!' },
+    { id: 'ayakkabi_buyucu', yuva: 'ayakkabi', setId: 'buyucu', set: 'Büyücü', ad: 'Sihirli Büyücü Botu', ikon: '✨', fiyat: 15, aciklama: 'Altın tabanlı gece mavisi sihirli çizme!' },
+    { id: 'ayakkabi_sovalye', yuva: 'ayakkabi', setId: 'sovalye', set: 'Şövalye', ad: 'Demir Zırh Botu', ikon: '🛡️', fiyat: 19, aciklama: 'Parlak gümüş şövalye zırh çizmesi!' },
+    { id: 'ayakkabi_savasci', yuva: 'ayakkabi', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Savaşçı Botu', ikon: '🦁', fiyat: 24, aciklama: 'Altın zırhlı güçlü savaşçı çizmesi!' },
+    { id: 'ayakkabi_kahraman', yuva: 'ayakkabi', setId: 'kahraman', set: 'Kahraman', ad: 'Turbo Çizme', ikon: '⚡', fiyat: 28, aciklama: 'Şimşek hızında koşan kahraman çizmesi!' },
+    { id: 'ayakkabi_ejder', yuva: 'ayakkabi', setId: 'ejder', set: 'Ejder', ad: 'Kanatlı Ejder Botu', ikon: '🪽', fiyat: 38, aciklama: 'Altın kanatlı efsane ejder zırh botu!' },
+
+    /* ---- EL AKSESUARI (10 — Çocuk dostu, kesici silah yok!) ---- */
+    { id: 'aksesuar_klasik', yuva: 'aksesuar', setId: 'klasik', set: 'Normal', ad: 'Aksesuarsız (Normal)', ikon: '✋', fiyat: 0, aciklama: 'Halp’in normal eli — aksesuar taşımaz.' },
+    { id: 'aksesuar_buyutec', yuva: 'aksesuar', setId: 'kasif', set: 'Kaşif', ad: 'Altın Büyüteç', ikon: '🔍', fiyat: 5, aciklama: 'Doğa ve bilim sırlarını inceleyen altın büyüteç!' },
+    { id: 'aksesuar_millitakim', yuva: 'aksesuar', setId: 'millitakim', set: 'Milli Takım', ad: 'Şampiyonluk Topu', ikon: '⚽', fiyat: 9, aciklama: 'Kırmızı-beyaz yıldızlı şampiyonluk futbol topu!' },
+    { id: 'aksesuar_korsan', yuva: 'aksesuar', setId: 'korsan', set: 'Kaptan', ad: 'Altın Dürbün', ikon: '🔭', fiyat: 11, aciklama: 'Uzak adaları gören pirinç kaptan dürbünü!' },
+    { id: 'aksesuar_fener', yuva: 'aksesuar', setId: 'astronot', set: 'Astronot', ad: 'Yıldız Feneri', ikon: '🔦', fiyat: 14, aciklama: 'Karanlık uzay yollarını aydınlatan ışıklı fener!' },
+    { id: 'aksesuar_buyucu', yuva: 'aksesuar', setId: 'buyucu', set: 'Büyücü', ad: 'Kristal Ay Asası', ikon: '🌙', fiyat: 18, aciklama: 'Hilal kristalli parlayan büyücü asası!' },
+    { id: 'aksesuar_sovalye', yuva: 'aksesuar', setId: 'sovalye', set: 'Şövalye', ad: 'Güneş Kalkanı', ikon: '🛡️', fiyat: 22, aciklama: 'Altın yıldızlı, dostları koruyan şövalye kalkanı!' },
+    { id: 'aksesuar_savasci', yuva: 'aksesuar', setId: 'savasci', set: 'Savaşçı', ad: 'Şimşek Sancağı', ikon: '⚡', fiyat: 28, aciklama: 'Altın şimşekli cesaret sancağı!' },
+    { id: 'aksesuar_ruzgargulu', yuva: 'aksesuar', setId: 'kahraman', set: 'Kahraman', ad: 'Gökkuşağı Rüzgar Gülü', ikon: '🌀', fiyat: 32, aciklama: 'Döndükçe renk saçan neşeli rüzgar gülü!' },
+    { id: 'aksesuar_asa', yuva: 'aksesuar', setId: 'ejder', set: 'Ejder', ad: 'Efsane Yıldız Asası', ikon: '🪄', fiyat: 44, aciklama: 'Altın yıldızlı, ışıl ışıl efsane ejder asası!' }
+  ];
+
   const VARSAYILAN_GIYILEN = {
     baslik: 'baslik_klasik',
     ust: 'ust_klasik',
@@ -71,15 +120,18 @@
     aksesuar: 'aksesuar_klasik'
   };
 
-  /* +1..+7 normal seviye maliyetleri (100% güvenli, asla yanmaz!) */
+  const VARSAYILAN_ACIKLAR = Object.values(VARSAYILAN_GIYILEN);
+
+  /* +1..+7 parlatma maliyetleri (asla yanmaz, %100 güvenli!) */
   const NORMAL_MALIYET = [0, 2, 3, 4, 5, 6, 8, 10];
-  /* +7 -> +1 Reb .. +5 Reb parlama maliyetleri */
-  const REBIRTH_MALIYET = [0, 12, 16, 22, 28, 36];
+  /* +7 -> ★1 .. ★5 Yıldız Işıltısı maliyetleri */
+  const ISILTI_MALIYET = [0, 12, 16, 22, 28, 36];
 
   const dinleyiciler = [];
   let modalEl = null;
   let stilEklendi = false;
-  let seciliYuva = 'aksesuar';
+  let seciliYuva = 'ust';
+  let seciliSet = 'tumu';
 
   function okuVeri() {
     try {
@@ -112,16 +164,34 @@
 
   function seviyeAl(veri, itemId) {
     const s = veri.seviyeler && veri.seviyeler[itemId];
+    const hamIsilti = s && Number.isFinite(s.isilti) ? s.isilti : (s && Number.isFinite(s.reb) ? s.reb : 0);
     return {
       plus: s && Number.isFinite(s.plus) ? Math.max(0, Math.min(7, s.plus)) : 0,
-      reb: s && Number.isFinite(s.reb) ? Math.max(0, Math.min(5, s.reb)) : 0
+      isilti: Math.max(0, Math.min(5, hamIsilti))
     };
   }
 
   function seviyeEtiketi(s) {
-    if (s.reb > 0) return `+${s.reb} Reb ✨`;
+    if (s.isilti > 0) return `★${s.isilti} Işıltı`;
     if (s.plus > 0) return `+${s.plus}`;
     return '+0';
+  }
+
+  function parlamaYuzde(s) {
+    return Math.round(((s.plus + s.isilti) / 12) * 100);
+  }
+
+  function tamSetKontrol(veri) {
+    const g = veri.giyilen;
+    const setler = YUVALAR.map((y) => {
+      const p = PARCALAR.find((x) => x.id === g[y.id]);
+      return p ? p.setId : 'klasik';
+    });
+    const ilk = setler[0];
+    if (ilk && ilk !== 'klasik' && setler.every((s) => s === ilk)) {
+      return SETLER.find((s) => s.id === ilk) || null;
+    }
+    return null;
   }
 
   function bildir() {
@@ -145,212 +215,198 @@
       }
       .kostum-katman.gizli { display: none; }
       .kostum-kart {
-        width: 100%; max-width: 640px; max-height: 94dvh; overflow-y: auto; overflow-x: hidden;
-        background: #FFFDF7; border: 3px solid #FFB74D; border-radius: 26px;
+        width: 100%; max-width: 680px; max-height: 92dvh; overflow-y: auto; overflow-x: hidden;
+        background: #FFFDF7; border: 3px solid #F2B84B; border-radius: 26px;
         box-shadow: 0 18px 42px rgba(24, 30, 52, 0.34); padding: 14px;
-        display: flex; flex-direction: column; gap: 10px; box-sizing: border-box;
+        display: flex; flex-direction: column; gap: 10px;
       }
-      .kostum-ust {
-        position: sticky; top: -14px; z-index: 6;
-        background: #FFFDF7; padding: 10px 0 6px; margin-top: -10px;
-        display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      }
-      .kostum-ust h2 { margin: 0; font-size: 1.08rem; font-weight: 900; color: #2B3044; min-width: 0; }
+      .kostum-kart > * { flex-shrink: 0; }
+      .kostum-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .kostum-ust h2 { margin: 0; font-size: 1.18rem; font-weight: 900; color: #2B3044; }
+      .kostum-ust-sag { display: flex; align-items: center; gap: 8px; }
       .kostum-bakiye {
-        display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-        background: #FFF4CC; border: 2px solid #F4C45D; border-radius: 999px;
-        padding: 4px 10px; font-size: 0.92rem; font-weight: 900; color: #9A5B00;
+        padding: 6px 12px; border-radius: 999px; background: #FFF3C4;
+        border: 2px solid #F4C45D; font-weight: 900; color: #8A4B00; font-size: 0.94rem;
       }
 
-      /* Knight Online Paperdoll Düzeni (Sol 3 Yuva + Orta Halp + Sağ 3 Yuva) */
+      /* Set Filtre Şeridi */
+      .ko-set-serit {
+        display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px;
+        scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+      }
+      .ko-set-pill {
+        flex-shrink: 0; min-height: 38px; padding: 5px 12px; border-radius: 999px;
+        border: 2px solid #E8DEC9; background: #FFFFFF; color: #334155;
+        font: inherit; font-size: 0.8rem; font-weight: 900; cursor: pointer;
+        white-space: nowrap; transition: transform 0.1s ease;
+      }
+      .ko-set-pill.aktif {
+        background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+        border-color: #F59E0B; color: #78350F; box-shadow: 0 2px 0 #D97706;
+      }
+
+      /* Karakter + 6 Yuva Sahnesi */
       .ko-sahne {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(108px, 1.3fr) minmax(0, 1fr);
-        gap: 6px;
-        align-items: center;
-        background: radial-gradient(circle at 50% 45%, #FFF8E1 0%, #FDEBC4 100%);
-        border: 2.5px solid #F3C463;
-        border-radius: 22px;
-        padding: 10px 6px;
-        overflow: hidden;
+        display: grid; grid-template-columns: minmax(0, 82px) minmax(0, 1fr) minmax(0, 82px); gap: 8px;
+        align-items: center; padding: 12px 8px; border-radius: 22px;
+        background: radial-gradient(circle at 50% 45%, #2B365E 0%, #171D35 100%);
+        border: 2.5px solid #475569; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
       }
-      .ko-sutun { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-      .ko-merkez {
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 4px; text-align: center; min-width: 0;
+      .ko-sutun { display: flex; flex-direction: column; gap: 8px; }
+      .ko-yuva {
+        position: relative; width: 100%; min-height: 76px; padding: 19px 4px 6px;
+        border-radius: 16px; border: 2.5px solid #475569;
+        background: rgba(30, 41, 59, 0.9); color: #F8FAFC;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease;
       }
-      .ko-halp-vitrin {
-        width: 118px; max-width: 100%; height: 138px; display: flex; align-items: center; justify-content: center;
-      }
-      .ko-halp-vitrin svg { width: 100%; height: 100%; }
-      .ko-halp-vitrin.zipla { animation: kostumZipla 0.45s ease; }
-      @keyframes kostumZipla { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-9px) scale(1.07); } }
-      .ko-aura-etiket {
-        font-size: 0.7rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
-        background: #FFFFFF; border: 2px solid #E5D4AA; color: #5C4924; max-width: 100%;
-      }
-      .ko-aura-etiket.parlak {
-        background: linear-gradient(90deg, #6366F1, #EC4899, #F59E0B);
-        border-color: #FFFFFF; color: #FFFFFF;
-        box-shadow: 0 2px 10px rgba(236, 72, 153, 0.45);
-      }
-
-      .ko-yuva-btn {
-        position: relative; width: 100%; min-width: 0;
-        min-height: 60px; padding: 5px 3px; border-radius: 14px;
-        border: 2.5px solid #DFC99B; background: #FFFFFF;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 1px; cursor: pointer; font: inherit; text-align: center;
-        box-shadow: 0 3px 0 #DFC99B; transition: transform 0.1s ease, box-shadow 0.2s ease;
-      }
-      .ko-yuva-btn:active { transform: translateY(2px); }
-      .ko-yuva-btn.secili {
-        border-color: #FF9F1C; background: #FFF8E6;
-        box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.35), 0 3px 0 #D97E00;
-      }
-      .ko-yuva-ikon { font-size: 1.35rem; line-height: 1.05; }
-      .ko-yuva-ad { font-size: 0.66rem; font-weight: 900; color: #475569; line-height: 1.1; }
+      .ko-yuva:active { transform: scale(0.96); }
+      .ko-yuva.secili { border-color: #FFD43B; box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.45); }
+      .ko-yuva-ikon { font-size: 1.45rem; line-height: 1; }
+      .ko-yuva-ad { font-size: 0.64rem; font-weight: 800; color: #CBD5E1; line-height: 1.05; }
       .ko-yuva-sev {
-        font-size: 0.66rem; font-weight: 900; padding: 1px 6px; border-radius: 999px;
-        background: #F1F5F9; color: #475569; margin-top: 1px;
+        position: absolute; top: 3px; left: 50%; transform: translateX(-50%);
+        padding: 1px 6px; border-radius: 999px; white-space: nowrap;
+        font-size: 0.58rem; font-weight: 900; background: #334155; color: #F8FAFC;
       }
-      .ko-yuva-sev.arti { background: #FEF3C7; color: #B45309; }
-      .ko-yuva-sev.yedi { background: #F59E0B; color: #FFFFFF; }
+      /* Parça yükseldikçe yuva parlaması */
+      .ko-yuva.plus-1, .ko-yuva.plus-2, .ko-yuva.plus-3 { border-color: #60A5FA; }
+      .ko-yuva.plus-4, .ko-yuva.plus-5, .ko-yuva.plus-6 { border-color: #38BDF8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.45); }
+      .ko-yuva.plus-7 { border-color: #FACC15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.7); }
+      .ko-yuva.plus-7 .ko-yuva-sev { background: #EAB308; color: #1E293B; }
+      .ko-yuva.isilti-1 { border-color: #38BDF8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.85); background: rgba(12, 74, 110, 0.8); }
+      .ko-yuva.isilti-1 .ko-yuva-sev { background: #0284C7; color: #FFF; }
+      .ko-yuva.isilti-2 { border-color: #C084FC; box-shadow: 0 0 16px rgba(192, 132, 252, 0.9); background: rgba(88, 28, 135, 0.78); }
+      .ko-yuva.isilti-2 .ko-yuva-sev { background: #9333EA; color: #FFF; }
+      .ko-yuva.isilti-3 { border-color: #FBBF24; box-shadow: 0 0 18px rgba(251, 191, 36, 0.95); background: rgba(120, 53, 15, 0.78); }
+      .ko-yuva.isilti-3 .ko-yuva-sev { background: #D97706; color: #FFF; }
+      .ko-yuva.isilti-4 { border-color: #34D399; box-shadow: 0 0 20px rgba(52, 211, 153, 0.95); background: rgba(6, 78, 59, 0.78); }
+      .ko-yuva.isilti-4 .ko-yuva-sev { background: #059669; color: #FFF; }
+      .ko-yuva.isilti-5 {
+        border-color: #F472B6; background: linear-gradient(135deg, rgba(157, 23, 77, 0.85), rgba(30, 58, 138, 0.85));
+        box-shadow: 0 0 22px rgba(244, 114, 182, 0.95), 0 0 12px rgba(250, 204, 21, 0.8);
+      }
+      .ko-yuva.isilti-5 .ko-yuva-sev { background: linear-gradient(90deg, #EC4899, #F59E0B); color: #FFF; }
 
-      /* REBIRTH (+1..+5 Reb) KATLANARAK ARTAN PARLAMA EFEKTLERİ */
-      .ko-yuva-btn.reb-1 {
-        border-color: #38BDF8;
-        box-shadow: 0 0 10px rgba(56, 189, 248, 0.7), 0 3px 0 #0284C7;
-        animation: rebPulse1 2.2s ease-in-out infinite;
+      .ko-orta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
+      .ko-halp-vitrin { width: 158px; height: 176px; display: flex; align-items: center; justify-content: center; }
+      .ko-halp-vitrin svg { width: 100%; height: 100%; overflow: visible; }
+      .ko-aura-etiket {
+        font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14); color: #FDE047; text-align: center;
       }
-      .ko-yuva-btn.reb-1 .ko-yuva-sev { background: #0284C7; color: #FFFFFF; }
+      .ko-tam-set-rozet {
+        font-size: 0.72rem; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+        background: linear-gradient(90deg, #F59E0B, #EF4444); color: #FFFFFF;
+      }
+      .ko-tam-set-rozet.gizli { display: none; }
+      .ko-hizli-satir {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%;
+      }
+      .ko-normale-btn {
+        min-height: 36px; padding: 4px 10px; border-radius: 999px;
+        border: 1.8px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.12);
+        color: #F8FAFC; font: inherit; font-size: 0.72rem; font-weight: 900; cursor: pointer;
+      }
+      .ko-tamset-giy-btn {
+        min-height: 36px; padding: 4px 10px; border-radius: 999px;
+        border: 1.8px solid #FDE047; background: linear-gradient(90deg, #F59E0B, #EA580C);
+        color: #FFFFFF; font: inherit; font-size: 0.72rem; font-weight: 900; cursor: pointer;
+      }
+      .ko-tamset-giy-btn.gizli { display: none; }
 
-      .ko-yuva-btn.reb-2 {
-        border-color: #A855F7;
-        box-shadow: 0 0 14px rgba(168, 85, 247, 0.8), 0 3px 0 #7E22CE;
-        animation: rebPulse2 1.8s ease-in-out infinite;
+      /* Parlatma Örsü Kartı */
+      .ko-ors {
+        background: linear-gradient(135deg, #FFF7E0 0%, #FFEBC2 100%);
+        border: 2.5px solid #F2B84B; border-radius: 20px; padding: 10px 12px;
+        display: flex; flex-direction: column; gap: 7px;
       }
-      .ko-yuva-btn.reb-2 .ko-yuva-sev { background: #7E22CE; color: #FFFFFF; }
-
-      .ko-yuva-btn.reb-3 {
-        border-color: #F59E0B; background: #FFFBEB;
-        box-shadow: 0 0 18px rgba(245, 158, 11, 0.9), 0 3px 0 #B45309;
-        animation: rebPulse3 1.5s ease-in-out infinite;
+      .ko-ors-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .ko-ors-baslik { font-size: 0.94rem; font-weight: 900; color: #7A4B00; }
+      .ko-ors-alt { font-size: 0.8rem; font-weight: 700; color: #5B4631; }
+      .ko-parlama-bar {
+        width: 100%; height: 10px; background: #F1E3C6; border-radius: 999px; overflow: hidden;
       }
-      .ko-yuva-btn.reb-3 .ko-yuva-sev { background: linear-gradient(90deg, #F59E0B, #EF4444); color: #FFFFFF; }
-
-      .ko-yuva-btn.reb-4 {
-        border-color: #10B981; background: #ECFDF5;
-        box-shadow: 0 0 22px rgba(16, 185, 129, 0.95), 0 3px 0 #047857;
-        animation: rebPulse4 1.3s ease-in-out infinite;
+      .ko-parlama-dolgu {
+        height: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #38BDF8 0%, #A855F7 50%, #F59E0B 80%, #EC4899 100%);
+        transition: width 0.25s ease;
       }
-      .ko-yuva-btn.reb-4 .ko-yuva-sev { background: linear-gradient(90deg, #10B981, #06B6D4); color: #FFFFFF; }
-
-      .ko-yuva-btn.reb-5 {
-        border-color: #EC4899;
-        background: linear-gradient(135deg, #FFF1F2, #FEF9C3, #E0F2FE);
-        box-shadow: 0 0 26px rgba(236, 72, 153, 0.95), 0 0 12px rgba(250, 204, 21, 0.9);
-        animation: rebPulse5 1.1s ease-in-out infinite;
+      .ko-ors-aksiyonlar { display: flex; gap: 8px; flex-wrap: wrap; }
+      .ko-yukselt-btn {
+        flex: 1 1 180px; min-height: 48px; border-radius: 16px; font: inherit; font-size: 0.92rem; font-weight: 900;
+        border: 2.5px solid #1E998D; background: linear-gradient(180deg, #35D0C1, #1E998D);
+        color: #FFFFFF; box-shadow: 0 4px 0 #146E65; cursor: pointer; padding: 0 12px;
       }
-      .ko-yuva-btn.reb-5 .ko-yuva-sev { background: linear-gradient(90deg, #EC4899, #8B5CF6, #F59E0B); color: #FFFFFF; }
-
-      @keyframes rebPulse1 { 0%,100% { box-shadow: 0 0 8px rgba(56,189,248,0.55), 0 3px 0 #0284C7; } 50% { box-shadow: 0 0 16px rgba(56,189,248,0.95), 0 3px 0 #0284C7; } }
-      @keyframes rebPulse2 { 0%,100% { box-shadow: 0 0 10px rgba(168,85,247,0.6), 0 3px 0 #7E22CE; } 50% { box-shadow: 0 0 20px rgba(192,132,252,1), 0 3px 0 #7E22CE; } }
-      @keyframes rebPulse3 { 0%,100% { box-shadow: 0 0 12px rgba(245,158,11,0.7), 0 3px 0 #B45309; } 50% { box-shadow: 0 0 24px rgba(250,204,21,1), 0 3px 0 #B45309; } }
-      @keyframes rebPulse4 { 0%,100% { box-shadow: 0 0 14px rgba(16,185,129,0.75), 0 3px 0 #047857; } 50% { box-shadow: 0 0 26px rgba(52,211,153,1), 0 3px 0 #047857; } }
-      @keyframes rebPulse5 { 0%,100% { box-shadow: 0 0 18px rgba(236,72,153,0.85), 0 0 10px rgba(56,189,248,0.8); } 50% { box-shadow: 0 0 30px rgba(250,204,21,1), 0 0 18px rgba(236,72,153,1); } }
-
-      /* Sihirli Yıldız Örsü (Seviye Atlat + Rebirth Paneli) */
-      .ko-ors-panel {
-        background: linear-gradient(135deg, #EEF6FF 0%, #F5ECFF 100%);
-        border: 2.5px solid #B7CCF8;
-        border-radius: 20px;
-        padding: 10px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+      .ko-yukselt-btn.isilti-mod {
+        border-color: #A21CAF; background: linear-gradient(90deg, #EC4899, #8B5CF6, #F59E0B);
+        box-shadow: 0 4px 0 #701A75;
       }
-      .ko-ors-ust {
-        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      }
-      .ko-ors-baslik { font-size: 0.94rem; font-weight: 900; color: #1E3A8A; }
-      .ko-ors-alt { font-size: 0.78rem; font-weight: 800; color: #475569; }
-      .ko-sev-cubuk {
-        display: flex; gap: 3px; width: 100%;
-      }
-      .ko-sev-adim {
-        flex: 1; height: 8px; border-radius: 999px; background: #E2E8F0;
-      }
-      .ko-sev-adim.dolu { background: #F59E0B; }
-      .ko-sev-adim.reb-dolu { background: linear-gradient(90deg, #EC4899, #8B5CF6, #38BDF8); }
-
-      .ko-ors-btn {
-        width: 100%; min-height: 52px; border-radius: 16px; border: 2.5px solid #D97706;
-        background: linear-gradient(180deg, #FFB703 0%, #F59E0B 100%);
-        color: #FFFFFF; font: inherit; font-size: 0.96rem; font-weight: 900;
-        cursor: pointer; box-shadow: 0 4px 0 #B45309;
-        transition: transform 0.1s ease;
-      }
-      .ko-ors-btn:active { transform: translateY(2px); }
-      .ko-ors-btn.rebirth-hazir {
-        border-color: #7E22CE;
-        background: linear-gradient(90deg, #8B5CF6 0%, #EC4899 50%, #F59E0B 100%);
-        box-shadow: 0 4px 0 #6B21A8, 0 0 16px rgba(236, 72, 153, 0.55);
-      }
-      .ko-ors-btn.max-reb {
-        border-color: #10B981;
-        background: linear-gradient(90deg, #10B981, #06B6D4);
-        box-shadow: 0 3px 0 #047857;
-        cursor: default;
+      .ko-yukselt-btn:disabled { opacity: 0.55; cursor: default; }
+      .ko-cikar-btn {
+        min-height: 48px; padding: 0 12px; border-radius: 16px;
+        border: 2.5px solid #CBD5E1; background: #FFFFFF; color: #334155;
+        font: inherit; font-size: 0.84rem; font-weight: 900; box-shadow: 0 3px 0 #CBD5E1; cursor: pointer;
       }
 
-      /* Alt Seçili Yuva Parçaları Listesi */
+      /* Eşya Listesi */
       .ko-liste-baslik {
-        font-size: 0.86rem; font-weight: 900; color: #334155;
+        font-size: 0.9rem; font-weight: 900; color: #2B3044;
         display: flex; align-items: center; justify-content: space-between;
       }
-      .kostum-izgara {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-      }
-      @media (min-width: 560px) {
-        .kostum-izgara { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-      }
+      .kostum-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .kostum-oge {
-        min-height: 88px; border-radius: 16px; border: 2.5px solid #E8DEC9;
-        background: #FFFFFF; padding: 8px 6px;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-        cursor: pointer; text-align: center; font: inherit;
-        box-shadow: 0 3px 0 #E8DEC9; transition: transform 0.1s ease;
+        background: #FFFFFF; border: 2.5px solid #E8DEC9; border-radius: 18px;
+        padding: 9px 7px; display: flex; flex-direction: column; align-items: center;
+        gap: 3px; cursor: pointer; text-align: center; transition: transform 0.1s ease;
       }
       .kostum-oge:active { transform: translateY(2px); }
-      .kostum-oge.secili {
-        border-color: #22A559; background: #E9FBF0; box-shadow: 0 3px 0 #1B8747;
-      }
+      .kostum-oge.secili { border-color: #22A559; background: #ECFCF3; box-shadow: 0 4px 0 #1C8B49; }
       .kostum-oge.kilitli { background: #FAF7F0; }
-      .kostum-oge-ikon { font-size: 1.55rem; line-height: 1; }
-      .kostum-oge-ad { font-size: 0.76rem; font-weight: 900; color: #2B3044; line-height: 1.15; }
+      .kostum-oge-ikon { font-size: 1.6rem; line-height: 1; }
+      .kostum-oge-ad { font-size: 0.82rem; font-weight: 900; color: #2B3044; line-height: 1.15; }
+      .kostum-oge-set { font-size: 0.68rem; font-weight: 800; color: #64748B; }
       .kostum-oge-durum {
-        font-size: 0.7rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+        font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+        background: #FFF3C4; color: #8A4B00; margin-top: 2px;
       }
       .kostum-oge.secili .kostum-oge-durum { background: #22A559; color: #FFFFFF; }
-      .kostum-oge.acik .kostum-oge-durum { background: #E8F4FF; color: #1E5BB8; }
-      .kostum-oge.kilitli .kostum-oge-durum { background: #FFF2CC; color: #9A5B00; }
-
+      .kostum-oge.acik .kostum-oge-durum { background: #E0F2FE; color: #0369A1; }
       .kostum-mesaj {
-        text-align: center; font-size: 0.86rem; font-weight: 900; color: #9A5B00;
-        background: #FFF6DC; border: 2px solid #F4C45D; border-radius: 14px; padding: 7px 10px;
+        min-height: 22px; text-align: center; font-size: 0.86rem; font-weight: 800; color: #9A5B00;
       }
-      .kostum-mesaj.gizli { display: none; }
+      @media (min-width: 540px) {
+        .kostum-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .ko-sahne { grid-template-columns: minmax(0, 108px) minmax(0, 1fr) minmax(0, 108px); gap: 12px; padding: 14px 12px; }
+        .ko-halp-vitrin { width: 176px; height: 194px; }
+      }
+      @media (max-width: 390px) {
+        .kostum-kart { padding: 10px; }
+        .ko-sahne { grid-template-columns: minmax(0, 74px) minmax(0, 1fr) minmax(0, 74px); gap: 5px; padding: 8px 5px; }
+        .ko-halp-vitrin { width: 132px; height: 148px; }
+        .ko-yuva { min-height: 62px; }
+      }
     `;
     document.head.appendChild(style);
+  }
+
+  function sayaclariGuncelle() {
+    const veri = okuVeri();
+    const acikSayi = veri.aciklar.length;
+    const pBilgi = global.CocukHalp ? global.CocukHalp.parlamaBilgisi() : { maxIsilti: 0, maxPlus: 0 };
+    const ek = pBilgi.maxIsilti > 0
+      ? ` • ★${pBilgi.maxIsilti}`
+      : (pBilgi.maxPlus > 0 ? ` • +${pBilgi.maxPlus}` : '');
+    document.querySelectorAll('[data-kostum-sayac]').forEach((el) => {
+      el.textContent = `${acikSayi}/${PARCALAR.length}${ek}`;
+    });
   }
 
   function modalOlustur() {
     if (modalEl) return modalEl;
     stilleriEkle();
-
     const div = document.createElement('div');
-    div.id = 'kostum-katman';
+    div.id = 'halp-kostum-katman';
     div.className = 'kostum-katman gizli';
     div.setAttribute('role', 'dialog');
     div.setAttribute('aria-modal', 'true');
@@ -360,8 +416,8 @@
       <div class="kostum-kart">
         <div class="kostum-ust">
           <h2 id="kostum-baslik">🛡️ Halp'i Giydir & Parlat</h2>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="kostum-bakiye" aria-label="Yıldız bakiyesi">★ <span id="kostum-bakiye-sayi">0</span></span>
+          <div class="kostum-ust-sag">
+            <span id="kostum-bakiye" class="kostum-bakiye">★ 0</span>
             <button type="button" id="btn-kostum-kapat" class="ikon-btn kare" aria-label="Kapat">
               <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
                 <path d="M8 8L20 20M20 8L8 20" stroke="#2B3044" stroke-width="3" stroke-linecap="round"/>
@@ -370,33 +426,43 @@
           </div>
         </div>
 
+        <!-- 10 Set Hızlı Filtre Şeridi -->
+        <div id="ko-set-serit" class="ko-set-serit" role="tablist" aria-label="Kostüm setleri"></div>
+
+        <!-- 6 Yuvalı Karakter Ekranı -->
         <div class="ko-sahne">
           <div id="ko-sol-yuvalar" class="ko-sutun"></div>
-          <div class="ko-merkez">
+          <div class="ko-orta">
             <div id="kostum-halp-vitrin" class="ko-halp-vitrin"></div>
+            <span id="ko-tam-set-rozet" class="ko-tam-set-rozet gizli"></span>
             <span id="ko-aura-etiket" class="ko-aura-etiket">Normal Donanım</span>
+            <div class="ko-hizli-satir">
+              <button type="button" id="btn-ko-tamset" class="ko-tamset-giy-btn gizli">✨ Tam Seti Giy</button>
+              <button type="button" id="btn-ko-normale" class="ko-normale-btn">↩️ Normale Döndür</button>
+            </div>
           </div>
           <div id="ko-sag-yuvalar" class="ko-sutun"></div>
         </div>
 
-        <div id="kostum-mesaj" class="kostum-mesaj gizli" role="status" aria-live="polite"></div>
-        <div id="ko-ors-panel" class="ko-ors-panel"></div>
+        <!-- Parlatma & Yıldız Işıltısı Örsü -->
+        <div id="ko-ors" class="ko-ors"></div>
 
         <div class="ko-liste-baslik">
-          <span id="ko-liste-baslik-yazi">🪄 Aksesuar Seçenekleri</span>
-          <span id="ko-liste-sayac">1/5</span>
+          <span id="ko-liste-baslik-yazi">👕 Üst Seçenekleri</span>
+          <span style="font-size:0.74rem;color:#64748B;">10 Tam Set • 60 Parça</span>
         </div>
+        <div id="kostum-mesaj" class="kostum-mesaj"></div>
         <div id="kostum-izgara" class="kostum-izgara"></div>
       </div>
     `;
 
-    div.addEventListener('click', (e) => {
-      if (e.target === div) kapat();
-    });
+    div.addEventListener('click', (e) => { if (e.target === div) kapat(); });
     div.querySelector('#btn-kostum-kapat').addEventListener('click', () => {
       if (global.CocukSes) global.CocukSes.tikla();
       kapat();
     });
+    div.querySelector('#btn-ko-normale').addEventListener('click', () => normaleDondur());
+    div.querySelector('#btn-ko-tamset').addEventListener('click', () => tamSetGiy(seciliSet));
 
     document.body.appendChild(div);
     modalEl = div;
@@ -405,41 +471,171 @@
 
   function mesajGoster(metin) {
     if (!modalEl) return;
-    const m = modalEl.querySelector('#kostum-mesaj');
-    if (!metin) { m.classList.add('gizli'); return; }
-    m.textContent = metin;
-    m.classList.remove('gizli');
+    const el = modalEl.querySelector('#kostum-mesaj');
+    if (el) el.textContent = metin || '';
   }
 
-  function modalCiz(ziplat) {
+  function normaleDondur() {
+    const veri = okuVeri();
+    veri.giyilen = Object.assign({}, VARSAYILAN_GIYILEN);
+    yazVeri(veri);
+    if (global.CocukSes) global.CocukSes.tikla();
+    mesajGoster('Halp günlük normal kıyafetlerine döndü!');
+    bildir();
+    modalCiz();
+  }
+
+  function yuvayiNormaleAl(yuvaId) {
+    const yuva = YUVALAR.find((y) => y.id === yuvaId);
+    if (!yuva) return;
+    const veri = okuVeri();
+    veri.giyilen[yuvaId] = yuva.klasikId;
+    yazVeri(veri);
+    if (global.CocukSes) global.CocukSes.tikla();
+    mesajGoster(`${yuva.ad} normal haline döndürüldü!`);
+    bildir();
+    modalCiz();
+  }
+
+  function tamSetGiy(setId) {
+    if (!setId || setId === 'tumu') return;
+    const veri = okuVeri();
+    let giyilenAdet = 0;
+    let eksikAdet = 0;
+    YUVALAR.forEach((y) => {
+      const p = PARCALAR.find((x) => x.yuva === y.id && x.setId === setId);
+      if (!p) return;
+      if (veri.aciklar.includes(p.id)) {
+        veri.giyilen[y.id] = p.id;
+        giyilenAdet += 1;
+      } else {
+        eksikAdet += 1;
+      }
+    });
+    if (giyilenAdet === 0) {
+      mesajGoster('Bu setten henüz açık parçan yok; aşağıdan yıldızlarınla açabilirsin!');
+      return;
+    }
+    yazVeri(veri);
+    if (global.CocukSes) global.CocukSes.yerlestir();
+    const setObj = SETLER.find((s) => s.id === setId);
+    mesajGoster(eksikAdet === 0
+      ? `🎉 ${setObj.ikon} ${setObj.ad} Tam Seti (6/6) giyildi!`
+      : `${setObj.ikon} ${setObj.ad} setinden ${giyilenAdet}/6 parça giyildi!`);
+    bildir();
+    modalCiz();
+  }
+
+  function parcaYukselt(itemId) {
+    const veri = okuVeri();
+    const parca = PARCALAR.find((p) => p.id === itemId);
+    if (!parca || !veri.aciklar.includes(itemId)) return;
+
+    const sev = seviyeAl(veri, itemId);
+    const bakiye = global.CocukYildiz ? global.CocukYildiz.bakiye() : 0;
+
+    if (sev.isilti >= 5) {
+      mesajGoster(`${parca.ad} zaten maksimum ★5 Efsane Yıldız Işıltısında!`);
+      return;
+    }
+
+    let maliyet = 0;
+    let yeniSev = null;
+    let isiltiMi = false;
+
+    if (sev.plus < 7) {
+      maliyet = NORMAL_MALIYET[sev.plus + 1];
+      yeniSev = { plus: sev.plus + 1, isilti: 0, reb: 0 };
+    } else {
+      isiltiMi = true;
+      maliyet = ISILTI_MALIYET[sev.isilti + 1];
+      yeniSev = { plus: 7, isilti: sev.isilti + 1, reb: sev.isilti + 1 };
+    }
+
+    if (bakiye < maliyet) {
+      if (global.CocukSes) global.CocukSes.uyari();
+      mesajGoster(`Bu parlatma için ${maliyet - bakiye} ★ daha kazanmalısın!`);
+      return;
+    }
+
+    if (global.CocukYildiz) global.CocukYildiz.harca(maliyet);
+    veri.seviyeler[itemId] = yeniSev;
+    yazVeri(veri);
+
+    if (global.CocukSes) {
+      if (isiltiMi) global.CocukSes.kazandin();
+      else global.CocukSes.yerlestir();
+    }
+    if (isiltiMi && global.CocukKonfeti) global.CocukKonfeti.patlat(70);
+
+    if (isiltiMi) {
+      mesajGoster(`✨ MUHTEŞEM! ${parca.ad} artık ★${yeniSev.isilti} Yıldız Işıltısı ile parlıyor!`);
+    } else if (yeniSev.plus === 7) {
+      mesajGoster(`🌟 ${parca.ad} +7 oldu! Artık ✨ YILDIZ IŞILTISI basıp parlatabilirsin!`);
+    } else {
+      mesajGoster(`✨ ${parca.ad} +${yeniSev.plus} seviyesine parlatıldı!`);
+    }
+
+    bildir();
+    modalCiz();
+  }
+
+  function modalCiz() {
     const el = modalOlustur();
     const veri = okuVeri();
     const bakiye = global.CocukYildiz ? global.CocukYildiz.bakiye() : 0;
+    el.querySelector('#kostum-bakiye').textContent = `★ ${bakiye}`;
 
-    el.querySelector('#kostum-baslik').textContent = `🛡️ Halp'i Giydir (${veri.aciklar.length}/${EKIPMANLAR.length})`;
-    el.querySelector('#kostum-bakiye-sayi').textContent = String(bakiye);
+    // 1. Set filtre şeridi
+    const setSerit = el.querySelector('#ko-set-serit');
+    setSerit.innerHTML = '';
+    SETLER.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ko-set-pill' + (seciliSet === s.id ? ' aktif' : '');
+      btn.dataset.setId = s.id;
+      btn.textContent = `${s.ikon} ${s.ad}`;
+      btn.addEventListener('click', () => {
+        seciliSet = s.id;
+        if (global.CocukSes) global.CocukSes.tikla();
+        modalCiz();
+      });
+      setSerit.appendChild(btn);
+    });
 
-    /* Merkez Halp + Toplam Rebirth Parıltısı */
-    const vitrin = el.querySelector('#kostum-halp-vitrin');
+    // 2. Halp Vitrin & Tam Set / Parlama Etiketleri
     if (global.CocukHalp) {
-      vitrin.innerHTML = global.CocukHalp.tamSvg(ziplat ? 'sevinc' : 'mutlu', veri);
-      const rebInfo = global.CocukHalp.rebirthBilgisi(veri);
+      el.querySelector('#kostum-halp-vitrin').innerHTML = global.CocukHalp.tamSvg('sevinc', veri);
+      const pBilgi = global.CocukHalp.parlamaBilgisi();
       const auraEl = el.querySelector('#ko-aura-etiket');
-      if (rebInfo.maxReb > 0) {
-        auraEl.textContent = `✨ +${rebInfo.maxReb} Reb Parıltı! (${rebInfo.rebParca}/6 Parça)`;
-        auraEl.className = 'ko-aura-etiket parlak';
+      if (pBilgi.maxIsilti > 0) {
+        auraEl.textContent = `✨ ★${pBilgi.maxIsilti} Yıldız Işıltısı! (${pBilgi.isiltiParca}/6 Parça)`;
+      } else if (pBilgi.maxPlus > 0) {
+        auraEl.textContent = `✨ En Yüksek Parlaklık: +${pBilgi.maxPlus}`;
       } else {
-        auraEl.textContent = '✨ +7 olunca Rebirth Parlar!';
-        auraEl.className = 'ko-aura-etiket';
+        auraEl.textContent = 'Kıyafetlerini +7 & ★5 Işıltı ile parlat!';
       }
     }
-    if (ziplat) {
-      vitrin.classList.remove('zipla');
-      void vitrin.offsetWidth;
-      vitrin.classList.add('zipla');
+
+    const tamSet = tamSetKontrol(veri);
+    const tamSetEl = el.querySelector('#ko-tam-set-rozet');
+    if (tamSet) {
+      tamSetEl.textContent = `🏆 6/6 Tam ${tamSet.ad} Seti!`;
+      tamSetEl.classList.remove('gizli');
+    } else {
+      tamSetEl.classList.add('gizli');
     }
 
-    /* Sol ve Sağ 6 Yuva (Knight Online Paperdoll) */
+    const tamSetBtn = el.querySelector('#btn-ko-tamset');
+    if (seciliSet !== 'tumu' && seciliSet !== 'klasik') {
+      const sObj = SETLER.find((s) => s.id === seciliSet);
+      tamSetBtn.textContent = `✨ ${sObj.ikon} ${sObj.ad} Setini Giy`;
+      tamSetBtn.classList.remove('gizli');
+    } else {
+      tamSetBtn.classList.add('gizli');
+    }
+
+    // 3. Sol & Sağ 6 Yuva
     const solEl = el.querySelector('#ko-sol-yuvalar');
     const sagEl = el.querySelector('#ko-sag-yuvalar');
     solEl.innerHTML = '';
@@ -447,231 +643,167 @@
 
     YUVALAR.forEach((y) => {
       const giyilenId = veri.giyilen[y.id];
-      const parca = EKIPMANLAR.find((e) => e.id === giyilenId) || EKIPMANLAR.find((e) => e.yuva === y.id);
-      const sev = seviyeAl(veri, parca.id);
-      const rebSinif = sev.reb > 0 ? ` reb-${sev.reb}` : '';
-      const sevSinif = sev.reb > 0 ? '' : (sev.plus === 7 ? ' yedi' : (sev.plus > 0 ? ' arti' : ''));
+      const parca = PARCALAR.find((p) => p.id === giyilenId) || PARCALAR.find((p) => p.yuva === y.id);
+      const sev = seviyeAl(veri, giyilenId);
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `ko-yuva-btn${seciliYuva === y.id ? ' secili' : ''}${rebSinif}`;
       btn.dataset.yuva = y.id;
-      btn.setAttribute('aria-label', `${y.ad}: ${parca.ad} ${seviyeEtiketi(sev)}`);
+      let parlamaSinif = '';
+      if (sev.isilti > 0) parlamaSinif = ` isilti-${sev.isilti}`;
+      else if (sev.plus > 0) parlamaSinif = ` plus-${sev.plus}`;
+
+      btn.className = 'ko-yuva' + (seciliYuva === y.id ? ' secili' : '') + parlamaSinif;
       btn.innerHTML = `
-        <span class="ko-yuva-ikon" aria-hidden="true">${parca.ikon}</span>
+        <span class="ko-yuva-sev">${seviyeEtiketi(sev)}</span>
+        <span class="ko-yuva-ikon" aria-hidden="true">${parca ? parca.ikon : y.ikon}</span>
         <span class="ko-yuva-ad">${y.ad}</span>
-        <span class="ko-yuva-sev${sevSinif}">${seviyeEtiketi(sev)}</span>
       `;
       btn.addEventListener('click', () => {
         seciliYuva = y.id;
         if (global.CocukSes) global.CocukSes.tikla();
-        mesajGoster('');
-        modalCiz(false);
+        modalCiz();
       });
-      if (y.taraf === 'sol') solEl.appendChild(btn);
-      else sagEl.appendChild(btn);
+      (y.taraf === 'sol' ? solEl : sagEl).appendChild(btn);
     });
 
-    /* Sihirli Yıldız Örsü (Seçili Yuvadaki Giyili Parçayı Yükselt / Rebirth Bas) */
-    const aktifYuvaBilgi = YUVALAR.find((y) => y.id === seciliYuva) || YUVALAR[0];
-    const aktifParcaId = veri.giyilen[seciliYuva];
-    const aktifParca = EKIPMANLAR.find((e) => e.id === aktifParcaId) || EKIPMANLAR.find((e) => e.yuva === seciliYuva);
-    const sev = seviyeAl(veri, aktifParca.id);
-
-    let cubukHtml = '<div class="ko-sev-cubuk">';
-    if (sev.reb === 0) {
-      for (let i = 1; i <= 7; i++) {
-        cubukHtml += `<span class="ko-sev-adim${i <= sev.plus ? ' dolu' : ''}"></span>`;
-      }
-    } else {
-      for (let i = 1; i <= 5; i++) {
-        cubukHtml += `<span class="ko-sev-adim${i <= sev.reb ? ' reb-dolu' : ''}"></span>`;
-      }
-    }
-    cubukHtml += '</div>';
+    // 4. Seçili Yuva Parlatma Örsü
+    const aktifYuvaBilgi = YUVALAR.find((y) => y.id === seciliYuva) || YUVALAR[1];
+    const aktifId = veri.giyilen[seciliYuva];
+    const aktifParca = PARCALAR.find((p) => p.id === aktifId);
+    const sev = seviyeAl(veri, aktifId);
+    const orsEl = el.querySelector('#ko-ors');
 
     let btnMetin = '';
-    let btnSinif = 'ko-ors-btn';
+    let btnSinif = 'ko-yukselt-btn';
     let altBilgi = '';
+    let devreDisi = false;
 
-    if (sev.reb === 0 && sev.plus < 7) {
-      const hedef = sev.plus + 1;
-      const maliyet = NORMAL_MALIYET[hedef];
-      btnMetin = `🔨 Seviye Atlat (+${sev.plus} → +${hedef}) • ★ ${maliyet}`;
-      altBilgi = `+7 olunca ✨ REBIRTH açılır ve parlamaya başlar!`;
-    } else if (sev.reb === 0 && sev.plus === 7) {
-      const maliyet = REBIRTH_MALIYET[1];
-      btnMetin = `✨ REBIRTH BAS! (+7 → +1 Reb Parlama!) • ★ ${maliyet}`;
-      btnSinif = 'ko-ors-btn rebirth-hazir';
-      altBilgi = `Harika! +7 tamamlandı — şimdi +1 Reb basıp parlat!`;
-    } else if (sev.reb > 0 && sev.reb < 5) {
-      const hedefReb = sev.reb + 1;
-      const maliyet = REBIRTH_MALIYET[hedefReb];
-      btnMetin = `🌟 REBIRTH PARLAT! (+${sev.reb} Reb → +${hedefReb} Reb!) • ★ ${maliyet}`;
-      btnSinif = 'ko-ors-btn rebirth-hazir';
-      altBilgi = `Rebirth bastıkça ${aktifParca.ad} ve Halp daha çok parlar!`;
+    if (sev.isilti >= 5) {
+      btnMetin = '🌟 Maksimum ★5 Efsane Işıltı!';
+      btnSinif += ' isilti-mod';
+      altBilgi = 'Bu parça en parlak ★5 Yıldız Işıltısı seviyesinde!';
+      devreDisi = true;
+    } else if (sev.plus < 7) {
+      const m = NORMAL_MALIYET[sev.plus + 1];
+      btnMetin = `🔨 Parlat: +${sev.plus} → +${sev.plus + 1} (★ ${m})`;
+      altBilgi = sev.plus === 6
+        ? 'Bir adım sonra +7 olacak ve ✨ Yıldız Işıltısı açılacak!'
+        : `Bastıkça kıyafetin kendi parlaklığı artar! (+7 sonrası ★1–★5 Yıldız Işıltısı)`;
     } else {
-      btnMetin = `🌈 EFSANE +5 REB MAKSİMUM PARILTI!`;
-      btnSinif = 'ko-ors-btn max-reb';
-      altBilgi = `Bu parça en yüksek Gökkuşağı Rebirth parıltısına ulaştı!`;
+      const m = ISILTI_MALIYET[sev.isilti + 1];
+      btnMetin = `✨ YILDIZ IŞILTISI BAS! → ★${sev.isilti + 1} (★ ${m})`;
+      btnSinif += ' isilti-mod';
+      altBilgi = 'Her Yıldız Işıltısı bastığında kıyafetin daha da güçlü parlar!';
     }
 
-    const orsEl = el.querySelector('#ko-ors-panel');
+    const cikarBtnHtml = aktifId !== aktifYuvaBilgi.klasikId
+      ? `<button type="button" id="btn-ko-cikar" class="ko-cikar-btn">↩️ Normal</button>`
+      : '';
+
     orsEl.innerHTML = `
       <div class="ko-ors-ust">
         <span class="ko-ors-baslik">${aktifParca.ikon} ${aktifParca.ad} (${seviyeEtiketi(sev)})</span>
-        <span class="ko-ors-alt">${aktifYuvaBilgi.ad} Yuvası</span>
+        <span class="ko-ors-alt">Parlaklık: %${parlamaYuzde(sev)}</span>
       </div>
-      ${cubukHtml}
+      <div class="ko-parlama-bar"><div class="ko-parlama-dolgu" style="width:${Math.max(4, parlamaYuzde(sev))}%"></div></div>
       <div class="ko-ors-alt">${altBilgi}</div>
-      <button type="button" id="btn-ko-yukselt" class="${btnSinif}">${btnMetin}</button>
+      <div class="ko-ors-aksiyonlar">
+        <button type="button" id="btn-ko-yukselt" class="${btnSinif}" ${devreDisi ? 'disabled' : ''}>${btnMetin}</button>
+        ${cikarBtnHtml}
+      </div>
     `;
 
-    orsEl.querySelector('#btn-ko-yukselt').addEventListener('click', () => parcaYukselt(aktifParca));
+    const yukseltBtn = orsEl.querySelector('#btn-ko-yukselt');
+    if (yukseltBtn && !devreDisi) {
+      yukseltBtn.addEventListener('click', () => parcaYukselt(aktifId));
+    }
+    const cikarBtn = orsEl.querySelector('#btn-ko-cikar');
+    if (cikarBtn) {
+      cikarBtn.addEventListener('click', () => yuvayiNormaleAl(seciliYuva));
+    }
 
-    /* Seçili Yuvanın 5 Parçası (Sırayla Al & Donat) */
-    const yuvaParcalari = EKIPMANLAR.filter((e) => e.yuva === seciliYuva);
-    const acikSayi = yuvaParcalari.filter((e) => veri.aciklar.includes(e.id)).length;
-    el.querySelector('#ko-liste-baslik-yazi').textContent = `${aktifYuvaBilgi.ikon} ${aktifYuvaBilgi.ad} Seçenekleri`;
-    el.querySelector('#ko-liste-sayac').textContent = `${acikSayi}/${yuvaParcalari.length}`;
+    // 5. Seçili Yuva + Set Filtresi Eşya Listesi
+    const setEtiket = seciliSet === 'tumu' ? '' : ` • ${(SETLER.find((s) => s.id === seciliSet) || {}).ad}`;
+    el.querySelector('#ko-liste-baslik-yazi').textContent = `${aktifYuvaBilgi.ikon} ${aktifYuvaBilgi.ad} Seçenekleri${setEtiket}`;
 
     const izgara = el.querySelector('#kostum-izgara');
     izgara.innerHTML = '';
+
+    const yuvaParcalari = PARCALAR.filter((p) => {
+      if (seciliSet !== 'tumu') return p.setId === seciliSet;
+      return p.yuva === seciliYuva;
+    });
+
     yuvaParcalari.forEach((p) => {
       const acik = veri.aciklar.includes(p.id);
-      const secili = veri.giyilen[seciliYuva] === p.id;
+      const secili = veri.giyilen[p.yuva] === p.id;
       const pSev = seviyeAl(veri, p.id);
-      const sevYazi = (pSev.reb > 0 || pSev.plus > 0) ? ` ${seviyeEtiketi(pSev)}` : '';
+      const yuvaBilgi = YUVALAR.find((y) => y.id === p.yuva);
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'kostum-oge ' + (secili ? 'secili' : (acik ? 'acik' : 'kilitli'));
-      btn.dataset.ekipmanId = p.id;
+      btn.dataset.parcaId = p.id;
+      btn.className = 'kostum-oge' + (secili ? ' secili' : (acik ? ' acik' : ' kilitli'));
+      const sevMetin = (pSev.plus > 0 || pSev.isilti > 0) ? ` ${seviyeEtiketi(pSev)}` : '';
+      const altSatir = seciliSet !== 'tumu' ? yuvaBilgi.ad : `${p.set} Seti`;
       btn.innerHTML = `
         <span class="kostum-oge-ikon" aria-hidden="true">${p.ikon}</span>
-        <span class="kostum-oge-ad">${p.ad}${sevYazi}</span>
+        <span class="kostum-oge-ad">${p.ad}${sevMetin}</span>
+        <span class="kostum-oge-set">${altSatir}</span>
         <span class="kostum-oge-durum">${secili ? '✓ Giydi' : (acik ? 'Giydir' : `★ ${p.fiyat}`)}</span>
       `;
-      btn.addEventListener('click', () => parcaSecVeyaAl(p));
+      btn.addEventListener('click', () => {
+        seciliYuva = p.yuva;
+        parcaTikla(p);
+      });
       izgara.appendChild(btn);
     });
   }
 
-  function parcaSecVeyaAl(p) {
+  function parcaTikla(p) {
     const veri = okuVeri();
     if (veri.aciklar.includes(p.id)) {
+      if (veri.giyilen[p.yuva] === p.id && p.setId !== 'klasik') {
+        yuvayiNormaleAl(p.yuva);
+        return;
+      }
       veri.giyilen[p.yuva] = p.id;
       yazVeri(veri);
-      mesajGoster(`${p.ikon} ${p.ad} giydirildi! Şimdi üstten seviye atlatıp parlatabilirsin!`);
       if (global.CocukSes) global.CocukSes.tikla();
-      modalCiz(true);
+      mesajGoster(`${p.ad} giyildi! Şimdi Parlat tuşuyla kıyafeti parlatabilirsin!`);
       bildir();
+      modalCiz();
       return;
     }
 
     const bakiye = global.CocukYildiz ? global.CocukYildiz.bakiye() : 0;
     if (bakiye < p.fiyat) {
-      const eksik = p.fiyat - bakiye;
-      mesajGoster(`${p.ad} için ${eksik} yıldız daha gerekli! Oyun oynayıp yıldız toplayalım!`);
-      if (global.CocukSes) {
-        global.CocukSes.nazikUyari();
-        global.CocukSes.halpKonus('kart_yetersiz');
-      }
+      if (global.CocukSes) global.CocukSes.uyari();
+      mesajGoster(`${p.ad} için ${p.fiyat - bakiye} ★ daha kazanmalısın!`);
       return;
     }
 
-    if (global.CocukYildiz && global.CocukYildiz.harca(p.fiyat)) {
-      veri.aciklar.push(p.id);
-      veri.giyilen[p.yuva] = p.id;
-      yazVeri(veri);
-      mesajGoster(`🎉 Yaşasın! ${p.ikon} ${p.ad} alındı ve Halp hemen giydi!`);
-      if (global.CocukSes) {
-        global.CocukSes.odulAc();
-        setTimeout(() => global.CocukSes.halpKonus(Math.random() < 0.5 ? 'harika_1' : 'harika_2'), 340);
-      }
-      if (global.CocukKonfeti) global.CocukKonfeti.patlat(70);
-      modalCiz(true);
-      bildir();
+    if (global.CocukYildiz) global.CocukYildiz.harca(p.fiyat);
+    veri.aciklar.push(p.id);
+    veri.giyilen[p.yuva] = p.id;
+    yazVeri(veri);
+
+    if (global.CocukKonfeti) global.CocukKonfeti.patlat(65);
+    if (global.CocukSes) {
+      global.CocukSes.kazandin();
+      global.CocukSes.halpKonus('harika_1');
     }
-  }
-
-  function parcaYukselt(p) {
-    const veri = okuVeri();
-    const sev = seviyeAl(veri, p.id);
-
-    if (sev.reb >= 5) {
-      mesajGoster(`🌈 ${p.ad} zaten Efsane +5 Reb maksimum parıltıda!`);
-      if (global.CocukSes) global.CocukSes.yerlestir();
-      return;
-    }
-
-    let maliyet = 0;
-    let rebirthMi = false;
-    let yeniPlus = sev.plus;
-    let yeniReb = sev.reb;
-
-    if (sev.reb === 0 && sev.plus < 7) {
-      yeniPlus = sev.plus + 1;
-      maliyet = NORMAL_MALIYET[yeniPlus];
-    } else if (sev.reb === 0 && sev.plus === 7) {
-      rebirthMi = true;
-      yeniReb = 1;
-      maliyet = REBIRTH_MALIYET[1];
-    } else {
-      rebirthMi = true;
-      yeniReb = sev.reb + 1;
-      maliyet = REBIRTH_MALIYET[yeniReb];
-    }
-
-    const bakiye = global.CocukYildiz ? global.CocukYildiz.bakiye() : 0;
-    if (bakiye < maliyet) {
-      const eksik = maliyet - bakiye;
-      mesajGoster(`Yükseltmek için ${eksik} yıldız daha lazım! Oyun oynayıp yıldız kazanalım!`);
-      if (global.CocukSes) {
-        global.CocukSes.nazikUyari();
-        global.CocukSes.halpKonus('kart_yetersiz');
-      }
-      return;
-    }
-
-    if (global.CocukYildiz && global.CocukYildiz.harca(maliyet)) {
-      if (!veri.seviyeler) veri.seviyeler = {};
-      veri.seviyeler[p.id] = { plus: yeniPlus, reb: yeniReb };
-      yazVeri(veri);
-
-      if (rebirthMi) {
-        mesajGoster(`✨ VAY CANINA! ${p.ikon} ${p.ad} artık +${yeniReb} REB oldu ve ışıl ışıl parlıyor!`);
-        if (global.CocukSes) {
-          global.CocukSes.rebirthParlat();
-          setTimeout(() => global.CocukSes.halpKonus(Math.random() < 0.5 ? 'harika_1' : 'harika_2'), 480);
-        }
-        if (global.CocukKonfeti) global.CocukKonfeti.patlat(110);
-      } else {
-        const ek = yeniPlus === 7 ? ' Artık ✨ REBIRTH basabilirsin!' : '';
-        mesajGoster(`🔨 Süper! ${p.ikon} ${p.ad} +${yeniPlus} seviyesine yükseldi!${ek}`);
-        if (global.CocukSes) global.CocukSes.orsYukselt();
-        if (global.CocukKonfeti) global.CocukKonfeti.patlat(45);
-      }
-
-      modalCiz(true);
-      bildir();
-    }
-  }
-
-  function sayaclariGuncelle() {
-    const veri = okuVeri();
-    const reb = global.CocukHalp ? global.CocukHalp.rebirthBilgisi(veri).maxReb : 0;
-    const metin = reb > 0 ? `${veri.aciklar.length}/${EKIPMANLAR.length} • +${reb}R✨` : `${veri.aciklar.length}/${EKIPMANLAR.length}`;
-    document.querySelectorAll('[data-kostum-sayac]').forEach((el) => {
-      el.textContent = metin;
-    });
+    mesajGoster(`🎉 ${p.ad} açıldı ve giyildi! Artık +7 & ★5 Işıltı basabilirsin!`);
+    bildir();
+    modalCiz();
   }
 
   function ac() {
-    const el = modalOlustur();
+    modalOlustur();
     mesajGoster('');
-    modalCiz(false);
-    el.classList.remove('gizli');
+    modalCiz();
+    modalEl.classList.remove('gizli');
   }
 
   function kapat() {
@@ -679,7 +811,6 @@
   }
 
   function bagla() {
-    sayaclariGuncelle();
     document.querySelectorAll('[data-kostum-btn]').forEach((btn) => {
       if (btn.dataset.kostumBagli) return;
       btn.dataset.kostumBagli = '1';
@@ -688,30 +819,23 @@
         ac();
       });
     });
+    sayaclariGuncelle();
   }
 
   global.CocukKostum = {
     YUVALAR,
-    EKIPMANLAR,
-    KOSTUMLER: EKIPMANLAR,
-    aktifId() {
-      return global.CocukHalp ? global.CocukHalp.aktifKostum() : 'klasik';
-    },
-    durum() {
-      return okuVeri();
-    },
+    SETLER,
+    PARCALAR,
+    KOSTUMLER: PARCALAR,
+    aktif: () => (global.CocukHalp ? global.CocukHalp.aktifKostum() : 'klasik'),
+    durum: okuVeri,
+    normaleDondur,
+    tamSetGiy,
+    dinle(fn) { if (typeof fn === 'function') dinleyiciler.push(fn); },
     ac,
     kapat,
-    bagla,
-    dinle(fn) {
-      if (typeof fn === 'function') dinleyiciler.push(fn);
-    }
+    bagla
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bagla);
-  } else {
-    bagla();
-  }
+  document.addEventListener('DOMContentLoaded', bagla);
 })(window);
-
