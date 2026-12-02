@@ -184,6 +184,28 @@
         { ikon: '🦴', baslik: 'Fosil kemiklerini bul', metin: 'Gömülü tüm kemikleri ortaya çıkarınca dinozor fosili tamamlanır!' },
         { ikon: '🖌️🦕', baslik: 'Takılırsan Halp yardım eder', metin: 'Halp Fırça İpucu tuşuna basıp bir kemiği anında ortaya çıkarabilirsin!' }
       ]
+    },
+    harita: {
+      baslik: 'Harita Kaşifi Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'basla',
+      temaRenk: '#0D9488',
+      adimlar: [
+        { ikon: '🗺️', baslik: 'Haritadaki işarete bak', metin: 'Türkiye şehirleri, dünya kıtaları veya bayrak simgesine dikkatlice bak!' },
+        { ikon: '👆', baslik: 'Doğru yeri seç', metin: '4 seçenekten doğru şehir, kıta ya da ülkeye dokun!' },
+        { ikon: '💡⭐', baslik: 'Yeni bilgiler ve yıldızlar', metin: 'Takılırsan Halp İpucu’na bas; her bölümde yepyeni coğrafya bilgileri öğren!' }
+      ]
+    },
+    trafik: {
+      baslik: 'Trafik & Güvenli Şehir Nasıl Oynanır?',
+      alt: 'Halp sana kısaca anlatıyor:',
+      klip: 'basla',
+      temaRenk: '#16A34A',
+      adimlar: [
+        { ikon: '🟢', baslik: 'Yeşil pedalla ilerle', metin: 'Yol açıkken ve ışık yeşilken büyük 🟢 GİT pedalına basarak sür!' },
+        { ikon: '🔴', baslik: 'Kırmızıda ve yayada DUR', metin: 'Kırmızı ışıkta ya da yaya geçidinde arkadaşımız geçerken 🔴 DUR pedalına bas!' },
+        { ikon: '🏁⭐', baslik: 'Bitiş bayrağına güvenle ulaş', metin: 'Tüm kurallara uyup hedefe ulaşınca 3 yıldız ve trafik kuralı kazanırsın!' }
+      ]
     }
   };
 

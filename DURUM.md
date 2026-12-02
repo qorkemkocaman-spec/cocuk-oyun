@@ -1,7 +1,7 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-02
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v47` son kontrol & sıfır hata turu **0 hata** ile tamamlandı: iki yönlü bulut eşitlemede sayfa yenilemeden anlık canlı arayüz yenileme (`ortak/yildiz.js`, `ortak/kostum.js`, `ortak/oduller.js`, `ortak/hesap.js`), sayfadan çıkarken/sıralama açarken `keepalive` garantili bulut kaydı, 13 oyun sayfasında `0/36` statik rozet senkronu, 32 JS + 15 HTML + 308 MP3 + canlı Supabase doğrulaması tamamlandı (`sw.js`: `halp-v47`, `ortak/ses.js`: `?v=19`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **18 oyun** + tüm Faz 1–4 özellikleri (`v48`→`v51`) **0 hata** ile tamamlandı: **7 Günlük Hazine Takvimi** (`ortak/takvim.js`), **6 Evcil Dost / Yoldaş (Pet)** (`ortak/yoldas.js` + Macera Canvas), **6/6 Tam Set Özel Hareketli Efektleri** (`ortak/halp.js`), **Sıralamada Canlı Halp Mini Avatarı + Haftalık Şampiyonlar** (`ortak/hesap.js`, `supabase_kurulum.sql`), **20 Kupalı Başarım Odası** (`ortak/basarim.js`), **Matematik Kilitli Ebeveyn Köşesi & Göz Dinlendirme Molası** (`ortak/ebeveyn.js`), ve 4 yeni oyun (**15. 2 Kişilik Yarış**, **16. 60 Bölümlü Dinozor Kazı**, **17. 60 Bölümlü Türkiye & Dünya Haritası**, **18. 60 Bölümlü Trafik & Güvenli Şehir**) yayında (`sw.js`: `halp-v51`).
 
 ---
 

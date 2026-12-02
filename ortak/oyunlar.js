@@ -679,6 +679,58 @@
           <text x="176" y="130" font-size="26">⛏️</text>
         </svg>
       `
+    },
+    {
+      id: 'harita',
+      ad: 'Türkiye & Dünya Haritası',
+      aciklama: '60 bölümlü coğrafya keşfi! Türkiye şehirleri, kıtalar, hayvanlar ve dünya bayraklarını tanı!',
+      yol: './oyunlar/harita/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 2,
+      zorlukEtiketi: '60 Bölüm • 🇹🇷 🌍 🚩',
+      temaRengi: '#0D9488',
+      temaZemin: '#CCFBF1',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Türkiye ve Dünya Haritası önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#CCFBF1"/>
+          <rect x="14" y="16" width="212" height="136" rx="20" fill="#BAE6FD" stroke="#0D9488" stroke-width="3.2"/>
+          <path d="M36 62L82 48L142 46L198 58L208 94L188 122L126 126L54 114L32 88Z" fill="#FDE68A" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="84" cy="64" r="6" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="122" cy="82" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="154" cy="96" r="6" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="58" y="48" font-size="22">🇹🇷</text>
+          <text x="172" y="48" font-size="22">🌍</text>
+          <text x="176" y="134" font-size="22">🎈</text>
+        </svg>
+      `
+    },
+    {
+      id: 'trafik',
+      ad: 'Trafik & Güvenli Şehir',
+      aciklama: '60 bölümlü sürüş macerası! Kırmızı ışıkta DUR, yeşil ışıkta GİT ve yaya geçidinde yol ver!',
+      yol: './oyunlar/trafik/index.html',
+      yas: '4–8 Yaş',
+      zorlukSeviyesi: 1,
+      zorlukEtiketi: '60 Bölüm • 🚦 🚸 🚗',
+      temaRengi: '#16A34A',
+      temaZemin: '#DCFCE7',
+      onizlemeSvg: `
+        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Trafik ve Güvenli Şehir önizlemesi">
+          <rect x="0" y="0" width="240" height="168" rx="22" fill="#BAE6FD"/>
+          <rect x="0" y="96" width="240" height="72" rx="16" fill="#334155"/>
+          <rect x="20" y="128" width="34" height="6" rx="3" fill="#FACC15"/>
+          <rect x="76" y="128" width="34" height="6" rx="3" fill="#FACC15"/>
+          <rect x="132" y="128" width="34" height="6" rx="3" fill="#FACC15"/>
+          <rect x="184" y="22" width="34" height="68" rx="10" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.4"/>
+          <circle cx="201" cy="39" r="8" fill="#EF4444"/>
+          <circle cx="201" cy="56" r="8" fill="#FACC15"/>
+          <circle cx="201" cy="73" r="8" fill="#22C55E"/>
+          <rect x="44" y="96" width="84" height="30" rx="11" fill="#EF4444" stroke="#991B1B" stroke-width="2.6"/>
+          <rect x="64" y="78" width="44" height="22" rx="9" fill="#FCA5A5" stroke="#991B1B" stroke-width="2.4"/>
+          <circle cx="64" cy="128" r="11" fill="#0F172A"/><circle cx="108" cy="128" r="11" fill="#0F172A"/>
+          <circle cx="64" cy="128" r="4" fill="#E2E8F0"/><circle cx="108" cy="128" r="4" fill="#E2E8F0"/>
+        </svg>
+      `
     }
   ];
 })(window);
