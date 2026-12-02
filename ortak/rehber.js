@@ -373,7 +373,12 @@
     rehberKilitGuncelle();
   }
 
+  function acikMi() {
+    return Boolean(katmanEl && !katmanEl.classList.contains('gizli'));
+  }
+
   function kapat() {
+    const acikti = acikMi();
     if (otomatikTimer) {
       clearTimeout(otomatikTimer);
       otomatikTimer = null;
@@ -383,6 +388,11 @@
     }
     if (global.CocukSes) {
       global.CocukSes.sustur();
+    }
+    if (acikti) {
+      try {
+        document.dispatchEvent(new CustomEvent('halp:rehber-kapandi', { detail: { oyunId: aktifOyunId } }));
+      } catch (_) {}
     }
   }
 
@@ -456,6 +466,7 @@
     baslat,
     ac,
     kapat,
+    acikMi,
     ekle(oyunId, tanim) {
       if (oyunId && tanim) {
         REHBERLER[oyunId] = tanim;

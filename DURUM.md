@@ -1,11 +1,16 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-02
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **18 oyun** + tüm Faz 1–4 özellikleri, **v52 (+57 Halp sesi)** ve **v53 eğitici dinleme kilidi** (`sw.js`: `halp-v53`) yayında: Halp anlatımını ve bilgileri bitirene kadar rehber/zafer/bilgi geçiş butonları kilitli kalır, ses bitince (veya ses kapalıysa) anında açılır.
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **18 oyun** + **v54 okuma-yazma bilmeyen çocuklar için tam sesli erişilebilirlik, gerçek Türkiye/Dünya haritası ve 10 gerçek vektör bayrak** güncellemesi (`sw.js`: `halp-v54`) yayında.
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **Gerçek Türkiye & Dünya Haritası + 10 Gerçek SVG Bayrak + Okuma Bilmeyenler İçin Tam Sesli Oyunlar (`v54`):**
+  - **Gerçek Türkiye & Dünya Haritası Silüeti (`oyunlar/harita/game.js`):** Trakya, Marmara, Anadolu kıyı girinti-çıkıntıları, Tuz Gölü, Van Gölü, Kıbrıs ve deniz etiketleriyle gerçek Türkiye haritası silüeti + gerçek Dünya kıtaları haritası çizildi; tüm şehir/kıta işaretleri gerçek coğrafi konumlarına yerleştirildi.
+  - **10 Gerçek Çevrimdışı SVG Ülke Bayrağı (`oyunlar/harita/game.js`, `style.css`):** Emoji yerine tüm cihazlarda (Windows/Android/iOS) keskin görünen gerçek vektör bayraklar (Türkiye, Azerbaycan, Japonya, İtalya, Mısır, Fransa, Brezilya, Birleşik Krallık, Güney Kore, Almanya) soru ve zafer ekranına eklendi.
+  - **+72 Yeni Gerçek Halp Ses Kaydı (`sesler/halp/hsoru_*.mp3`, `had_*.mp3`, `ik_*.mp3`):** Harita Kaşifi'nin 27 sorusunun ve 27 şıkkının tamamı + 2 Kişilik Yarış'ın renk, hayvan ve refleks anonslarının tamamı Halp'in kendi sesiyle kaydedildi.
+  - **Evrensel Okuma-Yazma Bilmeyen Çocuk Desteği (`ortak/ses.js`, `ortak/rehber.js`, `oyunlar/ikikisilik/`):** Harita, 2 Kişilik Yarış, Doğa, Saat, Atölye ve Matematik oyunlarında her soru otomatik okunur (rehber açıksa kapanınca 1. soru hemen okunur), her sorunun yanında `🔊` tekrar dinleme düğmesi ve metinli seçeneklerde (Harita, Doğa, Saat) şıkları tıklamadan dinlemek için köşe `🔊` düğmeleri bulunur.
 - [x] **Eğitici "Dinlemeden Geçme" Kilidi (`ortak/ses.js`, `ortak/rehber.js`, `ortak/bilgi.js`, `ortak/ortak.css` — `v53`):**
   - **Oyun Rehberi ("Nasıl Oynanır?"):** Halp nasıl oynandığını anlatırken `▶ Anladım, Başlayalım!` butonu ve arka plan kapatması kilitlenir (`🎧 Halp anlatıyor...`), anlatım bitince anında aktif olur.
   - **Tüm 18 Oyunun Zafer Ekranı (`#zafer-katman`):** Halp yıldız kutlamasını ve yeni bilgiyi anlatmayı bitirene kadar `Sonraki / Tekrar / Harita` butonları kilitli kalır; bitince `✅ Dinledin! Şimdi devam edebilirsin!` bildirimiyle açılır.

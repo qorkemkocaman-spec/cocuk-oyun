@@ -1277,3 +1277,65 @@ button.ses-kilitli:disabled {
   50% { transform: scale(1.22); }
 }
 
+/* Okuma-Yazma Bilmeyen Çocuklar İçin Soru & Seçenek 🔊 Dinle Düğmeleri */
+.soru-ses-satir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+.soru-dinle-mini {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2.5px solid #2563EB;
+  background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+  box-shadow: 0 3px 0 #93C5FD;
+  color: #1D4ED8;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.soru-dinle-mini:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #93C5FD;
+}
+
+.secenek-sesli-kart {
+  position: relative;
+}
+
+.secenek-ses-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #3B82F6;
+  background: #EFF6FF;
+  box-shadow: 0 2px 0 #93C5FD;
+  color: #1D4ED8;
+  font-size: 0.92rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.secenek-ses-btn:active {
+  transform: scale(0.92);
+}
+
+

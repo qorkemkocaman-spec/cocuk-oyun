@@ -87,10 +87,20 @@
 }
 .hakem-orta { flex: 1; text-align: center; min-width: 0; }
 .tur-etiket { display: block; font-size: 0.76rem; font-weight: 800; color: #FDE047; }
+.hedef-satir {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%;
+}
 .hedef-gosterge {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-size: 1.18rem; font-weight: 900; color: #FFFFFF;
+  font-size: 1.12rem; font-weight: 900; color: #FFFFFF;
 }
+.hakem-oku-btn {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid #FDE047; background: rgba(250, 204, 21, 0.22);
+  color: #FEF08A; font-size: 0.95rem; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.hakem-oku-btn:active { transform: scale(0.92); }
 .hedef-renk-kutu { display: inline-block; width: 28px; height: 28px; border-radius: 9px; border: 2.5px solid #FFFFFF; }
 .hakem-mini-btn {
   width: 44px; height: 44px; border-radius: 14px; border: 2px solid rgba(255,255,255,0.35);

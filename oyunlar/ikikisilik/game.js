@@ -187,10 +187,50 @@
     doldur(dom.seceneklerO2, 2);
   }
 
+  let sonHedefSes = { metin: '', klip: '' };
+  let refleksBekliyorRehber = false;
+
+  function rehberAcikMi() {
+    const r = document.getElementById('halp-rehber-katman');
+    return Boolean(r && !r.classList.contains('gizli'));
+  }
+
+  function hedefiSeslendir(metin, klip, hemen) {
+    sonHedefSes = { metin: metin || '', klip: klip || '' };
+    if (window.CocukSes && typeof window.CocukSes.soruOku === 'function') {
+      window.CocukSes.soruOku(metin, klip, Boolean(hemen));
+    } else if (window.CocukSes) {
+      if (klip) window.CocukSes.halpKonus(klip, metin);
+      else if (metin) window.CocukSes.metinOku(metin);
+    }
+  }
+
+  function refleksSayaciniBaslat() {
+    if (refleksTimer) clearTimeout(refleksTimer);
+    const bekleMs = 1400 + Math.floor(Math.random() * 1400);
+    refleksTimer = setTimeout(() => {
+      if (dom.ekranArena.classList.contains('gizli') || turKilitli) return;
+      refleksHazir = true;
+      dom.hedefGosterge.textContent = '⭐ ŞİMDİ BAS!';
+      [dom.seceneklerO1, dom.seceneklerO2].forEach((k) => {
+        const b = k.querySelector('.yarisma-btn');
+        if (b) {
+          b.className = 'yarisma-btn refleks-hazir';
+          b.textContent = '⭐ BAS!';
+        }
+      });
+      if (window.CocukSes) {
+        window.CocukSes.tikla();
+        window.CocukSes.halpKonus('ik_yildiz_bas', 'Şimdi bas!');
+      }
+    }, bekleMs);
+  }
+
   function sonrakiTur() {
     timerTemizle();
     turKilitli = false;
     refleksHazir = false;
+    refleksBekliyorRehber = false;
     mevcutTur += 1;
     dom.turEtiket.textContent = `Tur ${mevcutTur} / ${toplamTur}`;
 
@@ -199,11 +239,13 @@
       const hedef = sec[Math.floor(Math.random() * sec.length)];
       dom.hedefGosterge.innerHTML = `<span class="hedef-renk-kutu" style="background:${hedef.hex}"></span><span>${hedef.ad} Rengi Bul!</span>`;
       secenekleriDoldur(sec, hedef.id, 'renk');
+      hedefiSeslendir(`${hedef.ad} rengi bul!`, `ik_renk_${hedef.id}`, false);
     } else if (seciliMod === 'hayvan') {
       const sec = karistir(HAYVANLAR).slice(0, 4);
       const hedef = sec[Math.floor(Math.random() * sec.length)];
       dom.hedefGosterge.textContent = `${hedef.ikon} ${hedef.ad} Nerede?`;
       secenekleriDoldur(sec, hedef.id, 'hayvan');
+      hedefiSeslendir(`${hedef.ad} nerede? Bul bakalım!`, `ik_hayvan_${hedef.id}`, false);
     } else if (seciliMod === 'toplama') {
       const a = 1 + Math.floor(Math.random() * 8);
       const b = 1 + Math.floor(Math.random() * 7);
@@ -216,22 +258,16 @@
       const sec = Array.from(havuz).map((n) => ({ id: n, etiket: n }));
       dom.hedefGosterge.textContent = `🔢 ${a} + ${b} = ?`;
       secenekleriDoldur(sec, c, 'toplama');
+      hedefiSeslendir(`${a} artı ${b} kaç eder?`, '', false);
     } else {
       dom.hedefGosterge.textContent = '⏳ Bekle... Yıldız Çıkınca Bas!';
       secenekleriDoldur([], 'yildiz', 'yildiz');
-      const bekleMs = 1100 + Math.floor(Math.random() * 1400);
-      refleksTimer = setTimeout(() => {
-        refleksHazir = true;
-        dom.hedefGosterge.textContent = '⭐ ŞİMDİ BAS!';
-        [dom.seceneklerO1, dom.seceneklerO2].forEach((k) => {
-          const b = k.querySelector('.yarisma-btn');
-          if (b) {
-            b.className = 'yarisma-btn refleks-hazir';
-            b.textContent = '⭐ BAS!';
-          }
-        });
-        if (window.CocukSes) window.CocukSes.tikla();
-      }, bekleMs);
+      hedefiSeslendir('Bekle, yıldız çıkınca hemen bas!', 'ik_yildiz_bekle', false);
+      if (rehberAcikMi()) {
+        refleksBekliyorRehber = true;
+      } else {
+        refleksSayaciniBaslat();
+      }
     }
   }
 
@@ -251,12 +287,16 @@
     dom.zaferKatman.classList.add('gizli');
     dom.ekranKurulum.classList.add('gizli');
     dom.ekranArena.classList.remove('gizli');
-    if (window.CocukSes) window.CocukSes.halpKonus('basla');
-    sonrakiTur();
+    /* Rehberin otomatik açılmasına (120ms) fırsat tanı: ilk açılışta rehber kapanınca 1. tur okunur */
+    setTimeout(() => {
+      if (!dom.ekranArena.classList.contains('gizli')) sonrakiTur();
+    }, 180);
   }
 
   function kurulumaDon() {
     timerTemizle();
+    refleksBekliyorRehber = false;
+    if (window.CocukSes) window.CocukSes.sustur();
     dom.zaferKatman.classList.add('gizli');
     dom.ekranArena.classList.add('gizli');
     dom.ekranKurulum.classList.remove('gizli');
@@ -287,6 +327,20 @@
 
     dom.btnBaslat.addEventListener('click', yarisiBaslat);
     dom.btnArenaGeri.addEventListener('click', kurulumaDon);
+    const btnOku = document.getElementById('btn-arena-oku');
+    if (btnOku) {
+      btnOku.addEventListener('click', () => {
+        if (sonHedefSes.metin || sonHedefSes.klip) {
+          hedefiSeslendir(sonHedefSes.metin, sonHedefSes.klip, true);
+        }
+      });
+    }
+    document.addEventListener('halp:rehber-kapandi', () => {
+      if (refleksBekliyorRehber && !dom.ekranArena.classList.contains('gizli')) {
+        refleksBekliyorRehber = false;
+        refleksSayaciniBaslat();
+      }
+    });
     dom.btnArenaSes.addEventListener('click', () => {
       if (window.CocukSes) window.CocukSes.degistir();
       dom.btnArenaSes.textContent = (window.CocukSes && !window.CocukSes.acikMi()) ? '🔇' : '🔊';

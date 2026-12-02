@@ -604,4 +604,192 @@
   }
 
   document.addEventListener('DOMContentLoaded', zaferKilidiKur);
+
+  /* ==========================================================================
+     Evrensel Okuma-Yazma Bilmeyen Çocuklar İçin Soru & Seçenek Seslendirici
+     - #soru-baslik yanına 🔊 Dinle butonu ekler
+     - do\u011fa / saat / atölye / matematik / harita oyunlarında soruyu otomatik okur
+     - Rehber açıkken bekleme yapar, rehber kapanınca 1. soruyu anında okur
+     - Seçeneklerdeki metinler için köşeye 🔊 dinle düğmesi ekler
+     ========================================================================== */
+  function metinOkumayaHazirla(metin) {
+    if (!metin) return '';
+    let t = String(metin);
+    /* Dijital saatleri doğal Türkçeye çevir: 03:00 -> saat 3, 03:30 -> 3 buçuk */
+    t = t.replace(/\b0?(\d{1,2}):00\b/g, '$1');
+    t = t.replace(/\b0?(\d{1,2}):30\b/g, '$1 buçuk');
+    t = t.replace(/\b0?(\d{1,2}):15\b/g, '$1 çeyrek geçe');
+    t = t.replace(/\b0?(\d{1,2}):45\b/g, '$1 kırk beş');
+    /* Matematik işaretlerini doğal Türkçeye çevir */
+    t = t.replace(/\s*\+\s*/g, ' artı ');
+    t = t.replace(/\s*[-−]\s*/g, ' eksi ');
+    t = t.replace(/\s*=\s*\?/g, ' kaç eder?');
+    t = t.replace(/\s*=\s*/g, ' eşittir ');
+    /* Emojileri ve süs karakterlerini temizle */
+    t = t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, ' ');
+    t = t.replace(/\s+/g, ' ').trim();
+    return t;
+  }
+
+  let bekleyenSoru = null;
+  let sonSoru = null;
+  let soruTimer = null;
+
+  function rehberVeyaZaferAcikMi() {
+    const r = document.getElementById('halp-rehber-katman');
+    if (r && !r.classList.contains('gizli')) return true;
+    const z = document.getElementById('zafer-katman');
+    if (z && !z.classList.contains('gizli')) return true;
+    return false;
+  }
+
+  function soruSesiniCal(metin, klipId) {
+    if (!enabled) return;
+    const temiz = metinOkumayaHazirla(metin);
+    if (!klipId && !temiz) return;
+    if (klipId) CocukSes.halpKonus(klipId, temiz);
+    else CocukSes.metinOku(temiz);
+  }
+
+  CocukSes.soruOku = function (metin, klipId, hemen) {
+    if (soruTimer) { clearTimeout(soruTimer); soruTimer = null; }
+    if (!hemen) sonSoru = { metin, klipId };
+    if (!enabled) return;
+    if (hemen) {
+      bekleyenSoru = null;
+      soruSesiniCal(metin, klipId);
+      return;
+    }
+    /* Rehberin ilk girişte 120ms içinde otomatik açılmasına fırsat tanı */
+    soruTimer = setTimeout(() => {
+      soruTimer = null;
+      if (rehberVeyaZaferAcikMi()) {
+        const z = document.getElementById('zafer-katman');
+        if (!z || z.classList.contains('gizli')) {
+          bekleyenSoru = { metin, klipId };
+        }
+        return;
+      }
+      bekleyenSoru = null;
+      soruSesiniCal(metin, klipId);
+    }, 200);
+  };
+
+  document.addEventListener('halp:rehber-kapandi', () => {
+    const hedef = bekleyenSoru || sonSoru;
+    bekleyenSoru = null;
+    if (!hedef) return;
+    const eo = document.getElementById('ekran-oyun') || document.getElementById('ekran-arena');
+    if (eo && eo.classList.contains('gizli')) return;
+    if (soruTimer) clearTimeout(soruTimer);
+    soruTimer = setTimeout(() => {
+      soruTimer = null;
+      if (!rehberVeyaZaferAcikMi()) soruSesiniCal(hedef.metin, hedef.klipId);
+    }, 180);
+  });
+
+  function soruOkuyucuKur() {
+    let oyunId = (document.body && document.body.dataset && document.body.dataset.oyunId) || '';
+    if (!oyunId) {
+      try {
+        const m = window.location.pathname.match(/\/oyunlar\/([^/]+)\//);
+        if (m && m[1]) oyunId = m[1];
+      } catch (_) {}
+    }
+    const soruEl = document.getElementById('soru-baslik');
+    if (!soruEl) return;
+
+    /* 1. #soru-baslik yanına her zaman 🔊 Soruyu Dinle butonu yerleştir */
+    if (!document.getElementById('btn-soru-dinle') && soruEl.parentNode) {
+      const satir = document.createElement('div');
+      satir.className = 'soru-ses-satir';
+      soruEl.parentNode.insertBefore(satir, soruEl);
+      satir.appendChild(soruEl);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btn-soru-dinle';
+      btn.className = 'soru-dinle-mini';
+      btn.setAttribute('aria-label', 'Soruyu sesli dinle');
+      btn.title = 'Soruyu sesli dinle';
+      btn.textContent = '🔊';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const klip = soruEl.dataset.sesKlip || '';
+        const metin = soruEl.dataset.sesMetin || soruEl.textContent || '';
+        CocukSes.soruOku(metin, klip, true);
+      });
+      satir.appendChild(btn);
+    }
+
+    /* 2. doga / saat / atolye / matematik oyunlarında yeni soru gelince otomatik sesli oku */
+    const otoOkuyanlar = ['doga', 'saat', 'atolye', 'matematik'];
+    if (otoOkuyanlar.includes(oyunId)) {
+      let sonOkunan = '';
+      const planlaOku = () => {
+        const ekranOyun = document.getElementById('ekran-oyun');
+        if (ekranOyun && ekranOyun.classList.contains('gizli')) return;
+        const metin = (soruEl.dataset.sesMetin || soruEl.textContent || '').trim();
+        if (!metin || metin === 'Soru yükleniyor...' || metin === sonOkunan) return;
+        sonOkunan = metin;
+        const klip = soruEl.dataset.sesKlip || '';
+        if (soruTimer) clearTimeout(soruTimer);
+        soruTimer = setTimeout(() => {
+          soruTimer = null;
+          CocukSes.soruOku(metin, klip, false);
+        }, 280);
+      };
+      const obs = new MutationObserver(planlaOku);
+      obs.observe(soruEl, { childList: true, characterData: true, subtree: true });
+      /* Oyun ekranı görünür olunca ilk soruyu kaçırma */
+      const ekranOyun = document.getElementById('ekran-oyun');
+      if (ekranOyun) {
+        new MutationObserver(() => {
+          if (ekranOyun.classList.contains('gizli')) {
+            sonOkunan = '';
+            bekleyenSoru = null;
+          } else {
+            planlaOku();
+          }
+        }).observe(ekranOyun, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+
+    /* 3. doga ve saat oyunlarında metinli seçenek kartlarına 🔊 köşe butonu ekle */
+    if (oyunId === 'doga' || oyunId === 'saat') {
+      const izgara = document.getElementById('secenek-izgara');
+      if (izgara) {
+        const butonlariZenginlestir = () => {
+          izgara.querySelectorAll('.secenek-btn').forEach((btn) => {
+            if (btn.querySelector('.secenek-ses-btn')) return;
+            const etiket = btn.getAttribute('aria-label') || btn.textContent || '';
+            const temiz = metinOkumayaHazirla(etiket);
+            if (!temiz) return;
+            btn.classList.add('secenek-sesli-kart');
+            const sp = document.createElement('span');
+            sp.className = 'secenek-ses-btn';
+            sp.setAttribute('role', 'button');
+            sp.setAttribute('tabindex', '0');
+            sp.setAttribute('aria-label', `${temiz} seçeneğini dinle`);
+            sp.textContent = '🔊';
+            const oku = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              CocukSes.soruOku(temiz, '', true);
+            };
+            sp.addEventListener('click', oku);
+            sp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') oku(e);
+            });
+            btn.appendChild(sp);
+          });
+        };
+        new MutationObserver(butonlariZenginlestir).observe(izgara, { childList: true });
+        butonlariZenginlestir();
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', soruOkuyucuKur);
 })(window);
