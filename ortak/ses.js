@@ -38,16 +38,67 @@
   }
 
   const HALP_DIR = halpKlasorYolu();
-  const audioCache = {};
+  const SESSIZ_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  let tekOynatici = null;
+  let kilitAcildi = false;
+
+  function oynaticiAl() {
+    if (!tekOynatici) {
+      tekOynatici = new Audio();
+      tekOynatici.preload = 'auto';
+      tekOynatici.setAttribute('playsinline', '');
+    }
+    return tekOynatici;
+  }
+
+  function ilkDokunuslaKilidiAc() {
+    if (kilitAcildi) return;
+    try {
+      getContext();
+      const a = oynaticiAl();
+      if (aktifAudio && !a.paused) {
+        kilitAcildi = true;
+        return;
+      }
+      if (!a.src && a.paused) {
+        a.muted = true;
+        a.src = SESSIZ_WAV;
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            kilitAcildi = true;
+            if (a.src === SESSIZ_WAV) {
+              a.pause();
+              try { a.currentTime = 0; } catch (_) {}
+            }
+            a.muted = false;
+          }).catch(() => {
+            a.muted = false;
+            if (a.src === SESSIZ_WAV) a.removeAttribute('src');
+          });
+        } else {
+          kilitAcildi = true;
+          a.muted = false;
+        }
+      }
+    } catch (_) {}
+  }
+
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => {
+    document.addEventListener(ev, ilkDokunuslaKilidiAc, { passive: true, capture: true });
+  });
 
   function klipUrl(klipId) {
-    return `${HALP_DIR}${klipId}.mp3?v=19`;
+    return `${HALP_DIR}${klipId}.mp3?v=20`;
   }
 
   function metinOkuDahili(metin, onEnd) {
     if (!enabled || !metin) return;
     try {
-      if (!global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') return;
+      if (!global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') {
+        if (typeof onEnd === 'function') onEnd();
+        return;
+      }
       global.speechSynthesis.cancel();
       const u = new global.SpeechSynthesisUtterance(String(metin));
       u.lang = 'tr-TR';
@@ -56,9 +107,14 @@
       const sesler = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
       const trSes = sesler.find((v) => v.lang && v.lang.toLowerCase().startsWith('tr'));
       if (trSes) u.voice = trSes;
-      if (typeof onEnd === 'function') u.onend = onEnd;
+      if (typeof onEnd === 'function') {
+        u.onend = onEnd;
+        u.onerror = onEnd;
+      }
       global.speechSynthesis.speak(u);
-    } catch (_) {}
+    } catch (_) {
+      if (typeof onEnd === 'function') onEnd();
+    }
   }
 
   function getContext() {
@@ -103,36 +159,52 @@
     osc.stop(now + duration + 0.02);
   }
 
-  function calTekKlip(klipId, onEnd, yedekMetin) {
+  function calUrlDahili(url, onEnd, yedekMetin, myToken) {
     if (!enabled) return;
-    if (!klipId) {
+    if (!url) {
       if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
+      else if (typeof onEnd === 'function') onEnd();
       return;
     }
     try {
-      const url = klipUrl(klipId);
-      let audio = audioCache[klipId];
-      if (!audio) {
-        audio = new Audio(url);
-        audio.preload = 'auto';
-        audioCache[klipId] = audio;
-      }
+      const audio = oynaticiAl();
+      audio.muted = false;
+      audio.onended = null;
+      audio.onerror = null;
       audio.pause();
-      audio.currentTime = 0;
-      audio.onended = typeof onEnd === 'function' ? onEnd : null;
+      audio.src = url;
+      try { audio.currentTime = 0; } catch (_) {}
+
+      const bitir = () => {
+        if (myToken !== siraToken) return;
+        if (typeof onEnd === 'function') onEnd();
+      };
+
+      audio.onended = bitir;
       audio.onerror = () => {
-        if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
+        if (myToken !== siraToken) return;
+        if (yedekMetin) metinOkuDahili(yedekMetin, bitir);
+        else bitir();
       };
       aktifAudio = audio;
       const p = audio.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          if (yedekMetin && audio.error) metinOkuDahili(yedekMetin, onEnd);
+        p.catch((err) => {
+          if (myToken !== siraToken) return;
+          if (err && err.name === 'AbortError') return;
+          if (yedekMetin) metinOkuDahili(yedekMetin, bitir);
+          else bitir();
         });
       }
     } catch (_) {
       if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
+      else if (typeof onEnd === 'function') onEnd();
     }
+  }
+
+  function calTekKlip(klipId, onEnd, yedekMetin, myToken) {
+    const url = klipId ? klipUrl(klipId) : '';
+    calUrlDahili(url, onEnd, yedekMetin, myToken);
   }
 
   const CocukSes = {
@@ -147,7 +219,6 @@
           aktifAudio.onended = null;
           aktifAudio.onerror = null;
           aktifAudio.pause();
-          aktifAudio.currentTime = 0;
         } catch (_) {}
         aktifAudio = null;
       }
@@ -177,7 +248,8 @@
     halpKonus(klipId, yedekMetin) {
       if (!enabled || (!klipId && !yedekMetin)) return;
       this.sustur();
-      calTekKlip(klipId, null, yedekMetin);
+      const myToken = siraToken;
+      calTekKlip(klipId, null, yedekMetin, myToken);
     },
 
     /* Sadece metin okuma (yedek) */
@@ -191,26 +263,8 @@
     urlCal(url, yedekMetin) {
       if (!enabled || (!url && !yedekMetin)) return;
       this.sustur();
-      if (!url) {
-        if (yedekMetin) metinOkuDahili(yedekMetin, null);
-        return;
-      }
-      try {
-        const audio = new Audio(url);
-        audio.preload = 'auto';
-        audio.onerror = () => {
-          if (yedekMetin) metinOkuDahili(yedekMetin, null);
-        };
-        aktifAudio = audio;
-        const p = audio.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {
-            if (yedekMetin && audio.error) metinOkuDahili(yedekMetin, null);
-          });
-        }
-      } catch (_) {
-        if (yedekMetin) metinOkuDahili(yedekMetin, null);
-      }
+      const myToken = siraToken;
+      calUrlDahili(url, null, yedekMetin, myToken);
     },
 
     /* Halp birden fazla klibi art arda doğal akışla söylesin (ör. zafer + günün bilgisi) */
@@ -222,16 +276,18 @@
 
       function siradaki() {
         if (!enabled || myToken !== siraToken || idx >= klipListesi.length) return;
-        const id = klipListesi[idx++];
-        if (!id) {
+        const oge = klipListesi[idx++];
+        if (!oge) {
           siradaki();
           return;
         }
+        const id = typeof oge === 'string' ? oge : oge.klip;
+        const yedek = typeof oge === 'object' ? oge.metin : '';
         calTekKlip(id, () => {
           if (myToken === siraToken && idx < klipListesi.length) {
             setTimeout(siradaki, 260);
           }
-        });
+        }, yedek, myToken);
       }
 
       siradaki();

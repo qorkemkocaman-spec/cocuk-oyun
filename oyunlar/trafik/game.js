@@ -319,9 +319,12 @@
     rafId = requestAnimationFrame(dongu);
   }
 
+  let zaferSesTimer = null;
+
   function bolumuTamamla() {
     oyunCalisiyor = false;
     if (rafId) cancelAnimationFrame(rafId);
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
     const kazanilan = kalp >= 3 ? 3 : (kalp === 2 ? 2 : 1);
     const eski = bolumYildiz(aktifBolumNo);
     const fark = Math.max(0, kazanilan - eski);
@@ -331,21 +334,43 @@
     }
     if (fark > 0 && window.CocukYildiz) window.CocukYildiz.ekle(fark, 'trafik');
 
+    const kuralIdx = (aktifBolumNo - 1) % KURALLAR.length;
+    const kuralMetin = KURALLAR[kuralIdx];
+    const trafikKlip = `trafik_${kuralIdx + 1}`;
+    const zKlip = kazanilan === 3 ? 'zafer_3' : (kazanilan === 2 ? 'zafer_2' : 'zafer_1');
+
     dom.zaferYildizlar.innerHTML = yildizSvg(kazanilan >= 1) + yildizSvg(kazanilan >= 2) + yildizSvg(kazanilan >= 3);
     dom.zaferBaslik.textContent = `Bölüm ${aktifBolumNo} Güvenle Tamamlandı!`;
     dom.zaferAlt.textContent = `🚗 Harika Sürücü! ${kazanilan} Yıldız Kazandın!`;
-    dom.zaferBilgiMetin.textContent = KURALLAR[(aktifBolumNo - 1) % KURALLAR.length];
+    dom.zaferBilgiMetin.textContent = kuralMetin;
     dom.btnZaferSonraki.classList.toggle('gizli', aktifBolumNo >= TOPLAM_BOLUM);
     dom.zaferKatman.classList.remove('gizli');
+
+    const dinleBtn = document.getElementById('btn-zafer-bilgi-dinle');
+    if (dinleBtn) {
+      dinleBtn.onclick = () => {
+        if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
+        if (window.CocukSes) window.CocukSes.halpKonus(trafikKlip, kuralMetin);
+      };
+    }
 
     if (window.CocukKonfeti) window.CocukKonfeti.patlat(95);
     if (window.CocukSes) {
       window.CocukSes.kazandin();
-      window.CocukSes.halpKonus(kazanilan === 3 ? 'zafer_3' : 'zafer_2');
+      zaferSesTimer = setTimeout(() => {
+        zaferSesTimer = null;
+        if (dom.zaferKatman.classList.contains('gizli')) return;
+        if (typeof window.CocukSes.halpSiraliKonus === 'function') {
+          window.CocukSes.halpSiraliKonus([zKlip, { klip: trafikKlip, metin: kuralMetin }]);
+        } else {
+          window.CocukSes.halpKonus(zKlip);
+        }
+      }, 450);
     }
   }
 
   function bolumBaslat(no) {
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
     aktifBolumNo = Math.max(1, Math.min(TOPLAM_BOLUM, no));
     const d = bolumDunyasi(aktifBolumNo);
     yolX = 0;
@@ -385,6 +410,8 @@
   function haritayaDon() {
     oyunCalisiyor = false;
     if (rafId) cancelAnimationFrame(rafId);
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
+    if (window.CocukSes) window.CocukSes.sustur();
     dom.zaferKatman.classList.add('gizli');
     dom.ekranOyun.classList.add('gizli');
     dom.ekranHarita.classList.remove('gizli');

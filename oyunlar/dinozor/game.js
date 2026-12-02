@@ -251,14 +251,14 @@
     let yeniBulundu = false;
     kemikler.forEach((k) => {
       if (k.bulundu) return;
-      if (Math.hypot(x - k.x, y - k.y) < 46) {
+      if (Math.hypot(x - k.x, y - k.y) < 48) {
         k.kazilma += 1;
-        if (k.kazilma >= 3) {
+        if (k.kazilma >= 2) {
           k.bulundu = true;
           yeniBulundu = true;
           // Kemiğin etrafındaki kumu tamamen temizle
           kumCtx.beginPath();
-          kumCtx.arc(k.x, k.y, 52, 0, Math.PI * 2);
+          kumCtx.arc(k.x, k.y, 54, 0, Math.PI * 2);
           kumCtx.fill();
         }
       }
@@ -277,9 +277,12 @@
     sahneCiz();
   }
 
+  let zaferSesTimer = null;
+
   function bolumuTamamla() {
     if (tamamlandi) return;
     tamamlandi = true;
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
     const kazanilan = ipucuSayisi === 0 ? 3 : (ipucuSayisi === 1 ? 2 : 1);
     const eski = bolumYildiz(aktifBolumNo);
     const fark = Math.max(0, kazanilan - eski);
@@ -288,6 +291,10 @@
       ilerlemeKaydet();
     }
     if (fark > 0 && window.CocukYildiz) window.CocukYildiz.ekle(fark, 'dinozor');
+
+    const dinoIdx = (aktifBolumNo - 1) % DINOZORLAR.length;
+    const dinoKlip = `dino_${dinoIdx + 1}`;
+    const zKlip = kazanilan === 3 ? 'zafer_3' : (kazanilan === 2 ? 'zafer_2' : 'zafer_1');
 
     dom.zaferDinoIkon.textContent = aktifDino.ikon;
     dom.zaferYildizlar.innerHTML = yildizSvg(kazanilan >= 1) + yildizSvg(kazanilan >= 2) + yildizSvg(kazanilan >= 3);
@@ -298,14 +305,31 @@
     dom.btnZaferSonraki.classList.toggle('gizli', aktifBolumNo >= TOPLAM_BOLUM);
     dom.zaferKatman.classList.remove('gizli');
 
+    const dinleBtn = document.getElementById('btn-zafer-bilgi-dinle');
+    if (dinleBtn) {
+      dinleBtn.onclick = () => {
+        if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
+        if (window.CocukSes) window.CocukSes.halpKonus(dinoKlip, aktifDino.bilgi);
+      };
+    }
+
     if (window.CocukKonfeti) window.CocukKonfeti.patlat(95);
     if (window.CocukSes) {
       window.CocukSes.kazandin();
-      window.CocukSes.halpKonus(kazanilan === 3 ? 'zafer_3' : 'zafer_2');
+      zaferSesTimer = setTimeout(() => {
+        zaferSesTimer = null;
+        if (dom.zaferKatman.classList.contains('gizli')) return;
+        if (typeof window.CocukSes.halpSiraliKonus === 'function') {
+          window.CocukSes.halpSiraliKonus([zKlip, { klip: dinoKlip, metin: aktifDino.bilgi }]);
+        } else {
+          window.CocukSes.halpKonus(zKlip);
+        }
+      }, 450);
     }
   }
 
   function bolumBaslat(no) {
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
     aktifBolumNo = Math.max(1, Math.min(TOPLAM_BOLUM, no));
     const dunya = bolumDunyasi(aktifBolumNo);
     aktifDino = DINOZORLAR[(aktifBolumNo - 1) % DINOZORLAR.length];
@@ -337,6 +361,8 @@
   }
 
   function haritayaDon() {
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
+    if (window.CocukSes) window.CocukSes.sustur();
     dom.zaferKatman.classList.add('gizli');
     dom.ekranOyun.classList.add('gizli');
     dom.ekranHarita.classList.remove('gizli');

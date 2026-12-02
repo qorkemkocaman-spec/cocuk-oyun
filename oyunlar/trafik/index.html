@@ -91,7 +91,7 @@
       </header>
 
       <main class="surus-alan">
-        <div class="geri-bildirim-balon" role="status" aria-live="polite">
+        <div id="geri-bildirim-balon" class="geri-bildirim-balon" role="status" aria-live="polite">
           <span id="balon-maskot" class="balon-maskot" aria-hidden="true"></span>
           <span id="balon-metin" class="balon-metin">Yeşil pedal ile sür, kırmızı ışık ve yayada kırmızı pedala bas!</span>
         </div>
@@ -122,7 +122,10 @@
       <h2 id="zafer-baslik">Güvenli Sürüş Tamamlandı!</h2>
       <p id="zafer-alt" class="zafer-alt">3 Yıldız Kazandın!</p>
       <div class="zafer-bilgi-kutu">
-        <strong>🚸 Trafik Kuralı</strong>
+        <div class="zafer-bilgi-ust">
+          <strong>🚸 Trafik Kuralı</strong>
+          <button type="button" id="btn-zafer-bilgi-dinle" class="zafer-bilgi-dinle-btn" aria-label="Trafik kuralını Halp'ten tekrar dinle">🔊 Dinle</button>
+        </div>
         <p id="zafer-bilgi-metin"></p>
       </div>
       <div class="zafer-butonlar">

@@ -91,7 +91,7 @@
       </header>
 
       <main class="oyun-alan">
-        <div class="geri-bildirim-balon" role="status" aria-live="polite">
+        <div id="geri-bildirim-balon" class="geri-bildirim-balon" role="status" aria-live="polite">
           <span id="balon-maskot" class="balon-maskot" aria-hidden="true"></span>
           <span id="balon-metin" class="balon-metin">Halp ile haritada doğru yeri bulalım!</span>
         </div>
@@ -118,7 +118,10 @@
       <h2 id="zafer-baslik">Harika Kaşif!</h2>
       <p id="zafer-alt" class="zafer-alt">3 Yıldız Kazandın!</p>
       <div class="zafer-bilgi-kutu">
-        <strong id="zafer-bilgi-baslik">🗺️ Gezi Notu</strong>
+        <div class="zafer-bilgi-ust">
+          <strong id="zafer-bilgi-baslik">🗺️ Gezi Notu</strong>
+          <button type="button" id="btn-zafer-bilgi-dinle" class="zafer-bilgi-dinle-btn" aria-label="Gezi bilgisini Halp'ten tekrar dinle">🔊 Dinle</button>
+        </div>
         <p id="zafer-bilgi-metin"></p>
       </div>
       <div class="zafer-butonlar">

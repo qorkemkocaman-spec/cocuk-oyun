@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v51';
+const CACHE_NAME = 'halp-v52';
 
 const PRECACHE_URLS = [
   './',
@@ -120,6 +120,10 @@ const PRECACHE_URLS = [
   './sesler/halp/nasil_yapboz.mp3',
   './sesler/halp/nasil_uzay.mp3',
   './sesler/halp/nasil_ingilizce.mp3',
+  './sesler/halp/nasil_ikikisilik.mp3',
+  './sesler/halp/nasil_dinozor.mp3',
+  './sesler/halp/nasil_harita.mp3',
+  './sesler/halp/nasil_trafik.mp3',
   './sesler/halp/en_red.mp3',
   './sesler/halp/en_blue.mp3',
   './sesler/halp/en_yellow.mp3',

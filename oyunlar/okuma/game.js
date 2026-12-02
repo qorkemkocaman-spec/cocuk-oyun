@@ -1752,8 +1752,9 @@
     if (window.CocukSes) {
       window.CocukSes.kazandin();
       const zaferKlip = kazanilan === 3 ? 'zafer_3' : (kazanilan === 2 ? 'zafer_2' : 'zafer_1');
+      const bilgiKlip = bilgi ? (bilgi.sesId || (bilgi.id ? `bilgi_${bilgi.id}` : '')) : '';
       const sirali = ['okuma_harika', zaferKlip];
-      if (bilgi && bilgi.sesId) sirali.push(bilgi.sesId);
+      if (bilgiKlip) sirali.push({ klip: bilgiKlip, metin: bilgi.metin });
       setTimeout(() => {
         window.CocukSes.halpSiraliKonus(sirali);
       }, 650);
@@ -1823,8 +1824,10 @@
     });
 
     el.btnZaferBilgiDinle.addEventListener('click', () => {
-      if (state.sonBilgi && state.sonBilgi.sesId && window.CocukSes) {
-        window.CocukSes.halpKonus(state.sonBilgi.sesId);
+      const b = state.sonBilgi;
+      const klip = b ? (b.sesId || (b.id ? `bilgi_${b.id}` : '')) : '';
+      if (klip && window.CocukSes) {
+        window.CocukSes.halpKonus(klip, b.metin);
       }
     });
 

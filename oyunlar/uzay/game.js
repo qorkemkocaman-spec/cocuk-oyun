@@ -235,6 +235,7 @@
   }
 
   function bolumBaslat(no) {
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
     aktifBolumNo = Math.max(1, Math.min(TOPLAM_BOLUM, no));
     const dIdx = DUNYALAR.indexOf(bolumDunyasi(aktifBolumNo));
     hedefGezegen = GEZEGENLER[(aktifBolumNo - 1) % GEZEGENLER.length];
@@ -500,9 +501,12 @@
     rafId = requestAnimationFrame(dongu);
   }
 
+  let zaferSesTimer = null;
+
   function bolumuTamamla() {
     oyunCalisiyor = false;
     if (rafId) cancelAnimationFrame(rafId);
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
 
     const kazanilan = (roket.kalp >= 3 && toplananYildiz >= 5) ? 3 : (roket.kalp >= 2 ? 2 : 1);
     const eski = bolumYildiz(aktifBolumNo);
@@ -526,9 +530,30 @@
 
     dom.btnZaferSonraki.classList.toggle('gizli', aktifBolumNo >= TOPLAM_BOLUM);
     dom.zaferKatman.classList.remove('gizli');
+    const gezegenIdx = (aktifBolumNo - 1) % GEZEGENLER.length;
+    const uzayKlip = `uzay_${gezegenIdx + 1}`;
+    const dinleBtn = document.getElementById('btn-zafer-bilgi-dinle');
+    if (dinleBtn) {
+      dinleBtn.onclick = () => {
+        if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
+        if (window.CocukSes) window.CocukSes.halpKonus(uzayKlip, hedefGezegen.bilgi);
+      };
+    }
+
     if (window.CocukKonfeti) window.CocukKonfeti.patlat(95);
     const zKlip = kazanilan === 3 ? 'zafer_3' : (kazanilan === 2 ? 'zafer_2' : 'zafer_1');
-    if (window.CocukSes) { window.CocukSes.kazandin(); window.CocukSes.halpKonus(zKlip); }
+    if (window.CocukSes) {
+      window.CocukSes.kazandin();
+      zaferSesTimer = setTimeout(() => {
+        zaferSesTimer = null;
+        if (dom.zaferKatman.classList.contains('gizli')) return;
+        if (typeof window.CocukSes.halpSiraliKonus === 'function') {
+          window.CocukSes.halpSiraliKonus([zKlip, { klip: uzayKlip, metin: hedefGezegen.bilgi }]);
+        } else {
+          window.CocukSes.halpKonus(zKlip);
+        }
+      }, 450);
+    }
   }
 
   function yatayAc() {
@@ -555,6 +580,8 @@
   function haritayaDon() {
     oyunCalisiyor = false;
     if (rafId) cancelAnimationFrame(rafId);
+    if (zaferSesTimer) { clearTimeout(zaferSesTimer); zaferSesTimer = null; }
+    if (window.CocukSes) window.CocukSes.sustur();
     yatayKapat();
     document.body.classList.remove('oyun-aktif');
     dom.zaferKatman.classList.add('gizli');

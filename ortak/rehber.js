@@ -166,7 +166,7 @@
     ikikisilik: {
       baslik: '2 Kişilik Yarış Nasıl Oynanır?',
       alt: 'Halp hakemlik yapıyor:',
-      klip: 'basla',
+      klip: 'nasil_ikikisilik',
       temaRenk: '#F97316',
       adimlar: [
         { ikon: '👥', baslik: 'İki oyuncu aynı ekranda', metin: 'Kardeşinle ya da anne-babanla adlarınızı yazıp yarış türünü seçin!' },
@@ -177,7 +177,7 @@
     dinozor: {
       baslik: 'Dinozor Kazı Nasıl Oynanır?',
       alt: 'Halp sana kısaca anlatıyor:',
-      klip: 'basla',
+      klip: 'nasil_dinozor',
       temaRenk: '#D97706',
       adimlar: [
         { ikon: '⛏️', baslik: 'Parmağınla kumu kaz', metin: 'Toprak alanın üzerinde parmağını veya fareyi gezdirerek kumu temizle!' },
@@ -188,7 +188,7 @@
     harita: {
       baslik: 'Harita Kaşifi Nasıl Oynanır?',
       alt: 'Halp sana kısaca anlatıyor:',
-      klip: 'basla',
+      klip: 'nasil_harita',
       temaRenk: '#0D9488',
       adimlar: [
         { ikon: '🗺️', baslik: 'Haritadaki işarete bak', metin: 'Türkiye şehirleri, dünya kıtaları veya bayrak simgesine dikkatlice bak!' },
@@ -199,7 +199,7 @@
     trafik: {
       baslik: 'Trafik & Güvenli Şehir Nasıl Oynanır?',
       alt: 'Halp sana kısaca anlatıyor:',
-      klip: 'basla',
+      klip: 'nasil_trafik',
       temaRenk: '#16A34A',
       adimlar: [
         { ikon: '🟢', baslik: 'Yeşil pedalla ilerle', metin: 'Yol açıkken ve ışık yeşilken büyük 🟢 GİT pedalına basarak sür!' },
@@ -346,8 +346,8 @@
   }
 
   function butonlariYerlestir() {
-    // 1. Harita ekranındaki kurulum kartına "Nasıl Oynanır?" butonu ekle
-    const kurulumKart = document.querySelector('#ekran-harita .kurulum-kart');
+    // 1. Harita veya kurulum ekranındaki kurulum kartına "Nasıl Oynanır?" butonu ekle
+    const kurulumKart = document.querySelector('#ekran-harita .kurulum-kart, #ekran-kurulum .kurulum-kart');
     if (kurulumKart && !document.getElementById('btn-rehber-harita')) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -378,7 +378,7 @@
   }
 
   function oyunGirisiniIzle() {
-    const ekranOyun = document.getElementById('ekran-oyun');
+    const ekranOyun = document.getElementById('ekran-oyun') || document.getElementById('ekran-arena');
     if (!ekranOyun) return;
 
     function kontrolEt() {
