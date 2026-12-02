@@ -1224,3 +1224,56 @@ input[type="text"] {
 .zafer-bilgi-dinle-btn:active {
   transform: scale(0.96);
 }
+
+/* Halp Anlatırken Dinleme Kilidi (Eğitici Ses Bitmeden Geçmeyi Önleme) */
+.ses-kilitli,
+button.ses-kilitli:disabled {
+  opacity: 0.48 !important;
+  filter: grayscale(0.35);
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  transform: none !important;
+}
+
+.halp-dinle-durum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  margin: 4px 0 8px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFF7D6 0%, #FFE9A3 100%);
+  border: 2px solid #F4C44E;
+  color: #7C4A00;
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(217, 152, 16, 0.25);
+  box-sizing: border-box;
+}
+
+.halp-dinle-durum.tamam {
+  background: linear-gradient(180deg, #E8FCEB 0%, #C6F6D5 100%);
+  border-color: #34D399;
+  color: #065F46;
+  box-shadow: 0 3px 0 rgba(16, 185, 129, 0.22);
+}
+
+.halp-dinle-ikon {
+  display: inline-block;
+  font-size: 1.1rem;
+  animation: halpDinleNabiz 1.1s ease-in-out infinite;
+}
+
+.halp-dinle-durum.tamam .halp-dinle-ikon {
+  animation: none;
+}
+
+@keyframes halpDinleNabiz {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+

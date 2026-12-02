@@ -1,11 +1,16 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-02
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **18 oyun** + tüm Faz 1–4 özellikleri ve **v52 kapsamlı ses/rehber/yıldız doğrulama güncellemesi** (`sw.js`: `halp-v52`) yayında: tüm 18 oyunda gerçek Halp sesiyle `Nasıl Oynanır?` rehberi, 1/2/3 yıldız ↔ `zafer_1`/`zafer_2`/`zafer_3` birebir eşleşmesi, tek kilit-açık ses oynatıcısı ile mobil otomatik oynatma güvencesi ve **+57 yeni gerçek Halp ses kaydı** (`dino_1..12`, `uzay_1..8`, `trafik_1..6`, `harita_*`, `nasil_*`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **18 oyun** + tüm Faz 1–4 özellikleri, **v52 (+57 Halp sesi)** ve **v53 eğitici dinleme kilidi** (`sw.js`: `halp-v53`) yayında: Halp anlatımını ve bilgileri bitirene kadar rehber/zafer/bilgi geçiş butonları kilitli kalır, ses bitince (veya ses kapalıysa) anında açılır.
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **Eğitici "Dinlemeden Geçme" Kilidi (`ortak/ses.js`, `ortak/rehber.js`, `ortak/bilgi.js`, `ortak/ortak.css` — `v53`):**
+  - **Oyun Rehberi ("Nasıl Oynanır?"):** Halp nasıl oynandığını anlatırken `▶ Anladım, Başlayalım!` butonu ve arka plan kapatması kilitlenir (`🎧 Halp anlatıyor...`), anlatım bitince anında aktif olur.
+  - **Tüm 18 Oyunun Zafer Ekranı (`#zafer-katman`):** Halp yıldız kutlamasını ve yeni bilgiyi anlatmayı bitirene kadar `Sonraki / Tekrar / Harita` butonları kilitli kalır; bitince `✅ Dinledin! Şimdi devam edebilirsin!` bildirimiyle açılır.
+  - **Bilgi Dünyası (`ortak/bilgi.js`):** Bugünün Bilgisi, 100 Bilgi ve Quiz okunurken `Başka Bilgi / Yeni Soru / Sekmeler / Kapat` butonları ses bitene kadar bekler.
+  - **Sıfır Takılma Güvenliği:** Ses kapatıldığında (`🔇`) veya ses oynatılamadığında/zaman aşımında üçlü güvenlik zamanlayıcısı (`duration + 2.5s`, başlama kontrolü ve üst sınır) butonları otomatik olarak açar.
 - [x] **18 Oyun Kapsamlı Ses, Rehber, Yıldız & Mobil Otomatik Oynatma Düzeltmesi (`v52`):**
   - **Mobil Tek Ses Oynatıcı (`ortak/ses.js`):** Her klipte yeni `Audio` nesnesi oluşturmak yerine ilk dokunuşta kilidi açılan tek bir `HTMLAudioElement` (`tekOynatici`) kullanılarak kazı (`pointermove`), zamanlayıcı (`setTimeout`) veya animasyon (`requestAnimationFrame`) içinden tetiklenen zafer/bilgi konuşmalarının mobilde sessizce düşmesi engellendi.
   - **18/18 Gerçek Halp Rehberi (`ortak/rehber.js`, `sesler/halp/nasil_*.mp3`):** `dinozor`, `ikikisilik`, `harita` ve `trafik` için özel Halp sesli rehber klipleri üretildi; oyun içi `?` rehber butonu (`#geri-bildirim-balon`) ve `ikikisilik` kurulum/arena rehber kancaları eklendi.

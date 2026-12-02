@@ -338,6 +338,41 @@
   let aktifSoru = null;
   let soruCevaplandi = false;
 
+  function bilgiKilitliMi() {
+    return !!(
+      global.CocukSes &&
+      global.CocukSes.acikMi() &&
+      typeof global.CocukSes.konusuyorMu === 'function' &&
+      global.CocukSes.konusuyorMu()
+    );
+  }
+
+  function bilgiKilitGuncelle() {
+    if (!modalEl || modalEl.classList.contains('gizli')) return;
+    const kilitli = bilgiKilitliMi();
+    const durumEl = modalEl.querySelector('#bilgi-dinle-durum');
+    if (durumEl) durumEl.classList.toggle('gizli', !kilitli);
+
+    const kilitliSeciciler = [
+      '#btn-bilgi-kapat',
+      '#tab-bilgi-gunluk',
+      '#tab-bilgi-kart',
+      '#tab-bilgi-soru',
+      '.bilgi-kat-pill',
+      '#btn-gunluk-sonraki',
+      '#btn-gunluk-dinle',
+      '#btn-bilgi-sonraki',
+      '#btn-bilgi-dinle',
+      '#btn-quiz-sonraki',
+      '#btn-quiz-oku',
+      '.quiz-secenek-btn'
+    ];
+    modalEl.querySelectorAll(kilitliSeciciler.join(',')).forEach((btn) => {
+      btn.disabled = kilitli;
+      btn.classList.toggle('ses-kilitli', kilitli);
+    });
+  }
+
   function modalOlustur() {
     if (modalEl) return modalEl;
 
@@ -375,6 +410,10 @@
         </div>
 
         <div id="bilgi-kat-filtre" class="bilgi-kat-filtre"></div>
+        <div id="bilgi-dinle-durum" class="halp-dinle-durum gizli" aria-live="polite">
+          <span class="halp-dinle-ikon" aria-hidden="true">🎧</span>
+          <span>Halp anlatıyor... Bitince devam edebilirsin!</span>
+        </div>
         <div id="bilgi-icerik" class="bilgi-icerik"></div>
       </div>
     `;
@@ -382,30 +421,38 @@
     document.body.appendChild(modalEl);
 
     modalEl.addEventListener('click', (e) => {
-      if (e.target === modalEl) CocukBilgi.kapat();
+      if (e.target === modalEl && !bilgiKilitliMi()) CocukBilgi.kapat();
     });
     modalEl.querySelector('#btn-bilgi-kapat').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       CocukBilgi.kapat();
     });
     modalEl.querySelector('#tab-bilgi-gunluk').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       aktifSekme = 'gunluk';
       sekmeGuncelle();
       gunlukBilgiCiz();
     });
     modalEl.querySelector('#tab-bilgi-kart').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       aktifSekme = 'bilgi';
       sekmeGuncelle();
       bilgiKartiniCiz(true);
     });
     modalEl.querySelector('#tab-bilgi-soru').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       aktifSekme = 'soru';
       sekmeGuncelle();
       soruyuCiz(true);
     });
+
+    if (global.CocukSes && typeof global.CocukSes.konusmaDinle === 'function') {
+      global.CocukSes.konusmaDinle(bilgiKilitGuncelle);
+    }
 
     return modalEl;
   }
@@ -503,12 +550,16 @@
     `;
 
     gunlukSeslendir(bilgi, veri.tarih);
+    bilgiKilitGuncelle();
 
     icerik.querySelector('#btn-gunluk-dinle').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       gunlukSeslendir(bilgi, veri.tarih);
+      bilgiKilitGuncelle();
     });
     icerik.querySelector('#btn-gunluk-sonraki').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       gunlukIndeks = (gunlukIndeks + 1) % liste.length;
       gunlukBilgiCiz();
@@ -551,12 +602,16 @@
     `;
 
     bilgiSeslendir(aktifBilgi.id, aktifBilgi.metin);
+    bilgiKilitGuncelle();
 
     icerik.querySelector('#btn-bilgi-dinle').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       bilgiSeslendir(aktifBilgi.id, aktifBilgi.metin);
+      bilgiKilitGuncelle();
     });
     icerik.querySelector('#btn-bilgi-sonraki').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       bilgiKartiniCiz(true);
     });
@@ -602,20 +657,24 @@
     `;
 
     soruSeslendir(aktifSoru.bilgiId, aktifSoru.soru);
+    bilgiKilitGuncelle();
 
     icerik.querySelector('#btn-quiz-oku').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       soruSeslendir(aktifSoru.bilgiId, aktifSoru.soru);
+      bilgiKilitGuncelle();
     });
 
     icerik.querySelector('#btn-quiz-sonraki').addEventListener('click', () => {
+      if (bilgiKilitliMi()) return;
       if (global.CocukSes) global.CocukSes.tikla();
       soruyuCiz(true);
     });
 
     icerik.querySelectorAll('.quiz-secenek-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (soruCevaplandi) return;
+        if (soruCevaplandi || bilgiKilitliMi()) return;
         const idx = Number(btn.dataset.idx);
         const sonucEl = icerik.querySelector('#quiz-sonuc');
 

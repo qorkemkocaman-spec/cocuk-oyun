@@ -92,11 +92,43 @@
     return `${HALP_DIR}${klipId}.mp3?v=20`;
   }
 
-  function metinOkuDahili(metin, onEnd) {
-    if (!enabled || !metin) return;
+  let konusuyor = false;
+  let klipWatchdog = null;
+  let baslamaWatchdog = null;
+  let siraTimer = null;
+  const konusmaDinleyiciler = [];
+
+  function watchdogTemizle() {
+    if (klipWatchdog) { clearTimeout(klipWatchdog); klipWatchdog = null; }
+    if (baslamaWatchdog) { clearTimeout(baslamaWatchdog); baslamaWatchdog = null; }
+    if (siraTimer) { clearTimeout(siraTimer); siraTimer = null; }
+  }
+
+  function konusmaDurumGuncelle(yeniDurum) {
+    const d = Boolean(yeniDurum);
+    if (konusuyor === d) return;
+    konusuyor = d;
+    konusmaDinleyiciler.forEach((fn) => {
+      try { fn(konusuyor); } catch (_) {}
+    });
+  }
+
+  function metinOkuDahili(metin, onEnd, myToken) {
+    if (!enabled || !metin) {
+      if (typeof onEnd === 'function') onEnd();
+      return;
+    }
+    let bitti = false;
+    const bitir = () => {
+      if (bitti) return;
+      bitti = true;
+      watchdogTemizle();
+      if (myToken !== undefined && myToken !== siraToken) return;
+      if (typeof onEnd === 'function') onEnd();
+    };
     try {
       if (!global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') {
-        if (typeof onEnd === 'function') onEnd();
+        bitir();
         return;
       }
       global.speechSynthesis.cancel();
@@ -107,13 +139,13 @@
       const sesler = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
       const trSes = sesler.find((v) => v.lang && v.lang.toLowerCase().startsWith('tr'));
       if (trSes) u.voice = trSes;
-      if (typeof onEnd === 'function') {
-        u.onend = onEnd;
-        u.onerror = onEnd;
-      }
+      u.onend = bitir;
+      u.onerror = bitir;
+      /* Bazı mobil tarayıcılarda speechSynthesis onend hiç tetiklenmeyebilir — güvenli zaman aşımı */
+      klipWatchdog = setTimeout(bitir, Math.min(18000, Math.max(4000, String(metin).length * 115)));
       global.speechSynthesis.speak(u);
     } catch (_) {
-      if (typeof onEnd === 'function') onEnd();
+      bitir();
     }
   }
 
@@ -160,10 +192,30 @@
   }
 
   function calUrlDahili(url, onEnd, yedekMetin, myToken) {
-    if (!enabled) return;
+    if (!enabled) {
+      if (typeof onEnd === 'function') onEnd();
+      return;
+    }
+    let bitti = false;
+    const bitir = () => {
+      if (bitti) return;
+      bitti = true;
+      watchdogTemizle();
+      if (myToken !== siraToken) return;
+      if (typeof onEnd === 'function') onEnd();
+    };
+    const yedekleVeyaBitir = () => {
+      if (bitti || myToken !== siraToken) return;
+      watchdogTemizle();
+      if (yedekMetin) {
+        metinOkuDahili(yedekMetin, bitir, myToken);
+      } else {
+        bitir();
+      }
+    };
+
     if (!url) {
-      if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
-      else if (typeof onEnd === 'function') onEnd();
+      yedekleVeyaBitir();
       return;
     }
     try {
@@ -171,34 +223,42 @@
       audio.muted = false;
       audio.onended = null;
       audio.onerror = null;
+      audio.onloadedmetadata = null;
       audio.pause();
       audio.src = url;
       try { audio.currentTime = 0; } catch (_) {}
 
-      const bitir = () => {
-        if (myToken !== siraToken) return;
-        if (typeof onEnd === 'function') onEnd();
+      audio.onended = bitir;
+      audio.onerror = yedekleVeyaBitir;
+      audio.onloadedmetadata = () => {
+        if (bitti || myToken !== siraToken) return;
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          if (klipWatchdog) clearTimeout(klipWatchdog);
+          klipWatchdog = setTimeout(bitir, Math.ceil((audio.duration + 2.5) * 1000));
+        }
       };
 
-      audio.onended = bitir;
-      audio.onerror = () => {
-        if (myToken !== siraToken) return;
-        if (yedekMetin) metinOkuDahili(yedekMetin, bitir);
-        else bitir();
-      };
+      /* Maksimum güvenlik süresi: ses bitti olayı gelmese bile çocuk asla takılı kalmaz */
+      klipWatchdog = setTimeout(bitir, 22000);
+      /* Ağ/tarayıcı engeli kontrolü: 4 saniyede ses hiç yüklenip başlamadıysa kilidi nazikçe aç */
+      baslamaWatchdog = setTimeout(() => {
+        if (bitti || myToken !== siraToken) return;
+        if (audio.paused && audio.currentTime === 0 && audio.readyState < 2) {
+          yedekleVeyaBitir();
+        }
+      }, 4000);
+
       aktifAudio = audio;
       const p = audio.play();
       if (p && typeof p.catch === 'function') {
         p.catch((err) => {
-          if (myToken !== siraToken) return;
+          if (bitti || myToken !== siraToken) return;
           if (err && err.name === 'AbortError') return;
-          if (yedekMetin) metinOkuDahili(yedekMetin, bitir);
-          else bitir();
+          yedekleVeyaBitir();
         });
       }
     } catch (_) {
-      if (yedekMetin) metinOkuDahili(yedekMetin, onEnd);
-      else if (typeof onEnd === 'function') onEnd();
+      yedekleVeyaBitir();
     }
   }
 
@@ -207,24 +267,44 @@
     calUrlDahili(url, onEnd, yedekMetin, myToken);
   }
 
+  function susturDahili(yayinla) {
+    siraToken += 1;
+    watchdogTemizle();
+    if (aktifAudio) {
+      try {
+        aktifAudio.onended = null;
+        aktifAudio.onerror = null;
+        aktifAudio.onloadedmetadata = null;
+        aktifAudio.pause();
+      } catch (_) {}
+      aktifAudio = null;
+    }
+    try {
+      if (global.speechSynthesis) global.speechSynthesis.cancel();
+    } catch (_) {}
+    if (yayinla) konusmaDurumGuncelle(false);
+  }
+
   const CocukSes = {
     acikMi() {
       return enabled;
     },
 
+    konusuyorMu() {
+      return konusuyor;
+    },
+
+    konusmaDinle(fn) {
+      if (typeof fn !== 'function') return () => {};
+      konusmaDinleyiciler.push(fn);
+      return () => {
+        const idx = konusmaDinleyiciler.indexOf(fn);
+        if (idx !== -1) konusmaDinleyiciler.splice(idx, 1);
+      };
+    },
+
     sustur() {
-      siraToken += 1;
-      if (aktifAudio) {
-        try {
-          aktifAudio.onended = null;
-          aktifAudio.onerror = null;
-          aktifAudio.pause();
-        } catch (_) {}
-        aktifAudio = null;
-      }
-      try {
-        if (global.speechSynthesis) global.speechSynthesis.cancel();
-      } catch (_) {}
+      susturDahili(true);
     },
 
     ayarla(yeniDurum) {
@@ -246,36 +326,66 @@
 
     /* Halp'in doğal, robotik olmayan erkek çocuk sesiyle tek klip çal (dinamik günlük metinlerde yedek okuma ile) */
     halpKonus(klipId, yedekMetin) {
-      if (!enabled || (!klipId && !yedekMetin)) return;
-      this.sustur();
+      if (!enabled || (!klipId && !yedekMetin)) {
+        konusmaDurumGuncelle(false);
+        return;
+      }
+      susturDahili(false);
       const myToken = siraToken;
-      calTekKlip(klipId, null, yedekMetin, myToken);
+      konusmaDurumGuncelle(true);
+      calTekKlip(klipId, () => {
+        if (myToken === siraToken) konusmaDurumGuncelle(false);
+      }, yedekMetin, myToken);
     },
 
     /* Sadece metin okuma (yedek) */
     metinOku(metin) {
-      if (!enabled || !metin) return;
-      this.sustur();
-      metinOkuDahili(metin, null);
+      if (!enabled || !metin) {
+        konusmaDurumGuncelle(false);
+        return;
+      }
+      susturDahili(false);
+      const myToken = siraToken;
+      konusmaDurumGuncelle(true);
+      metinOkuDahili(metin, () => {
+        if (myToken === siraToken) konusmaDurumGuncelle(false);
+      }, myToken);
     },
 
     /* Doğrudan göreceli ses URL'si çal (ör. günlük otomatik Halp MP3'leri) */
     urlCal(url, yedekMetin) {
-      if (!enabled || (!url && !yedekMetin)) return;
-      this.sustur();
+      if (!enabled || (!url && !yedekMetin)) {
+        konusmaDurumGuncelle(false);
+        return;
+      }
+      susturDahili(false);
       const myToken = siraToken;
-      calUrlDahili(url, null, yedekMetin, myToken);
+      konusmaDurumGuncelle(true);
+      calUrlDahili(url, () => {
+        if (myToken === siraToken) konusmaDurumGuncelle(false);
+      }, yedekMetin, myToken);
     },
 
     /* Halp birden fazla klibi art arda doğal akışla söylesin (ör. zafer + günün bilgisi) */
     halpSiraliKonus(klipListesi) {
-      if (!enabled || !Array.isArray(klipListesi) || klipListesi.length === 0) return;
-      this.sustur();
+      if (!enabled || !Array.isArray(klipListesi) || klipListesi.length === 0) {
+        konusmaDurumGuncelle(false);
+        return;
+      }
+      susturDahili(false);
       const myToken = siraToken;
       let idx = 0;
+      konusmaDurumGuncelle(true);
 
       function siradaki() {
-        if (!enabled || myToken !== siraToken || idx >= klipListesi.length) return;
+        if (!enabled || myToken !== siraToken) {
+          if (myToken === siraToken) konusmaDurumGuncelle(false);
+          return;
+        }
+        if (idx >= klipListesi.length) {
+          konusmaDurumGuncelle(false);
+          return;
+        }
         const oge = klipListesi[idx++];
         if (!oge) {
           siradaki();
@@ -284,8 +394,11 @@
         const id = typeof oge === 'string' ? oge : oge.klip;
         const yedek = typeof oge === 'object' ? oge.metin : '';
         calTekKlip(id, () => {
-          if (myToken === siraToken && idx < klipListesi.length) {
-            setTimeout(siradaki, 260);
+          if (myToken !== siraToken) return;
+          if (idx < klipListesi.length) {
+            siraTimer = setTimeout(siradaki, 260);
+          } else {
+            konusmaDurumGuncelle(false);
           }
         }, yedek, myToken);
       }
@@ -367,4 +480,128 @@
   };
 
   global.CocukSes = CocukSes;
+
+  /* ==========================================================================
+     Evrensel Zafer Ekranı Dinleme Kilidi (Tüm 18 Oyun)
+     Halp zafer + bilgi anlatımını bitirene kadar "Sonraki / Tekrar / Harita"
+     butonlarını kilitler; ses bitince (veya ses kapalıysa) anında açar.
+     ========================================================================== */
+  function zaferKilidiKur() {
+    const zaferEl = document.getElementById('zafer-katman');
+    if (!zaferEl) return;
+
+    let beklemeTimer = null;
+    let tamamTimer = null;
+    let acilisBekliyor = false;
+    let dahaOnceKilitlendi = false;
+
+    function kilitlenecekButonlar() {
+      const liste = zaferEl.querySelectorAll('button, a.zafer-btn');
+      const sonuc = [];
+      for (let i = 0; i < liste.length; i++) {
+        const el = liste[i];
+        const id = el.id || '';
+        if (id === 'btn-zafer-kaydet') continue;
+        sonuc.push(el);
+      }
+      return sonuc;
+    }
+
+    function durumRozetiAl() {
+      let rozet = zaferEl.querySelector('.halp-dinle-durum');
+      if (rozet) return rozet;
+      const kart = zaferEl.querySelector('.zafer-kart') || zaferEl.firstElementChild;
+      if (!kart) return null;
+      rozet = document.createElement('div');
+      rozet.className = 'halp-dinle-durum gizli';
+      rozet.setAttribute('aria-live', 'polite');
+      const butonKutu = kart.querySelector('.zafer-butonlar');
+      if (butonKutu) kart.insertBefore(rozet, butonKutu);
+      else kart.appendChild(rozet);
+      return rozet;
+    }
+
+    function guncelle() {
+      const gorunur = !zaferEl.classList.contains('gizli');
+      if (!gorunur) {
+        if (beklemeTimer) { clearTimeout(beklemeTimer); beklemeTimer = null; }
+        if (tamamTimer) { clearTimeout(tamamTimer); tamamTimer = null; }
+        acilisBekliyor = false;
+        dahaOnceKilitlendi = false;
+        kilitlenecekButonlar().forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('ses-kilitli');
+          b.removeAttribute('aria-disabled');
+        });
+        const r = zaferEl.querySelector('.halp-dinle-durum');
+        if (r) r.classList.add('gizli');
+        return;
+      }
+
+      const kilitli = enabled && (konusuyor || acilisBekliyor);
+      const rozet = durumRozetiAl();
+
+      kilitlenecekButonlar().forEach((b) => {
+        b.disabled = kilitli;
+        b.classList.toggle('ses-kilitli', kilitli);
+        if (kilitli) b.setAttribute('aria-disabled', 'true');
+        else b.removeAttribute('aria-disabled');
+      });
+
+      if (kilitli) {
+        dahaOnceKilitlendi = true;
+        if (tamamTimer) { clearTimeout(tamamTimer); tamamTimer = null; }
+        if (rozet) {
+          rozet.classList.remove('gizli', 'tamam');
+          rozet.innerHTML = '<span class="halp-dinle-ikon" aria-hidden="true">🎧</span><span>Halp anlatıyor... Bitince devam edebilirsin!</span>';
+        }
+      } else if (dahaOnceKilitlendi) {
+        dahaOnceKilitlendi = false;
+        if (rozet) {
+          rozet.classList.remove('gizli');
+          rozet.classList.add('tamam');
+          rozet.innerHTML = '<span class="halp-dinle-ikon" aria-hidden="true">✅</span><span>Dinledin! Şimdi devam edebilirsin!</span>';
+          if (tamamTimer) clearTimeout(tamamTimer);
+          tamamTimer = setTimeout(() => {
+            tamamTimer = null;
+            rozet.classList.add('gizli');
+          }, 2200);
+        }
+      }
+    }
+
+    let sonGorunur = !zaferEl.classList.contains('gizli');
+    const obs = new MutationObserver(() => {
+      const simdiGorunur = !zaferEl.classList.contains('gizli');
+      if (simdiGorunur && !sonGorunur) {
+        sonGorunur = true;
+        if (enabled) {
+          /* Zafer melodisi ile Halp konuşması arasındaki 450-650ms boşluğu kapat */
+          acilisBekliyor = true;
+          if (beklemeTimer) clearTimeout(beklemeTimer);
+          beklemeTimer = setTimeout(() => {
+            beklemeTimer = null;
+            acilisBekliyor = false;
+            guncelle();
+          }, 1500);
+        }
+        guncelle();
+      } else if (!simdiGorunur && sonGorunur) {
+        sonGorunur = false;
+        guncelle();
+      }
+    });
+    obs.observe(zaferEl, { attributes: true, attributeFilter: ['class'] });
+
+    CocukSes.konusmaDinle((aktif) => {
+      if (aktif && beklemeTimer) {
+        clearTimeout(beklemeTimer);
+        beklemeTimer = null;
+        acilisBekliyor = false;
+      }
+      guncelle();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', zaferKilidiKur);
 })(window);

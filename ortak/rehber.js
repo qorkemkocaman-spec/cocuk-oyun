@@ -238,6 +238,31 @@
     global.CocukSes.halpKonus(klip);
   }
 
+  function rehberKilitGuncelle() {
+    if (!katmanEl || katmanEl.classList.contains('gizli')) return;
+    const sesAcik = !!(global.CocukSes && global.CocukSes.acikMi());
+    const konusuyor = !!(global.CocukSes && typeof global.CocukSes.konusuyorMu === 'function' && global.CocukSes.konusuyorMu());
+    const kilitli = sesAcik && konusuyor;
+
+    const baslaBtn = katmanEl.querySelector('#btn-rehber-basla');
+    const dinleBtn = katmanEl.querySelector('#btn-rehber-dinle');
+    const durumEl = katmanEl.querySelector('#halp-rehber-durum');
+
+    if (baslaBtn) {
+      baslaBtn.disabled = kilitli;
+      baslaBtn.classList.toggle('ses-kilitli', kilitli);
+      const sp = baslaBtn.querySelector('span');
+      if (sp) sp.textContent = kilitli ? '🎧 Halp anlatıyor...' : '▶ Anladım, Başlayalım!';
+    }
+    if (dinleBtn) {
+      dinleBtn.disabled = kilitli;
+      dinleBtn.classList.toggle('ses-kilitli', kilitli);
+    }
+    if (durumEl) {
+      durumEl.classList.toggle('gizli', !kilitli);
+    }
+  }
+
   function modalOlustur() {
     if (katmanEl) return katmanEl;
     const div = document.createElement('div');
@@ -257,6 +282,10 @@
           </div>
         </div>
         <ol id="halp-rehber-adimlar" class="rehber-adimlar"></ol>
+        <div id="halp-rehber-durum" class="halp-dinle-durum gizli" aria-live="polite">
+          <span class="halp-dinle-ikon" aria-hidden="true">🎧</span>
+          <span>Halp anlatıyor... Bitince oyuna başlayabilirsin!</span>
+        </div>
         <div class="rehber-butonlar">
           <button type="button" id="btn-rehber-dinle" class="ikon-btn rehber-dinle-btn" aria-label="Halp'in anlatımını tekrar dinle">
             <span>🔊 Tekrar Dinle</span>
@@ -269,20 +298,31 @@
     `;
 
     div.addEventListener('click', (e) => {
-      if (e.target === div) kapat();
+      if (e.target === div) {
+        const kilitli = !!(global.CocukSes && global.CocukSes.acikMi() && typeof global.CocukSes.konusuyorMu === 'function' && global.CocukSes.konusuyorMu());
+        if (!kilitli) kapat();
+      }
     });
 
     document.body.appendChild(div);
 
     div.querySelector('#btn-rehber-dinle').addEventListener('click', () => {
       const veri = REHBERLER[aktifOyunId];
-      if (veri) sesCal(veri.klip);
+      if (veri) {
+        sesCal(veri.klip);
+        rehberKilitGuncelle();
+      }
     });
 
     div.querySelector('#btn-rehber-basla').addEventListener('click', () => {
+      if (div.querySelector('#btn-rehber-basla').disabled) return;
       if (global.CocukSes) global.CocukSes.tikla();
       kapat();
     });
+
+    if (global.CocukSes && typeof global.CocukSes.konusmaDinle === 'function') {
+      global.CocukSes.konusmaDinle(rehberKilitGuncelle);
+    }
 
     katmanEl = div;
     return katmanEl;
@@ -330,6 +370,7 @@
     if (sesliOynat !== false) {
       sesCal(veri.klip);
     }
+    rehberKilitGuncelle();
   }
 
   function kapat() {
