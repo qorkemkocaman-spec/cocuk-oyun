@@ -1,11 +1,15 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v41` kapsamlı uçtan uca kalite kontrol turu tamamlandı: tüm 14 oyun, 48 Boyama sayfası, tüm açılır pencereler, küçük telefon (`360×640`), dikey/yatay mobil (`390×844` & `844×390`), masaüstü (`1280×800`), bozuk `localStorage`, 308 MP3 ses dosyası ve gerçek bölüm tamamlama akışları **0 hata / 0 taşma / 0 kırpılma** ile doğrulandı (`sw.js`: `halp-v41`, `ortak/ses.js`: `?v=19`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v42` ile **Üyelik (Kullanıcı Adı + Şifre), Misafir Girişi, 🏆 Kaşif Sıralaması, Kayıt Kodu ile Cihazlar Arası Taşıma, İsteğe Bağlı Bulut Altyapısı** (`ortak/bulut-ayar.js`, `supabase_kurulum.sql`) ve **14 oyunun tamamının + 36 kartın + 30 `+5 Reb` ekipmanın + 9999 ★ açık olduğu tam yetkili `HalpAdmin` test hesabı** eklendi (`sw.js`: `halp-v42`, `ortak/ses.js`: `?v=19`).
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **Üyelik, Misafir Girişi, Sıralama Tablosu & Tam Yetkili `HalpAdmin` Test Hesabı (`ortak/hesap.js`, `ortak/bulut-ayar.js`, `supabase_kurulum.sql` — `v42`):**
+  - **Kullanıcı Adı + Şifre & Misafir Girişi:** İlk açılışta ve ana menüdeki **👤 Üyelik & Giriş** kartından kayıt olunabilir, giriş yapılabilir veya **🎮 Misafir Olarak Devam Et** ile hesap açmadan oynanabilir. Her hesabın yıldız, kart, ekipman ve 14 oyun ilerlemesi birbirinden tamamen izole saklanır; şifreler tuzlu SHA-256 özetiyle tutulur.
+  - **`HalpAdmin` Tam Yetkili Test Hesabı:** Her cihazda anında `9999 ★`, `36/36` kart, `30/30` ekipman (full Ejder + Asa `+5 Reb` maksimum parıltı), 14/14 oyunda `0` kilit (888 bölüm/sayfanın tamamı açık) ve tek tıkla **🔄 9999 ★ & Tüm Bölümleri Yenile** özelliği.
+  - **🏆 Kaşif Sıralaması & Cihazlar Arası Kayıt Kodu (`HALP1:...`):** Yıldız, tamamlanan bölüm, kart ve en yüksek Rebirth aurasına göre sıralama tablosu + bulut bağlanmadan bile telefondan bilgisayara 2 saniyede aktarım için Kayıt Kodu kopyala/yapıştır. İsteğe bağlı ücretsiz Supabase bağlandığında otomatik canlı bulut senkronizasyonu ve dünya geneli sıralama tek ayarla aktif olur.
 - [x] **Derin Uçtan Uca Kalite Kontrol & Mobil/Yatay Pürüz Giderme (`v40`–`v41`):**
   - **Küçük Ekran (`360×640`) Sıfır Taşma (`ortak/ortak.css`, `style.css`, `oyunlar/boyama/style.css`, `oyunlar/macera/style.css`):** Tüm 14 oyunun üst çubuğu, Boyama renk paleti + üst barı, Macera zıplama kumandası ve ana menü 1000+ yıldız rozeti dar telefonlarda bile `0px` yatay taşma ve `>= 46px` dokunma alanı ile çalışır.
   - **Yatay Telefon (`844×390`) Pencere Uyumu (`ortak/gorevler.js`, `ortak/rehber.js`, `ortak/ortak.css`, `oyunlar/boyama/style.css`):** Günlük Görevler penceresine üst sağ `✕` kapatma tuşu + yatay 3 sütunlu yerleşim eklendi; Halp Rehberi ve Boyama zafer pencereleri yatayda 3 sütun / yan yana butonlarla kaydırmadan tam sığar; haritaya erken dönülünce rehberin gecikmeli açılması engellendi.
