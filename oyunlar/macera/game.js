@@ -2286,6 +2286,10 @@
       ctx.stroke();
     }
 
+    if (window.CocukYoldas && typeof window.CocukYoldas.canvasCiz === 'function') {
+      window.CocukYoldas.canvasCiz(ctx, -halp.yon * 34, -40, dunyaZaman);
+    }
+
     const boyOlcek = halp.buyuk ? 1.26 : 1;
     ctx.scale(halp.yon * boyOlcek, boyOlcek);
 

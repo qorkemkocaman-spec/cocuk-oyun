@@ -33,14 +33,42 @@
   }
 
   const GOREV_KEY = 'cocuk_oyun_gunluk_gorev_v1';
+  const HAFTALIK_KEY = 'cocuk_oyun_haftalik_v1';
 
   function bugunTarih() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  function buHaftaKodu() {
+    const d = new Date();
+    const gun = (d.getDay() + 6) % 7; // Pazartesi = 0
+    const pzt = new Date(d.getFullYear(), d.getMonth(), d.getDate() - gun);
+    return `${pzt.getFullYear()}-${String(pzt.getMonth() + 1).padStart(2, '0')}-${String(pzt.getDate()).padStart(2, '0')}`;
+  }
+
+  function haftalikYildizOku() {
+    const hafta = buHaftaKodu();
+    try {
+      const ham = localStorage.getItem(HAFTALIK_KEY);
+      if (ham) {
+        const p = JSON.parse(ham);
+        if (p && p.hafta === hafta) return Math.max(0, Math.floor(Number(p.yildiz) || 0));
+      }
+    } catch (_) {}
+    return 0;
+  }
+
+  function haftalikYildizKaydet(miktar) {
+    try {
+      const hafta = buHaftaKodu();
+      const mevcut = haftalikYildizOku();
+      localStorage.setItem(HAFTALIK_KEY, JSON.stringify({ hafta, yildiz: mevcut + miktar }));
+    } catch (_) {}
+  }
+
   function gunlukYildizKaydet(miktar, oyunId) {
-    if (!oyunId || oyunId === 'gorev') return;
+    if (!oyunId || oyunId === 'gorev' || oyunId === 'takvim' || oyunId === 'basarim') return;
     try {
       const tarih = bugunTarih();
       const ham = localStorage.getItem(GOREV_KEY);
@@ -73,6 +101,12 @@
       return Math.max(0, v.toplam - v.harcanan);
     },
 
+    haftalik() {
+      return haftalikYildizOku();
+    },
+
+    haftaKodu: buHaftaKodu,
+
     oyunYildizi(oyunId) {
       const veri = okuVeri();
       return Number(veri.oyunlar[oyunId]) || 0;
@@ -86,6 +120,7 @@
         veri.oyunlar[oyunId] = (Number(veri.oyunlar[oyunId]) || 0) + eklenen;
       }
       yazVeri(veri);
+      haftalikYildizKaydet(eklenen);
       gunlukYildizKaydet(eklenen, oyunId);
       bildir(veri, eklenen, oyunId);
       return Math.max(0, veri.toplam - veri.harcanan);

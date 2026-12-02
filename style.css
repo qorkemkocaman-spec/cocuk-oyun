@@ -579,6 +579,42 @@
   box-shadow: 0 5px 0 #D97706;
 }
 
+.ozellik-yoldas {
+  background: linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%);
+  border-color: #F472B6;
+  box-shadow: 0 5px 0 #DB2777;
+}
+
+.ozellik-takvim {
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+  border-color: #FB923C;
+  box-shadow: 0 5px 0 #EA580C;
+}
+
+.halp-maskot-btn {
+  position: relative;
+}
+
+.ana-yoldas-slot {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  animation: nazikSalinim 3.1s ease-in-out infinite reverse;
+}
+
+.ana-yoldas-slot.gizli {
+  display: none;
+}
+
+.ana-yoldas-slot svg {
+  width: 100%;
+  height: 100%;
+  animation: none;
+}
+
 .ozellik-ikon {
   font-size: 1.9rem;
   line-height: 1;

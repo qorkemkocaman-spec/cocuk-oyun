@@ -17,12 +17,17 @@
   /* Hesap bazlı izole edilen tüm ilerleme anahtarları */
   const ILERLEME_ANAHTARLARI = [
     'cocuk_oyun_yildiz_v1',
+    'cocuk_oyun_haftalik_v1',
     'cocuk_oyun_oyuncu_isim_v1',
     'cocuk_oyun_halp_ekipman_v2',
     'cocuk_oyun_halp_kostum_v1',
     'cocuk_oyun_mitoloji_kartlar_v1',
     'cocuk_oyun_halp_bilgi_v1',
     'cocuk_oyun_gunluk_gorev_v1',
+    'cocuk_oyun_takvim_v1',
+    'cocuk_oyun_yoldas_v1',
+    'cocuk_oyun_basarim_v1',
+    'cocuk_oyun_ebeveyn_v1',
     'cocuk_oyun_sudoku_saga_v1',
     'cocuk_oyun_hafiza_saga_v1',
     'cocuk_oyun_matematik_saga_v1',
@@ -36,7 +41,11 @@
     'cocuk_oyun_boyama_v1',
     'cocuk_oyun_yapboz_ilerleme_v1',
     'cocuk_oyun_uzay_ilerleme_v1',
-    'cocuk_oyun_ingilizce_ilerleme_v1'
+    'cocuk_oyun_ingilizce_ilerleme_v1',
+    'cocuk_oyun_dinozor_ilerleme_v1',
+    'cocuk_oyun_harita_ilerleme_v1',
+    'cocuk_oyun_trafik_ilerleme_v1',
+    'cocuk_oyun_ikikisilik_v1'
   ];
 
   const SAGA_60_ANAHTARLAR = [
@@ -51,7 +60,10 @@
     'cocuk_oyun_macera_ilerleme_v1',
     'cocuk_oyun_yapboz_ilerleme_v1',
     'cocuk_oyun_uzay_ilerleme_v1',
-    'cocuk_oyun_ingilizce_ilerleme_v1'
+    'cocuk_oyun_ingilizce_ilerleme_v1',
+    'cocuk_oyun_dinozor_ilerleme_v1',
+    'cocuk_oyun_harita_ilerleme_v1',
+    'cocuk_oyun_trafik_ilerleme_v1'
   ];
 
   const TUM_KART_IDLER = [
@@ -278,12 +290,34 @@
 
     const d = new Date();
     const bugun = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const pztGun = (d.getDay() + 6) % 7;
+    const pzt = new Date(d.getFullYear(), d.getMonth(), d.getDate() - pztGun);
+    const buHafta = `${pzt.getFullYear()}-${String(pzt.getMonth() + 1).padStart(2, '0')}-${String(pzt.getDate()).padStart(2, '0')}`;
+
     veri.cocuk_oyun_gunluk_gorev_v1 = JSON.stringify({
       tarih: bugun,
       bolum: 1,
       yildiz: 3,
       bilgi: 1,
       alinan: {}
+    });
+
+    veri.cocuk_oyun_haftalik_v1 = JSON.stringify({
+      hafta: buHafta,
+      yildiz: 888
+    });
+
+    veri.cocuk_oyun_yoldas_v1 = JSON.stringify({
+      aciklar: ['kedi', 'baykus', 'yunus', 'robot', 'yildiz', 'ejder'],
+      aktif: 'ejder',
+      seviyeler: { kedi: 5, baykus: 5, yunus: 5, robot: 5, yildiz: 5, ejder: 5 }
+    });
+
+    veri.cocuk_oyun_takvim_v1 = JSON.stringify({
+      sonTarih: '',
+      gun: 6,
+      seri: 6,
+      toplamAlinan: 6
     });
 
     return veri;
@@ -680,7 +714,47 @@
   /* ========================================================================
      Sıralama Tablosu Verisi (Bulut + Yerel)
      ======================================================================== */
-  async function siralamaGetir() {
+  function haftaKoduHesapla() {
+    if (global.CocukYildiz && typeof global.CocukYildiz.haftaKodu === 'function') {
+      return global.CocukYildiz.haftaKodu();
+    }
+    const d = new Date();
+    const gun = (d.getDay() + 6) % 7;
+    const pzt = new Date(d.getFullYear(), d.getMonth(), d.getDate() - gun);
+    return `${pzt.getFullYear()}-${String(pzt.getMonth() + 1).padStart(2, '0')}-${String(pzt.getDate()).padStart(2, '0')}`;
+  }
+
+  function ekipmanCoz(kaynak) {
+    try {
+      if (!kaynak) return null;
+      if (typeof kaynak === 'object' && kaynak.giyilen) return kaynak;
+      if (typeof kaynak === 'string') {
+        const p = JSON.parse(kaynak);
+        if (p && p.giyilen) return p;
+      }
+      if (kaynak.cocuk_oyun_halp_ekipman_v2) {
+        const p = typeof kaynak.cocuk_oyun_halp_ekipman_v2 === 'string'
+          ? JSON.parse(kaynak.cocuk_oyun_halp_ekipman_v2)
+          : kaynak.cocuk_oyun_halp_ekipman_v2;
+        if (p && p.giyilen) return p;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function haftalikCoz(kaynak, hafta) {
+    try {
+      const ham = kaynak && kaynak.cocuk_oyun_haftalik_v1;
+      if (!ham) return 0;
+      const p = typeof ham === 'string' ? JSON.parse(ham) : ham;
+      if (p && p.hafta === hafta) return Math.max(0, Math.floor(Number(p.yildiz) || 0));
+    } catch (_) {}
+    return 0;
+  }
+
+  async function siralamaGetir(mod) {
+    const sekme = mod === 'haftalik' ? 'haftalik' : 'genel';
+    const buHafta = haftaKoduHesapla();
     if (bulutKirli || bulutKayitTimer) {
       await mevcutIlerlemeyiKaydet(true, true);
     } else {
@@ -688,22 +762,36 @@
     }
     const oturum = aktifOturumOku();
     const aktifNorm = oturum && oturum.mod === 'uye' ? oturum.kullanici : null;
+    const benimEkipman = ekipmanCoz(anlikVeriTopla());
+    const benimHaftalik = haftalikCoz(anlikVeriTopla(), buHafta);
 
     if (bulutAktifMi()) {
-      const bulutListe = await bulutRpc('halp_siralama', {});
+      let bulutListe = await bulutRpc('halp_siralama_v2', {});
+      if (!Array.isArray(bulutListe)) {
+        bulutListe = await bulutRpc('halp_siralama', {});
+      }
       if (Array.isArray(bulutListe)) {
-        return {
-          kaynak: 'bulut',
-          liste: bulutListe.map((r) => ({
+        const liste = bulutListe.map((r) => {
+          const benMi = aktifNorm === kullaniciNormalize(r.kullanici_adi);
+          const rHafta = (r.hafta_kodu === buHafta) ? Math.max(0, Number(r.haftalik_yildiz) || 0) : 0;
+          return {
             ad: r.kullanici_adi,
             admin: Boolean(r.admin),
             yildiz: Number(r.yildiz) || 0,
+            haftalik: benMi ? Math.max(rHafta, benimHaftalik) : rHafta,
             kart: Number(r.kart_sayisi) || 0,
             bolum: Number(r.bolum_sayisi) || 0,
             reb: Number(r.max_reb) || 0,
-            ben: aktifNorm === kullaniciNormalize(r.kullanici_adi)
-          }))
-        };
+            ekipman: benMi ? (benimEkipman || ekipmanCoz(r.ekipman)) : ekipmanCoz(r.ekipman),
+            ben: benMi
+          };
+        });
+        if (sekme === 'haftalik') {
+          liste.sort((a, b) => (b.haftalik - a.haftalik) || (b.yildiz - a.yildiz));
+        } else {
+          liste.sort((a, b) => (b.yildiz - a.yildiz) || (b.bolum - a.bolum));
+        }
+        return { kaynak: 'bulut', mod: sekme, liste };
       }
     }
 
@@ -717,31 +805,40 @@
         ad: h.kullaniciAdi || norm,
         admin: Boolean(h.admin),
         yildiz: o.yildiz,
+        haftalik: haftalikCoz(h.veri || {}, buHafta),
         kart: o.kartSayisi,
         bolum: o.bolumSayisi,
         reb: o.maxReb,
+        ekipman: ekipmanCoz(h.veri || {}),
         ben: aktifNorm === norm
       });
     });
 
     // Misafir oturumu aktifse onu da tabloda göster
     if (!aktifNorm) {
-      const misOzet = ozetHesapla(anlikVeriTopla());
+      const misVeri = anlikVeriTopla();
+      const misOzet = ozetHesapla(misVeri);
       const misAd = (localStorage.getItem('cocuk_oyun_oyuncu_isim_v1') || '').trim() || 'Misafir Kaşif';
       liste.push({
         ad: `${misAd} (Misafir)`,
         admin: false,
         misafir: true,
         yildiz: misOzet.yildiz,
+        haftalik: haftalikCoz(misVeri, buHafta),
         kart: misOzet.kartSayisi,
         bolum: misOzet.bolumSayisi,
         reb: misOzet.maxReb,
+        ekipman: ekipmanCoz(misVeri),
         ben: true
       });
     }
 
-    liste.sort((a, b) => (b.yildiz - a.yildiz) || (b.bolum - a.bolum));
-    return { kaynak: 'yerel', liste };
+    if (sekme === 'haftalik') {
+      liste.sort((a, b) => (b.haftalik - a.haftalik) || (b.yildiz - a.yildiz));
+    } else {
+      liste.sort((a, b) => (b.yildiz - a.yildiz) || (b.bolum - a.bolum));
+    }
+    return { kaynak: 'yerel', mod: sekme, liste };
   }
 
   /* ========================================================================
@@ -1020,12 +1117,28 @@
         box-shadow: 0 3px 0 #F59E0B;
       }
       .siralama-sira {
-        width: 34px;
+        width: 30px;
         text-align: center;
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         font-weight: 900;
         color: #475569;
         flex-shrink: 0;
+      }
+      .siralama-avatar {
+        width: 42px;
+        height: 46px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: #FFF9EB;
+        border: 1.5px solid #EFE4CC;
+        overflow: visible;
+      }
+      .siralama-avatar svg {
+        width: 42px;
+        height: 46px;
       }
       .siralama-bilgi {
         flex: 1;
@@ -1352,7 +1465,10 @@
     return div;
   }
 
-  async function siralamaAc() {
+  let siralamaAktifMod = 'genel';
+
+  async function siralamaAc(mod) {
+    if (mod === 'genel' || mod === 'haftalik') siralamaAktifMod = mod;
     const el = siralamaModalOlustur();
     el.classList.remove('gizli');
     const halpHtml = global.CocukHalp ? global.CocukHalp.yuzSvg('sevinc') : '🏆';
@@ -1363,9 +1479,13 @@
           <div class="hesap-maskot" aria-hidden="true">${halpHtml}</div>
           <div class="hesap-ust-yazi">
             <h2 id="siralama-baslik">🏆 Kaşif Sıralaması</h2>
-            <p>En çok yıldız toplayan Halp kahramanları!</p>
+            <p>Kostümün ve yıldızlarınla dünya liderlik tablosunda yüksel!</p>
           </div>
           <button type="button" id="btn-siralama-x" class="ikon-btn kare hesap-x-btn" aria-label="Sıralamayı kapat">✕</button>
+        </div>
+        <div class="hesap-sekmeler" role="tablist" aria-label="Sıralama türü">
+          <button type="button" class="hesap-sekme${siralamaAktifMod === 'genel' ? ' aktif' : ''}" data-sr-mod="genel">🌍 Genel Sıralama</button>
+          <button type="button" class="hesap-sekme${siralamaAktifMod === 'haftalik' ? ' aktif' : ''}" data-sr-mod="haftalik">⚡ Haftalık Şampiyonlar</button>
         </div>
         <div id="siralama-icerik" class="siralama-liste"><p style="text-align:center;font-weight:800;">Yükleniyor...</p></div>
       </div>
@@ -1374,13 +1494,21 @@
       if (global.CocukSes) global.CocukSes.tikla();
       siralamaKapat();
     });
+    el.querySelectorAll('[data-sr-mod]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (global.CocukSes) global.CocukSes.tikla();
+        siralamaAc(btn.dataset.srMod);
+      });
+    });
 
-    const { kaynak, liste } = await siralamaGetir();
+    const { kaynak, liste } = await siralamaGetir(siralamaAktifMod);
     const icerik = el.querySelector('#siralama-icerik');
     if (!icerik) return;
 
     const kaynakRozet = kaynak === 'bulut'
-      ? '<span class="hesap-bulut-durum canli">🌍 Canlı Dünya Sıralaması</span>'
+      ? (siralamaAktifMod === 'haftalik'
+        ? '<span class="hesap-bulut-durum canli">⚡ Bu Haftanın Dünya Şampiyonları (Her Pazartesi Yenilenir)</span>'
+        : '<span class="hesap-bulut-durum canli">🌍 Canlı Dünya Sıralaması</span>')
       : '<span class="hesap-bulut-durum">📱 Bu Cihazdaki Oyuncular (Üye olup yıldız topla!)</span>';
 
     if (!liste.length) {
@@ -1389,17 +1517,30 @@
     }
 
     const madalya = (idx) => (idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`)));
+    const varsayilanEq = {
+      giyilen: {
+        baslik: 'baslik_klasik', ust: 'ust_klasik', pantolon: 'pantolon_klasik',
+        kolluk: 'kolluk_klasik', ayakkabi: 'ayakkabi_klasik', aksesuar: 'aksesuar_klasik'
+      },
+      seviyeler: {}
+    };
     const satirlar = liste.map((u, idx) => {
       const r = rutbeBul(u.yildiz);
       const rebYazi = u.reb > 0 ? ` • ✨★${u.reb}` : '';
+      const puan = siralamaAktifMod === 'haftalik' ? u.haftalik : u.yildiz;
+      const puanEtiket = siralamaAktifMod === 'haftalik' ? `⚡ ${puan} ★` : `★ ${puan}`;
+      const avatarSvg = global.CocukHalp
+        ? global.CocukHalp.tamSvg('mutlu', u.ekipman || varsayilanEq)
+        : '';
       return `
         <div class="siralama-satir${u.ben ? ' ben' : ''}">
           <span class="siralama-sira">${madalya(idx)}</span>
+          <span class="siralama-avatar" aria-hidden="true">${avatarSvg}</span>
           <div class="siralama-bilgi">
             <strong>${u.admin ? '👑 ' : ''}${guvenliYazi(u.ad)}${u.ben ? ' (Sen)' : ''}</strong>
             <span>${r.ikon} ${r.ad} • 🎮 ${u.bolum} • 🃏 ${u.kart}/36${rebYazi}</span>
           </div>
-          <span class="siralama-puan">★ ${u.yildiz}</span>
+          <span class="siralama-puan">${puanEtiket}</span>
         </div>
       `;
     }).join('');
@@ -1449,7 +1590,7 @@
 
     rozetleriGuncelle();
 
-    // Otomatik ilerleme kaydı (yıldız, ödül, ekipman değişince ve sayfadan çıkarken)
+    // Otomatik ilerleme kaydı (yıldız, ödül, ekipman, takvim, yoldaş, başarım değişince ve sayfadan çıkarken)
     if (global.CocukYildiz && typeof global.CocukYildiz.dinle === 'function') {
       global.CocukYildiz.dinle(() => {
         mevcutIlerlemeyiKaydet(true);
@@ -1461,6 +1602,15 @@
     }
     if (global.CocukKostum && typeof global.CocukKostum.dinle === 'function') {
       global.CocukKostum.dinle(() => mevcutIlerlemeyiKaydet(true));
+    }
+    if (global.CocukTakvim && typeof global.CocukTakvim.dinle === 'function') {
+      global.CocukTakvim.dinle(() => mevcutIlerlemeyiKaydet(true));
+    }
+    if (global.CocukYoldas && typeof global.CocukYoldas.dinle === 'function') {
+      global.CocukYoldas.dinle(() => mevcutIlerlemeyiKaydet(true));
+    }
+    if (global.CocukBasarim && typeof global.CocukBasarim.dinle === 'function') {
+      global.CocukBasarim.dinle(() => mevcutIlerlemeyiKaydet(true));
     }
 
     sonBulutImza = JSON.stringify(anlikVeriTopla());
@@ -1499,6 +1649,9 @@
                 if (global.CocukKostum && typeof global.CocukKostum.yenile === 'function') global.CocukKostum.yenile();
                 if (global.CocukOdul && typeof global.CocukOdul.yenile === 'function') global.CocukOdul.yenile();
                 if (global.CocukGorev && typeof global.CocukGorev.guncelle === 'function') global.CocukGorev.guncelle();
+                if (global.CocukTakvim && typeof global.CocukTakvim.yenile === 'function') global.CocukTakvim.yenile();
+                if (global.CocukYoldas && typeof global.CocukYoldas.yenile === 'function') global.CocukYoldas.yenile();
+                if (global.CocukBasarim && typeof global.CocukBasarim.yenile === 'function') global.CocukBasarim.yenile();
                 if (global.CocukOyuncu && typeof global.CocukOyuncu.isim === 'function') {
                   const ad = global.CocukOyuncu.isim();
                   const inp = document.getElementById('ana-isim-input');

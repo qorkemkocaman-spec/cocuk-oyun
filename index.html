@@ -63,11 +63,12 @@
       <section class="karsilama" aria-labelledby="ana-baslik">
         <button type="button" id="btn-halp-selam" class="karsilama-maskot halp-maskot-btn" aria-label="Halp ile konuş">
           <span id="ana-halp-slot"></span>
+          <span id="ana-yoldas-slot" class="ana-yoldas-slot gizli" aria-hidden="true"></span>
           <span class="halp-isim-rozet">Halp</span>
         </button>
         <div class="karsilama-metin">
           <h1 id="ana-baslik">Merhaba, ben Halp!</h1>
-          <p class="karsilama-alt">Birlikte oynayalım, 10 tam kostüm seti (60 parça) ve 36 koleksiyon kartı toplayalım!</p>
+          <p class="karsilama-alt">Birlikte oynayalım, 10 tam kostüm seti (60 parça), 6 yoldaş ve 36 koleksiyon kartı toplayalım!</p>
         </div>
         <div class="isim-kutu">
           <label for="ana-isim-input" class="sr-only">Oyuncu adı</label>
@@ -100,8 +101,8 @@
         </div>
       </section>
 
-      <!-- Üyelik, Sıralama, Halp'i Giydir & Günlük Mini Görevler Şeridi -->
-      <section class="halp-ozellik-serit" aria-label="Üyelik, sıralama, kostümler ve günlük görevler">
+      <!-- Üyelik, Sıralama, Halp'i Giydir, Evcil Dostlar, Hazine Takvimi & Günlük Görevler Şeridi -->
+      <section class="halp-ozellik-serit" aria-label="Üyelik, sıralama, kostümler, yoldaşlar, hazine takvimi ve günlük görevler">
         <button type="button" id="btn-halp-hesap" class="ozellik-kart ozellik-hesap" data-hesap-btn aria-label="Üyelik, giriş ve kayıt ekranını aç">
           <span class="ozellik-ikon" aria-hidden="true">👤</span>
           <span class="ozellik-yazi">
@@ -115,7 +116,7 @@
           <span class="ozellik-ikon" aria-hidden="true">🏆</span>
           <span class="ozellik-yazi">
             <strong>Kaşif Sıralaması</strong>
-            <span>Yıldız topla, liderlik tablosunda yüksel!</span>
+            <span>Genel & Haftalık liderlik tablosunda yüksel!</span>
           </span>
           <span class="ozellik-sayac" data-siralama-sayac>★ 0</span>
         </button>
@@ -124,9 +125,27 @@
           <span class="ozellik-ikon" aria-hidden="true">🛡️</span>
           <span class="ozellik-yazi">
             <strong>Halp'i Giydir & Parlat</strong>
-            <span>10 tam set (60 parça), +7 ve ★5 Yıldız Işıltısı ile parlat!</span>
+            <span>10 tam set (60 parça), 6/6 özel efekt ve ★5 Yıldız Işıltısı!</span>
           </span>
           <span class="ozellik-sayac" data-kostum-sayac>6/60</span>
+        </button>
+
+        <button type="button" id="btn-halp-yoldas" class="ozellik-kart ozellik-yoldas" data-yoldas-btn aria-label="Halp'in Evcil Dostları ekranını aç">
+          <span class="ozellik-ikon" aria-hidden="true">🐾</span>
+          <span class="ozellik-yazi">
+            <strong>Evcil Dostlar</strong>
+            <span>6 sevimli yoldaş seç, Lv.5 büyüt, Macera’da yanında uçsun!</span>
+          </span>
+          <span class="ozellik-sayac" data-yoldas-sayac>0/6</span>
+        </button>
+
+        <button type="button" id="btn-halp-takvim" class="ozellik-kart ozellik-takvim" data-takvim-btn aria-label="7 Günlük Giriş Hazine Takvimini aç">
+          <span class="ozellik-ikon" aria-hidden="true">🎁</span>
+          <span class="ozellik-yazi">
+            <strong>7 Günlük Hazine</strong>
+            <span>Her gün gel, sürpriz yıldız sandıklarını aç!</span>
+          </span>
+          <span class="ozellik-sayac" data-takvim-sayac>🎁 Ödül Hazır!</span>
         </button>
 
         <button type="button" id="btn-gunluk-gorev" class="ozellik-kart ozellik-gorev" data-gorev-btn aria-label="Günlük Mini Görevleri aç">
@@ -183,6 +202,8 @@
   <script src="ortak/oduller.js"></script>
   <script src="ortak/kostum.js"></script>
   <script src="ortak/gorevler.js"></script>
+  <script src="ortak/takvim.js"></script>
+  <script src="ortak/yoldas.js"></script>
   <script src="ortak/bulut-ayar.js"></script>
   <script src="ortak/hesap.js"></script>
   <script src="ortak/ekran.js"></script>

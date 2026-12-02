@@ -1,5 +1,5 @@
 /* Halp — Network-First Service Worker */
-const CACHE_NAME = 'halp-v47';
+const CACHE_NAME = 'halp-v48';
 
 const PRECACHE_URLS = [
   './',
@@ -24,6 +24,8 @@ const PRECACHE_URLS = [
   './ortak/oduller.js',
   './ortak/kostum.js',
   './ortak/gorevler.js',
+  './ortak/takvim.js',
+  './ortak/yoldas.js',
   './ortak/bulut-ayar.js',
   './ortak/hesap.js',
   './ortak/konfeti.js',

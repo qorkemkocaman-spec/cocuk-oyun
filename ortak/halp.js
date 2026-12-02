@@ -606,11 +606,158 @@
     return '';
   }
 
+  const TAM_SET_HARITA = {
+    kasif: ['baslik_kasif', 'ust_kasif', 'pantolon_kasif', 'kolluk_kasif', 'ayakkabi_kasif', 'aksesuar_buyutec'],
+    millitakim: ['baslik_millitakim', 'ust_millitakim', 'pantolon_millitakim', 'kolluk_millitakim', 'ayakkabi_millitakim', 'aksesuar_millitakim'],
+    korsan: ['baslik_korsan', 'ust_korsan', 'pantolon_korsan', 'kolluk_korsan', 'ayakkabi_korsan', 'aksesuar_korsan'],
+    astronot: ['baslik_astronot', 'ust_uzay', 'pantolon_uzay', 'kolluk_uzay', 'ayakkabi_uzay', 'aksesuar_fener'],
+    buyucu: ['baslik_buyucu', 'ust_buyucu', 'pantolon_buyucu', 'kolluk_buyucu', 'ayakkabi_buyucu', 'aksesuar_buyucu'],
+    sovalye: ['baslik_sovalye', 'ust_sovalye', 'pantolon_sovalye', 'kolluk_sovalye', 'ayakkabi_sovalye', 'aksesuar_sovalye'],
+    savasci: ['baslik_savasci', 'ust_savasci', 'pantolon_savasci', 'kolluk_savasci', 'ayakkabi_savasci', 'aksesuar_savasci'],
+    kahraman: ['baslik_kahraman', 'ust_kahraman', 'pantolon_kahraman', 'kolluk_kahraman', 'ayakkabi_kahraman', 'aksesuar_ruzgargulu'],
+    ejder: ['baslik_ejder', 'ust_ejder', 'pantolon_ejder', 'kolluk_ejder', 'ayakkabi_ejder', 'aksesuar_asa']
+  };
+
+  function tamSetIdBul(eq) {
+    const g = (eq && eq.giyilen) || VARSAYILAN_GIYILEN;
+    const giy = [g.baslik, g.ust, g.pantolon, g.kolluk, g.ayakkabi, g.aksesuar];
+    const anahtarlar = Object.keys(TAM_SET_HARITA);
+    for (let i = 0; i < anahtarlar.length; i++) {
+      const k = anahtarlar[i];
+      const beklenen = TAM_SET_HARITA[k];
+      if (beklenen.every((id, idx) => giy[idx] === id)) return k;
+    }
+    return null;
+  }
+
+  function tamSetEfektSvg(setId) {
+    if (!setId) return '';
+    if (setId === 'astronot') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="astronot">
+          <ellipse cx="62" cy="68" rx="52" ry="18" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65" transform="rotate(-14 62 68)"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 62 68" to="360 62 68" dur="7s" repeatCount="indefinite"/>
+            <circle cx="14" cy="64" r="5.5" fill="#FACC15" stroke="#B45309" stroke-width="1.3"/>
+            <ellipse cx="14" cy="64" rx="9.5" ry="2.6" fill="none" stroke="#FEF08A" stroke-width="1.4" transform="rotate(-18 14 64)"/>
+            <circle cx="110" cy="72" r="3.6" fill="#38BDF8"/>
+            <circle cx="102" cy="34" r="2.4" fill="#FFFFFF"/>
+          </g>
+        </g>`;
+    }
+    if (setId === 'millitakim') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="millitakim">
+          <g opacity="0.92">
+            <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="2.6s" repeatCount="indefinite"/>
+            <circle cx="16" cy="40" r="6.5" fill="#DC2626" opacity="0.9"/>
+            <circle cx="17.8" cy="40" r="4.8" fill="#FFFDF7"/>
+            <polygon points="24,37 25,39.2 27.4,39.4 25.5,40.9 26.1,43.2 24,41.9 21.9,43.2 22.5,40.9 20.6,39.4 23,39.2" fill="#DC2626"/>
+          </g>
+          <g opacity="0.9">
+            <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="3.1s" repeatCount="indefinite"/>
+            <polygon points="108,34 110,38.5 115,39 111.2,42 112.4,47 108,44.2 103.6,47 104.8,42 101,39 106,38.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.2"/>
+            <circle cx="112" cy="94" r="3.4" fill="#EF4444"/>
+            <circle cx="15" cy="96" r="3" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.2"/>
+          </g>
+        </g>`;
+    }
+    if (setId === 'ejder') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="ejder">
+          <path d="M16 118Q12 106 20 98Q24 108 18 118Z" fill="#F97316" opacity="0.88">
+            <animate attributeName="opacity" values="0.3;0.95;0.3" dur="1.6s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate" values="0,4; 0,-12; 0,4" dur="1.6s" repeatCount="indefinite"/>
+          </path>
+          <path d="M108 114Q114 102 105 94Q101 104 108 114Z" fill="#FACC15" opacity="0.9">
+            <animate attributeName="opacity" values="0.9;0.3;0.9" dur="1.9s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate" values="0,2; 0,-14; 0,2" dur="1.9s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="22" cy="44" r="3.2" fill="#FDE047">
+            <animate attributeName="cy" values="56;32;56" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="106" cy="48" r="2.8" fill="#FB923C">
+            <animate attributeName="cy" values="62;34;62" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+        </g>`;
+    }
+    if (setId === 'buyucu') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="buyucu">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 62 66" to="-360 62 66" dur="8s" repeatCount="indefinite"/>
+            <polygon points="15,52 17,57 22,58 18,61 19,66 15,63 11,66 12,61 8,58 13,57" fill="#C084FC" stroke="#FFFFFF" stroke-width="1"/>
+            <polygon points="110,60 112,64 116,65 113,68 114,72 110,70 106,72 107,68 104,65 108,64" fill="#FDE047"/>
+            <circle cx="62" cy="14" r="3" fill="#A855F7"/>
+          </g>
+        </g>`;
+    }
+    if (setId === 'sovalye') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="sovalye">
+          <path d="M18 38L20 44L26 46L20 48L18 54L16 48L10 46L16 44Z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="1.8s" repeatCount="indefinite"/>
+          </path>
+          <path d="M108 42L110 47L115 49L110 51L108 56L106 51L101 49L106 47Z" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1">
+            <animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/>
+          </path>
+        </g>`;
+    }
+    if (setId === 'savasci') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="savasci">
+          <path d="M16 44L19 51L26 54L19 57L16 64L13 57L6 54L13 51Z" fill="#FACC15" stroke="#B45309" stroke-width="1">
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="1.7s" repeatCount="indefinite"/>
+          </path>
+          <path d="M110 38L112 44L118 46L112 48L110 54L108 48L102 46L108 44Z" fill="#FEF08A" stroke="#D97706" stroke-width="1">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+          </path>
+        </g>`;
+    }
+    if (setId === 'kahraman') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="kahraman">
+          <path d="M19 36L12 48H18L14 59L25 46H19Z" fill="#FACC15" stroke="#EA580C" stroke-width="1.2" stroke-linejoin="round">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="1.4s" repeatCount="indefinite"/>
+          </path>
+          <path d="M108 38L102 49H108L104 59L114 47H108Z" fill="#38BDF8" stroke="#0284C7" stroke-width="1.2" stroke-linejoin="round">
+            <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
+          </path>
+        </g>`;
+    }
+    if (setId === 'korsan') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="korsan">
+          <circle cx="16" cy="52" r="4.5" fill="none" stroke="#38BDF8" stroke-width="1.8">
+            <animate attributeName="cy" values="66;38;66" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="110" cy="48" r="3.5" fill="#7DD3FC" opacity="0.8">
+            <animate attributeName="cy" values="62;34;62" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+        </g>`;
+    }
+    if (setId === 'kasif') {
+      return `
+        <g class="halp-tamset-efekt" data-set-efekt="kasif">
+          <path d="M16 46Q24 38 26 48Q18 54 16 46Z" fill="#22C55E" stroke="#15803D" stroke-width="1.2">
+            <animateTransform attributeName="transform" type="translate" values="0,0; 3,-7; 0,0" dur="2.7s" repeatCount="indefinite"/>
+          </path>
+          <path d="M108 50Q116 42 118 52Q110 58 108 50Z" fill="#4ADE80" stroke="#15803D" stroke-width="1.2">
+            <animateTransform attributeName="transform" type="translate" values="0,0; -3,-6; 0,0" dur="3s" repeatCount="indefinite"/>
+          </path>
+        </g>`;
+    }
+    return '';
+  }
+
   function halpTamSvg(ifade, ozelDurum) {
     const mod = ifade || 'mutlu';
     const eq = ekipmanOku(ozelDurum);
     const g = eq.giyilen || VARSAYILAN_GIYILEN;
     const parlama = toplamParlamaBilgisi(eq);
+    const tamSetId = tamSetIdBul(eq);
 
     const sBas = parcaSeviye(eq, g.baslik);
     const sUst = parcaSeviye(eq, g.ust);
@@ -691,6 +838,9 @@
 
       <!-- Yükselen Parlama Kıvılcımları (yalnızca özel parlatılmış kıyafetlerde) -->
       ${kiyafetIsikDalgaOn(parlama)}
+
+      <!-- 6/6 Tam Set Özel Hareketli Efekti (Normal kıyafette 0 efekt!) -->
+      ${tamSetEfektSvg(tamSetId)}
     </svg>`;
   }
 
@@ -732,6 +882,7 @@
     yuzSvg: halpYuzSvg,
     aktifKostum: aktifKostumGetir,
     ekipmanOku,
+    tamSetId: (ozelDurum) => tamSetIdBul(ekipmanOku(ozelDurum)),
     parlamaBilgisi: () => toplamParlamaBilgisi(ekipmanOku()),
     rebirthBilgisi: () => {
       const b = toplamParlamaBilgisi(ekipmanOku());

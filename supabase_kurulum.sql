@@ -125,7 +125,53 @@ as $$
    limit 50;
 $$;
 
+create or replace function public.halp_siralama_v2()
+returns table (
+  kullanici_adi text,
+  admin boolean,
+  yildiz integer,
+  kart_sayisi integer,
+  bolum_sayisi integer,
+  max_reb integer,
+  ekipman jsonb,
+  hafta_kodu text,
+  haftalik_yildiz integer
+)
+language sql
+security definer
+as $$
+  select
+    kullanici_adi,
+    admin,
+    yildiz,
+    kart_sayisi,
+    bolum_sayisi,
+    max_reb,
+    case
+      when (veri ? 'cocuk_oyun_halp_ekipman_v2') and jsonb_typeof(veri -> 'cocuk_oyun_halp_ekipman_v2') = 'string'
+        then (veri ->> 'cocuk_oyun_halp_ekipman_v2')::jsonb
+      else veri -> 'cocuk_oyun_halp_ekipman_v2'
+    end as ekipman,
+    case
+      when (veri ? 'cocuk_oyun_haftalik_v1') and jsonb_typeof(veri -> 'cocuk_oyun_haftalik_v1') = 'string'
+        then ((veri ->> 'cocuk_oyun_haftalik_v1')::jsonb) ->> 'hafta'
+      else (veri -> 'cocuk_oyun_haftalik_v1') ->> 'hafta'
+    end as hafta_kodu,
+    coalesce(
+      case
+        when (veri ? 'cocuk_oyun_haftalik_v1') and jsonb_typeof(veri -> 'cocuk_oyun_haftalik_v1') = 'string'
+          then (((veri ->> 'cocuk_oyun_haftalik_v1')::jsonb) ->> 'yildiz')::integer
+        else ((veri -> 'cocuk_oyun_haftalik_v1') ->> 'yildiz')::integer
+      end,
+      0
+    ) as haftalik_yildiz
+  from public.halp_hesaplar
+  order by yildiz desc, bolum_sayisi desc
+  limit 50;
+$$;
+
 grant execute on function public.halp_kayit(text, text, text, jsonb, integer, integer, integer, integer) to anon;
 grant execute on function public.halp_giris(text, text) to anon;
 grant execute on function public.halp_kaydet(text, text, jsonb, integer, integer, integer, integer) to anon;
 grant execute on function public.halp_siralama() to anon;
+grant execute on function public.halp_siralama_v2() to anon;
