@@ -338,14 +338,21 @@
     if (!ekranOyun) return;
 
     function kontrolEt() {
-      if (otomatikGosterildi) return;
-      if (!ekranOyun.classList.contains('gizli')) {
-        otomatikGosterildi = true;
-        // Oyun açılışındaki genel "basla" klibini ezip doğrudan Halp'in anlatımını oynat
-        otomatikTimer = setTimeout(() => {
-          ac(aktifOyunId, true);
-        }, 120);
+      if (ekranOyun.classList.contains('gizli')) {
+        if (otomatikTimer) {
+          clearTimeout(otomatikTimer);
+          otomatikTimer = null;
+        }
+        return;
       }
+      if (otomatikGosterildi) return;
+      otomatikGosterildi = true;
+      // Oyun açılışındaki genel "basla" klibini ezip doğrudan Halp'in anlatımını oynat
+      otomatikTimer = setTimeout(() => {
+        otomatikTimer = null;
+        if (ekranOyun.classList.contains('gizli')) return;
+        ac(aktifOyunId, true);
+      }, 120);
     }
 
     const observer = new MutationObserver(kontrolEt);

@@ -105,6 +105,23 @@
         align-items: center;
         gap: 12px;
       }
+      .gorev-ust-yazi {
+        flex: 1;
+        min-width: 0;
+      }
+      .gorev-x-btn {
+        flex-shrink: 0;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        min-height: 46px;
+        font-size: 1.2rem;
+        font-weight: 900;
+        color: #165B4B;
+        background: #EEF8F5;
+        border-color: #B4E2D5;
+        box-shadow: 0 3px 0 #95D2C2;
+      }
       .gorev-maskot {
         width: 60px;
         height: 60px;
@@ -194,9 +211,9 @@
       .gorev-satir .gorev-al-btn,
       .gorev-satir .gorev-al-btn:hover,
       .gorev-satir .gorev-al-btn:focus {
-        min-height: 56px;
+        min-height: 52px;
         width: 100%;
-        font-size: 0.98rem;
+        font-size: 0.94rem;
         background: linear-gradient(180deg, #FFB703 0%, #F59E0B 100%);
         border-color: #C77C00;
         box-shadow: 0 5px 0 #C77C00;
@@ -210,9 +227,31 @@
         text-align: center;
       }
       .gorev-kapat-btn {
-        min-height: 58px;
+        min-height: 54px;
         width: 100%;
-        font-size: 1.02rem;
+        font-size: 1rem;
+      }
+      @media (max-height: 500px) and (min-width: 560px) {
+        .gorev-kart {
+          max-width: 760px;
+          max-height: 94dvh;
+          padding: 12px 14px;
+          gap: 8px;
+          border-radius: 22px;
+        }
+        .gorev-maskot { width: 44px; height: 44px; }
+        .gorev-ust h2 { font-size: 1.08rem; }
+        .gorev-ust p { font-size: 0.78rem; }
+        .gorev-liste {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .gorev-satir { padding: 9px 10px; gap: 6px; border-radius: 16px; }
+        .gorev-baslik-grup { font-size: 0.84rem; gap: 5px; }
+        .gorev-ikon { font-size: 1.1rem; }
+        .gorev-odul-rozet { font-size: 0.72rem; padding: 2px 7px; }
+        .gorev-kapat-btn { min-height: 46px; font-size: 0.94rem; }
       }
     `;
     document.head.appendChild(style);
@@ -247,10 +286,11 @@
       <div class="gorev-kart">
         <div class="gorev-ust">
           <div id="gorev-maskot" class="gorev-maskot" aria-hidden="true"></div>
-          <div>
+          <div class="gorev-ust-yazi">
             <h2 id="gorev-baslik">🎯 Günlük Mini Görevler</h2>
             <p>Görevleri tamamla, ekstra yıldız ödüllerini topla!</p>
           </div>
+          <button type="button" id="btn-gorev-x" class="ikon-btn kare gorev-x-btn" aria-label="Görevleri kapat">✕</button>
         </div>
         <div id="gorev-liste" class="gorev-liste"></div>
         <button type="button" id="btn-gorev-kapat" class="ikon-btn renkli-turkuaz gorev-kapat-btn">
@@ -262,10 +302,12 @@
     div.addEventListener('click', (e) => {
       if (e.target === div) kapat();
     });
-    div.querySelector('#btn-gorev-kapat').addEventListener('click', () => {
+    const kapatTikla = () => {
       if (global.CocukSes) global.CocukSes.tikla();
       kapat();
-    });
+    };
+    div.querySelector('#btn-gorev-kapat').addEventListener('click', kapatTikla);
+    div.querySelector('#btn-gorev-x').addEventListener('click', kapatTikla);
 
     document.body.appendChild(div);
     modalEl = div;

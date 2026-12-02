@@ -248,6 +248,60 @@ input[type="text"] {
   filter: drop-shadow(0 2px 2px rgba(180, 120, 0, 0.2));
 }
 
+@media (max-width: 420px) {
+  .ust-bar {
+    padding: 8px 8px;
+    gap: 6px;
+  }
+
+  .ust-bar-sol,
+  .ust-bar-sag {
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .ust-bar-sol {
+    flex: 1 1 auto;
+  }
+
+  .ust-bar-sag {
+    flex-shrink: 0;
+  }
+
+  .ust-bar .oyun-baslik {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .ust-bar .ikon-btn {
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0 10px;
+    border-radius: 14px;
+  }
+
+  .ust-bar .ikon-btn.kare {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0;
+  }
+
+  .ust-bar .yildiz-sayac {
+    min-height: 46px;
+    padding: 0 10px 0 8px;
+    gap: 4px;
+    font-size: 1rem;
+  }
+
+  .ust-bar .yildiz-sayac svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
 .yildiz-sayac.zipla {
   animation: yildizZipla 0.55s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
@@ -1041,3 +1095,70 @@ input[type="text"] {
   color: #7D4F00;
 }
 
+@media (max-height: 500px) and (min-width: 560px) {
+  .rehber-katman {
+    padding: 8px;
+  }
+
+  .rehber-kart {
+    max-width: 740px;
+    max-height: 94dvh;
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 22px;
+  }
+
+  .rehber-ust {
+    padding: 6px 10px;
+    gap: 10px;
+    border-radius: 16px;
+  }
+
+  .rehber-maskot {
+    width: 48px;
+    height: 52px;
+  }
+
+  .rehber-baslik {
+    font-size: 1.05rem;
+  }
+
+  .rehber-adimlar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rehber-adim {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 10px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+
+  .rehber-adim-ikon {
+    font-size: 1.2rem;
+    min-width: 0;
+  }
+
+  .rehber-adim-yazi strong {
+    font-size: 0.84rem;
+  }
+
+  .rehber-adim-yazi p {
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .rehber-butonlar {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .rehber-dinle-btn,
+  .rehber-basla-btn {
+    min-height: 46px;
+    font-size: 0.94rem;
+  }
+}

@@ -1,11 +1,15 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v39` ile **100/100 sabit bilgi + 40/40 quiz + her sabah 05:00'te Halp'in kendi sesiyle otomatik üretilen 3 günlük bilgi (toplam 143/143 gerçek Halp MP3)**, **Boyama yıldız/ses birebir eşleşmesi**, **mobil yatay ekranda sıfır titreme (sabit 896×420 geniş ekran tuval + gövde kilidi)** ve tüm 14 oyunun kapsamlı uçtan uca doğrulaması tamamlandı (`sw.js`: `halp-v39`, `ortak/ses.js`: `?v=19`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v41` kapsamlı uçtan uca kalite kontrol turu tamamlandı: tüm 14 oyun, 48 Boyama sayfası, tüm açılır pencereler, küçük telefon (`360×640`), dikey/yatay mobil (`390×844` & `844×390`), masaüstü (`1280×800`), bozuk `localStorage`, 308 MP3 ses dosyası ve gerçek bölüm tamamlama akışları **0 hata / 0 taşma / 0 kırpılma** ile doğrulandı (`sw.js`: `halp-v41`, `ortak/ses.js`: `?v=19`).
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **Derin Uçtan Uca Kalite Kontrol & Mobil/Yatay Pürüz Giderme (`v40`–`v41`):**
+  - **Küçük Ekran (`360×640`) Sıfır Taşma (`ortak/ortak.css`, `style.css`, `oyunlar/boyama/style.css`, `oyunlar/macera/style.css`):** Tüm 14 oyunun üst çubuğu, Boyama renk paleti + üst barı, Macera zıplama kumandası ve ana menü 1000+ yıldız rozeti dar telefonlarda bile `0px` yatay taşma ve `>= 46px` dokunma alanı ile çalışır.
+  - **Yatay Telefon (`844×390`) Pencere Uyumu (`ortak/gorevler.js`, `ortak/rehber.js`, `ortak/ortak.css`, `oyunlar/boyama/style.css`):** Günlük Görevler penceresine üst sağ `✕` kapatma tuşu + yatay 3 sütunlu yerleşim eklendi; Halp Rehberi ve Boyama zafer pencereleri yatayda 3 sütun / yan yana butonlarla kaydırmadan tam sığar; haritaya erken dönülünce rehberin gecikmeli açılması engellendi.
+  - **Ekipman -> Macera Tam Eşleşme (`ortak/halp.js`) & Boyama Fırça İlerleme (`oyunlar/boyama/game.js`):** Uzay, Kaşif, Kahraman ve Ejder başlık/üst parçalarının tamamı Macera sahnesine yansıtıldı; serbest boyama sayfalarında fırça ve çıkartmalar da `%` tamamlama ilerlemesine katkı sağlar.
 - [x] **Kapsamlı Hata Düzeltme & 143/143 Halp Ses Paketi + Her Gün Otomatik Halp Sesi (`v39`):**
   - **%100 Gerçek Halp Sesi:** Kalan tüm 52 sabit bilgi ve 28 quiz sorusu Halp'in 6 yaş erkek çocuk sesiyle kaydedildi (`100/100 bilgi_*.mp3` + `40/40 soru_*.mp3`). Artık hem Bilgi Dünyası'nda hem de 14 oyunun zafer ekranlarında tek bir sessiz bilgi bile yok.
   - **Her Sabah Otomatik Halp MP3 (`scripts/gunluk_ses_uret.py`, `scripts/halp_ref.wav`, `.github/workflows/gunluk-bilgi.yml`):** Her sabah 05:00'te Vikipedi'den çekilen 3 yeni bilgi GitHub Actions üzerinde doğrudan Halp'in kendi sesiyle (`XTTS-v2`, `edge-tts` yedekli) `veri/gunluk_1..3.mp3` olarak üretilip yayınlanır.

@@ -44,11 +44,12 @@
   function aktifKostumGetir(ozelId) {
     if (typeof ozelId === 'string' && ozelId) return ozelId;
     const eq = ekipmanOku();
-    if (eq.giyilen.ust === 'ust_kahraman') return 'pelerin';
     if (eq.giyilen.ust === 'ust_ejder') return 'ejderha';
-    if (eq.giyilen.baslik === 'baslik_astronot') return 'astronot';
+    if (eq.giyilen.ust === 'ust_kahraman') return 'pelerin';
+    if (eq.giyilen.ust === 'ust_uzay' || eq.giyilen.baslik === 'baslik_astronot') return 'astronot';
     if (eq.giyilen.baslik === 'baslik_ejder') return 'tac';
-    if (eq.giyilen.baslik === 'baslik_kasif') return 'kasif';
+    if (eq.giyilen.baslik === 'baslik_kahraman') return 'pelerin';
+    if (eq.giyilen.ust === 'ust_kasif' || eq.giyilen.baslik === 'baslik_kasif') return 'kasif';
     try {
       const ham = localStorage.getItem(ESKI_KEY);
       if (ham) {

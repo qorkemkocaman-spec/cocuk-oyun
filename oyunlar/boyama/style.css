@@ -307,8 +307,8 @@
 }
 
 .renk-btn {
-  min-height: 56px;
-  min-width: 56px;
+  min-height: 54px;
+  min-width: 0;
   width: 100%;
   border-radius: 16px;
   border: 3.5px solid rgba(43, 48, 68, 0.25);
@@ -360,6 +360,8 @@
 .zafer-kart {
   width: 100%;
   max-width: 420px;
+  max-height: 92dvh;
+  overflow-y: auto;
   background: #FFFDF7;
   border: 3px solid #FF8AB4;
   border-radius: 30px;
@@ -520,7 +522,7 @@
   .sablon-izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .renk-palet { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .renk-palet.sayili-palet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .renk-btn { min-width: 56px; }
+  .renk-btn { min-width: 0; }
   .cikartma-serit { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
@@ -530,12 +532,22 @@
   .btn-etiket { display: none; }
   .cikartma-serit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mod-sekme { font-size: 0.82rem; padding: 6px; }
-  .oyun-ust-bar { gap: 4px; }
+  .oyun-ust-bar { padding: 8px 8px; gap: 4px; }
   .oyun-ust-bar .ust-bar-sol, .oyun-ust-bar .ust-bar-sag { gap: 4px; }
-  .bolum-rozet { max-width: 112px; overflow: hidden; text-overflow: ellipsis; padding: 6px 8px; font-size: 0.78rem; }
-  .sayili-ilerleme { padding: 5px 8px; font-size: 0.78rem; }
-  .kaydet-btn { padding: 0 10px; min-width: 48px; }
+  .oyun-ust-bar .ikon-btn { min-width: 46px; min-height: 46px; padding: 0 8px; }
+  .oyun-ust-bar .ikon-btn.kare { width: 46px; height: 46px; min-width: 46px; min-height: 46px; padding: 0; }
+  .bolum-rozet { max-width: 100px; overflow: hidden; text-overflow: ellipsis; padding: 5px 7px; font-size: 0.75rem; }
+  .sayili-ilerleme { padding: 4px 7px; font-size: 0.75rem; }
+  .kaydet-btn { padding: 0 8px; min-width: 46px; }
+  .renk-palet { gap: 6px; }
   .renk-palet.sayili-palet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .renk-palet.sayili-palet .renk-btn.sayili-btn { min-width: 56px; min-height: 58px; padding: 4px; }
+  .renk-palet.sayili-palet .renk-btn.sayili-btn { min-width: 0; min-height: 58px; padding: 4px; }
 }
 
+@media (max-height: 500px) and (min-width: 560px) {
+  .zafer-kart { max-width: 560px; padding: 14px 16px; gap: 8px; }
+  .zafer-ikon { font-size: 2rem; }
+  .zafer-kart h2 { font-size: 1.25rem; }
+  .zafer-butonlar { flex-direction: row; }
+  .zafer-btn { min-height: 48px; font-size: 0.9rem; }
+}
