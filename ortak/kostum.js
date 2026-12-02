@@ -163,6 +163,7 @@
   }
 
   function seviyeAl(veri, itemId) {
+    if (!itemId || String(itemId).endsWith('_klasik')) return { plus: 0, isilti: 0 };
     const s = veri.seviyeler && veri.seviyeler[itemId];
     const hamIsilti = s && Number.isFinite(s.isilti) ? s.isilti : (s && Number.isFinite(s.reb) ? s.reb : 0);
     return {
@@ -679,7 +680,11 @@
     let altBilgi = '';
     let devreDisi = false;
 
-    if (sev.isilti >= 5) {
+    if (String(aktifId).endsWith('_klasik')) {
+      btnMetin = '👦 Normal Kıyafet (Parlatılmaz)';
+      altBilgi = 'Bu Halp’in sade normal halidir. Parlatmak için aşağıdan bir kostüm seti giy!';
+      devreDisi = true;
+    } else if (sev.isilti >= 5) {
       btnMetin = '🌟 Maksimum ★5 Efsane Işıltı!';
       btnSinif += ' isilti-mod';
       altBilgi = 'Bu parça en parlak ★5 Yıldız Işıltısı seviyesinde!';

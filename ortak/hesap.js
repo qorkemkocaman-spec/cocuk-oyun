@@ -243,7 +243,9 @@
     });
 
     const seviyeler = {};
-    TUM_EKIPMAN_IDLER.forEach((id) => { seviyeler[id] = { plus: 7, isilti: 5, reb: 5 }; }); // ★5 Yıldız Işıltısı maksimum parıltı!
+    TUM_EKIPMAN_IDLER.forEach((id) => {
+      if (!id.endsWith('_klasik')) seviyeler[id] = { plus: 7, isilti: 5, reb: 5 };
+    }); // Yalnızca kostüm setleri ★5 Yıldız Işıltısı; normal kıyafetler sade (0 parlama)!
     veri.cocuk_oyun_halp_ekipman_v2 = JSON.stringify({
       aciklar: TUM_EKIPMAN_IDLER.slice(),
       giyilen: {

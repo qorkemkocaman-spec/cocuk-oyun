@@ -1,7 +1,7 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-01
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v44` ile **Canlı Supabase Bulut Senkronizasyonu ve 🌍 Dünya Geneli Kaşif Sıralaması** aktif edildi (`ortak/bulut-ayar.js`, `ortak/hesap.js`): telefon, tablet ve masaüstünden aynı kullanıcı adı ve şifreyle otomatik kaldığın yerden devam edilir; çevrimdışı oynanışta yerel kayıt korunur (`sw.js`: `halp-v44`, `ortak/ses.js`: `?v=19`).
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). `v45` ile **giydirme sahnesindeki ve tüm oyunlardaki Halp karakteri resmi logo (`halp-ikon-512.png`) ile birebir aynı hale getirildi** (parlak sarı saç, büyük koyu kahverengi parıltılı gözler, sevimli `w` gülüş, koyu füme fermuarlı kapüşonlu) ve **↩️ Normale Döndür** dendiğinde tüm parlama efektlerinin `%0` sıfırlanması sağlandı (`sw.js`: `halp-v45`, `ortak/ses.js`: `?v=19`).
 
 ---
 

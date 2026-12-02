@@ -66,6 +66,7 @@
   }
 
   function parcaSeviye(eq, itemId) {
+    if (!itemId || String(itemId).endsWith('_klasik')) return { plus: 0, isilti: 0 };
     const s = eq && eq.seviyeler && eq.seviyeler[itemId];
     if (!s || typeof s !== 'object') return { plus: 0, isilti: 0 };
     const plus = Number.isFinite(s.plus) ? Math.max(0, Math.min(7, s.plus)) : 0;
@@ -348,8 +349,22 @@
         </g>`;
     }
 
+    if (id === 'ust_klasik') {
+      return `
+        <g>
+          <!-- Logo Halp'in koyu füme kapüşonlu fermuarlı ceketi -->
+          <path d="M29 84C24 76 28 66 37 66H85C92 66 95 76 89 84Z" fill="#46505E" stroke="#2B313C" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M33 85C35 77 45 74 61 74C77 74 86 78 89 87L91 108C91 112 86 114 80 114H41C35 114 31 111 31 107L33 85Z" fill="#4B5563" stroke="#2B313C" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M35 85C25 90 22 103 27 110C31 114 39 112 42 106L44 92" fill="#46505E" stroke="#2B313C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M87 85C97 90 100 103 95 110C91 114 83 112 80 106L78 92" fill="#46505E" stroke="#2B313C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Fermuar başlığı, tırtıklı fermuar ve yan cep -->
+          <rect x="57.5" y="76" width="7" height="6" rx="1.6" fill="#CBD5E1" stroke="#2B313C" stroke-width="1.6"/>
+          <line x1="61" y1="84" x2="61" y2="112" stroke="#B4BFCF" stroke-width="3.4" stroke-dasharray="3.2 2.4"/>
+          <rect x="40" y="96" width="7" height="10" rx="2" fill="#64748B" stroke="#2B313C" stroke-width="1.8"/>
+        </g>`;
+    }
+
     const stil = {
-      ust_klasik: { ana: '#4B525E', kenar: '#2E333C', kol: '#525A68', detay: '#9EA7B5', omuz: '', simge: '' },
       ust_kasif: { ana: '#22A559', kenar: '#14532D', kol: '#16A34A', detay: '#FDE047', omuz: '', simge: '<circle cx="61" cy="96" r="5" fill="#FDE047" stroke="#854D0E" stroke-width="1.6"/>' },
       ust_korsan: { ana: '#1E3A8A', kenar: '#0F172A', kol: '#1D4ED8', detay: '#FACC15', omuz: '<ellipse cx="35" cy="84" rx="7" ry="4" fill="#FACC15" stroke="#92400E" stroke-width="1.6"/><ellipse cx="87" cy="84" rx="7" ry="4" fill="#FACC15" stroke="#92400E" stroke-width="1.6"/>', simge: '<circle cx="53" cy="92" r="2.2" fill="#FACC15"/><circle cx="69" cy="92" r="2.2" fill="#FACC15"/><circle cx="53" cy="102" r="2.2" fill="#FACC15"/><circle cx="69" cy="102" r="2.2" fill="#FACC15"/>' },
       ust_uzay: { ana: '#F8FAFC', kenar: '#475569', kol: '#E2E8F0', detay: '#38BDF8', omuz: '', simge: '<rect x="52" y="90" width="18" height="12" rx="3" fill="#38BDF8" stroke="#0369A1" stroke-width="1.8"/><circle cx="57" cy="96" r="2" fill="#EF4444"/><circle cx="65" cy="96" r="2" fill="#22C55E"/>' },
@@ -358,7 +373,7 @@
       ust_savasci: { ana: '#991B1B', kenar: '#450A0A', kol: '#B91C1C', detay: '#FACC15', omuz: '<path d="M24 85C24 75 39 73 43 83L37 92Z" fill="#F59E0B" stroke="#78350F" stroke-width="2.2"/><path d="M98 85C98 75 83 73 79 83L85 92Z" fill="#F59E0B" stroke="#78350F" stroke-width="2.2"/>', simge: '<path d="M48 86H74L70 105H52Z" fill="#F59E0B" stroke="#78350F" stroke-width="1.8"/><circle cx="61" cy="95" r="4.5" fill="#FEF08A" stroke="#92400E" stroke-width="1.4"/>' },
       ust_kahraman: { ana: '#2563EB', kenar: '#1E3A8A', kol: '#1D4ED8', detay: '#FACC15', omuz: '', simge: '<polygon points="61,88 63.5,93.5 69.5,94.2 65,98.2 66.2,104 61,101 55.8,104 57,98.2 52.5,94.2 58.5,93.5" fill="#FFD43B" stroke="#B45309" stroke-width="1.5"/>' },
       ust_ejder: { ana: '#6D28D9', kenar: '#3B0764', kol: '#7C3AED', detay: '#FACC15', omuz: '<path d="M24 84L38 76L42 86L32 92Z" fill="#FACC15" stroke="#78350F" stroke-width="2"/><path d="M98 84L84 76L80 86L90 92Z" fill="#FACC15" stroke="#78350F" stroke-width="2"/>', simge: '<path d="M51 90L61 104L71 90Z" fill="#FACC15" stroke="#B45309" stroke-width="1.6"/><circle cx="61" cy="95" r="3" fill="#EC4899"/>' }
-    }[id] || { ana: '#4B525E', kenar: '#2E333C', kol: '#525A68', detay: '#9EA7B5', omuz: '', simge: '' };
+    }[id] || { ana: '#4B5563', kenar: '#2B313C', kol: '#46505E', detay: '#B4BFCF', omuz: '', simge: '' };
 
     return `
       <g>
@@ -377,18 +392,24 @@
      5) KOLLUK / ELDİVEN KATMANI (10 Set)
      ======================================================================== */
   function kollukSvg(id) {
+    if (id === 'kolluk_klasik') {
+      return `
+        <g>
+          <circle cx="29" cy="111" r="6.5" fill="#FFF0DC" stroke="#5C3419" stroke-width="2.3"/>
+          <circle cx="93" cy="111" r="6.5" fill="#FFF0DC" stroke="#5C3419" stroke-width="2.3"/>
+        </g>`;
+    }
     const stil = {
-      kolluk_klasik: { f: '#FFE0C2', s: '#5A3E2B', bant: '#94A3B8' },
       kolluk_kasif: { f: '#84CC16', s: '#3F6212', bant: '#FACC15' },
-      kolluk_millitakim: { f: '#FFE0C2', s: '#991B1B', bant: '#DC2626' },
-      kolluk_korsan: { f: '#FFE0C2', s: '#78350F', bant: '#FACC15' },
+      kolluk_millitakim: { f: '#FFF0DC', s: '#991B1B', bant: '#DC2626' },
+      kolluk_korsan: { f: '#FFF0DC', s: '#78350F', bant: '#FACC15' },
       kolluk_uzay: { f: '#38BDF8', s: '#0369A1', bant: '#FFFFFF' },
       kolluk_buyucu: { f: '#6366F1', s: '#1E1B4B', bant: '#FDE047' },
       kolluk_sovalye: { f: '#CBD5E1', s: '#334155', bant: '#38BDF8' },
       kolluk_savasci: { f: '#F59E0B', s: '#78350F', bant: '#DC2626' },
       kolluk_kahraman: { f: '#EF4444', s: '#991B1B', bant: '#FACC15' },
       kolluk_ejder: { f: '#F59E0B', s: '#92400E', bant: '#A855F7' }
-    }[id] || { f: '#FFE0C2', s: '#5A3E2B', bant: '#94A3B8' };
+    }[id] || { f: '#FFF0DC', s: '#5C3419', bant: '#94A3B8' };
 
     return `
       <g>
@@ -596,16 +617,16 @@
     const sAks = parcaSeviye(eq, g.aksesuar);
 
     const agiz = mod === 'sevinc'
-      ? `<path d="M55 72.5Q62 81 69 72.5Z" fill="#E87A7A" stroke="#5A3E2B" stroke-width="2" stroke-linejoin="round"/>`
+      ? `<path d="M55 71Q58.5 76 62 71.5Q65.5 76 69 71" stroke="#5C3419" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
       : (mod === 'merakli'
-        ? `<ellipse cx="62" cy="74.5" rx="3.2" ry="3.8" fill="#E87A7A" stroke="#5A3E2B" stroke-width="2"/>`
-        : `<path d="M56.5 73.5Q59.2 76.5 62 73.8Q64.8 76.5 67.5 73.5" stroke="#5A3E2B" stroke-width="2.3" stroke-linecap="round" fill="none"/>`);
+        ? `<ellipse cx="62" cy="73.5" rx="3.2" ry="3.6" fill="#E87A7A" stroke="#5C3419" stroke-width="2.1"/>`
+        : `<path d="M56 71.5Q59 75.2 62 72Q65 75.2 68 71.5" stroke="#5C3419" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`);
 
     return `<svg viewBox="0 0 128 144" fill="none" aria-hidden="true">
       <!-- Yumuşak gölge -->
       <ellipse cx="62" cy="136" rx="30" ry="6" fill="rgba(43,48,68,0.14)"/>
 
-      <!-- Kıyafet parlaklık yansıması (arka hale) -->
+      <!-- Kıyafet parlaklık yansıması (yalnızca özel parlatılmış kıyafetlerde) -->
       ${arkaIsiltiHalesi(parlama)}
 
       <!-- Üst Arka (Pelerin / Kanat) -->
@@ -626,42 +647,46 @@
       <!-- El Aksesuarı -->
       ${parcaSarmala('aksesuar', aksesuarSvg(g.aksesuar), sAks)}
 
-      <!-- Kulaklar -->
-      <circle cx="33" cy="59" r="6" fill="#FFE0C2" stroke="#5A3E2B" stroke-width="2.4"/>
-      <circle cx="91" cy="59" r="6" fill="#FFE0C2" stroke="#5A3E2B" stroke-width="2.4"/>
+      <!-- Kulaklar (Logo Halp ile birebir sıcak krem ten & koyu kahve çizgi) -->
+      <circle cx="33" cy="60" r="6.4" fill="#FFF0DC" stroke="#5C3419" stroke-width="2.6"/>
+      <path d="M31 58.5C32.5 58 34 59.5 33 61.5" stroke="#D99B78" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="91" cy="60" r="6.4" fill="#FFF0DC" stroke="#5C3419" stroke-width="2.6"/>
+      <path d="M93 58.5C91.5 58 90 59.5 91 61.5" stroke="#D99B78" stroke-width="1.8" stroke-linecap="round"/>
 
-      <!-- Baş / Yüz -->
-      <circle cx="62" cy="57" r="28" fill="#FFE0C2" stroke="#5A3E2B" stroke-width="2.8"/>
+      <!-- Baş / Yüz (Logo Halp) -->
+      <ellipse cx="62" cy="57.5" rx="28.5" ry="26.5" fill="#FFF0DC" stroke="#5C3419" stroke-width="2.8"/>
 
-      <!-- Saç (Altın-Sarı Dağınık Çocuk Saçı) -->
-      <path d="M34 55C31 41 37 26 52 22C58 20 67 20 75 23C86 27 92 39 90 54C87 44 82 39 76 38C78 44 73 48 67 45C68 38 61 36 55 43C50 48 44 45 44 40C39 43 36 48 34 55Z" fill="#DFAA5B" stroke="#855825" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M46 25C49 17 58 15 62 21C67 16 76 19 77 26" fill="#E8BA71" stroke="#855825" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Saç (Logo Halp: Parlak Altın-Sarı Kabarık Kahkül + Sağ Üst Perçem + Parıltı) -->
+      <path d="M33.5 55C30 43 32 29 44 22C53 17 68 16 79 19L84 16C84 21 86 24 89 31C92 39 92 47 90 54C87 46 84 40 78 39C74 44 68 45 63 41C58 46 51 46 47 42C42 46 37 47 35 45C34 48 34 52 33.5 55Z" fill="#FBC93D" stroke="#6B421A" stroke-width="2.7" stroke-linejoin="round"/>
+      <!-- Saç üst parlak sarı yansımalar -->
+      <ellipse cx="52" cy="27" rx="7" ry="3.2" transform="rotate(-14 52 27)" fill="#FEF08A" opacity="0.88"/>
+      <ellipse cx="69" cy="24.5" rx="5.5" ry="2.6" transform="rotate(-8 69 24.5)" fill="#FEF08A" opacity="0.82"/>
 
-      <!-- Kaşlar -->
-      <path d="M47 47Q52 44.5 57 47" stroke="#7A5226" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M67 47Q72 44.5 77 47" stroke="#7A5226" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Kaşlar (Yumuşak kahverengi) -->
+      <path d="M47.5 48.5Q52 46.5 56.5 48.5" stroke="#854D1E" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M67.5 48.5Q72 46.5 76.5 48.5" stroke="#854D1E" stroke-width="2.4" stroke-linecap="round"/>
 
-      <!-- Büyük Parlak Mavi Gözler -->
-      <circle cx="52" cy="57" r="6.4" fill="#FFFFFF" stroke="#4A3423" stroke-width="2.1"/>
-      <circle cx="52.6" cy="57.4" r="4.3" fill="#4FA3D9"/>
-      <circle cx="52.8" cy="57.8" r="2.2" fill="#1F2438"/>
-      <circle cx="50.5" cy="55" r="1.7" fill="#FFFFFF"/>
+      <!-- Büyük Parlak Koyu Kahverengi Logo Gözleri -->
+      <circle cx="51.5" cy="58.5" r="6.4" fill="#3B2214"/>
+      <ellipse cx="52" cy="61.5" rx="3.8" ry="2.2" fill="#6E3F22"/>
+      <circle cx="49.5" cy="56.2" r="2.3" fill="#FFFFFF"/>
+      <circle cx="54.2" cy="61" r="1.1" fill="#FFFFFF"/>
 
-      <circle cx="72" cy="57" r="6.4" fill="#FFFFFF" stroke="#4A3423" stroke-width="2.1"/>
-      <circle cx="71.4" cy="57.4" r="4.3" fill="#4FA3D9"/>
-      <circle cx="71.2" cy="57.8" r="2.2" fill="#1F2438"/>
-      <circle cx="69.5" cy="55" r="1.7" fill="#FFFFFF"/>
+      <circle cx="72.5" cy="58.5" r="6.4" fill="#3B2214"/>
+      <ellipse cx="73" cy="61.5" rx="3.8" ry="2.2" fill="#6E3F22"/>
+      <circle cx="70.5" cy="56.2" r="2.3" fill="#FFFFFF"/>
+      <circle cx="75.2" cy="61" r="1.1" fill="#FFFFFF"/>
 
-      <!-- Yanaklar & Burun & Ağız -->
-      <ellipse cx="43.5" cy="65.5" rx="4.2" ry="2.4" fill="#FFA69E" opacity="0.58"/>
-      <ellipse cx="80.5" cy="65.5" rx="4.2" ry="2.4" fill="#FFA69E" opacity="0.58"/>
-      <path d="M61 63.5Q62 65.5 63.4 64" stroke="#B67C58" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Pembe Yanaklar & Minik Pembe Burun & Sevimli w Gülüşü -->
+      <ellipse cx="42.5" cy="66.5" rx="5" ry="2.8" fill="#F9A89B" opacity="0.72"/>
+      <ellipse cx="81.5" cy="66.5" rx="5" ry="2.8" fill="#F9A89B" opacity="0.72"/>
+      <circle cx="62" cy="65" r="1.8" fill="#E08E80"/>
       ${agiz}
 
       <!-- Başlık / Şapka / Miğfer -->
       ${parcaSarmala('baslik', baslikSvg(g.baslik), sBas)}
 
-      <!-- Yükselen Parlama Kıvılcımları -->
+      <!-- Yükselen Parlama Kıvılcımları (yalnızca özel parlatılmış kıyafetlerde) -->
       ${kiyafetIsikDalgaOn(parlama)}
     </svg>`;
   }
@@ -672,24 +697,27 @@
     const g = eq.giyilen || VARSAYILAN_GIYILEN;
     const sBas = parcaSeviye(eq, g.baslik);
     const agiz = mod === 'sevinc'
-      ? `<path d="M26 45Q32 52 38 45Z" fill="#E87A7A" stroke="#5A3E2B" stroke-width="1.8" stroke-linejoin="round"/>`
+      ? `<path d="M26 44Q29 48.2 32 44.6Q35 48.2 38 44" stroke="#5C3419" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
       : (mod === 'merakli'
-        ? `<circle cx="32" cy="46.5" r="2.6" fill="#E87A7A" stroke="#5A3E2B" stroke-width="1.6"/>`
-        : `<path d="M27 45.5Q29.5 48 32 45.8Q34.5 48 37 45.5" stroke="#5A3E2B" stroke-width="2" stroke-linecap="round" fill="none"/>`);
+        ? `<circle cx="32" cy="46" r="2.5" fill="#E87A7A" stroke="#5C3419" stroke-width="1.6"/>`
+        : `<path d="M27 44.5Q29.5 47.6 32 45Q34.5 47.6 37 44.5" stroke="#5C3419" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`);
 
     return `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="34" r="24" fill="#FFE0C2" stroke="#5A3E2B" stroke-width="2.5"/>
-      <path d="M10 31C8 19 15 9 27 8C34 7 43 9 49 14C55 20 56 27 54 32C50 24 45 20 39 22C38 17 31 16 26 22C21 26 16 23 16 19C13 22 11 26 10 31Z" fill="#DFAA5B" stroke="#855825" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="24" cy="33" r="5" fill="#FFFFFF" stroke="#4A3423" stroke-width="1.8"/>
-      <circle cx="24.5" cy="33.4" r="3.3" fill="#4FA3D9"/>
-      <circle cx="24.6" cy="33.6" r="1.7" fill="#1F2438"/>
-      <circle cx="22.8" cy="31.5" r="1.3" fill="#FFFFFF"/>
-      <circle cx="40" cy="33" r="5" fill="#FFFFFF" stroke="#4A3423" stroke-width="1.8"/>
-      <circle cx="39.5" cy="33.4" r="3.3" fill="#4FA3D9"/>
-      <circle cx="39.4" cy="33.6" r="1.7" fill="#1F2438"/>
-      <circle cx="37.8" cy="31.5" r="1.3" fill="#FFFFFF"/>
-      <ellipse cx="17" cy="40" rx="3.4" ry="2" fill="#FFA69E" opacity="0.6"/>
-      <ellipse cx="47" cy="40" rx="3.4" ry="2" fill="#FFA69E" opacity="0.6"/>
+      <circle cx="32" cy="34.5" r="23.5" fill="#FFF0DC" stroke="#5C3419" stroke-width="2.5"/>
+      <path d="M9 32C7 22 9 11 19 7C27 4 38 4 46 7L50 5C50 9 52 12 54 17C56 23 56 28 54.5 33C52 26 49 22 44 21C41 25 36 26 32 23C28 27 23 27 20 24C16 27 12 27 10.5 26C10 28 9.5 30 9 32Z" fill="#FBC93D" stroke="#6B421A" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="12" rx="5.5" ry="2.4" transform="rotate(-12 24 12)" fill="#FEF08A" opacity="0.85"/>
+      <ellipse cx="38" cy="10.5" rx="4.2" ry="2" fill="#FEF08A" opacity="0.8"/>
+      <circle cx="23.5" cy="34" r="5" fill="#3B2214"/>
+      <ellipse cx="24" cy="36.2" rx="3" ry="1.7" fill="#6E3F22"/>
+      <circle cx="22" cy="32.2" r="1.8" fill="#FFFFFF"/>
+      <circle cx="25.6" cy="35.8" r="0.9" fill="#FFFFFF"/>
+      <circle cx="40.5" cy="34" r="5" fill="#3B2214"/>
+      <ellipse cx="41" cy="36.2" rx="3" ry="1.7" fill="#6E3F22"/>
+      <circle cx="39" cy="32.2" r="1.8" fill="#FFFFFF"/>
+      <circle cx="42.6" cy="35.8" r="0.9" fill="#FFFFFF"/>
+      <ellipse cx="16.5" cy="40.5" rx="4" ry="2.2" fill="#F9A89B" opacity="0.72"/>
+      <ellipse cx="47.5" cy="40.5" rx="4" ry="2.2" fill="#F9A89B" opacity="0.72"/>
+      <circle cx="32" cy="39.5" r="1.4" fill="#E08E80"/>
       ${agiz}
       ${parcaSarmala('baslik', yuzBaslikSvg(g.baslik), sBas)}
     </svg>`;
