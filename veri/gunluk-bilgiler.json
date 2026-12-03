@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-01",
+  "tarih": "2026-12-03",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-01_1",
-      "kategori": "dinozor",
-      "baslik": "Brachiosaurus",
-      "metin": "Brakiyozor ya da Brachiosaurus, Brachiosauridae ailesinden soyu tükenmiş bir sauropod dinozor cinsidir. Bu hayvanlar Geç Jura'da, yaklaşık 157,3 ile 145,0 milyon yıl önce yaşadı. Bilinen en büyük dinozorlardan biridir.",
+      "id": "gunluk_2026-12-03_1",
+      "kategori": "meyveler",
+      "baslik": "Avokado",
+      "metin": "Avokado, ana vatanı Orta Meksika olan çiçekli bitkiler sınıfından tarçın ve kafur ağacını da içine alan defnegiller familyasına ait bir ağaç ve bu ağacın meyvelerinin adıdır.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-01_2",
+      "id": "gunluk_2026-12-03_2",
       "kategori": "hayvanlar",
-      "baslik": "Bukalemun",
-      "metin": "Bukalemun, sürüngenler sınıfının Chamaeleonidae familyasından renk değiştirebilen kelerlerin ortak adı.",
+      "baslik": "Kral Kelebeği",
+      "metin": "Kral kelebeği, Nymphalidae ailesinde sınıflandırılan göçmen bir kelebek türüdür. Kral kelebekleri Kanada, Amerika Birleşik Devletleri, Yeni Zelanda, Avustralya, Kanarya Adaları, Azor Adaları ve Batı Avrupa'da yaşar.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-01_3",
-      "kategori": "uzay",
-      "baslik": "Ay Tutulması",
-      "metin": "Ay, kendi yörüngesinde dolanırken, kimi zaman Dünya'nın gölgesine girer. Buna Ay tutulması denir. Ay tutulması, dolunay zamanında ve Ay'ın düğüm noktalarına yakın olması durumunda meydana gelir.",
+      "id": "gunluk_2026-12-03_3",
+      "kategori": "doga",
+      "baslik": "Hızlı Büyüyen Bambu",
+      "metin": "Bambu, buğdaygiller familyasına ait ve 1.200 adede yakın sayıda, kimi farklı görünen bitki türlerinden oluşan alt familyanın üyesidir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
