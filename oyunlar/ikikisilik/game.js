@@ -247,16 +247,17 @@
       secenekleriDoldur(sec, hedef.id, 'hayvan');
       hedefiSeslendir(`${hedef.ad} nerede? Bul bakalım!`, `ik_hayvan_${hedef.id}`, false);
     } else if (seciliMod === 'toplama') {
-      const a = 1 + Math.floor(Math.random() * 8);
-      const b = 1 + Math.floor(Math.random() * 7);
+      const a = 1 + Math.floor(Math.random() * 6);
+      const b = 1 + Math.floor(Math.random() * 5);
       const c = a + b;
       const havuz = new Set([c]);
       while (havuz.size < 4) {
-        const aday = Math.max(2, c + Math.floor(Math.random() * 7) - 3);
+        const aday = Math.max(2, c + Math.floor(Math.random() * 5) - 2);
         havuz.add(aday);
       }
       const sec = Array.from(havuz).map((n) => ({ id: n, etiket: n }));
-      dom.hedefGosterge.textContent = `🔢 ${a} + ${b} = ?`;
+      const noktalar = `<span class="hedef-noktalar" aria-hidden="true">${'🔵'.repeat(a)} + ${'🟠'.repeat(b)}</span>`;
+      dom.hedefGosterge.innerHTML = `<span class="hedef-toplama-sarici"><span>🔢 ${a} + ${b} = ?</span>${noktalar}</span>`;
       secenekleriDoldur(sec, c, 'toplama');
       hedefiSeslendir(`${a} artı ${b} kaç eder?`, '', false);
     } else {

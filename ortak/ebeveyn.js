@@ -15,7 +15,7 @@
     { id: 'mantik', ikon: '🧮', ad: 'Mantık & Matematik', renk: '#3B82F6', anahtarlar: ['cocuk_oyun_matematik_saga_v1', 'cocuk_oyun_sudoku_saga_v1', 'cocuk_oyun_saat_saga_v1', 'cocuk_oyun_kodlama_saga_v1'], hedef: 240 },
     { id: 'dil', ikon: '📖', ad: 'Dil & Okuma', renk: '#8B5CF6', anahtarlar: ['cocuk_oyun_okuma_ilerleme_v1', 'cocuk_oyun_ingilizce_ilerleme_v1', 'cocuk_oyun_hafiza_saga_v1'], hedef: 240 },
     { id: 'sanat', ikon: '🎨', ad: 'Sanat & Müzik', renk: '#EC4899', anahtarlar: ['cocuk_oyun_boyama_v1', 'cocuk_oyun_muzik_saga_v1', 'cocuk_oyun_atolye_saga_v1', 'cocuk_oyun_yapboz_ilerleme_v1'], hedef: 228 },
-    { id: 'kesif', ikon: '🌍', ad: 'Doğa, Uzay & Keşif', renk: '#10B981', anahtarlar: ['cocuk_oyun_doga_saga_v1', 'cocuk_oyun_uzay_ilerleme_v1', 'cocuk_oyun_dinozor_ilerleme_v1', 'cocuk_oyun_harita_ilerleme_v1', 'cocuk_oyun_trafik_ilerleme_v1'], hedef: 300 },
+    { id: 'kesif', ikon: '🌍', ad: 'Doğa, Uzay & Keşif', renk: '#10B981', anahtarlar: ['cocuk_oyun_doga_saga_v1', 'cocuk_oyun_uzay_ilerleme_v1', 'cocuk_oyun_dinozor_ilerleme_v1', 'cocuk_oyun_trafik_ilerleme_v1'], hedef: 240 },
     { id: 'refleks', ikon: '🏃', ad: 'Macera & Aile Yarışı', renk: '#F59E0B', anahtarlar: ['cocuk_oyun_macera_ilerleme_v1', 'cocuk_oyun_ikikisilik_v1'], hedef: 80 }
   ];
 

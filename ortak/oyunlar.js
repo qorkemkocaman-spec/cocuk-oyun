@@ -681,30 +681,6 @@
       `
     },
     {
-      id: 'harita',
-      ad: 'Türkiye & Dünya Haritası',
-      aciklama: '60 bölümlü coğrafya keşfi! Türkiye şehirleri, kıtalar, hayvanlar ve dünya bayraklarını tanı!',
-      yol: './oyunlar/harita/index.html',
-      yas: '4–8 Yaş',
-      zorlukSeviyesi: 2,
-      zorlukEtiketi: '60 Bölüm • 🇹🇷 🌍 🚩',
-      temaRengi: '#0D9488',
-      temaZemin: '#CCFBF1',
-      onizlemeSvg: `
-        <svg viewBox="0 0 240 168" fill="none" role="img" aria-label="Türkiye ve Dünya Haritası önizlemesi">
-          <rect x="0" y="0" width="240" height="168" rx="22" fill="#CCFBF1"/>
-          <rect x="14" y="16" width="212" height="136" rx="20" fill="#BAE6FD" stroke="#0D9488" stroke-width="3.2"/>
-          <path d="M36 62L82 48L142 46L198 58L208 94L188 122L126 126L54 114L32 88Z" fill="#FDE68A" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="84" cy="64" r="6" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
-          <circle cx="122" cy="82" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
-          <circle cx="154" cy="96" r="6" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="58" y="48" font-size="22">🇹🇷</text>
-          <text x="172" y="48" font-size="22">🌍</text>
-          <text x="176" y="134" font-size="22">🎈</text>
-        </svg>
-      `
-    },
-    {
       id: 'trafik',
       ad: 'Trafik & Güvenli Şehir',
       aciklama: '60 bölümlü sürüş macerası! Kırmızı ışıkta DUR, yeşil ışıkta GİT ve yaya geçidinde yol ver!',

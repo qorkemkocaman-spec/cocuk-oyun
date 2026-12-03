@@ -352,7 +352,7 @@
     dom.zaferKatman.classList.add('gizli');
     dom.bolumRozet.textContent = `Bölüm ${aktifBolumNo}`;
 
-    turCiz(false);
+    turCiz(true);
   }
 
   function turCiz(seslendir) {
@@ -389,11 +389,22 @@
     soru.secenekler.forEach((item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'secenek-kart';
+      btn.className = 'secenek-kart' + (soru.mod === 'resimden-kelime' ? ' secenek-sesli-kart' : '');
       btn.dataset.kelimeId = item.id;
       btn.setAttribute('aria-label', soru.mod === 'resimden-kelime' ? item.en : `${item.tr} (${item.en})`);
       if (soru.mod === 'resimden-kelime') {
-        btn.innerHTML = `<span class="secenek-kelime-etiket">${item.en}</span>`;
+        btn.innerHTML = `
+          <span class="secenek-kelime-etiket">${item.en}</span>
+          <span class="secenek-ses-btn" role="button" tabindex="0" aria-label="${item.en} kelimesini dinle">🔊</span>
+        `;
+        const sesBtn = btn.querySelector('.secenek-ses-btn');
+        const oku = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          kelimeSeslendir(item);
+        };
+        sesBtn.addEventListener('click', oku);
+        sesBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') oku(e); });
       } else {
         btn.innerHTML = `<div class="secenek-svg">${item.svg}</div>`;
       }
@@ -401,8 +412,12 @@
       dom.seceneklerIzgara.appendChild(btn);
     });
 
-    if (seslendir && !rehberAcikMi()) {
-      setTimeout(() => kelimeSeslendir(soru.hedef), 160);
+    if (seslendir && soru.mod !== 'resimden-kelime') {
+      if (window.CocukSes && typeof window.CocukSes.soruOku === 'function') {
+        window.CocukSes.soruOku(soru.hedef.en, `en_${soru.hedef.id}`, false);
+      } else if (!rehberAcikMi()) {
+        setTimeout(() => kelimeSeslendir(soru.hedef), 200);
+      }
     }
   }
 
@@ -487,6 +502,7 @@
   }
 
   function haritayaDon() {
+    if (window.CocukSes) window.CocukSes.sustur();
     dom.zaferKatman.classList.add('gizli');
     dom.ekranOyun.classList.add('gizli');
     dom.ekranHarita.classList.remove('gizli');

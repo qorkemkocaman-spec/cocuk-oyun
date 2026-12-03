@@ -15,7 +15,7 @@
     'cocuk_oyun_kodlama_saga_v1', 'cocuk_oyun_atolye_saga_v1', 'cocuk_oyun_saat_saga_v1',
     'cocuk_oyun_muzik_saga_v1', 'cocuk_oyun_doga_saga_v1', 'cocuk_oyun_macera_ilerleme_v1',
     'cocuk_oyun_yapboz_ilerleme_v1', 'cocuk_oyun_uzay_ilerleme_v1', 'cocuk_oyun_ingilizce_ilerleme_v1',
-    'cocuk_oyun_dinozor_ilerleme_v1', 'cocuk_oyun_harita_ilerleme_v1', 'cocuk_oyun_trafik_ilerleme_v1'
+    'cocuk_oyun_dinozor_ilerleme_v1', 'cocuk_oyun_trafik_ilerleme_v1'
   ];
 
   const BASARIMLAR = [

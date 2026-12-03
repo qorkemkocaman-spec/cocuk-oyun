@@ -1,16 +1,17 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
 **Son Güncelleme:** 2026-12-02
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **18 oyun** + **v54 okuma-yazma bilmeyen çocuklar için tam sesli erişilebilirlik, gerçek Türkiye/Dünya haritası ve 10 gerçek vektör bayrak** güncellemesi (`sw.js`: `halp-v54`) yayında.
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **17 oyun** (Coğrafya oyunu temizce kaldırıldı) + **v55 kapsamlı 17 oyun hata, dokunmatik oynanış ve okuma-yazma bilmeyen çocuk erişilebilirlik güncellemesi** (`sw.js`: `halp-v55`) yayında.
 
 ---
 
 ## Tamamlanan Bileşenler
-- [x] **Gerçek Türkiye & Dünya Haritası + 10 Gerçek SVG Bayrak + Okuma Bilmeyenler İçin Tam Sesli Oyunlar (`v54`):**
-  - **Gerçek Türkiye & Dünya Haritası Silüeti (`oyunlar/harita/game.js`):** Trakya, Marmara, Anadolu kıyı girinti-çıkıntıları, Tuz Gölü, Van Gölü, Kıbrıs ve deniz etiketleriyle gerçek Türkiye haritası silüeti + gerçek Dünya kıtaları haritası çizildi; tüm şehir/kıta işaretleri gerçek coğrafi konumlarına yerleştirildi.
-  - **10 Gerçek Çevrimdışı SVG Ülke Bayrağı (`oyunlar/harita/game.js`, `style.css`):** Emoji yerine tüm cihazlarda (Windows/Android/iOS) keskin görünen gerçek vektör bayraklar (Türkiye, Azerbaycan, Japonya, İtalya, Mısır, Fransa, Brezilya, Birleşik Krallık, Güney Kore, Almanya) soru ve zafer ekranına eklendi.
-  - **+72 Yeni Gerçek Halp Ses Kaydı (`sesler/halp/hsoru_*.mp3`, `had_*.mp3`, `ik_*.mp3`):** Harita Kaşifi'nin 27 sorusunun ve 27 şıkkının tamamı + 2 Kişilik Yarış'ın renk, hayvan ve refleks anonslarının tamamı Halp'in kendi sesiyle kaydedildi.
-  - **Evrensel Okuma-Yazma Bilmeyen Çocuk Desteği (`ortak/ses.js`, `ortak/rehber.js`, `oyunlar/ikikisilik/`):** Harita, 2 Kişilik Yarış, Doğa, Saat, Atölye ve Matematik oyunlarında her soru otomatik okunur (rehber açıksa kapanınca 1. soru hemen okunur), her sorunun yanında `🔊` tekrar dinleme düğmesi ve metinli seçeneklerde (Harita, Doğa, Saat) şıkları tıklamadan dinlemek için köşe `🔊` düğmeleri bulunur.
+- [x] **Coğrafya Oyunu Kaldırıldı + 17 Oyun Kapsamlı Hata & Okuma Bilmeyen Çocuk Kontrolü (`v55`):**
+  - **Coğrafya (`oyunlar/harita/`) Tam Temizlik:** Oyun klasörü, ana menü kartı (`ortak/oyunlar.js`), rehber, başarım, ebeveyn, hesap senkronizasyonu, `sw.js` önbelleği ve kullanılmayan harita MP3'leri eksiksiz temizlendi (net **17 oyun**).
+  - **İngilizce Kelimeler (`oyunlar/ingilizce/game.js`):** 1. sorunun ilk açılışta sessiz kalması düzeltildi (`turCiz(true)` + `CocukSes.soruOku`); okuma bilmeyen çocuklar için "Resimden İngilizce Kelime" (3. Dünya) metin kartlarına **`🔊` telaffuz düğmesi** (`en_*.mp3`) eklendi; haritaya dönüşte `CocukSes.sustur()` bağlandı.
+  - **Doğa Kaşifi (`ortak/ses.js`):** Her yeni hayvan/nesne kartında (`#nesne-ad`) adı otomatik sesli okunuyor (`"Tavşan! Bu hayvan nerede yaşar?"`, `"Yunus!"`) ve resme dokununca adı tekrar dinlenebiliyor.
+  - **2 Kişilik Yarış (`oyunlar/ikikisilik/`):** Toplama modunda 4–6 yaş çocukların parmakla sayabilmesi için renkli sayılabilir noktalar (`🔵🔵🔵 + 🟠🟠`) eklendi; tüm turlar sesli okunuyor.
+  - **Trafik & Dinozor & Yapboz (`oyunlar/trafik/`, `oyunlar/dinozor/`, `oyunlar/yapboz/`):** Trafik oyununda kırmızıda/yayada beklerken yeşil dolan bekleme çubuğu + `setPointerCapture` / `blur` pedal güvenliği eklendi; Dinozor Kazı'da hızlı parmak kaydırmaları için ara nokta doldurma ile kazı pürüzsüzleştirildi; Yapboz haritaya dönüşte ses susturma eklendi.
 - [x] **Eğitici "Dinlemeden Geçme" Kilidi (`ortak/ses.js`, `ortak/rehber.js`, `ortak/bilgi.js`, `ortak/ortak.css` — `v53`):**
   - **Oyun Rehberi ("Nasıl Oynanır?"):** Halp nasıl oynandığını anlatırken `▶ Anladım, Başlayalım!` butonu ve arka plan kapatması kilitlenir (`🎧 Halp anlatıyor...`), anlatım bitince anında aktif olur.
   - **Tüm 18 Oyunun Zafer Ekranı (`#zafer-katman`):** Halp yıldız kutlamasını ve yeni bilgiyi anlatmayı bitirene kadar `Sonraki / Tekrar / Harita` butonları kilitli kalır; bitince `✅ Dinledin! Şimdi devam edebilirsin!` bildirimiyle açılır.

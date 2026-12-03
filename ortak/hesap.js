@@ -43,7 +43,6 @@
     'cocuk_oyun_uzay_ilerleme_v1',
     'cocuk_oyun_ingilizce_ilerleme_v1',
     'cocuk_oyun_dinozor_ilerleme_v1',
-    'cocuk_oyun_harita_ilerleme_v1',
     'cocuk_oyun_trafik_ilerleme_v1',
     'cocuk_oyun_ikikisilik_v1'
   ];
@@ -62,7 +61,6 @@
     'cocuk_oyun_uzay_ilerleme_v1',
     'cocuk_oyun_ingilizce_ilerleme_v1',
     'cocuk_oyun_dinozor_ilerleme_v1',
-    'cocuk_oyun_harita_ilerleme_v1',
     'cocuk_oyun_trafik_ilerleme_v1'
   ];
 

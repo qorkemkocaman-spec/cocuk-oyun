@@ -727,27 +727,52 @@
     const otoOkuyanlar = ['doga', 'saat', 'atolye', 'matematik'];
     if (otoOkuyanlar.includes(oyunId)) {
       let sonOkunan = '';
+      let sonNesne = '';
+      const nesneEl = oyunId === 'doga' ? document.getElementById('nesne-ad') : null;
+      const nesneKart = oyunId === 'doga' ? document.getElementById('nesne-kart') : null;
+      if (nesneKart && nesneEl) {
+        nesneKart.style.cursor = 'pointer';
+        nesneKart.addEventListener('click', () => {
+          const ad = (nesneEl.textContent || '').trim();
+          if (ad) CocukSes.soruOku(ad, '', true);
+        });
+      }
       const planlaOku = () => {
         const ekranOyun = document.getElementById('ekran-oyun');
         if (ekranOyun && ekranOyun.classList.contains('gizli')) return;
         const metin = (soruEl.dataset.sesMetin || soruEl.textContent || '').trim();
-        if (!metin || metin === 'Soru yükleniyor...' || metin === sonOkunan) return;
-        sonOkunan = metin;
+        const nesneAd = nesneEl ? (nesneEl.textContent || '').trim() : '';
+        if (!metin || metin === 'Soru yükleniyor...') return;
+        let okunacak = '';
+        if (nesneAd && nesneAd !== sonNesne) {
+          okunacak = metin !== sonOkunan ? `${nesneAd}! ${metin}` : `${nesneAd}!`;
+          sonNesne = nesneAd;
+          sonOkunan = metin;
+        } else if (metin !== sonOkunan) {
+          okunacak = metin;
+          sonOkunan = metin;
+        } else {
+          return;
+        }
         const klip = soruEl.dataset.sesKlip || '';
         if (soruTimer) clearTimeout(soruTimer);
         soruTimer = setTimeout(() => {
           soruTimer = null;
-          CocukSes.soruOku(metin, klip, false);
+          CocukSes.soruOku(okunacak, klip, false);
         }, 280);
       };
       const obs = new MutationObserver(planlaOku);
       obs.observe(soruEl, { childList: true, characterData: true, subtree: true });
+      if (nesneEl) {
+        new MutationObserver(planlaOku).observe(nesneEl, { childList: true, characterData: true, subtree: true });
+      }
       /* Oyun ekranı görünür olunca ilk soruyu kaçırma */
       const ekranOyun = document.getElementById('ekran-oyun');
       if (ekranOyun) {
         new MutationObserver(() => {
           if (ekranOyun.classList.contains('gizli')) {
             sonOkunan = '';
+            sonNesne = '';
             bekleyenSoru = null;
           } else {
             planlaOku();

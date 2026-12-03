@@ -272,6 +272,15 @@
           ctx.fillText('🧒', sx, yayaY + 26);
         }
       }
+
+      /* Çocuk kırmızıda/yayada durduğunda yeşile dönüş ilerleme çubuğu göster */
+      if (n.kirmizi && n.bekleme > 0) {
+        const oran = Math.min(1, n.bekleme / 1.15);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+        ctx.beginPath(); ctx.roundRect(sx - 34, 42, 68, 16, 8); ctx.fill();
+        ctx.fillStyle = '#22C55E';
+        ctx.beginPath(); ctx.roundRect(sx - 31, 45, Math.max(8, Math.round(62 * oran)), 10, 5); ctx.fill();
+      }
     });
 
     // Bitiş bayrağı
@@ -422,12 +431,13 @@
   function pedalBagla(btn, tip) {
     const bas = (e) => {
       e.preventDefault();
+      try { if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId); } catch (_) {}
       if (tip === 'git') gazBasili = true;
       else frenBasili = true;
       btn.classList.add('basili');
     };
     const birak = (e) => {
-      e.preventDefault();
+      if (e && e.preventDefault) e.preventDefault();
       if (tip === 'git') gazBasili = false;
       else frenBasili = false;
       btn.classList.remove('basili');
@@ -435,7 +445,7 @@
     btn.addEventListener('pointerdown', bas);
     btn.addEventListener('pointerup', birak);
     btn.addEventListener('pointercancel', birak);
-    btn.addEventListener('pointerleave', birak);
+    window.addEventListener('blur', () => birak());
   }
 
   function baslat() {

@@ -390,21 +390,36 @@
   function baslat() {
     if (window.CocukEkran && typeof window.CocukEkran.baslat === 'function') window.CocukEkran.baslat();
 
+    let sonNokta = null;
     dom.canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
+      try { if (dom.canvas.setPointerCapture) dom.canvas.setPointerCapture(e.pointerId); } catch (_) {}
       kaziyor = true;
       const p = canvasKoord(e);
-      kaziNoktasi(p.x, p.y, 38);
+      sonNokta = p;
+      kaziNoktasi(p.x, p.y, 40);
     });
     dom.canvas.addEventListener('pointermove', (e) => {
       if (!kaziyor) return;
       e.preventDefault();
       const p = canvasKoord(e);
-      kaziNoktasi(p.x, p.y, 36);
+      if (sonNokta) {
+        const mes = Math.hypot(p.x - sonNokta.x, p.y - sonNokta.y);
+        if (mes > 22) {
+          const adim = Math.min(8, Math.ceil(mes / 20));
+          for (let i = 1; i < adim; i++) {
+            const t = i / adim;
+            kaziNoktasi(sonNokta.x + (p.x - sonNokta.x) * t, sonNokta.y + (p.y - sonNokta.y) * t, 38);
+          }
+        }
+      }
+      sonNokta = p;
+      kaziNoktasi(p.x, p.y, 38);
     });
-    const birak = () => { kaziyor = false; };
+    const birak = () => { kaziyor = false; sonNokta = null; };
     window.addEventListener('pointerup', birak);
     window.addEventListener('pointercancel', birak);
+    window.addEventListener('blur', birak);
 
     dom.btnSiradaki.addEventListener('click', () => {
       const d = DUNYALAR.find((x) => x.id === seciliDunyaId) || DUNYALAR[0];

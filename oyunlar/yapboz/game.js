@@ -597,6 +597,7 @@
 
   function haritayaDon() {
     if (sureTimer) clearInterval(sureTimer);
+    if (window.CocukSes) window.CocukSes.sustur();
     dom.zaferKatman.classList.add('gizli');
     dom.ekranOyun.classList.add('gizli');
     dom.ekranHarita.classList.remove('gizli');

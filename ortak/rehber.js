@@ -185,17 +185,6 @@
         { ikon: '🖌️🦕', baslik: 'Takılırsan Halp yardım eder', metin: 'Halp Fırça İpucu tuşuna basıp bir kemiği anında ortaya çıkarabilirsin!' }
       ]
     },
-    harita: {
-      baslik: 'Harita Kaşifi Nasıl Oynanır?',
-      alt: 'Halp sana kısaca anlatıyor:',
-      klip: 'nasil_harita',
-      temaRenk: '#0D9488',
-      adimlar: [
-        { ikon: '🗺️', baslik: 'Haritadaki işarete bak', metin: 'Türkiye şehirleri, dünya kıtaları veya bayrak simgesine dikkatlice bak!' },
-        { ikon: '👆', baslik: 'Doğru yeri seç', metin: '4 seçenekten doğru şehir, kıta ya da ülkeye dokun!' },
-        { ikon: '💡⭐', baslik: 'Yeni bilgiler ve yıldızlar', metin: 'Takılırsan Halp İpucu’na bas; her bölümde yepyeni coğrafya bilgileri öğren!' }
-      ]
-    },
     trafik: {
       baslik: 'Trafik & Güvenli Şehir Nasıl Oynanır?',
       alt: 'Halp sana kısaca anlatıyor:',
