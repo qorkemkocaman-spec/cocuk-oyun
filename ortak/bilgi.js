@@ -153,7 +153,7 @@
      ======================================================================== */
   const SORULAR = [
     { bilgiId: 'h1', soru: 'Hangi hayvanın tam üç tane kalbi vardır?', secenekler: ['🐙 Ahtapot', '🦁 Aslan', '🐸 Kurbağa'], dogru: 0 },
-    { bilgiId: 'h2', soru: 'Arılar çiçeklerin yerini arkadaşlarına nasıl anlatır?', secenekler: ['🎵 Şarkı söyleyerek', '💃 Dans ederek', '🦘 Zıplayarak'], dogru: 1 },
+    { bilgiId: 'h2', soru: 'Arılar çiçeklerin yerini arkadaşlarına nasıl anlatır?', secenekler: ['🎵 Şarkı söyleyerek', '🐝 Arı dansı yaparak', '🦘 Zıplayarak'], dogru: 1 },
     { bilgiId: 'h4', soru: 'Filler sıcak havalarda nasıl serinler?', secenekler: ['🐘 Kulaklarını sallayarak', '🦘 Zıplayarak', '🦅 Uçarak'], dogru: 0 },
     { bilgiId: 'h8', soru: 'Kelebekler çiçeklerin tadını neresiyle alır?', secenekler: ['👂 Kulaklarıyla', '🦋 Kanatlarıyla', '🦶 Ayaklarıyla'], dogru: 2 },
     { bilgiId: 'm1', soru: 'Elmayı suya atarsak ne olur?', secenekler: ['⬇️ Batar', '🌊 Yüzer', '💧 Erir'], dogru: 1 },

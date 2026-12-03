@@ -1061,7 +1061,7 @@
   const SABIT_SORULAR_W3 = [
     { kat: '🪐 Uzay Kutusu', klip: 'mq_mars', gorsel: '🔴 🪐', soru: 'Kızıl Gezegen hangisidir?', sec: [{ ik: '🔴', t: 'Mars' }, { ik: '🪐', t: 'Satürn' }, { ik: '🌕', t: 'Ay' }], dogru: 0 },
     { kat: '🪐 Uzay Kutusu', klip: 'mq_saturn', gorsel: '🪐', soru: 'Halkalı dev gezegen hangisidir?', sec: [{ ik: '🪨', t: 'Merkür' }, { ik: '🪐', t: 'Satürn' }, { ik: '💛', t: 'Venüs' }], dogru: 1 },
-    { kat: '♻️ Doğa Kutusu', klip: 'mq_kagit', gorsel: '📰 📦', soru: 'Defter ve gazeteler hangi kutuya atılır?', sec: [{ ik: '🍾', t: 'Cam' }, { ik: '🧴', t: 'Plastik' }, { ik: '📄', t: 'Kağıt' }], dogru: 2 },
+    { kat: '♻️ Doğa Kutusu', klip: 'mq_kagit', gorsel: '📰 📦', soru: 'Defter ve gazeteler hangi kutuya atılır?', sec: [{ ik: '🫙', t: 'Cam' }, { ik: '🧴', t: 'Plastik' }, { ik: '📄', t: 'Kağıt' }], dogru: 2 },
     { kat: '⏰ Saat Kutusu', klip: 'mq_gun_saat', gorsel: '🕒', soru: 'Bir gün kaç saattir?', sec: [{ ik: '12', t: 'Saat' }, { ik: '24', t: 'Saat' }, { ik: '60', t: 'Saat' }], dogru: 1 },
     { kat: '✖️ Çarpma Kutusu', klip: 'mq_carp_3x2', gorsel: '⭐⭐ + ⭐⭐ + ⭐⭐', soru: '3 tane 2 kaç eder?', sec: [{ ik: '5', t: '' }, { ik: '6', t: '' }, { ik: '8', t: '' }], dogru: 1 },
     { kat: '✖️ Çarpma Kutusu', klip: 'mq_carp_2x3', gorsel: '🍎🍎🍎 + 🍎🍎🍎', soru: '2 tane 3 kaç eder?', sec: [{ ik: '6', t: '' }, { ik: '5', t: '' }, { ik: '9', t: '' }], dogru: 0 },
@@ -2576,21 +2576,17 @@
       ctx.stroke();
       cizYildiz(1, -48.5, 3.6, 1.7, '#FFD43B', null);
     } else if (kostum === 'sihirbaz') {
-      ctx.fillStyle = '#6D4AFF';
-      ctx.strokeStyle = '#3D22A8';
+      ctx.fillStyle = '#312E81';
+      ctx.strokeStyle = '#1E1B4B';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.ellipse(1, -44, 15, 3.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(-9, -44.5);
-      ctx.lineTo(0, -61);
-      ctx.lineTo(10, -44.5);
+      ctx.arc(0, -43, 13, Math.PI, 0);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      cizYildiz(1, -51, 3.2, 1.5, '#FFD43B', null);
+      ctx.fillStyle = '#FACC15';
+      ctx.fillRect(-13, -45.5, 26, 3.2);
+      cizYildiz(0, -50.5, 3.4, 1.6, '#FEF08A', null);
     } else if (kostum === 'astronot') {
       ctx.beginPath();
       ctx.arc(0, -34, 16.5, 0, Math.PI * 2);

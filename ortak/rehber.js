@@ -26,7 +26,7 @@
       klip: 'nasil_hafiza',
       temaRenk: '#7B61FF',
       adimlar: [
-        { ikon: '🃏', baslik: 'İki kart aç', metin: 'Kapalı kartlara dokun, resimlerini gör ve yerlerini aklında tut.' },
+        { ikon: '🖼️', baslik: 'İki kart aç', metin: 'Kapalı kartlara dokun, resimlerini gör ve yerlerini aklında tut.' },
         { ikon: '✨', baslik: 'Aynı çifti eşleştir', metin: 'Aynı iki resmi bulunca kartlar açılır ve Halp sana bilgi anlatır!' },
         { ikon: '🏆', baslik: 'Tüm çiftleri bul', metin: 'Bütün kartları eşleştir, yıldızları ve kartları kazan!' }
       ]

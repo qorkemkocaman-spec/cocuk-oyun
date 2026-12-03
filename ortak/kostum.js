@@ -3,7 +3,7 @@
    (ortak/kostum.js)
    - Yuvalar: Başlık, Üst, Pantolon, Kolluk, Ayakkabı, El Aksesuarı
    - 10 Tam Set: Normal, Doğa Kaşifi, Türk Milli Takım, Deniz Kaptanı,
-     Astronot, Yıldız Büyücüsü, Gümüş Şövalye, Altın Savaşçı, Süper Kahraman, Ejder
+     Astronot, Gökbilimci, Gümüş Muhafız, Altın Savaşçı, Süper Kahraman, Ejder
    - Parlatma: +1 → +7 kademeli parıltı (asla yanmaz), ardından
      ✨ YILDIZ IŞILTISI (★1 → ★5) ile kıyafet parçalarının kendisi parlar!
    - Tek tıkla Tam Set Giy & Tek tıkla Normale Döndür (Halp'in günlük kıyafeti)
@@ -19,17 +19,17 @@
     { id: 'pantolon', ad: 'Pantolon', ikon: '👖', taraf: 'sol', klasikId: 'pantolon_klasik' },
     { id: 'kolluk', ad: 'Kolluk', ikon: '🧤', taraf: 'sag', klasikId: 'kolluk_klasik' },
     { id: 'ayakkabi', ad: 'Ayakkabı', ikon: '👟', taraf: 'sag', klasikId: 'ayakkabi_klasik' },
-    { id: 'aksesuar', ad: 'El Aksesuarı', ikon: '🪄', taraf: 'sag', klasikId: 'aksesuar_klasik' }
+    { id: 'aksesuar', ad: 'El Aksesuarı', ikon: '⭐', taraf: 'sag', klasikId: 'aksesuar_klasik' }
   ];
 
   const SETLER = [
     { id: 'tumu', ad: 'Tümü', ikon: '🌟' },
     { id: 'millitakim', ad: 'Milli Takım', ikon: '🇹🇷' },
     { id: 'astronot', ad: 'Astronot', ikon: '🚀' },
-    { id: 'sovalye', ad: 'Şövalye', ikon: '🛡️' },
+    { id: 'sovalye', ad: 'Muhafız', ikon: '🛡️' },
     { id: 'savasci', ad: 'Savaşçı', ikon: '🦁' },
-    { id: 'buyucu', ad: 'Büyücü', ikon: '🔮' },
-    { id: 'korsan', ad: 'Kaptan', ikon: '🏴‍☠️' },
+    { id: 'buyucu', ad: 'Gökbilimci', ikon: '🔭' },
+    { id: 'korsan', ad: 'Kaptan', ikon: '⚓' },
     { id: 'kasif', ad: 'Kaşif', ikon: '🧭' },
     { id: 'kahraman', ad: 'Kahraman', ikon: '🦸' },
     { id: 'ejder', ad: 'Ejder', ikon: '🐉' },
@@ -42,11 +42,11 @@
     { id: 'baslik_klasik', yuva: 'baslik', setId: 'klasik', set: 'Normal', ad: 'Normal Saç', ikon: '👦', fiyat: 0, aciklama: 'Halp’in sevilen altın saçlı normal görünümü.' },
     { id: 'baslik_kasif', yuva: 'baslik', setId: 'kasif', set: 'Kaşif', ad: 'Kaşif Şapkası', ikon: '👒', fiyat: 4, aciklama: 'Orman ve dağ keşifleri için macera şapkası!' },
     { id: 'baslik_millitakim', yuva: 'baslik', setId: 'millitakim', set: 'Milli Takım', ad: 'Ay-Yıldızlı Bandana', ikon: '🇹🇷', fiyat: 8, aciklama: 'Kırmızı-beyaz Ay-Yıldızlı şampiyon saç bandı!' },
-    { id: 'baslik_korsan', yuva: 'baslik', setId: 'korsan', set: 'Kaptan', ad: 'Kaptan Şapkası', ikon: '🏴‍☠️', fiyat: 10, aciklama: 'Altın yıldızlı deniz kaptanı şapkası!' },
+    { id: 'baslik_korsan', yuva: 'baslik', setId: 'korsan', set: 'Kaptan', ad: 'Kaptan Şapkası', ikon: '⚓', fiyat: 10, aciklama: 'Altın yıldızlı deniz kaptanı şapkası!' },
     { id: 'baslik_astronot', yuva: 'baslik', setId: 'astronot', set: 'Astronot', ad: 'Astronot Kaskı', ikon: '👨‍🚀', fiyat: 12, aciklama: 'Parlak camlı ve antenli uzay kaşifi kaskı!' },
-    { id: 'baslik_buyucu', yuva: 'baslik', setId: 'buyucu', set: 'Büyücü', ad: 'Yıldız Büyücü Şapkası', ikon: '🧙', fiyat: 16, aciklama: 'Gece mavisi, altın yıldızlı sihirli şapka!' },
-    { id: 'baslik_sovalye', yuva: 'baslik', setId: 'sovalye', set: 'Şövalye', ad: 'Gümüş Şövalye Miğferi', ikon: '🛡️', fiyat: 20, aciklama: 'Mavi sorguçlu parlak çelik şövalye miğferi!' },
-    { id: 'baslik_savasci', yuva: 'baslik', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Aslan Miğferi', ikon: '🦁', fiyat: 26, aciklama: 'Altın boynuzlu, kızıl taşlı savaşçı miğferi!' },
+    { id: 'baslik_buyucu', yuva: 'baslik', setId: 'buyucu', set: 'Gökbilimci', ad: 'Yıldız Bilgini Şapkası', ikon: '🔭', fiyat: 16, aciklama: 'Gece mavisi, altın ay-yıldızlı gökbilimci başlığı!' },
+    { id: 'baslik_sovalye', yuva: 'baslik', setId: 'sovalye', set: 'Muhafız', ad: 'Gümüş Muhafız Miğferi', ikon: '🛡️', fiyat: 20, aciklama: 'Mavi sorguçlu parlak çelik muhafız miğferi!' },
+    { id: 'baslik_savasci', yuva: 'baslik', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Aslan Miğferi', ikon: '🦁', fiyat: 26, aciklama: 'Altın kanatlı, kızıl taşlı savaşçı miğferi!' },
     { id: 'baslik_kahraman', yuva: 'baslik', setId: 'kahraman', set: 'Kahraman', ad: 'Kahraman Alın Bandı', ikon: '🦸', fiyat: 32, aciklama: 'Altın yıldızlı süper kahraman alın bandı!' },
     { id: 'baslik_ejder', yuva: 'baslik', setId: 'ejder', set: 'Ejder', ad: 'Altın Ejder Tacı', ikon: '👑', fiyat: 42, aciklama: 'Renkli taşlarla ışıldayan efsane ejder tacı!' },
 
@@ -56,8 +56,8 @@
     { id: 'ust_millitakim', yuva: 'ust', setId: 'millitakim', set: 'Milli Takım', ad: 'Türk Milli Forma', ikon: '🇹🇷', fiyat: 10, aciklama: 'Göğsünde Ay-Yıldız taşıyan kırmızı-beyaz milli forma!' },
     { id: 'ust_korsan', yuva: 'ust', setId: 'korsan', set: 'Kaptan', ad: 'Kaptan Ceketi', ikon: '⚓', fiyat: 12, aciklama: 'Altın omuzluklu lacivert deniz kaptanı ceketi!' },
     { id: 'ust_uzay', yuva: 'ust', setId: 'astronot', set: 'Astronot', ad: 'Astronot Giysisi', ikon: '🚀', fiyat: 14, aciklama: 'Göğsünde ışıklı kontrol paneli olan uzay giysisi!' },
-    { id: 'ust_buyucu', yuva: 'ust', setId: 'buyucu', set: 'Büyücü', ad: 'Yıldız Büyücü Cübbesi', ikon: '🔮', fiyat: 18, aciklama: 'Parlak kumaştan yıldızlı sihirli cübbe!' },
-    { id: 'ust_sovalye', yuva: 'ust', setId: 'sovalye', set: 'Şövalye', ad: 'Gümüş Plaka Zırh', ikon: '🛡️', fiyat: 24, aciklama: 'Mavi pelerinli ve armalı parlak çelik plaka zırh!' },
+    { id: 'ust_buyucu', yuva: 'ust', setId: 'buyucu', set: 'Gökbilimci', ad: 'Gökbilimci Cübbesi', ikon: '🌟', fiyat: 18, aciklama: 'Parlak kumaştan yıldızlı gökbilimci cübbesi!' },
+    { id: 'ust_sovalye', yuva: 'ust', setId: 'sovalye', set: 'Muhafız', ad: 'Gümüş Plaka Zırh', ikon: '🛡️', fiyat: 24, aciklama: 'Mavi pelerinli ve yıldız armalı parlak çelik zırh!' },
     { id: 'ust_savasci', yuva: 'ust', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Savaşçı Zırhı', ikon: '🦁', fiyat: 30, aciklama: 'Altın omuzluklu ve kızıl pelerinli ağır savaşçı zırhı!' },
     { id: 'ust_kahraman', yuva: 'ust', setId: 'kahraman', set: 'Kahraman', ad: 'Süper Pelerin', ikon: '🦸', fiyat: 36, aciklama: 'Kırmızı pelerinli ve altın yıldızlı kahraman üstü!' },
     { id: 'ust_ejder', yuva: 'ust', setId: 'ejder', set: 'Ejder', ad: 'Kanatlı Ejder Zırhı', ikon: '🐉', fiyat: 48, aciklama: 'Mor ejder kanatlı ve altın nişanlı efsane zırh!' },
@@ -68,11 +68,11 @@
     { id: 'pantolon_millitakim', yuva: 'pantolon', setId: 'millitakim', set: 'Milli Takım', ad: 'Milli Takım Şortu', ikon: '⚽', fiyat: 8, aciklama: 'Kırmızı şeritli beyaz milli takım şortu!' },
     { id: 'pantolon_korsan', yuva: 'pantolon', setId: 'korsan', set: 'Kaptan', ad: 'Denizci Pantolonu', ikon: '⚓', fiyat: 10, aciklama: 'Altın kemerli lacivert denizci pantolonu!' },
     { id: 'pantolon_uzay', yuva: 'pantolon', setId: 'astronot', set: 'Astronot', ad: 'Astronot Tulum Altı', ikon: '🛸', fiyat: 12, aciklama: 'Hafif ve parlak gümüş uzay yürüyüşü pantolonu!' },
-    { id: 'pantolon_buyucu', yuva: 'pantolon', setId: 'buyucu', set: 'Büyücü', ad: 'Sihirli Kumaş Altı', ikon: '✨', fiyat: 15, aciklama: 'Mor parıltılı yumuşak büyücü pantolonu!' },
-    { id: 'pantolon_sovalye', yuva: 'pantolon', setId: 'sovalye', set: 'Şövalye', ad: 'Çelik Zırh Pantolonu', ikon: '🛡️', fiyat: 19, aciklama: 'Parlak gümüş dizlikli şövalye zırh altı!' },
+    { id: 'pantolon_buyucu', yuva: 'pantolon', setId: 'buyucu', set: 'Gökbilimci', ad: 'Yıldızlı Kumaş Altı', ikon: '✨', fiyat: 15, aciklama: 'Lacivert parıltılı rahat gökbilimci pantolonu!' },
+    { id: 'pantolon_sovalye', yuva: 'pantolon', setId: 'sovalye', set: 'Muhafız', ad: 'Çelik Zırh Pantolonu', ikon: '🛡️', fiyat: 19, aciklama: 'Parlak gümüş dizlikli muhafız zırh altı!' },
     { id: 'pantolon_savasci', yuva: 'pantolon', setId: 'savasci', set: 'Savaşçı', ad: 'Savaşçı Zırh Altı', ikon: '🦁', fiyat: 24, aciklama: 'Altın şeritli kızıl savaşçı zırh pantolonu!' },
     { id: 'pantolon_kahraman', yuva: 'pantolon', setId: 'kahraman', set: 'Kahraman', ad: 'Kahraman Altı', ikon: '⚡', fiyat: 28, aciklama: 'Hızlı koşu için mavi-altın süper pantolon!' },
-    { id: 'pantolon_ejder', yuva: 'pantolon', setId: 'ejder', set: 'Ejder', ad: 'Ejder Zırh Altı', ikon: '🔮', fiyat: 38, aciklama: 'Mor-altın işlemeli efsane ejder zırh pantolonu!' },
+    { id: 'pantolon_ejder', yuva: 'pantolon', setId: 'ejder', set: 'Ejder', ad: 'Ejder Zırh Altı', ikon: '🐉', fiyat: 38, aciklama: 'Mor-altın işlemeli efsane ejder zırh pantolonu!' },
 
     /* ---- KOLLUK (10) ---- */
     { id: 'kolluk_klasik', yuva: 'kolluk', setId: 'klasik', set: 'Normal', ad: 'Günlük Bileklik', ikon: '✋', fiyat: 0, aciklama: 'Halp’in normal sade bilekliği.' },
@@ -80,8 +80,8 @@
     { id: 'kolluk_millitakim', yuva: 'kolluk', setId: 'millitakim', set: 'Milli Takım', ad: 'Kırmızı Bileklik', ikon: '🇹🇷', fiyat: 7, aciklama: 'Milli takım renklerinde sporcu bilekliği!' },
     { id: 'kolluk_korsan', yuva: 'kolluk', setId: 'korsan', set: 'Kaptan', ad: 'Altın Manşet Kolluk', ikon: '⚓', fiyat: 9, aciklama: 'Altın şeritli kaptan bilekliği!' },
     { id: 'kolluk_uzay', yuva: 'kolluk', setId: 'astronot', set: 'Astronot', ad: 'Astronot Eldiveni', ikon: '🛰️', fiyat: 11, aciklama: 'Turkuaz ışıklı uzay mekiği eldiveni!' },
-    { id: 'kolluk_buyucu', yuva: 'kolluk', setId: 'buyucu', set: 'Büyücü', ad: 'Yıldızlı Büyü Kolluğu', ikon: '🔮', fiyat: 14, aciklama: 'Altın yıldızlı sihirli kumaş eldiven!' },
-    { id: 'kolluk_sovalye', yuva: 'kolluk', setId: 'sovalye', set: 'Şövalye', ad: 'Gümüş Zırh Kolluğu', ikon: '🛡️', fiyat: 18, aciklama: 'Parlak çelik plaka şövalye eldiveni!' },
+    { id: 'kolluk_buyucu', yuva: 'kolluk', setId: 'buyucu', set: 'Gökbilimci', ad: 'Yıldızlı Kolluk', ikon: '🌟', fiyat: 14, aciklama: 'Altın yıldızlı yumuşak gökbilimci eldiveni!' },
+    { id: 'kolluk_sovalye', yuva: 'kolluk', setId: 'sovalye', set: 'Muhafız', ad: 'Gümüş Zırh Kolluğu', ikon: '🛡️', fiyat: 18, aciklama: 'Parlak çelik plaka muhafız eldiveni!' },
     { id: 'kolluk_savasci', yuva: 'kolluk', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Pençe Kolluğu', ikon: '🦁', fiyat: 22, aciklama: 'Altın kaplama güçlü savaşçı eldiveni!' },
     { id: 'kolluk_kahraman', yuva: 'kolluk', setId: 'kahraman', set: 'Kahraman', ad: 'Süper Güç Eldiveni', ikon: '💪', fiyat: 26, aciklama: 'Altın bileklikli kırmızı kahraman eldiveni!' },
     { id: 'kolluk_ejder', yuva: 'kolluk', setId: 'ejder', set: 'Ejder', ad: 'Ejder Kolluğu', ikon: '🔥', fiyat: 35, aciklama: 'Altın ve mor ışıldayan efsane ejder eldiveni!' },
@@ -92,8 +92,8 @@
     { id: 'ayakkabi_millitakim', yuva: 'ayakkabi', setId: 'millitakim', set: 'Milli Takım', ad: 'Milli Krampon', ikon: '⚽', fiyat: 8, aciklama: 'Hızlı goller için kırmızı-beyaz krampon!' },
     { id: 'ayakkabi_korsan', yuva: 'ayakkabi', setId: 'korsan', set: 'Kaptan', ad: 'Kaptan Çizmesi', ikon: '⚓', fiyat: 10, aciklama: 'Altın tokalı dayanıklı kaptan çizmesi!' },
     { id: 'ayakkabi_uzay', yuva: 'ayakkabi', setId: 'astronot', set: 'Astronot', ad: 'Ay Yürüyüş Botu', ikon: '🚀', fiyat: 12, aciklama: 'Ayda zıplamayı sağlayan turkuaz uzay botu!' },
-    { id: 'ayakkabi_buyucu', yuva: 'ayakkabi', setId: 'buyucu', set: 'Büyücü', ad: 'Sihirli Büyücü Botu', ikon: '✨', fiyat: 15, aciklama: 'Altın tabanlı gece mavisi sihirli çizme!' },
-    { id: 'ayakkabi_sovalye', yuva: 'ayakkabi', setId: 'sovalye', set: 'Şövalye', ad: 'Demir Zırh Botu', ikon: '🛡️', fiyat: 19, aciklama: 'Parlak gümüş şövalye zırh çizmesi!' },
+    { id: 'ayakkabi_buyucu', yuva: 'ayakkabi', setId: 'buyucu', set: 'Gökbilimci', ad: 'Gökbilimci Botu', ikon: '✨', fiyat: 15, aciklama: 'Altın tabanlı gece mavisi yıldızlı çizme!' },
+    { id: 'ayakkabi_sovalye', yuva: 'ayakkabi', setId: 'sovalye', set: 'Muhafız', ad: 'Demir Zırh Botu', ikon: '🛡️', fiyat: 19, aciklama: 'Parlak gümüş muhafız zırh çizmesi!' },
     { id: 'ayakkabi_savasci', yuva: 'ayakkabi', setId: 'savasci', set: 'Savaşçı', ad: 'Altın Savaşçı Botu', ikon: '🦁', fiyat: 24, aciklama: 'Altın zırhlı güçlü savaşçı çizmesi!' },
     { id: 'ayakkabi_kahraman', yuva: 'ayakkabi', setId: 'kahraman', set: 'Kahraman', ad: 'Turbo Çizme', ikon: '⚡', fiyat: 28, aciklama: 'Şimşek hızında koşan kahraman çizmesi!' },
     { id: 'ayakkabi_ejder', yuva: 'ayakkabi', setId: 'ejder', set: 'Ejder', ad: 'Kanatlı Ejder Botu', ikon: '🪽', fiyat: 38, aciklama: 'Altın kanatlı efsane ejder zırh botu!' },
@@ -104,11 +104,11 @@
     { id: 'aksesuar_millitakim', yuva: 'aksesuar', setId: 'millitakim', set: 'Milli Takım', ad: 'Şampiyonluk Topu', ikon: '⚽', fiyat: 9, aciklama: 'Kırmızı-beyaz yıldızlı şampiyonluk futbol topu!' },
     { id: 'aksesuar_korsan', yuva: 'aksesuar', setId: 'korsan', set: 'Kaptan', ad: 'Altın Dürbün', ikon: '🔭', fiyat: 11, aciklama: 'Uzak adaları gören pirinç kaptan dürbünü!' },
     { id: 'aksesuar_fener', yuva: 'aksesuar', setId: 'astronot', set: 'Astronot', ad: 'Yıldız Feneri', ikon: '🔦', fiyat: 14, aciklama: 'Karanlık uzay yollarını aydınlatan ışıklı fener!' },
-    { id: 'aksesuar_buyucu', yuva: 'aksesuar', setId: 'buyucu', set: 'Büyücü', ad: 'Kristal Ay Asası', ikon: '🌙', fiyat: 18, aciklama: 'Hilal kristalli parlayan büyücü asası!' },
-    { id: 'aksesuar_sovalye', yuva: 'aksesuar', setId: 'sovalye', set: 'Şövalye', ad: 'Güneş Kalkanı', ikon: '🛡️', fiyat: 22, aciklama: 'Altın yıldızlı, dostları koruyan şövalye kalkanı!' },
+    { id: 'aksesuar_buyucu', yuva: 'aksesuar', setId: 'buyucu', set: 'Gökbilimci', ad: 'Hilal Işık Asası', ikon: '🌙', fiyat: 18, aciklama: 'Hilal kristalli parlayan gökbilimci asası!' },
+    { id: 'aksesuar_sovalye', yuva: 'aksesuar', setId: 'sovalye', set: 'Muhafız', ad: 'Güneş Kalkanı', ikon: '🛡️', fiyat: 22, aciklama: 'Altın yıldızlı, dostları koruyan muhafız kalkanı!' },
     { id: 'aksesuar_savasci', yuva: 'aksesuar', setId: 'savasci', set: 'Savaşçı', ad: 'Şimşek Sancağı', ikon: '⚡', fiyat: 28, aciklama: 'Altın şimşekli cesaret sancağı!' },
     { id: 'aksesuar_ruzgargulu', yuva: 'aksesuar', setId: 'kahraman', set: 'Kahraman', ad: 'Gökkuşağı Rüzgar Gülü', ikon: '🌀', fiyat: 32, aciklama: 'Döndükçe renk saçan neşeli rüzgar gülü!' },
-    { id: 'aksesuar_asa', yuva: 'aksesuar', setId: 'ejder', set: 'Ejder', ad: 'Efsane Yıldız Asası', ikon: '🪄', fiyat: 44, aciklama: 'Altın yıldızlı, ışıl ışıl efsane ejder asası!' }
+    { id: 'aksesuar_asa', yuva: 'aksesuar', setId: 'ejder', set: 'Ejder', ad: 'Efsane Yıldız Asası', ikon: '🌟', fiyat: 44, aciklama: 'Altın yıldızlı, ışıl ışıl efsane ejder asası!' }
   ];
 
   const VARSAYILAN_GIYILEN = {

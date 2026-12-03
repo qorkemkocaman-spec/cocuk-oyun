@@ -132,7 +132,7 @@
       fiyat: 8,
       zemin: '#FFF0EC',
       cerceve: '#FF7A59',
-      hikaye: 'Zümrüdüanka, gökkuşağı renkli kanatlarıyla çocuklara bilgelik ve umut taşıyan büyülü bir kuştur.',
+      hikaye: 'Zümrüdüanka, gökkuşağı renkli kanatlarıyla çocuklara bilgelik ve umut taşıyan masalsı bir kuştur.',
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#FFF0EA"/>
         <path d="M12 66C14 44 34 38 48 58C38 72 24 78 12 66Z" fill="#FF9F1C" stroke="#D96B00" stroke-width="2.6"/>
@@ -299,7 +299,7 @@
       fiyat: 22,
       zemin: '#F5EEFF',
       cerceve: '#9B72F2',
-      hikaye: 'Hayat Ağacı, kökleriyle toprağı, dallarıyla gökyüzünü kucaklayan sevgi dolu büyülü ağaçtır.',
+      hikaye: 'Hayat Ağacı, kökleriyle toprağı, dallarıyla gökyüzünü kucaklayan sevgi dolu masalsı ağaçtır.',
       svg: `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="26" fill="#F3ECFF"/>
         <circle cx="60" cy="48" r="36" fill="#A9E5B8"/>
@@ -522,7 +522,7 @@
       seri: 'doga',
       sesli: false,
       ad: 'Deniz Atı',
-      altBaslik: 'Mercanların Şövalyesi',
+      altBaslik: 'Mercanların Kahramanı',
       fiyat: 38,
       zemin: '#FDF2F8',
       cerceve: '#EC4899',

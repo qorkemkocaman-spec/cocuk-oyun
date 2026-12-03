@@ -1259,7 +1259,7 @@
           <div class="hesap-ozet-izgara">
             <div class="hesap-ozet-kutu"><strong>★ ${ozet.yildiz}</strong><span>Toplam Yıldız</span></div>
             <div class="hesap-ozet-kutu"><strong>🎮 ${ozet.bolumSayisi}</strong><span>Tamamlanan</span></div>
-            <div class="hesap-ozet-kutu"><strong>🃏 ${ozet.kartSayisi}/36</strong><span>Kart Albümü</span></div>
+            <div class="hesap-ozet-kutu"><strong>🖼️ ${ozet.kartSayisi}/36</strong><span>Kart Albümü</span></div>
             <div class="hesap-ozet-kutu"><strong>✨ ${ozet.maxReb > 0 ? '★' + ozet.maxReb + ' Işıltı' : 'Normal'}</strong><span>En Yüksek Parıltı</span></div>
           </div>
           <div class="hesap-kod-kutu">
@@ -1536,7 +1536,7 @@
           <span class="siralama-avatar" aria-hidden="true">${avatarSvg}</span>
           <div class="siralama-bilgi">
             <strong>${u.admin ? '👑 ' : ''}${guvenliYazi(u.ad)}${u.ben ? ' (Sen)' : ''}</strong>
-            <span>${r.ikon} ${r.ad} • 🎮 ${u.bolum} • 🃏 ${u.kart}/36${rebYazi}</span>
+            <span>${r.ikon} ${r.ad} • 🎮 ${u.bolum} • 🖼️ ${u.kart}/36${rebYazi}</span>
           </div>
           <span class="siralama-puan">${puanEtiket}</span>
         </div>

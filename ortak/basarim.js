@@ -29,7 +29,7 @@
     { id: 'bolum_150', ikon: '🏆', ad: 'Büyük Maceracı', aciklama: '150 bölüm veya sayfa tamamla!', odul: 25, kontrol: (o) => o.bolum >= 150 },
     { id: 'cesitlilik_5', ikon: '🧭', ad: 'Meraklı Gezgin', aciklama: 'En az 5 farklı oyundan yıldız kazan!', odul: 10, kontrol: (o) => o.oyunCesidi >= 5 },
     { id: 'cesitlilik_10', ikon: '🚀', ad: 'Her Alanda Başarılı', aciklama: 'En az 10 farklı oyundan yıldız kazan!', odul: 20, kontrol: (o) => o.oyunCesidi >= 10 },
-    { id: 'kart_1', ikon: '🃏', ad: 'İlk Koleksiyon Kartı', aciklama: 'İlk koleksiyon kartını aç!', odul: 5, kontrol: (o) => o.kart >= 1 },
+    { id: 'kart_1', ikon: '🖼️', ad: 'İlk Koleksiyon Kartı', aciklama: 'İlk koleksiyon kartını aç!', odul: 5, kontrol: (o) => o.kart >= 1 },
     { id: 'kart_12', ikon: '🐉', ad: 'Kart Kaşifi', aciklama: '12 koleksiyon kartı topla!', odul: 15, kontrol: (o) => o.kart >= 12 },
     { id: 'kart_36', ikon: '💎', ad: 'Tam Albüm Koleksiyoneri', aciklama: '36 kartın tamamını topla!', odul: 30, kontrol: (o) => o.kart >= 36 },
     { id: 'kostum_10', ikon: '🛡️', ad: 'Moda Kaşifi', aciklama: 'En az 10 kostüm parçası aç!', odul: 10, kontrol: (o) => o.ekipman >= 10 },

@@ -115,7 +115,7 @@
       </svg>`
     },
     {
-      id: 'korsan', ad: 'Korsan Gemisi', ikon: '🏴‍☠️', detayli: true,
+      id: 'korsan', ad: 'Kaptan Gemisi', ikon: '⛵', detayli: true,
       svg: `<svg viewBox="0 0 640 480" fill="none">
         <rect data-boyama="1" x="0" y="0" width="640" height="330" fill="#FFFFFF"/>
         <circle data-boyama="1" cx="546" cy="78" r="42" fill="#FFFFFF" stroke="#2B3044" stroke-width="4.5"/>
@@ -129,7 +129,7 @@
         <rect data-boyama="1" x="282" y="54" width="16" height="236" fill="#FFFFFF" stroke="#2B3044" stroke-width="4.5"/>
         <rect data-boyama="1" x="176" y="120" width="14" height="170" fill="#FFFFFF" stroke="#2B3044" stroke-width="4.5"/>
         <rect data-boyama="1" x="262" y="96" width="56" height="26" rx="6" fill="#FFFFFF" stroke="#2B3044" stroke-width="4"/>
-        <!-- Korsan Bayrağı -->
+        <!-- Kaptan Bayrağı -->
         <path data-boyama="1" d="M298 54H370L354 74L370 94H298Z" fill="#FFFFFF" stroke="#2B3044" stroke-width="4.5" stroke-linejoin="round"/>
         <!-- Çizgili Ana Yelken (3 şerit) -->
         <path data-boyama="1" d="M214 134H372C382 152 384 166 382 178H206C204 164 206 148 214 134Z" fill="#FFFFFF" stroke="#2B3044" stroke-width="4.5"/>
@@ -906,7 +906,7 @@
 
     if (aktifSablon && aktifSablon.sayili) return;
     if (simetriModu) {
-      balonGuncelle('🪞 Sihirli Ayna açık! Bir tarafa çiz, diğer tarafta aynısı sihirle oluşsun!');
+      balonGuncelle('🪞 Yansımalı Ayna açık! Bir tarafa çiz, diğer tarafta aynısı hemen oluşsun!');
       return;
     }
     if (arac === 'kova') balonGuncelle('Aşağıdan renk seç ve resmin en az %60’ını boyayıp yıldız kap!');
@@ -1086,7 +1086,7 @@
       aracSec('kova');
       serbestIlerlemeGuncelle();
     } else {
-      dom.sayfaRozet.textContent = simetriModu ? '🪞 Sihirli Ayna' : '🖌️ Serbest Çizim';
+      dom.sayfaRozet.textContent = simetriModu ? '🪞 Yansımalı Ayna' : '🖌️ Serbest Çizim';
       dom.svgKatman.innerHTML = simetriModu
         ? '<svg viewBox="0 0 640 480" fill="none"><rect x="0" y="0" width="640" height="480" fill="#FFFFFF"/><line x1="320" y1="0" x2="320" y2="480" stroke="#9775FA" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/></svg>'
         : '<svg viewBox="0 0 640 480" fill="none"><rect x="0" y="0" width="640" height="480" fill="#FFFFFF"/></svg>';

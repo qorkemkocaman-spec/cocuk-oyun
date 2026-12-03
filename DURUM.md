@@ -1,11 +1,15 @@
 # Halp (Çocuk Oyun) — Devir Günlüğü (`DURUM.md`)
 
-**Son Güncelleme:** 2026-12-02
-**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **17 oyun** (Coğrafya oyunu temizce kaldırıldı) + **v55 kapsamlı 17 oyun hata, dokunmatik oynanış ve okuma-yazma bilmeyen çocuk erişilebilirlik güncellemesi** (`sw.js`: `halp-v55`) yayında.
+**Son Güncelleme:** 2026-12-03
+**Durum:** Canlı site GitHub Pages üzerinde yayında (`https://qorkemkocaman-spec.github.io/cocuk-oyun/`). **17 oyun** + **v56 tüm uygulama sembol, kostüm, ikon ve içerik temizliği** (`sw.js`: `halp-v56`) yayında.
 
 ---
 
 ## Tamamlanan Bileşenler
+- [x] **Tüm Uygulama Sembol, Kostüm & İkon Temizliği (`v56`):**
+  - **Zırh Göğüs Arması (`ortak/halp.js`):** Eski şövalye göğüs kalkanındaki haç çizimi tamamen kaldırılıp kalkan aksesuarıyla uyumlu altın **5 köşeli yıldız** armasına çevrildi; setin görünen adı **`🛡️ Gümüş Muhafız`** yapıldı (iç kimlikler korunduğu için kayıtlı oyuncu ilerlemesi etkilenmez).
+  - **Gökbilimci Seti (`ortak/halp.js`, `ortak/kostum.js`, `oyunlar/macera/game.js`):** Eski büyücü/sihir temalı isimler, sivri cadı/büyücü şapkası ve `🧙`/`🔮`/`🪄` ikonları tamamen kaldırıldı; yerine gece mavisi ay-yıldızlı **`🔭 Gökbilimci`** (`Yıldız Bilgini Şapkası`, `Gökbilimci Cübbesi`, `Hilal Işık Asası`) getirildi.
+  - **Diğer İkon ve Metin Temizlikleri:** Kurukafalı korsan bayrağı (`🏴‍☠️` → `⚓`/`⛵`, `Kaptan Gemisi`), Macera geri dönüşüm sorusundaki şampanya şişesi (`🍾` → `🫙`), oyun kartı joker ikonu (`🃏` → `🖼️`), arı sorusundaki dans figürü (`💃` → `🐝`) ve `Sihirli Ayna` / `Sihirli Portal` ifadeleri (`Yansımalı Ayna`, `Işınlanma Kapısı`) temizlendi.
 - [x] **Coğrafya Oyunu Kaldırıldı + 17 Oyun Kapsamlı Hata & Okuma Bilmeyen Çocuk Kontrolü (`v55`):**
   - **Coğrafya (`oyunlar/harita/`) Tam Temizlik:** Oyun klasörü, ana menü kartı (`ortak/oyunlar.js`), rehber, başarım, ebeveyn, hesap senkronizasyonu, `sw.js` önbelleği ve kullanılmayan harita MP3'leri eksiksiz temizlendi (net **17 oyun**).
   - **İngilizce Kelimeler (`oyunlar/ingilizce/game.js`):** 1. sorunun ilk açılışta sessiz kalması düzeltildi (`turCiz(true)` + `CocukSes.soruOku`); okuma bilmeyen çocuklar için "Resimden İngilizce Kelime" (3. Dünya) metin kartlarına **`🔊` telaffuz düğmesi** (`en_*.mp3`) eklendi; haritaya dönüşte `CocukSes.sustur()` bağlandı.

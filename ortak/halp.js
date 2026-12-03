@@ -2,7 +2,7 @@
    Çocuk Oyun — Resmi Maskot: HALP (ortak/halp.js)
    - 6 Yuvalı Giydirme Sistemi (Başlık, Üst, Pantolon, Kolluk, Ayakkabı, El Aksesuarı)
    - 10 Tam Set (60 Parça): Normal, Doğa Kaşifi, Türk Milli Takım, Deniz Kaptanı,
-     Astronot, Yıldız Büyücüsü, Gümüş Şövalye, Altın Savaşçı, Süper Kahraman, Ejder
+     Astronot, Gökbilimci, Gümüş Muhafız, Altın Savaşçı, Süper Kahraman, Ejder
    - Gerçek Parça Bazlı Parlama: +1..+7 arası kademeli parıltı + ★1..★5 Yıldız Işıltısı
      doğrudan giyilen her kıyafet parçasının kendi üstünde katlanarak parlar!
    ========================================================================== */
@@ -372,7 +372,7 @@
       ust_korsan: { ana: '#1E3A8A', kenar: '#0F172A', kol: '#1D4ED8', detay: '#FACC15', omuz: '<ellipse cx="35" cy="84" rx="7" ry="4" fill="#FACC15" stroke="#92400E" stroke-width="1.6"/><ellipse cx="87" cy="84" rx="7" ry="4" fill="#FACC15" stroke="#92400E" stroke-width="1.6"/>', simge: '<circle cx="53" cy="92" r="2.2" fill="#FACC15"/><circle cx="69" cy="92" r="2.2" fill="#FACC15"/><circle cx="53" cy="102" r="2.2" fill="#FACC15"/><circle cx="69" cy="102" r="2.2" fill="#FACC15"/>' },
       ust_uzay: { ana: '#F8FAFC', kenar: '#475569', kol: '#E2E8F0', detay: '#38BDF8', omuz: '', simge: '<rect x="52" y="90" width="18" height="12" rx="3" fill="#38BDF8" stroke="#0369A1" stroke-width="1.8"/><circle cx="57" cy="96" r="2" fill="#EF4444"/><circle cx="65" cy="96" r="2" fill="#22C55E"/>' },
       ust_buyucu: { ana: '#3730A3', kenar: '#1E1B4B', kol: '#4338CA', detay: '#FDE047', omuz: '', simge: '<polygon points="61,88 63,93 68,94 64,97 65,102 61,99 57,102 58,97 54,94 59,93" fill="#FDE047"/><circle cx="46" cy="100" r="2" fill="#C4B5FD"/><circle cx="76" cy="100" r="2" fill="#C4B5FD"/>' },
-      ust_sovalye: { ana: '#CBD5E1', kenar: '#334155', kol: '#94A3B8', detay: '#38BDF8', omuz: '<path d="M27 86C27 77 39 76 42 84L37 91Z" fill="#E2E8F0" stroke="#334155" stroke-width="2"/><path d="M95 86C95 77 83 76 80 84L85 91Z" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>', simge: '<path d="M53 88H69V99L61 106L53 99Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="1.8"/><path d="M61 90V103M56 96H66" stroke="#FDE047" stroke-width="2"/>' },
+      ust_sovalye: { ana: '#CBD5E1', kenar: '#334155', kol: '#94A3B8', detay: '#38BDF8', omuz: '<path d="M27 86C27 77 39 76 42 84L37 91Z" fill="#E2E8F0" stroke="#334155" stroke-width="2"/><path d="M95 86C95 77 83 76 80 84L85 91Z" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>', simge: '<path d="M53 88H69V99L61 106L53 99Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="1.8"/><polygon points="61,90.5 62.6,94.2 66.6,94.6 63.6,97.2 64.5,101.2 61,99.1 57.5,101.2 58.4,97.2 55.4,94.6 59.4,94.2" fill="#FDE047"/>' },
       ust_savasci: { ana: '#991B1B', kenar: '#450A0A', kol: '#B91C1C', detay: '#FACC15', omuz: '<path d="M24 85C24 75 39 73 43 83L37 92Z" fill="#F59E0B" stroke="#78350F" stroke-width="2.2"/><path d="M98 85C98 75 83 73 79 83L85 92Z" fill="#F59E0B" stroke="#78350F" stroke-width="2.2"/>', simge: '<path d="M48 86H74L70 105H52Z" fill="#F59E0B" stroke="#78350F" stroke-width="1.8"/><circle cx="61" cy="95" r="4.5" fill="#FEF08A" stroke="#92400E" stroke-width="1.4"/>' },
       ust_kahraman: { ana: '#2563EB', kenar: '#1E3A8A', kol: '#1D4ED8', detay: '#FACC15', omuz: '', simge: '<polygon points="61,88 63.5,93.5 69.5,94.2 65,98.2 66.2,104 61,101 55.8,104 57,98.2 52.5,94.2 58.5,93.5" fill="#FFD43B" stroke="#B45309" stroke-width="1.5"/>' },
       ust_ejder: { ana: '#6D28D9', kenar: '#3B0764', kol: '#7C3AED', detay: '#FACC15', omuz: '<path d="M24 84L38 76L42 86L32 92Z" fill="#FACC15" stroke="#78350F" stroke-width="2"/><path d="M98 84L84 76L80 86L90 92Z" fill="#FACC15" stroke="#78350F" stroke-width="2"/>', simge: '<path d="M51 90L61 104L71 90Z" fill="#FACC15" stroke="#B45309" stroke-width="1.6"/><circle cx="61" cy="95" r="3" fill="#EC4899"/>' }
@@ -550,10 +550,10 @@
     if (id === 'baslik_buyucu') {
       return `
         <g>
-          <ellipse cx="61" cy="29" rx="35" ry="6.5" fill="#312E81" stroke="#1E1B4B" stroke-width="2.4"/>
-          <path d="M37 28L62 2L85 28Z" fill="#4338CA" stroke="#1E1B4B" stroke-width="2.4" stroke-linejoin="round"/>
-          <rect x="41" y="23" width="40" height="5" rx="2" fill="#FACC15"/>
-          <polygon points="61,10 62.6,14 66.8,14.4 63.6,17 64.5,21 61,18.8 57.5,21 58.4,17 55.2,14.4 59.4,14" fill="#FEF08A"/>
+          <path d="M32 30C33 11 46 6 61 6C76 6 89 11 90 30Z" fill="#312E81" stroke="#1E1B4B" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="31" y="25" width="60" height="6.5" rx="3.2" fill="#FACC15" stroke="#92400E" stroke-width="1.8"/>
+          <path d="M58 11A6 6 0 1 0 62 21.5A4.6 4.6 0 1 1 58 11Z" fill="#FEF08A"/>
+          <polygon points="68,12.5 69.2,15.2 72,15.5 69.8,17.3 70.5,20 68,18.5 65.5,20 66.2,17.3 64,15.5 66.8,15.2" fill="#FEF08A"/>
         </g>`;
     }
     if (id === 'baslik_sovalye') {
@@ -598,7 +598,7 @@
     if (id === 'baslik_millitakim') return `<path d="M15 18Q32 13 49 18L47 23Q32 19 17 23Z" fill="#DC2626"/><circle cx="32" cy="18" r="2.5" fill="#FFFFFF"/>`;
     if (id === 'baslik_korsan') return `<path d="M12 16Q32 10 52 16Q46 6 32 5Q18 6 12 16Z" fill="#1E293B"/><circle cx="32" cy="11" r="2.2" fill="#FACC15"/>`;
     if (id === 'baslik_astronot') return `<circle cx="32" cy="32" r="28" fill="rgba(165, 232, 255, 0.2)" stroke="#38BDF8" stroke-width="2.4"/>`;
-    if (id === 'baslik_buyucu') return `<ellipse cx="32" cy="15" rx="19" ry="3.8" fill="#312E81"/><path d="M19 15L32 2L45 15Z" fill="#4338CA"/><circle cx="32" cy="11" r="2.2" fill="#FEF08A"/>`;
+    if (id === 'baslik_buyucu') return `<path d="M16 17C17 7 24 4 32 4C40 4 47 7 48 17Z" fill="#312E81"/><rect x="15" y="14" width="34" height="3.6" rx="1.8" fill="#FACC15"/><circle cx="32" cy="10" r="2.2" fill="#FEF08A"/>`;
     if (id === 'baslik_sovalye') return `<path d="M16 22C16 11 23 6 32 6C41 6 48 11 48 22L44 18Q32 14 20 18Z" fill="#CBD5E1" stroke="#334155" stroke-width="1.6"/>`;
     if (id === 'baslik_savasci') return `<path d="M16 22C16 11 23 6 32 6C41 6 48 11 48 22L44 18Q32 14 20 18Z" fill="#F59E0B" stroke="#78350F" stroke-width="1.6"/><circle cx="32" cy="13" r="2.6" fill="#DC2626"/>`;
     if (id === 'baslik_kahraman') return `<path d="M16 17Q32 13 48 17L45 22Q32 19 19 22Z" fill="#E63946"/><circle cx="32" cy="16" r="3" fill="#FFD43B"/>`;

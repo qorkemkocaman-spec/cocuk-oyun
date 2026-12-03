@@ -53,7 +53,7 @@
       id: 'dunya-3',
       sinif: 'dunya-portal',
       btnSinif: 'dunya-3',
-      ad: 'Sihirli Portal',
+      ad: 'Işınlanma Kapısı',
       kisaAd: 'Portal',
       boyutEtiket: '5×5 • 6×6',
       altAciklama: 'Işınlanma geçitlerini kullan ve usta kodlayıcı ol!',
@@ -844,7 +844,7 @@
     if (h.portals.length === 2 && h.key) {
       gorevRozet.textContent = '🌀 Portal & Anahtarla Hazineye Ulaş!';
     } else if (h.portals.length === 2) {
-      gorevRozet.textContent = '🌀 Sihirli Portaldan Geç ve Hedefe Ulaş!';
+      gorevRozet.textContent = '🌀 Işınlanma Kapısından Geç ve Hedefe Ulaş!';
     } else if (h.key) {
       gorevRozet.textContent = '🔑 Önce Anahtarı Al, Sonra Hazineyi Aç!';
     } else {
@@ -1231,7 +1231,7 @@
 
     const h = aktifBolum.harita;
     const acilisMesaj = h.portals.length === 2
-      ? `Bölüm ${aktifBolum.no}! Sihirli portaldan geçip hedefe ulaşalım, ${oyuncuAd()}!`
+      ? `Bölüm ${aktifBolum.no}! Işınlanma kapısından geçip hedefe ulaşalım, ${oyuncuAd()}!`
       : h.key
         ? `Bölüm ${aktifBolum.no}! Önce altın anahtarı al, sonra hazineyi açalım, ${oyuncuAd()}!`
         : `Bölüm ${aktifBolum.no}! Okları sıraya diz ve Başlat’a bas, ${oyuncuAd()}!`;

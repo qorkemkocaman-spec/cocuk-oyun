@@ -490,7 +490,7 @@
     {
       id: 'boyama',
       ad: 'Boyama ve Çizim Defteri',
-      aciklama: '48 sayfa ve 4 mod: detaylı boyama, Sayı ile Boya, İşlem ile Boya, Piksel Boyama ve Sihirli Ayna çizimi!',
+      aciklama: '48 sayfa ve 4 mod: detaylı boyama, Sayı ile Boya, İşlem ile Boya, Piksel Boyama ve Yansımalı Ayna çizimi!',
       yol: './oyunlar/boyama/index.html',
       yas: '4–8 Yaş',
       zorlukSeviyesi: 1,
