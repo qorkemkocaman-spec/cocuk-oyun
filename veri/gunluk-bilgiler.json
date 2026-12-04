@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-03",
+  "tarih": "2026-12-04",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-03_1",
+      "id": "gunluk_2026-12-04_1",
       "kategori": "meyveler",
-      "baslik": "Avokado",
-      "metin": "Avokado, ana vatanı Orta Meksika olan çiçekli bitkiler sınıfından tarçın ve kafur ağacını da içine alan defnegiller familyasına ait bir ağaç ve bu ağacın meyvelerinin adıdır.",
+      "baslik": "Böğürtlen",
+      "metin": "Böğürtlen, gülgiller familyasının Rubus cinsini oluşturan familyasından insan sağlığında önemli rolleri olan organik asitler, mineraller ve vitaminler bakımından çok zengin bir bitki türlerini ortak adı.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-03_2",
+      "id": "gunluk_2026-12-04_2",
       "kategori": "hayvanlar",
-      "baslik": "Kral Kelebeği",
-      "metin": "Kral kelebeği, Nymphalidae ailesinde sınıflandırılan göçmen bir kelebek türüdür. Kral kelebekleri Kanada, Amerika Birleşik Devletleri, Yeni Zelanda, Avustralya, Kanarya Adaları, Azor Adaları ve Batı Avrupa'da yaşar.",
+      "baslik": "Tavus Kuşu",
+      "metin": "Tavus kuşu, sülüngiller familyasında Pavo cinsindeki iki tür kuşa verilen isimdir. Kur yapma döneminde, erkek tavusun açarak sergilediği kuyruklarıyla tanınır.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-03_3",
-      "kategori": "doga",
-      "baslik": "Hızlı Büyüyen Bambu",
-      "metin": "Bambu, buğdaygiller familyasına ait ve 1.200 adede yakın sayıda, kimi farklı görünen bitki türlerinden oluşan alt familyanın üyesidir.",
+      "id": "gunluk_2026-12-04_3",
+      "kategori": "uzay",
+      "baslik": "Parlak Venüs",
+      "metin": "Venüs, Güneş Sistemi'nde Güneş'e uzaklık bakımından ikinci sıradaki, sıcaklık bakımından ise birinci sıradaki gezegendir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
