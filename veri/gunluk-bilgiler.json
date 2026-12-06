@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-05",
+  "tarih": "2026-12-06",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-05_1",
-      "kategori": "meyveler",
-      "baslik": "Ceviz",
-      "metin": "Ceviz, Juglandaceae familyasının Juglans cinsinden, tek tüysü yaprakları karşılıklı dizilmiş ve aromatik kokulu ağaç türlerinin ve bu ağaçların meyvelerinin ortak adı.",
+      "id": "gunluk_2026-12-06_1",
+      "kategori": "hayvanlar",
+      "baslik": "Kutup Ayısı",
+      "metin": "Kutup ayısı aynı zamanda beyaz ayı ya da deniz ayısı, ayıgiller familyasından soğuk kuzey kutup bölgesinin karlı sahillerinde ve buzullar üzerinde yaşayan ayı türüdür.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-05_2",
-      "kategori": "hayvanlar",
-      "baslik": "Sevimli Sincap",
-      "metin": "Sincap, sincapgiller familyasından uzun kuyruk tüyleri ile dikkat çeken kemirici memelilerin ortak adıdır. Anadolu'nun çeşitli yörelerinde \"çekelez\" ya da \"teyin\" olarak da bilinir.",
+      "id": "gunluk_2026-12-06_2",
+      "kategori": "uzay",
+      "baslik": "Uzay İstasyonu",
+      "metin": "Uluslararası Uzay İstasyonu,, insanlığın bugüne kadarki en büyük ve en uzun ömürlü uzay istasyonudur.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-05_3",
-      "kategori": "uzay",
-      "baslik": "Yatık Uranüs",
-      "metin": "Uranüs, Güneş'e yakınlık bakımından yedinci gezegendir. Gazlı, camgöbeği renginde bir buz devidir.",
+      "id": "gunluk_2026-12-06_3",
+      "kategori": "doga",
+      "baslik": "Teleskop",
+      "metin": "Teleskop veya ırakgörür, uzaydan gelen her türlü radyasyonu alıp görüntüleyen astronomların kullandığı, bir rasathane cihazıdır.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
