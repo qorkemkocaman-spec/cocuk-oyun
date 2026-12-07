@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-06",
+  "tarih": "2026-12-07",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-06_1",
+      "id": "gunluk_2026-12-07_1",
       "kategori": "hayvanlar",
-      "baslik": "Kutup Ayısı",
-      "metin": "Kutup ayısı aynı zamanda beyaz ayı ya da deniz ayısı, ayıgiller familyasından soğuk kuzey kutup bölgesinin karlı sahillerinde ve buzullar üzerinde yaşayan ayı türüdür.",
+      "baslik": "Flamingo",
+      "metin": "Flamingo ya da allı turna Phoenicopteridae familyasını oluşturan kuşların ortak adıdır. Yaşayan üç cins içinde sınıflandırılmış altı türü bulunur.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-06_2",
+      "id": "gunluk_2026-12-07_2",
       "kategori": "uzay",
-      "baslik": "Uzay İstasyonu",
-      "metin": "Uluslararası Uzay İstasyonu,, insanlığın bugüne kadarki en büyük ve en uzun ömürlü uzay istasyonudur.",
+      "baslik": "Güneş Tutulması",
+      "metin": "Güneş tutulması, Ay'ın yörünge hareketi sırasında Dünya ile Güneş arasına girmesi ve dolayısıyla Ay'ın Güneş'i kısmen ya da tümüyle örtmesi sonucunda gözlemlenen doğa olayıdır.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-06_3",
+      "id": "gunluk_2026-12-07_3",
       "kategori": "doga",
-      "baslik": "Teleskop",
-      "metin": "Teleskop veya ırakgörür, uzaydan gelen her türlü radyasyonu alıp görüntüleyen astronomların kullandığı, bir rasathane cihazıdır.",
+      "baslik": "Rüzgâr Türbini",
+      "metin": "Rüzgâr türbini, rüzgârdaki kinetik enerjiyi elektrik enerjisine dönüştüren sistemdir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
