@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-10",
+  "tarih": "2026-12-11",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-10_1",
+      "id": "gunluk_2026-12-11_1",
       "kategori": "hayvanlar",
-      "baslik": "Tembel Hayvan",
-      "metin": "Tembel hayvan veya miskin, Orta ve Güney Amerika'da yaşayan Megalonychidae ve Bradypodidae familyalarına ait 6 türü kapsayan orta büyüklükteki memelilerdir.",
+      "baslik": "Minik Kirpi",
+      "metin": "Kirpi, Erinaceinae alt familyasına ait dikenli bir memelidir ve Kirpigiller familyasının bir üyesidir.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-10_2",
+      "id": "gunluk_2026-12-11_2",
       "kategori": "uzay",
-      "baslik": "Dev Jüpiter",
-      "metin": "Jüpiter, Güneş'e en yakın beşinci gezegen ve Güneş Sistemi'nin en büyük gezegenidir.",
+      "baslik": "Mavi Neptün",
+      "metin": "Neptün, Güneş Sistemi'nin sekizinci, Güneş'e en uzak ve katı yüzeyi bulunmayan gezegenidir. Gaz gezegenler sınıfında yer alan Neptün, Jüpiter ve Satürn'e kıyasla farklı yapısından ötürü buz devi olarak da sınıflandırılır.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-10_3",
-      "kategori": "turkiye",
-      "baslik": "Kız Kulesi",
-      "metin": "Kız Kulesi, İstanbul Boğazı'nın Marmara Denizi'ne yakın kısmında, Üsküdar yakınlarında, Salacak açıklarında yer alan küçük adacık üzerinde inşa edilmiş yapıdır.",
+      "id": "gunluk_2026-12-11_3",
+      "kategori": "doga",
+      "baslik": "Şelaleler",
+      "metin": "Şelale, çavlan ya da çağlayan, akarsu yatağının, dike yakın bir biçimde âniden düştüğü, suların yüksekten dökülerek aktığı kısmına şelale denir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
