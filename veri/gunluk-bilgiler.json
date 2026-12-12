@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-11",
+  "tarih": "2026-12-12",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-11_1",
+      "id": "gunluk_2026-12-12_1",
       "kategori": "hayvanlar",
-      "baslik": "Minik Kirpi",
-      "metin": "Kirpi, Erinaceinae alt familyasına ait dikenli bir memelidir ve Kirpigiller familyasının bir üyesidir.",
+      "baslik": "Dev Albatros",
+      "metin": "Diomedeidae veya Albatros, Procellariiformes takımına bağlı bir kuş familyasıdır.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-11_2",
+      "id": "gunluk_2026-12-12_2",
       "kategori": "uzay",
-      "baslik": "Mavi Neptün",
-      "metin": "Neptün, Güneş Sistemi'nin sekizinci, Güneş'e en uzak ve katı yüzeyi bulunmayan gezegenidir. Gaz gezegenler sınıfında yer alan Neptün, Jüpiter ve Satürn'e kıyasla farklı yapısından ötürü buz devi olarak da sınıflandırılır.",
+      "baslik": "Kuyruklu Yıldız",
+      "metin": "Kuyruklu yıldız ya da kirlikartopu, Güneş’in yakınından geçerken ısınarak gaz açığa çıkarmaya başlayan, buzlu, küçük Güneş Sistemi cisimleridir. Bu gaz çıkışı, görünür bir atmosfer veya koma ve bazen de bir kuyruk oluşturur.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-11_3",
+      "id": "gunluk_2026-12-12_3",
       "kategori": "doga",
-      "baslik": "Şelaleler",
-      "metin": "Şelale, çavlan ya da çağlayan, akarsu yatağının, dike yakın bir biçimde âniden düştüğü, suların yüksekten dökülerek aktığı kısmına şelale denir.",
+      "baslik": "Pusula",
+      "metin": "Pusula, başlıca olarak ulaşımda ve arazi incelemesinde kullanılan, dünya üzerinde yön tespit etmeye yarayan cihazdır. Pusulalar; manyetik veya cayroskopik olarak ya da bir yıldıza göre yön belirleme prensipleriyle çalışırlar.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
