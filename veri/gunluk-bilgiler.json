@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-13",
+  "tarih": "2026-12-14",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-13_1",
+      "id": "gunluk_2026-12-14_1",
       "kategori": "hayvanlar",
-      "baslik": "Çalışkan Karınca",
-      "metin": "Karınca, karıncalar familyasını oluşturan, yaban arıları ve arılarla birlikte zar kanatlılar takımında yer alan, sosyal yaşam gösteren böceklere verilen ortak addır.",
+      "baslik": "Kızıl Panda",
+      "metin": "Küçük panda veya diğer bir adıyla kızıl panda, etçiller takımından çok ürkek ve tehlike altında olan bir tür. Zoolojik sınıflandırılmasının ayrıntıları hâlâ tartışılmaktadır.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-13_2",
+      "id": "gunluk_2026-12-14_2",
       "kategori": "uzay",
-      "baslik": "Kutup Işıkları",
-      "metin": "Kutup ışıkları ya da kutup aurorası, Kuzey ve Güney kutup bölgelerinde gökyüzünde görülen, yeryüzünün manyetik alanı ile Güneş'ten gelen yüklü parçacıkların etkileşimi sonucu ortaya çıkan doğal ışımalardır.",
+      "baslik": "Göktaşı",
+      "metin": "Meteoroit, dış uzayda bulunan küçük bir kaya veya metal cisimdir. Meteoroitler, asteroitlerden önemli ölçüde daha küçük ve boyutları taneciklerden bir metreye kadar değişen nesneler olarak ayırt edilirler.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-13_3",
+      "id": "gunluk_2026-12-14_3",
       "kategori": "doga",
-      "baslik": "Güneş Enerjisi",
-      "metin": "Güneş enerjisi, kaynağı Güneş olan ısı ve parlak ışıktır. Güneş'in çekirdeğinde yer alan füzyon süreci ile açığa çıkan ışınım enerjisidir. Güneşteki hidrojen gazının helyuma dönüşmesi füzyon sürecinden kaynaklanır.",
+      "baslik": "Fotosentez",
+      "metin": "Fotosentez, bitkiler ve diğer canlılar tarafından, ışık enerjisini organizmaların yaşamsal eylemlerine enerji sağlamak için daha sonra serbest bırakılabilecek kimyasal enerjiye dönüştürmek için kullanılan bir işlemdir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
