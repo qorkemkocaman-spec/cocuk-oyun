@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-14",
+  "tarih": "2026-12-15",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-14_1",
+      "id": "gunluk_2026-12-15_1",
       "kategori": "hayvanlar",
-      "baslik": "Kızıl Panda",
-      "metin": "Küçük panda veya diğer bir adıyla kızıl panda, etçiller takımından çok ürkek ve tehlike altında olan bir tür. Zoolojik sınıflandırılmasının ayrıntıları hâlâ tartışılmaktadır.",
+      "baslik": "Su Aygırı",
+      "metin": "Su aygırı veya Hipopotam, çift toynaklılar takımının su aygırıgiller familyasından, geviş getirmeyen, iri gövdeli otçul bir memeli. Bu familyanın diğer mevcut türü ormanda yaşayan cüce suaygırıdır.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-14_2",
-      "kategori": "uzay",
-      "baslik": "Göktaşı",
-      "metin": "Meteoroit, dış uzayda bulunan küçük bir kaya veya metal cisimdir. Meteoroitler, asteroitlerden önemli ölçüde daha küçük ve boyutları taneciklerden bir metreye kadar değişen nesneler olarak ayırt edilirler.",
+      "id": "gunluk_2026-12-15_2",
+      "kategori": "doga",
+      "baslik": "Mercan Resifi",
+      "metin": "Mercan resifleri canlı organizmaların ürettiği aragonit yapılardır. Az miktar besin içeren deniz sularında bulunur.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-14_3",
-      "kategori": "doga",
-      "baslik": "Fotosentez",
-      "metin": "Fotosentez, bitkiler ve diğer canlılar tarafından, ışık enerjisini organizmaların yaşamsal eylemlerine enerji sağlamak için daha sonra serbest bırakılabilecek kimyasal enerjiye dönüştürmek için kullanılan bir işlemdir.",
+      "id": "gunluk_2026-12-15_3",
+      "kategori": "dinozor",
+      "baslik": "Tüylü Mamut",
+      "metin": "Mamut, filgiller familyasının nesli tükenmiş bir cinsi. Son buzul çağında Kuzey Amerika, Avrupa, Asya ve Afrika'da birçok farklı türleri ile yayılım göstermiştir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
