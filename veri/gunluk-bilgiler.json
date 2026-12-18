@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-17",
+  "tarih": "2026-12-18",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-17_1",
+      "id": "gunluk_2026-12-18_1",
       "kategori": "uzay",
-      "baslik": "Küçük Merkür",
-      "metin": "Merkür, Güneş Sistemi'ndeki en küçük ve Güneş'e en yakın gezegendir. Adını, ticaret ve iletişim tanrısı ve tanrıların habercisi olan antik Roma tanrısı Mercurius'tan almıştır.",
+      "baslik": "Samanyolu Galaksisi",
+      "metin": "Samanyolu, Güneş Sistemi'ni de içeren bir galaksidir.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-17_2",
+      "id": "gunluk_2026-12-18_2",
       "kategori": "doga",
-      "baslik": "Yanardağlar",
-      "metin": "Yanardağ ya da volkanik dağ, magmanın yeryüzünden dışarı püskürerek çıktığı coğrafi yer şekilleridir.",
+      "baslik": "Mıknatıs",
+      "metin": "Mıknatıs ya da demirkapan, manyetik alan üreten nesne veya malzemedir. Demir, nikel, kobalt gibi bazı metalleri çeker, bakır ve alüminyum gibi bazı metallere ve metal olmayan malzemelere etki etmez.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-17_3",
+      "id": "gunluk_2026-12-18_3",
       "kategori": "turkiye",
-      "baslik": "Sümela Manastırı",
-      "metin": "Sümela Manastırı, Trabzon'un Maçka ilçesindeki Altındere Vadisi Millî Parkı sınırları içerisinde Meryem Ana Deresi'nin batı yamaçlarında yer alan, Kara tepesinin üzerinde ve deniz seviyesinden 1.150 m yükseklikte konumlanmış Rum Ortodoks.",
+      "baslik": "Everest Dağı",
+      "metin": "Everest Dağı, Himalayalar'ın Mahalangur Himal alt bölgesinde yer alan, Dünya'nın deniz seviyesinden en yüksek dağıdır. Çin-Nepal sınırı, zirve noktasından geçmektedir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
