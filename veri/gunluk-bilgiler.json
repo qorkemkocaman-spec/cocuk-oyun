@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-18",
+  "tarih": "2026-12-19",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-18_1",
+      "id": "gunluk_2026-12-19_1",
       "kategori": "uzay",
-      "baslik": "Samanyolu Galaksisi",
-      "metin": "Samanyolu, Güneş Sistemi'ni de içeren bir galaksidir.",
+      "baslik": "Hubble Teleskobu",
+      "metin": "Hubble Uzay Teleskobu, ismi Amerikalı astronom Edwin Hubble'ın anısına verilmiş; Nisan 1990'da STS-31 Görevi esnasında Discovery Uzay Mekiği tarafından Dünya etrafındaki yörüngesine taşınmış bir uzay teleskobudur.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-18_2",
+      "id": "gunluk_2026-12-19_2",
       "kategori": "doga",
-      "baslik": "Mıknatıs",
-      "metin": "Mıknatıs ya da demirkapan, manyetik alan üreten nesne veya malzemedir. Demir, nikel, kobalt gibi bazı metalleri çeker, bakır ve alüminyum gibi bazı metallere ve metal olmayan malzemelere etki etmez.",
+      "baslik": "Mikroskop",
+      "metin": "Mikroskop, çıplak gözle görülemeyecek kadar küçük cisimlerin birkaç çeşit mercek yardımıyla büyütülerek görüntüsünün incelenmesini sağlayan bir alettir.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-18_3",
+      "id": "gunluk_2026-12-19_3",
       "kategori": "turkiye",
-      "baslik": "Everest Dağı",
-      "metin": "Everest Dağı, Himalayalar'ın Mahalangur Himal alt bölgesinde yer alan, Dünya'nın deniz seviyesinden en yüksek dağıdır. Çin-Nepal sınırı, zirve noktasından geçmektedir.",
+      "baslik": "Büyük Set Resifi",
+      "metin": "Büyük Set Resifi, birbirinden ayrı olarak 2.900 resif ve 900 adadan oluşan, 2.600 km genişliğe yayılmış 344.400 km² alanı ile dünyanın en büyük resif sistemidir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
