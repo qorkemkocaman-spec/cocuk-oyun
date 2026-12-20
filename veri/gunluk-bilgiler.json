@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-19",
+  "tarih": "2026-12-20",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-19_1",
+      "id": "gunluk_2026-12-20_1",
       "kategori": "uzay",
-      "baslik": "Hubble Teleskobu",
-      "metin": "Hubble Uzay Teleskobu, ismi Amerikalı astronom Edwin Hubble'ın anısına verilmiş; Nisan 1990'da STS-31 Görevi esnasında Discovery Uzay Mekiği tarafından Dünya etrafındaki yörüngesine taşınmış bir uzay teleskobudur.",
+      "baslik": "Ay Tutulması",
+      "metin": "Ay, kendi yörüngesinde dolanırken, kimi zaman Dünya'nın gölgesine girer. Buna Ay tutulması denir. Ay tutulması, dolunay zamanında ve Ay'ın düğüm noktalarına yakın olması durumunda meydana gelir.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-19_2",
+      "id": "gunluk_2026-12-20_2",
       "kategori": "doga",
-      "baslik": "Mikroskop",
-      "metin": "Mikroskop, çıplak gözle görülemeyecek kadar küçük cisimlerin birkaç çeşit mercek yardımıyla büyütülerek görüntüsünün incelenmesini sağlayan bir alettir.",
+      "baslik": "Geri Dönüşüm",
+      "metin": "Geri dönüşüm terim olarak, kullanım dışı kalan geri dönüştürülebilir atık malzemelerin çeşitli geri dönüşüm yöntemleri ile ham madde olarak tekrar imalat süreçlerine kazandırılmasıdır.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-19_3",
-      "kategori": "turkiye",
-      "baslik": "Büyük Set Resifi",
-      "metin": "Büyük Set Resifi, birbirinden ayrı olarak 2.900 resif ve 900 adadan oluşan, 2.600 km genişliğe yayılmış 344.400 km² alanı ile dünyanın en büyük resif sistemidir.",
+      "id": "gunluk_2026-12-20_3",
+      "kategori": "dinozor",
+      "baslik": "Stegosaurus",
+      "metin": "Stegosaurus, Stegosauridae familyasından Geç Jura döneminde Kuzey Amerika ve Avrupa'da yaşamış, bir kuş kalçalı dinozordur. Sırt levhaları ve kuyruk dikenleriyle ünlüdür.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
