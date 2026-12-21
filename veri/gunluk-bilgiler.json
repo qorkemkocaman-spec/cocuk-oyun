@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-20",
+  "tarih": "2026-12-21",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-20_1",
-      "kategori": "uzay",
-      "baslik": "Ay Tutulması",
-      "metin": "Ay, kendi yörüngesinde dolanırken, kimi zaman Dünya'nın gölgesine girer. Buna Ay tutulması denir. Ay tutulması, dolunay zamanında ve Ay'ın düğüm noktalarına yakın olması durumunda meydana gelir.",
+      "id": "gunluk_2026-12-21_1",
+      "kategori": "doga",
+      "baslik": "Gökkuşağı",
+      "metin": "Gökkuşağı, güneş ışınlarının yağmur damlalarında veya sis bulutlarında yansıması ve kırılmasıyla meydana gelen ve ışık tayfı renklerinin bir yay şeklinde göründüğü meteorolojik bir olaydır.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-20_2",
-      "kategori": "doga",
-      "baslik": "Geri Dönüşüm",
-      "metin": "Geri dönüşüm terim olarak, kullanım dışı kalan geri dönüştürülebilir atık malzemelerin çeşitli geri dönüşüm yöntemleri ile ham madde olarak tekrar imalat süreçlerine kazandırılmasıdır.",
+      "id": "gunluk_2026-12-21_2",
+      "kategori": "turkiye",
+      "baslik": "Kapadokya",
+      "metin": "Kapadokya, Türkiye'nin İç Anadolu Bölgesi'nde yer alan tarihî bölgedir. Nevşehir, Kayseri, Aksaray, Kırşehir, Sivas ve Niğde illeri sınırlarında bulunmaktadır.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-20_3",
+      "id": "gunluk_2026-12-21_3",
       "kategori": "dinozor",
-      "baslik": "Stegosaurus",
-      "metin": "Stegosaurus, Stegosauridae familyasından Geç Jura döneminde Kuzey Amerika ve Avrupa'da yaşamış, bir kuş kalçalı dinozordur. Sırt levhaları ve kuyruk dikenleriyle ünlüdür.",
+      "baslik": "Fosiller",
+      "metin": "Fosil veya taşıl, yer kabuğunun en üst bölümünü oluşturan tortul kayaçların çoğunda, bazen iyi korunmuş, bazen de erozyon ve sedimantasyon sırasında tahrip olmuş, ölü organizma kalıntılarıdır.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
