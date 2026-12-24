@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-23",
+  "tarih": "2026-12-24",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-23_1",
+      "id": "gunluk_2026-12-24_1",
       "kategori": "doga",
-      "baslik": "Çöl Kaktüsü",
-      "metin": "Kaktüs, Caryophyllales takımının 1750 kadar bilinen türüne ve yaklaşık 127 cinsine sahip Cactaceae bitki familyasının bir üyesidir.",
+      "baslik": "Dev Buzullar",
+      "metin": "Buzul, dağ zirvelerinde yaz kış erimeyen ve yer çekiminin etkisiyle yer değiştiren büyük kar ve buz kütlesidir. Eğimli arazilerde yıllar boyunca biriken kar kütlesinin önce buzkar, sonra da buza dönüşmesiyle oluşur.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-23_2",
+      "id": "gunluk_2026-12-24_2",
       "kategori": "turkiye",
-      "baslik": "Galata Kulesi",
-      "metin": "Galata Kulesi ya da müze olarak kullanılmaya başlaması sonrasındaki adıyla Galata Kulesi Müzesi, İstanbul'un Beyoğlu ilçesinde bulunan bir kuledir. Adını, bulunduğu Galata semtinden alır.",
+      "baslik": "Anıtkabir",
+      "metin": "Anıtkabir, Ankara'nın Çankaya ilçesinde yer alan ve Mustafa Kemal Atatürk'ün anıt mezarını içeren komplekstir. Emin Onat ile Orhan Arda'nın tasarımı olan Anıtkabir'in 1944'te başlanan inşası 1953'te tamamlanmıştır.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-23_3",
-      "kategori": "hayvanlar",
-      "baslik": "Tembel Hayvan",
-      "metin": "Tembel hayvan veya miskin, Orta ve Güney Amerika'da yaşayan Megalonychidae ve Bradypodidae familyalarına ait 6 türü kapsayan orta büyüklükteki memelilerdir.",
+      "id": "gunluk_2026-12-24_3",
+      "kategori": "meyveler",
+      "baslik": "Kiraz",
+      "metin": "Kiraz, Prunus cinsine ait birçok ağacın meyvesine verilen addır. Etli bir sert çekirdekli bir meyvedir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
