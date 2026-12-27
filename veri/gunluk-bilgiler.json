@@ -1,30 +1,30 @@
 {
-  "tarih": "2026-12-26",
+  "tarih": "2026-12-27",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2026-12-26_1",
-      "kategori": "doga",
-      "baslik": "Rüzgâr Türbini",
-      "metin": "Rüzgâr türbini, rüzgârdaki kinetik enerjiyi elektrik enerjisine dönüştüren sistemdir.",
+      "id": "gunluk_2026-12-27_1",
+      "kategori": "turkiye",
+      "baslik": "Pamukkale",
+      "metin": "Pamukkale, Türkiye'nin güneybatısındaki Denizli ilinde yer alan doğal bir mevkidir. Kent, termal suyun akışıyla kalan karbonat mineralleriyle oluşan travertenleri ve teraslarıyla ünlüdür.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-26_2",
+      "id": "gunluk_2026-12-27_2",
       "kategori": "dinozor",
-      "baslik": "Triceratops",
-      "metin": "Triceratops, 66-68 milyon yıl önce Kuzey Amerika'da yaşamış otobur bir kuş kalçalı dinozor cinsi. Kretase döneminin sonunda pek çok canlının yokolduğu büyük felakete kadar yaşamış son dinozorlardandır.",
+      "baslik": "Velociraptor",
+      "metin": "Velociraptor, Dromaeosauridae familyasından, geç Kretase döneminde Asya'da yaşamış, kuş benzeri küçük teropod dinozor cinsi. Cinse geçmişte birçok tür atanmış olmasına rağmen, şu anda yalnızca iki türü tanınmaktadır. Tip türü V.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2026-12-26_3",
+      "id": "gunluk_2026-12-27_3",
       "kategori": "hayvanlar",
-      "baslik": "Mavi Balina",
-      "metin": "Mavibalina ya da gökbalina, en büyükleri 35 metreyi bulan boyu ve 150-200 ton ağırlığıyla, yaşayan en büyük hayvandır.",
+      "baslik": "Deniz Atı",
+      "metin": "Denizatı, yılan iğnesinin de dahil olduğu Syngnathidae familyasından Hippocampus cinsine ait olan balıklardır. Tüm dünyada ılıman ve tropikal sularda bulunurlar.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
