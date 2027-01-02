@@ -1,30 +1,30 @@
 {
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "kaynak": "Türkçe Vikipedi • Çocuklara Uygun Günlük Seçki",
   "bilgiler": [
     {
-      "id": "gunluk_2027-01-01_1",
+      "id": "gunluk_2027-01-02_1",
       "kategori": "dinozor",
-      "baslik": "Tyrannosaurus (T-Rex)",
-      "metin": "Tyrannosaurus, Kretase'nin sonlarında yaşamış, büyük bir etobur teropod dinozordur. Tyrannosaurus, diğer tyrannosauridlerden çok daha geniş bir dağılıma sahipti ve bulunduğu yaşam alanındaki etçillerin en büyüğüydü. Kısaca T.",
+      "baslik": "Brachiosaurus",
+      "metin": "Brakiyozor ya da Brachiosaurus, Brachiosauridae ailesinden soyu tükenmiş bir sauropod dinozor cinsidir. Bu hayvanlar Geç Jura'da, yaklaşık 157,3 ile 145,0 milyon yıl önce yaşadı. Bilinen en büyük dinozorlardan biridir.",
       "gunluk": true,
       "ses": "veri/gunluk_1.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2027-01-01_2",
+      "id": "gunluk_2027-01-02_2",
       "kategori": "hayvanlar",
-      "baslik": "Dev Panda",
-      "metin": "Dev panda veya sadece panda, ayıgiller familyasından, beyaz postu üzerinde bölge bölge siyah büyük benekleri olan, iri, nesli tehlikede olan bir ayı türü.",
+      "baslik": "Bukalemun",
+      "metin": "Bukalemun, sürüngenler sınıfının Chamaeleonidae familyasından renk değiştirebilen kelerlerin ortak adı.",
       "gunluk": true,
       "ses": "veri/gunluk_2.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
     },
     {
-      "id": "gunluk_2027-01-01_3",
+      "id": "gunluk_2027-01-02_3",
       "kategori": "uzay",
-      "baslik": "Hubble Teleskobu",
-      "metin": "Hubble Uzay Teleskobu, ismi Amerikalı astronom Edwin Hubble'ın anısına verilmiş; Nisan 1990'da STS-31 Görevi esnasında Discovery Uzay Mekiği tarafından Dünya etrafındaki yörüngesine taşınmış bir uzay teleskobudur.",
+      "baslik": "Ay Tutulması",
+      "metin": "Ay, kendi yörüngesinde dolanırken, kimi zaman Dünya'nın gölgesine girer. Buna Ay tutulması denir. Ay tutulması, dolunay zamanında ve Ay'ın düğüm noktalarına yakın olması durumunda meydana gelir.",
       "gunluk": true,
       "ses": "veri/gunluk_3.mp3",
       "kaynak": "Türkçe Vikipedi (Günlük Seçki)"
